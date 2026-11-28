@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="b4d81e6a37">
+<meta name="pv-build" content="c58e2a0d91">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2304,7 +2304,7 @@ function togglePlan(i){const p=P.tasks[i];if(!p)return;p.done=!p.done;
  if(p.done){S.quests++;feed(15);p.aw=award(p.xp,p.c,'',{t:p.t,manual:1});p.lt=true}else{S.quests=Math.max(0,S.quests-1);feed(-15);unaward(p.aw);p.aw=null}
  savePlan();checkPerfect();save();render()}
 /* баланс XP для квестов без явной цены (28.11.2026): мелочь 10, быстрое 15, обычное 20–30, важное 40, подвиг 80 */
-function xpGuess(t){t=String(t||'');const q=(typeof QSUG!=='undefined'?QSUG:[]).find(x=>x[0]===t);if(q)return q[1];const L=t.toLowerCase();
+function xpGuess(t){t=String(t||'');let q=null;try{q=QSUG.find(x=>x[0]===t)}catch(e){}if(q)return q[1];const L=t.toLowerCase();
  if(/собеседован|vorstellungsgespr|подписал|договор|vertrag/.test(L))return 80;
  if(/видео на канал/.test(L))return 40;
  if(/заявк|bewerb|заявлен|jobcenter|агентур|arbeitsagentur|antrag/.test(L))return 40;
