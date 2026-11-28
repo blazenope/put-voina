@@ -168,4 +168,6 @@ h2, h3, p { margin: 0; }
 .lvlup.show b { transform: scale(1); }
 .lvlup span { color: var(--mute); font-size: 17px; font-weight: 600; }
 
+.rescue { position: fixed; left: 16px; right: 16px; bottom: calc(var(--tabh) + var(--sab) + 16px); z-index: 70; min-height: 54px; border-radius: 14px; background: var(--s2); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

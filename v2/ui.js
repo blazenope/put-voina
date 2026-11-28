@@ -1,9 +1,10 @@
 // Экран: «Сейчас» (одно главное дело), «Путь» (без срыва), «Я» (уровень, настройки, копия).
 import {
-  D, save, setD, fresh, today, shift, parseD, dkey, hm, pad, plural, fmt, lvlInfo, plan, byTime, addTask, complete, undo,
-  VIDT, FIRSTS, cleanMs, bestDays, clean30, totalClean, autoClean, relapse, setSteps, fromOld, readOld, OLD, DAY,
+  D, save, hasData, startFresh, backupObj, restoreObj, today, shift, parseD, dkey, hm, pad, plural, fmt, lvlInfo, plan, byTime, addTask, complete, undo,
+  VIDT, FIRSTS, cleanMs, bestDays, clean30, totalClean, autoClean, relapse, setSteps, DAY,
 } from './data.js';
 import { pullRemote } from './remote.js';
+import { gs, gsRun, gsChoose, gsConnect, gsOff } from './sync.js';
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -72,7 +73,7 @@ export function ensureDay() {
   }
   const old = shift(d, -30);
   for (const k of ['open', 'vid']) for (const x of Object.keys(D[k])) if (x < old) delete D[k][x];
-  autoClean(); save();
+  autoClean(); if (!UI.first) save();   // пока не выбран источник данных — ничего не пишем
 }
 
 function nextStep() {
@@ -289,15 +290,15 @@ function renderMe() {
   <section class="set">
     <button class="li" data-a="bak"><span>Сохранить копию в файл</span><span class="mute">${bak == null ? 'ещё не было' : bak === 0 ? 'сегодня' : bak + ' дн. назад'}</span></button>
     <button class="li" data-a="res"><span>Восстановить из файла</span><span class="mute">›</span></button>
-    ${localStorage.getItem(OLD) ? '<button class="li" data-a="old"><span>Перенести из старой версии</span><span class="mute">›</span></button>' : ''}
-    <a class="li" href="../"><span>Открыть старую версию</span><span class="mute">›</span></a>
+    <button class="li" data-a="gs"><span>Синхронизация с ПК</span><span class="mute">${gs.on() ? (gs.err ? 'ошибка: ' + esc(gs.err) : gs.at() ? 'вкл · ' + hm(new Date(gs.at())) : 'вкл') : 'выкл'}</span></button>
+    <button class="li" data-a="toOld"><span>Открыть старую версию</span><span class="mute">›</span></button>
   </section>
   <p class="ver">Путь Воина 2 · ${document.querySelector('meta[name="pv-build"]').content}</p>`;
 }
 
 /* ---------- копия файлом ---------- */
 async function backupFile() {
-  const name = 'put-voina-v2-' + today() + '.json', blob = new Blob([JSON.stringify({ app: 'put-voina-v2', v: 1, at: Date.now(), d: D })], { type: 'application/json' });
+  const name = 'put-voina-' + today() + '.json', blob = new Blob([JSON.stringify(backupObj())], { type: 'application/json' });
   const ok = () => { D.bakAt = Date.now(); save(); renderMe(); };
   try {
     const f = new File([blob], name, { type: 'application/json' });
@@ -308,21 +309,30 @@ async function backupFile() {
 }
 async function fileChosen(f) {
   let o; try { o = JSON.parse(await f.text()); } catch (e) { toast('Файл не подошёл'); return; }
-  let nd = null, src = '', at = 0;
-  if (o && o.app === 'put-voina-v2' && o.d) { nd = o.d; src = 'Копия новой версии'; at = o.at; }
-  else { const s = o && (o.s || o); if (s && s.xp != null) { nd = fromOld(s, o.plans || {}); src = 'Копия старой версии'; at = s.ts; } }
-  if (!nd) { toast('Файл не подошёл'); return; }
-  UI.pending = nd;
+  const s = o && (o.s || o), ok = (o && o.app === 'put-voina-v2' && o.d) || (s && s.xp != null);
+  if (!ok) { toast('Файл не подошёл'); return; }
+  const at = o.at || (s && s.ts), src = 'Копия';
+  UI.pending = o;
   if (UI.first) { restoreGo(); return; }
   const when = at ? ' от ' + new Date(at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
   sheet(`<h3>Восстановить?</h3><p>${src}${when}. Данные на этом телефоне заменятся.</p><button class="btn-main" data-a="resGo">Заменить</button><button class="btn-text" data-a="close">Отмена</button>`);
 }
-function restoreGo() { setD(UI.pending); UI.pending = null; UI.first = false; ensureDay(); save(); closeSheet(); toast('Данные на месте'); sync(true); render(); }
+function restoreGo() { if (!restoreObj(UI.pending)) { toast('Файл не подошёл'); return; } UI.pending = null; UI.first = false; ensureDay(); save(); closeSheet(); toast('Данные на месте'); sync(true); render(); }
 
 export function firstRun() {
   UI.first = true;
-  sheet(`<h3>Путь Воина 2</h3><p>Чтобы перенести прогресс: в старой версии ⚙ → «Резервная копия» → «Сохранить файл», здесь выбери этот файл.</p><button class="btn-main" data-a="res">Выбрать файл копии</button><button class="btn-text" data-a="new">Начать с нуля</button>`, true);
+  sheet(`<h3>Где твой прогресс?</h3><p class="mute">Удобнее всего открыть новую версию из старой: ⚙ → «Новая версия» — данные общие. Или:</p>
+  <input id="gsCode" placeholder="Код синхронизации PV1.…" autocomplete="off" aria-label="Код синхронизации"><button class="btn" data-a="gsGo">Подключить синхронизацию</button>
+  <button class="btn" data-a="res">Выбрать файл копии</button><button class="btn-text" data-a="new">Начать с нуля</button>`, true);
 }
+
+/* ---------- синхронизация: «два разных прогресса» ---------- */
+let GSP = null;
+export function gsAsk(L, R) {
+  GSP = [L, R]; const lv = o => 'ур. ' + lvlInfo(+o.s.xp || 0).l + ' · ' + fmt(+o.s.quests || 0) + ' дел';
+  sheet(`<h3>Два разных прогресса</h3><p>На этом телефоне: <b>${lv(L)}</b><br>В облаке: <b>${lv(R)}</b></p><button class="btn-main" data-a="gsM">Объединить</button><button class="btn" data-a="gsT">Взять из облака</button><button class="btn" data-a="gsL">Оставить этот</button>`, true);
+}
+async function gsPick(c) { if (!GSP) return; const [L, R] = GSP; GSP = null; closeSheet(); await gsChoose(c, L, R); UI.first = false; ensureDay(); save(); render(); toast(gs.err ? 'Ошибка: ' + gs.err : 'Готово'); }
 
 /* ---------- данные из чата ---------- */
 export async function sync(force) {
@@ -364,8 +374,24 @@ const ACT = {
   stGo: () => { const t = new Date($('stAt').value).getTime(); if (!t || t > Date.now()) { toast('Проверь время'); return; } D.cleanSince = t; autoClean(); save(); closeSheet(); render(); toast('Начало отсчёта изменено'); },
   snd: () => { D.sound = !D.sound; save(); renderMe(); },
   bak: backupFile, res: () => $('fileIn').click(), resGo: restoreGo,
-  old: () => { const o = readOld(); if (!o) return; UI.pending = fromOld(o.s, o.plans); sheet(`<h3>Перенести из старой версии?</h3><p>Данные новой версии на этом телефоне заменятся данными старой.</p><button class="btn-main" data-a="resGo">Перенести</button><button class="btn-text" data-a="close">Отмена</button>`); },
-  new: () => { setD(fresh()); UI.first = false; ensureDay(); save(); closeSheet(); sync(true); render(); },
+  new: () => { startFresh(); UI.first = false; ensureDay(); save(); closeSheet(); sync(true); render(); },
+  toOld: () => { try { localStorage.setItem('pv_ver', '1'); } catch (e) { } location.href = '../'; },
+  gs: () => gs.on()
+    ? sheet(`<h3>Синхронизация с ПК</h3><p class="mute">${gs.err ? 'Ошибка: ' + esc(gs.err) : gs.at() ? 'Последняя: ' + new Date(gs.at()).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : ''}</p><button class="btn-main" data-a="gsNow">Синхронизировать</button><button class="btn danger" data-a="gsOff">Отключить</button><button class="btn-text" data-a="close">Закрыть</button>`)
+    : sheet(`<h3>Синхронизация с ПК</h3><input id="gsCode" placeholder="Код PV1.… или токен GitHub" autocomplete="off" aria-label="Код синхронизации"><button class="btn-main" data-a="gsGo">Подключить</button><button class="btn-text" data-a="close">Отмена</button>`),
+  gsGo: async () => {
+    const v = ($('gsCode') || {}).value || ''; if (!v.trim()) { toast('Вставь код'); return; }
+    toast('Подключаю…', 8000);
+    try {
+      await gsConnect(v); if (GSP) return;   // открыт выбор «два разных прогресса»
+      if (!hasData()) { toast('В облаке пусто: ' + (gs.err || 'нет данных'), 4000); return; }
+      UI.first = false; closeSheet(); ensureDay(); save(); render(); toast(gs.err ? 'Ошибка: ' + gs.err : 'Синхронизация включена'); sync(true);
+    }
+    catch (e) { toast('Не вышло: ' + e.message, 4000); }
+  },
+  gsNow: async () => { closeSheet(); toast('Синхронизирую…'); await gsRun(); render(); toast(gs.err ? 'Ошибка: ' + gs.err : 'Готово'); },
+  gsOff: () => { gsOff(); closeSheet(); render(); toast('Синхронизация отключена'); },
+  gsM: () => gsPick('m'), gsT: () => gsPick('t'), gsL: () => gsPick('l'),
   close: closeSheet,
 };
 

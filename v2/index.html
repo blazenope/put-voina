@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Путь 2">
-<meta name="pv-build" content="2026-11-28.1">
+<meta name="pv-build" content="2026-11-28.2">
 <title>Путь Воина</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=4">
@@ -32,5 +32,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="lvlup" id="lvlup" hidden><b id="lvN" class="num"></b><span>Новый уровень</span></div>
 <input type="file" id="fileIn" accept="application/json,.json" hidden>
+<script>/* если приложение не запустилось — путь назад в старую версию */setTimeout(function(){if(document.body.classList.contains('ok'))return;var a=document.createElement('a');a.href='../';a.className='rescue';a.textContent='Открыть старую версию';a.onclick=function(){try{localStorage.setItem('pv_ver','1')}catch(e){}};document.body.appendChild(a)},4000)</script>
 </body>
 </html>

@@ -1,32 +1,37 @@
-// Запуск: данные → экран → дела из чата → обновление приложения без перезагрузки посреди дела.
-import { loadLocal, readOld, fromOld, setD, save } from './data.js';
-import { UI, bind, go, render, ensureDay, sync, firstRun, toast, isBusy } from './ui.js';
+// Запуск: общие данные → экран → дела из чата и синхронизация → обновление приложения без перезагрузки посреди дела.
+import { load, hooks, changedOutside } from './data.js';
+import { UI, bind, go, render, ensureDay, sync, firstRun, toast, isBusy, gsAsk } from './ui.js';
+import { gs, gsRun, gsLater, gsFlush } from './sync.js';
 
-let first = false, moved = false;
-if (!loadLocal()) {
-  const o = readOld();                       // та же память, что у старой версии (открыто из неё или в том же Safari)
-  if (o) { setD(fromOld(o.s, o.plans)); save(); moved = true; }
-  else first = true;
-}
-ensureDay(); bind(); go('now');
-if (first) firstRun();
-else if (moved) { toast('Прогресс перенесён из старой версии', 3000); setTimeout(() => sync(true), 3200); }
-else sync(true);
+try { localStorage.setItem('pv_ver', '2'); } catch (e) { }   // иконка приложения теперь открывает новую версию
+hooks.saved = gsLater;
+gs.applied = () => { ensureDay(); if (!isBusy()) render(); };
+gs.ask = gsAsk;
 
-/* возврат в приложение: дела из чата, свежий экран; после паузы дольше 10 с — снова «Сейчас» */
+const has = load();
+if (!has) UI.first = true;
+ensureDay(); bind(); go('now'); document.body.classList.add('ok');
+if (has) gsRun().then(() => sync(true));  // сначала облако, потом дела из чата — как в старой версии
+else if (gs.on()) gsRun().then(() => { if (load()) { UI.first = false; ensureDay(); render(); sync(true); } else firstRun(); });
+else firstRun();
+
+/* возврат в приложение: свежие данные, дела из чата; после паузы дольше 10 с — снова «Сейчас» */
 let hidAt = 0, UPD = false, REG = null, chk = 0;
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { hidAt = Date.now(); return; }
+  if (document.hidden) { hidAt = Date.now(); gsFlush(); return; }
   const away = Date.now() - hidAt;
   if (UPD && away > 2000 && !isBusy()) { location.reload(); return; }
+  if (changedOutside()) load();                // данные поменяла старая версия в другой вкладке
   ensureDay();
   if (!isBusy()) { if (away > 10000) { UI.open = false; go('now'); } else render(); }
-  sync();
+  gsRun().then(() => sync());
   if (REG && Date.now() - chk > 3e5) { chk = Date.now(); REG.update().catch(() => { }); }
 });
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 setInterval(() => { if (!document.hidden && !isBusy()) { ensureDay(); render(); } }, 60000);
+setInterval(() => { if (!document.hidden) gsRun(); }, 120000);
 
-/* service worker: запуск из кэша; новая версия ставится в фоне и включается при следующем возврате в приложение
+/* service worker: запуск из кэша; новая сборка ставится в фоне и включается при следующем возврате в приложение
    (сразу — только если приложение открыто меньше 2,5 с и его ещё не трогали) */
 if ('serviceWorker' in navigator) {
   const T0 = Date.now(); let touched = false;

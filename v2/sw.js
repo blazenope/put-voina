@@ -1,7 +1,7 @@
 // Путь Воина 2. Приложение — из кэша (мгновенный запуск без сети), remote.json — всегда из сети.
 // При любой правке файлов в v2/ поднимать VER (и pv-build в index.html): так телефон скачает новую сборку целиком.
-const VER = 'pv2-1', DATA = 'pv2-data';
-const FILES = ['./index.html', './style.css', './main.js', './ui.js', './data.js', './remote.js', './manifest.webmanifest',
+const VER = 'pv2-2', DATA = 'pv2-data';
+const FILES = ['./index.html', './style.css', './main.js', './ui.js', './data.js', './remote.js', './sync.js', './manifest.webmanifest',
   '../icon-192.png?v=4', '../icon-512.png?v=4', '../apple-touch-icon.png?v=4'];
 
 self.addEventListener('install', e => {

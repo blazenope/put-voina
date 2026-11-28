@@ -1,14 +1,17 @@
 // remote.json — дела и правки из чата с Claude. Каждое обновление применяется один раз (по id).
 // Файл общий со старой версией: понимаем её поля, незнакомые пропускаем.
 // applyRemote: null — уже применено, строка (может быть пустой) — применено сейчас.
-import { D, today, isDay, plan, byTime, addTask, complete, clampXp, xpGuess, relapse, setSteps, plural, parseD, uid } from './data.js';
+import { D, today, isDay, plan, byTime, addTask, complete, clampXp, xpGuess, relapse, setSteps, plural, parseD, tid } from './data.js';
 
+const V1 = ['sx', 'love', 'loveSet', 'kegel', 'oath', 'oathEdit', 'flags', 'wetUndo', 'bodyClear'];
 const when = s => { const t = Date.parse(s); return t && t <= Date.now() + 6e4 ? t : 0; };
 const dayName = d => parseD(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 
 export function applyRemote(o) {
-  if (!o || !o.id || D.applied.includes(o.id)) return null;
-  D.applied.push(o.id);
+  if (!o || !o.id || D.applied.includes(o.id) || D.a2.includes(o.id)) return null;
+  // обновление с полями только для старой версии: свою часть применяем, а id оставляем старой — она доприменит остальное
+  // (её повтор общих полей ничего не удваивает: сделанные квесты и записанный срыв она пропускает)
+  if (V1.some(k => o[k] != null)) D.a2.push(o.id); else D.applied.push(o.id);
   const msgs = [], d = isDay(o.date) ? o.date : today();
 
   if (o.cleanSince) { const t = when(o.cleanSince); if (t) D.cleanSince = t; }
@@ -38,7 +41,7 @@ export function applyRemote(o) {
       const t = String(g.t).slice(0, 140); let q = p.find(x => x.t === t);
       if (q && q.done) continue;
       const xp = clampXp(g.xp) || xpGuess(t);
-      if (!q) { q = { id: uid(), t, time: /^\d\d:\d\d$/.test(g.time || '') ? g.time : '', xp, c: g.c || '', done: false, pin: 0 }; p.push(q); }
+      if (!q) { q = { id: tid(d, t), t, time: /^\d\d:\d\d$/.test(g.time || '') ? g.time : '', xp, c: g.c || '', done: false, pin: 0 }; p.push(q); }
       sum += complete(q, xp); n++;
     }
     p.sort(byTime);
