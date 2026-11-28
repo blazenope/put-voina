@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" href="icon-192.png?v=3">
-<meta name="pv-build" content="7bee45e4c4e1">
+<meta name="pv-build" content="aa02103d8cb6">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 4.0 — дизайн с нуля =====================
@@ -1205,6 +1205,27 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
 .trun span{font:600 12px/1.2 var(--body);padding:5px 9px;border-radius:99px;background:var(--accbg,rgba(255,255,255,.05));border:1px solid var(--edge2);color:var(--ink2)}
 /* ===== поверх виджетов ===== */
 #night{z-index:70}
+/* этап 2: вопрос часа строкой, настроение в итоге дня */
+.ciL{display:flex;gap:8px;margin:0 0 14px}
+.ciL button{border:1px solid var(--hair);background:var(--panel);color:inherit;border-radius:14px;font:inherit}
+#ciGo{flex:1;display:flex;align-items:center;gap:10px;padding:11px 12px;text-align:left;font-size:14px;line-height:1.3}
+#ciGo i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--a1);font-weight:700;font-size:13px}
+#ciGo span{flex:1}#ciGo em{font-style:normal;color:var(--xp);font-size:12.5px;font-weight:600}
+#ciNo{width:44px;flex:none;font-size:20px;color:var(--ink3)}
+.mdRow{display:flex;justify-content:space-between;gap:6px;margin:0 0 12px}
+.mdRow button{flex:1;font-size:24px;padding:8px 0;border-radius:12px;border:1px solid var(--hair);background:transparent;opacity:.55}
+.mdRow button.on{opacity:1;border-color:var(--a1);background:var(--accbg)}
+/* этап 3: выбор режима сравнения */
+.rpk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;margin:0 0 8px;border-radius:14px;border:1px solid var(--edge);background:var(--panel2);color:var(--ink);font:inherit}
+.rpk span{font-size:24px;flex:none}.rpk b{display:block;font-size:15px}.rpk small{color:var(--ink3);font-size:12.5px}
+/* этап 5: цифра на Лавке, котик и сцены — лентой */
+.nav-in button.bd::after{content:attr(data-n);width:auto;min-width:16px;height:16px;padding:0 4px;top:3px;right:calc(50% - 22px);border-radius:8px;font-size:10.5px;line-height:16px;font-weight:700;color:#fff;text-align:center;box-sizing:border-box}
+#catShop,#scenes{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+#catShop::-webkit-scrollbar,#scenes::-webkit-scrollbar{display:none}
+#catShop .shopit,#scenes .shopit{flex:0 0 132px;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border:1px solid var(--edge);border-radius:14px;background:var(--panel2);scroll-snap-align:start}
+#catShop .shopit:last-child,#scenes .shopit:last-child{border-bottom:1px solid var(--edge)}
+#catShop .shopit .nm,#scenes .shopit .nm{flex:1}
+#catShop .shopit .btn,#scenes .shopit .btn{width:100%;min-width:0}
 </style>
 </head>
 <body>
@@ -1298,6 +1319,7 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
   <h1 class="scrh">Дракон <span lang="ja">龍</span></h1>
   <div class="segm" id="drgTabs"></div>
   <div data-seg="drg">
+    <section class="pnl"><div class="ttl"><h2>Сегодня</h2><span class="c" id="drgTd"></span></div><div id="drgToday"></div></section>
     <section class="pnl"><div class="ttl"><h2>Дракон</h2><span class="c" id="drgLvN"></span></div><div id="drg"></div></section>
     <section class="pnl"><div class="ttl"><h2>Тренировки</h2><span class="c" id="drgXc"></span></div><div id="drgX"></div></section>
     <section class="pnl"><div class="ttl"><h2>Мои параметры</h2></div><div id="drgMe"></div></section>
@@ -1332,9 +1354,9 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
       <div id="trial"></div>
     </section>
     <section class="pnl"><div class="ttl"><h2>Снаряжение</h2><span class="c" id="eqSum"></span></div><div id="eqBox"></div></section>
-    <section class="pnl"><div class="ttl"><h2>Коллекция</h2><span class="c" id="colCnt"></span></div><div class="chips" id="colF"></div><div class="artg" id="colGrid"></div></section>
     <section class="pnl"><div class="ttl"><h2>Характеристики</h2></div><div id="stats"></div></section>
     <section class="pnl"><div class="ttl"><h2>Навыки</h2></div><div id="skills"></div></section>
+    <section class="pnl"><div class="ttl"><h2>Коллекция</h2><span class="c" id="colCnt"></span></div><div class="chips" id="colF"></div><div class="artg" id="colGrid"></div><button class="linkbtn" id="colAll"></button></section>
   </div>
   <div data-seg="boss">
     <section class="pnl boss">
@@ -2763,7 +2785,7 @@ function chReveal(t,name,g,cards,it){CHBUSY=true;const d=document.createElement(
    if(taps>=(top>=2?3:2)){opened=true;d.classList.add('open');box.classList.add('gone');SFX.chest();const r=box.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40);setTimeout(showNext,450)}else d.querySelector('.tapo').textContent=top>=2?'что-то сильное внутри… ещё!':'ещё раз!';return}
   showNext()};
  d.querySelector('.chok').onclick=()=>{d.classList.add('out');setTimeout(()=>{d.remove();CHBUSY=false;chNext()},350)}}
-function navBadge(){const C=chS(),now=Date.now(),ready=Object.values(C.sl).some(Boolean)||now-(C.free||0)>=4*36e5;const b=document.querySelector('#nav [data-s="shop"]');if(b)b.classList.toggle('bd',ready)}
+function navBadge(){const C=chS(),now=Date.now(),n=Object.values(C.sl).filter(Boolean).length+(now-(C.free||0)>=4*36e5?1:0);const b=document.querySelector('#nav [data-s="shop"]');if(b){b.classList.toggle('bd',n>0);b.dataset.n=n||''}}
 setInterval(()=>{if(!document.hidden&&!$('s-shop').classList.contains('hide'))renderChests();navBadge()},15000);
 /* ===== Арсенал: артефакты, оружие и броня — одна система карт и уровней =====
    Предмет находится картой из сундука или на алтаре и растёт картами + золотом до ур. 7 (потолок = ранг + 2).
@@ -3108,13 +3130,13 @@ function renderDrg(){if(!$('drg'))return;const p=drgPow(),i=drgLv(),cur=DRL[i],n
  $('drgLvN').textContent='ур. '+(i+1);
  const wk=Array.from({length:7},(_,k)=>{const x=new Date();x.setDate(x.getDate()-6+k);const kk=dkey(x);return '<u class="'+((S.mwD||{})[kk]?'on':'')+'">'+['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][x.getDay()]+'</u>'}).join('');
  $('drg').innerHTML='<button class="dstage" id="drgK" title="Погладить дракона">'+drgSvg(i,m[0])+'<span class="dtap">погладь</span></button><div class="drgc"><div class="drgb"><b>'+cur[1]+'</b><small>сила '+p+(nx?' · до «'+nx[1]+'» ещё '+(nx[0]-p):' · максимум')+'</small><div class="gauge g-xp"><i style="width:'+(nx?Math.round((p-cur[0])/(nx[0]-cur[0])*100):100)+'%"></i></div><span class="drgm">настроение: '+m[0]+'</span></div></div>'
-  +'<p class="drgld">'+esc(DRLD[i]||'')+'</p><p class="drgsay" id="drgSay">'+esc(m[1])+'</p>'
-  +'<div class="drgrow"><div><b>Дракон рвётся наружу?</b><small>бой с тягой — 90 секунд, и волна спадёт</small></div><button class="btn red" id="drgSos">Тянет</button></div>'
-  +'<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>сжатие '+KGL[kl][2]+' с × '+KGL[kl][4]+' + '+KGL[kl][5]+' быстрых · серия '+(S.kgStr&&S.kgLast&&dkey(new Date(Date.now()-864e5))<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
+  +'<p class="drgld">'+esc(DRLD[i]||'')+'</p><p class="drgsay" id="drgSay">'+esc(m[1])+'</p>';
+ {const lb=!!(S.lib||{})[d];$('drgTd').textContent=[kgT,mwT,lb].filter(Boolean).length+'/3';}
+ $('drgToday').innerHTML='<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>сжатие '+KGL[kl][2]+' с × '+KGL[kl][4]+' + '+KGL[kl][5]+' быстрых · серия '+(S.kgStr&&S.kgLast&&dkey(new Date(Date.now()-864e5))<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
   +'<div class="drgrow"><div><b>Утренний стояк</b><small>признак хорошего сна и кровотока · <button class="linkbtn" id="wdBtn" style="font-size:12px">'+((S.wdD||{})[today()]?'💧 мокрый сон ✓ · отменить':'мокрый сон 💧')+'</button></small><div class="drgw">'+wk+'</div></div><button class="btn'+(mwT?'':' gold')+'" id="mwBtn"'+(mwT?' disabled':'')+'>'+(mwT?'Был ✓':'Был')+'</button></div>'
   +'<div class="drgrow"><div><b>Либидо</b><small>'+((S.lib||{})[d]?'желание '+((S.lib[d].l)||'—')+'/10 · EHS '+((S.lib[d].e)||'—')+'/4':'одна отметка в день')+'</small><div class="lspark">'+libSpark()+'</div></div><button class="btn'+((S.lib||{})[d]?'':' gold')+'" id="libBtn">'+((S.lib||{})[d]?'✓':'Отметить')+'</button></div>'
   +(txDue()?'<div class="drgrow"><div><b>Самопроверка яичек</b><small>раз в месяц · 2 минуты в душе</small></div><button class="btn" id="txBtn">Как</button></div>':'');
- $('kgBtn').onclick=kegelSheet;$('drgSos').onclick=()=>{try{openFight()}catch(e){}};
+ $('kgBtn').onclick=kegelSheet;
  $('drgK').onclick=()=>{const A=DRSAY.concat(DRSAY2);let t;do{t=A[Math.floor(Math.random()*A.length)]}while(A.length>1&&t===$('drgSay').textContent);$('drgSay').textContent=t;const k=$('drgK');k.classList.remove('roar');void k.offsetWidth;k.classList.add('roar');buzz();S.drgPet=(S.drgPet||0)+1;save()};
  $('libBtn').onclick=libSheet;if($('txBtn'))$('txBtn').onclick=txSheet;$('wdBtn').onclick=e=>{e.stopPropagation();wetTap()};
  $('mwBtn').onclick=()=>{if((S.mwD||{})[today()])return;S.mwD=S.mwD||{};S.mwD[today()]=1;const ks=Object.keys(S.mwD).sort();while(ks.length>60)delete S.mwD[ks.shift()];S.mw=(S.mw||0)+1;award(5,'wil','',{t:'Утренний стояк отмечен'});save();render()};
@@ -3614,8 +3636,12 @@ function renderMe(){const el=$('drgMe');if(!el)return;const b=S.body||{};
   out+='<div class="mer">'+r.map(x=>'<div><b>'+x[0]+'</b><em>'+esc(x[1])+'</em></div>').join('')+'</div><details class="hint"><summary>Что это значит</summary>'+r.map(x=>'<p class="mut" style="font-size:12.5px;margin:4px 0"><b style="color:var(--ink2)">'+x[0]+':</b> '+esc(x[2])+'</p>').join('');
   if(b.len>=15.5||b.gir>=13)out+='<p class="mut" style="font-size:12.5px;line-height:1.5;margin:6px 0 0"><b style="color:var(--gold)">Дракон выше среднего — значит, бережность важнее силы.</b> Много смазки, входить медленно, когда она очень возбуждена. Позы, где она управляет глубиной (наездница, ложечки, на боку), и без резких глубоких ударов в начале: шейка матки чувствительная. Спроси «так нормально?» — и она будет тебя хотеть ещё. Хвастаться размером не надо: пусть она сама скажет.</p>';out+='</details>'}
  if(lapses().some(x=>x.first==='Фото/замеры себя'))out+='<div class="rule" style="margin:10px 0"><b>Осторожно: замеры уже были первым звеном срыва</b><span>Меряй не чаще раза в месяц, днём и не один в ванной. Цифры обновляй через Claude. Возбуждён и один — не меряй и не фоткай, сразу выходи из комнаты.</span></div>';
- el.innerHTML=out+'<details class="hint"'+(b.len?'':' open')+'><summary>'+(b.len?'Изменить':'Ввести параметры')+'</summary><p class="mut" style="font-size:12px">Можно поменять здесь или написать Claude в чат.</p><div class="megrid">'+f('len','Длина, см','например 14')+f('gir','Обхват, см','например 12')+f('fl','Длина в покое, см','например 9')+f('fg','Обхват в покое, см','например 9')+f('h','Рост, см','например 178')+f('w','Вес, кг','например 75')+'</div><button class="btn gold" id="meOk" style="width:100%;margin-top:8px">Сохранить</button></details><button class="btn" id="meChk" style="width:100%;margin-top:10px">🩺 Чек-ап на год · '+CHK.filter(([k])=>(S.chk||{})[k]&&(Date.now()-new Date(S.chk[k]).getTime())<365*864e5).length+'/'+CHK.length+'</button><button class="btn gold" id="meRnd" style="width:100%;margin-top:10px">🎲 Сравнить со случайным мужчиной</button><button class="btn" id="meRndH" style="width:100%;margin-top:8px">⚔️ Сильный соперник (лучший из 2)</button><button class="btn" id="meRndD" style="width:100%;margin-top:8px">🐉 Батл драконов</button><button class="btn" id="meRndP" style="width:100%;margin-top:8px">🍆 Батл по членам (в эрекции и в покое)</button>';$('meRnd').onclick=()=>rndSheet();$('meRndH').onclick=()=>rndSheet(true);$('meRndD').onclick=()=>rndSheet(false,true);$('meRndP').onclick=()=>rndSheet(false,false,true);$('meChk').onclick=chkSheet;
- $('meOk').onclick=()=>{const g=k=>{const v=parseFloat(String($('me_'+k).value).replace(',','.'));return v>0?Math.round(v*10)/10:0};S.body={len:g('len'),gir:g('gir'),fl:g('fl'),fg:g('fg'),h:g('h'),w:g('w')};save();renderMe();toast('Сохранено на телефоне')}}
+ el.innerHTML=out+(meLock()?'<p class="mut" style="font-size:12.5px;margin:10px 0 0">Следующий замер — через '+meLock()+' '+plural(meLock(),'день','дня','дней')+'. Раньше — только через Claude в чате.</p>':'<details class="hint"><summary>'+(b.len?'Новый замер (раз в 28 дней)':'Ввести параметры')+'</summary>')+(meLock()?'<div hidden>':'')+'<p class="mut" style="font-size:12px">Можно поменять здесь или написать Claude в чат.</p><div class="megrid">'+f('len','Длина, см','например 14')+f('gir','Обхват, см','например 12')+f('fl','Длина в покое, см','например 9')+f('fg','Обхват в покое, см','например 9')+f('h','Рост, см','например 178')+f('w','Вес, кг','например 75')+'</div><button class="btn gold" id="meOk" style="width:100%;margin-top:8px">Сохранить</button>'+(meLock()?'</div>':'</details>')+'<button class="btn" id="meChk" style="width:100%;margin-top:10px">🩺 Чек-ап на год · '+CHK.filter(([k])=>(S.chk||{})[k]&&(Date.now()-new Date(S.chk[k]).getTime())<365*864e5).length+'/'+CHK.length+'</button><button class="btn gold" id="meRnd" style="width:100%;margin-top:10px">🎲 Сравнить с мужчинами Земли</button>';$('meRnd').onclick=rndPick;$('meChk').onclick=chkSheet;
+ $('meOk').onclick=()=>{const g=k=>{const v=parseFloat(String($('me_'+k).value).replace(',','.'));return v>0?Math.round(v*10)/10:0};S.body={len:g('len'),gir:g('gir'),fl:g('fl'),fg:g('fg'),h:g('h'),w:g('w')};S.bodyAt=Date.now();save();renderMe();toast('Сохранено на телефоне')}}
+const meLock=()=>{const n=28-Math.floor((Date.now()-(S.bodyAt||0))/864e5);return n>0?n:0};
+function rndPick(){const M=[['🎲','Случайный мужчина','Европа, СНГ, США',()=>rndSheet()],['⚔️','Сильный соперник','в каждом раунде лучший из 2',()=>rndSheet(true)],['🐉','Батл драконов','длина, обхват, либидо, Кегель, сон',()=>rndSheet(false,true)],['🍆','Батл по членам','в эрекции и в покое',()=>rndSheet(false,false,true)]];
+ sheet('<h3>Сравнить</h3>'+M.map((x,i)=>'<button class="rpk" data-i="'+i+'"><span>'+x[0]+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></button>').join(''));
+ $('sheetIn').querySelectorAll('.rpk').forEach(b=>b.onclick=()=>{closeSheet();setTimeout(M[+b.dataset.i][3],250)})}
 /* ===== 誓 Обязательства: залог, «когда — то», минимум, резерв, подпись-печать, цепочка ===== */
 // шаблон: [id, название, авто-проверка, идентичность, когда-то, минимум, режим дней, срок]
 const CMT=[['vid','Видео на канал каждый будний день','vid','Я — автор, который выпускает видео, а не ждёт вдохновения','Когда пообедал — сажусь монтировать','хотя бы смонтировать 1 минуту','wd',14],
@@ -3861,7 +3887,9 @@ const ykey=t=>t+(SEGS[t]?':'+segOf(t):'');
 function keepY(){UIS.y[ykey(CUR)]=Math.round(scrollY);uiSave()}
 function restoreY(){const y=UIS.y[ykey(CUR)]||0;requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)))}
 $('nav').innerHTML=TABS.map(([k,n])=>'<button data-s="'+k+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+NAVI[k]+'</svg><span>'+n+'</span></button>').join('');
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const bd=b.dataset.s==='shop'&&CUR!=='shop'&&b.classList.contains('bd');go(b.dataset.s);
+ // красная цифра на Лавке — сразу к сундукам и подношению
+ if(bd)setTimeout(()=>{const el=$('chSlots');if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})},80)});
 function go(s,quiet){if(!$('s-'+s))s='day';if(!quiet){SFX.tap();buzz()}if(s==='set'&&CUR!=='set')UIS.back=CUR;
  if(s===CUR&&s!=='set'){scrollTo({top:0,behavior:'smooth'});return}
  keepY();CUR=s;document.querySelectorAll('main.screen').forEach(m=>m.classList.toggle('hide',m.id!=='s-'+s));
@@ -3927,7 +3955,7 @@ function renderDay(){
   const ma=$('mAct');ma.innerHTML=B.map((b,i)=>'<button class="'+(b[2]||'')+'" data-i="'+i+'">'+esc(b[0])+'</button>').join('');ma.classList.toggle('hide',!B.length);
   ma.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();buzz();B[+x.dataset.i][1]()})}
  // вопрос часа — отдельной карточкой, не вместо следующего шага
- {const c=isT?ciPick():null,el=$('ciCard');if(!c){el.innerHTML=''}else{el.innerHTML='<section class="pnl ci"><div class="lbl">Вопрос часа · +'+c[3]+' XP</div><p>'+esc(ciText(c))+'</p><div class="row2"><button class="btn gold" id="ciGo">Ответить</button><button class="btn" id="ciNo">Не сейчас</button></div></section>';
+ {const c=isT?ciPick():null,el=$('ciCard');if(!c){el.innerHTML=''}else{el.innerHTML='<div class="ciL"><button id="ciGo"><i>?</i><span>'+esc(ciText(c))+'</span><em>+'+c[3]+'</em></button><button id="ciNo" aria-label="Не сейчас">×</button></div>';
   $('ciGo').onclick=()=>ciSheet(c);$('ciNo').onclick=()=>{S.ci=S.ci||{at:0,d:{}};S.ci.at=Date.now();save();render()}}}
  try{renderEveCard(isT);rhythmTick()}catch(e){console.error(e)}
  // перенос незаконченного со вчера
@@ -3935,7 +3963,7 @@ function renderDay(){
   $('carryBtn').classList.toggle('hide',!(isT&&yt.length));$('carryBtn').textContent='Перенести со вчера: '+yt.length;
   $('carryBtn').onclick=()=>{yt.forEach(x=>P.tasks.push({t:x.t,time:x.time||'',xp:x.xp||25,c:x.c||catOf(x.t),done:false,aw:null,lt:false,pin:x.pin?1:0}));savePlan();SFX.tap();render()}}
  // состояние: только пока не отмечено
- {const m=S.mood[today()]||{};$('moodBox').classList.toggle('hide',!isT||!!(m.m&&m.s));
+ {const m=S.mood[today()]||{};$('moodBox').classList.add('hide');
   const mk=(el,vals,key)=>{el.innerHTML=vals.map(v=>'<button data-v="'+v+'"'+(m[key]==v?' class="on"':'')+'>'+v+'</button>').join('');
    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const first=!S.mood[today()];S.mood[today()]=Object.assign({},S.mood[today()],{[key]:+b.dataset.v});if(first)award(5,'wil','отметка состояния',{dmg:5});SFX.tap();save();
     if(key==='m'&&+b.dataset.v<=3)setTimeout(()=>stormSheet(),400);render()})};
@@ -3957,7 +3985,10 @@ function renderDay(){
   $('checkSec').classList.toggle('hide',diff>0||(isT&&!s&&ph!=='evening'&&ph!=='night'));
   if(s==='c')cb.innerHTML='<p class="done">✓ Чистый день'+(isT?'. До завтра, герой.':'')+'</p>';
   else if(s==='f')cb.innerHTML='<p class="done f">'+(isT?'Сегодня был срыв, и ты честно его отметил. Завтра — новый день.':'В этот день был срыв.')+'</p>';
-  else{cb.innerHTML='<div class="row2"><button class="btn gold" id="cleanBtn">Чистый день</button><button class="btn" id="fallBtn">Был срыв</button></div>';
+  else{const mm=isT?(S.mood[today()]||{}).m:null;
+   cb.innerHTML=(isT?'<div class="mdRow" id="mdRow">'+[[2,'😣'],[4,'😕'],[6,'😐'],[8,'🙂'],[10,'😄']].map(([v,e])=>'<button data-v="'+v+'"'+(mm&&Math.abs(mm-v)<=1?' class="on"':'')+' aria-label="настроение '+v+'">'+e+'</button>').join('')+'</div>':'')
+    +'<div class="row2"><button class="btn gold" id="cleanBtn">Чистый день</button><button class="btn" id="fallBtn">Был срыв</button></div>';
+   if(isT)$('mdRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=today(),first=!S.mood[d];S.mood[d]=Object.assign({},S.mood[d],{m:+b.dataset.v});if(first)award(5,'wil','отметка состояния',{dmg:5});SFX.tap();save();render();if(+b.dataset.v<=3)setTimeout(()=>stormSheet(),400)});
    $('cleanBtn').onclick=()=>isT?checkClean():markPast('c');$('fallBtn').onclick=()=>isT?relapseFlow(''):markPast('f')}}}
 
 /* ===== предложения квестов под «Квестами» =====
@@ -4078,13 +4109,15 @@ function renderEquip(){const slot=(k,id)=>{if(!id)return '<button class="eqs emp
  const dd=Math.round(artE('d')*100),gg=Math.round(artE('g')*100),xx=Math.round(artE('x')*100);$('eqSum').textContent=[dd?'+'+dd+'% урона':'',gg?'+'+gg+'% золота':'',xx?'+'+xx+'% опыта':''].filter(Boolean).join(' · ');
  $('eqBox').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>itemSheet(b.dataset.id));
  $('eqBox').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{COLF=b.dataset.f;renderCollection();$('colGrid').scrollIntoView({behavior:'smooth',block:'start'})})}
+let COLL=false;
 function renderCollection(){S.art=S.art||{};S.gear=S.gear||{};const F=[['all','Всё'],['weapon','Оружие'],['armor','Броня'],['art','Артефакты']];
  const L=ITEMS().map(IDEF).filter(d=>COLF==='all'||d.slot===COLF).sort((a,b)=>(['weapon','armor','art'].indexOf(a.slot)-['weapon','armor','art'].indexOf(b.slot))||(a.r-b.r));
  const own=ITEMS().filter(id=>istate(id)).length;$('colCnt').textContent=own+' / '+ITEMS().length;
  $('colF').innerHTML=F.map(([k,n])=>'<button class="chp'+(COLF===k?' on':'')+'" data-k="'+k+'">'+n+'</button>').join('');
  $('colF').querySelectorAll('.chp').forEach(b=>b.onclick=()=>{COLF=b.dataset.k;SFX.tap();renderCollection()});
  const eq=new Set(eqAll());
- $('colGrid').innerHTML=L.map(d=>{const s=istate(d.id);if(!s)return '<div class="arti lock" style="--rc:'+ARC[d.r]+'"><i>?</i><b>'+ARN[d.r]+'</b><span>'+SLN[d.slot].toLowerCase()+' · не найдено</span></div>';
+ const lk=L.filter(d=>!istate(d.id)).length;$('colAll').textContent=lk?(COLL?'Скрыть ненайденные':'Показать ненайденные · '+lk):'';$('colAll').onclick=()=>{COLL=!COLL;SFX.tap();renderCollection()};
+ $('colGrid').innerHTML=(L.length===lk&&!COLL?'<p class="mut" style="grid-column:1/-1;font-size:13px;margin:4px 0">Пока ничего не найдено. Предметы выпадают картами из сундуков и с алтаря в Лавке.</p>':'')+L.map(d=>{const s=istate(d.id);if(!s)return !COLL?'':'<div class="arti lock" style="--rc:'+ARC[d.r]+'"><i>?</i><b>'+ARN[d.r]+'</b><span>'+SLN[d.slot].toLowerCase()+' · не найдено</span></div>';
   const need=s.l<AMAX?aNeed(d.id,s.l):0,up=itemUp(d.id);
   return '<button class="arti r'+d.r+(up?' up':'')+(eq.has(d.id)?' on':'')+'" data-a="'+d.id+'" style="--rc:'+ARC[d.r]+'"><i lang="ja">'+d.k+'</i><b>'+esc(d.n)+'</b><span>'+SLN[d.slot].toLowerCase()+' · ур. '+s.l+(eq.has(d.id)?' · надето':'')+'</span>'
    +(s.l<AMAX?'<div class="gauge"><i style="width:'+Math.min(100,s.c/need*100)+'%"></i></div><small>'+s.c+'/'+need+' карт'+(up?' · ↑':'')+'</small>':'<small>максимум</small>')+'</button>'}).join('');
