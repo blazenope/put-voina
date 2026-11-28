@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>/* одна иконка на две версии: если последней открывали новую (v2) — сразу туда; из v2 «Открыть старую версию» возвращает сюда */try{if(localStorage.getItem('pv_ver')==='2')location.replace('./v2/')}catch(e){}addEventListener('pageshow',function(e){if(e.persisted)location.reload()});</script>
+<script>/* одна иконка на две версии: по умолчанию открывается новая (v2); «Открыть старую версию» в v2 ставит pv_ver=1 и иконка ведёт сюда. Первый раз без сети — остаёмся здесь */try{var pv=localStorage.getItem('pv_ver');if(pv==='2'||(pv===null&&navigator.onLine))location.replace('./v2/')}catch(e){}addEventListener('pageshow',function(e){if(e.persisted)location.reload()});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f1d">
 <meta name="apple-mobile-web-app-capable" content="yes">
