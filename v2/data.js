@@ -44,11 +44,11 @@ export function xpGuess(t) {
 /* ---------- состояние ----------
    Общие данные лежат в формате старой версии: `putvoina_v1` (объект S) и `putvoina_v1_plan_ДАТА`.
    Обе версии читают и пишут одно и то же: отметил в любой — видно в другой. `pv2x` — только то, что нужно v2. */
-const PK = OLD + '_plan_', EXT = 'pv2x', LEGACY = 'pv2';
+const PK = OLD + '_plan_', EXT = 'pv2x', LEGACY = 'pv2';   // pv2x: служебное v2 и игры (рекорды, слова)
 export const fresh = () => ({
   xp: 0, done: 0, cleanSince: Date.now(), best: 0, bestMs: 0, fellAt: 0, days: {}, lapses: [], rules: {},
   plans: {}, focus: {}, hd: {}, body: {}, bedT: '23:30', nt: {}, applied: [],
-  open: {}, vid: {}, a2: [], sound: true, bakAt: 0,
+  open: {}, vid: {}, a2: [], sound: true, bakAt: 0, g: { best: {}, box: {}, xp: {}, cat: 'all' },
 });
 const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
 const readJ = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -107,6 +107,8 @@ export function load() {
   for (const k of ['open', 'vid']) if (isObj(x[k])) Object.assign(D[k], x[k]);
   if (Array.isArray(x.a2)) D.a2 = x.a2;
   D.sound = x.sound !== false; D.bakAt = +x.bakAt || 0;
+  if (isObj(x.g)) for (const k of ['best', 'box', 'xp']) if (isObj(x.g[k])) D.g[k] = x.g[k];
+  if (x.g && x.g.cat) D.g.cat = x.g.cat;
   mergeLegacy();
   return true;
 }
@@ -128,7 +130,8 @@ export function save() {
       if (j === SNAP[d] || (!ts.length && SNAP[d] == null)) continue;
       SNAP[d] = j; localStorage.setItem(PK + d, JSON.stringify(Object.assign({ note: '', best: '' }, META[d], { tasks })));
     }
-    localStorage.setItem(EXT, JSON.stringify({ open: D.open, vid: D.vid, a2: D.a2.slice(-300), sound: D.sound, bakAt: D.bakAt }));
+    for (const k of Object.keys(D.g.xp)) if (k < shift(today(), -14)) delete D.g.xp[k];
+    localStorage.setItem(EXT, JSON.stringify({ open: D.open, vid: D.vid, a2: D.a2.slice(-300), sound: D.sound, bakAt: D.bakAt, g: D.g }));
   } catch (e) { return false; }
   if (hooks.saved) hooks.saved();
   return true;

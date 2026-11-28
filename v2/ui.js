@@ -4,6 +4,7 @@ import {
   VIDT, FIRSTS, cleanMs, bestDays, clean30, totalClean, autoClean, relapse, setSteps, DAY,
 } from './data.js';
 import { pullRemote } from './remote.js';
+import { GAMES, CAP } from './games.js';
 import { gs, gsRun, gsChoose, gsConnect, gsOff } from './sync.js';
 
 const $ = id => document.getElementById(id);
@@ -30,7 +31,7 @@ function tone(seq) {
     }
   } catch (e) { }
 }
-const SND = { done: [[660, 0, .16], [990, .08, .3]], level: [[523, 0, .22], [659, .12, .22], [784, .24, .22], [1047, .36, .55]], soft: [[440, 0, .2], [330, .12, .35]] };
+const SND = { ok: [[880, 0, .08], [1320, .05, .12]], bad: [[200, 0, .2]], tick: [[700, 0, .04]], done: [[660, 0, .16], [990, .08, .3]], level: [[523, 0, .22], [659, .12, .22], [784, .24, .22], [1047, .36, .55]], soft: [[440, 0, .2], [330, .12, .35]] };
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } };
 
 let tT = 0;
@@ -53,7 +54,7 @@ function gain(fn, delay = 700) {
 let shT = 0;
 function sheet(html, lock) { clearTimeout(shT); const bg = $('sheet'); $('sheetIn').innerHTML = html; bg.dataset.lock = lock ? '1' : ''; bg.hidden = false; requestAnimationFrame(() => bg.classList.add('show')); }
 function closeSheet() { const bg = $('sheet'); bg.classList.remove('show'); shT = setTimeout(() => { bg.hidden = true; $('sheetIn').innerHTML = ''; }, 220); }
-export const isBusy = () => !$('sheet').hidden || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
+export const isBusy = () => !$('sheet').hidden || !$('game').hidden || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
 
 /* ---------- день, ночь ---------- */
 const toMin = s => { const [a, b] = String(s || '23:30').split(':').map(Number); return a * 60 + b; };
@@ -134,7 +135,7 @@ function renderNow(anim) {
   const h = D.hd[today()] || {};
   const more = rest > 0 ? 'Ещё ' + rest + ' ' + plural(rest, 'дело', 'дела', 'дел') + ' сегодня' : p.length ? 'Весь день' : 'Добавить дело';
   $('s-now').innerHTML = `
-  <div class="top"><span class="date">${date}</span><button class="pill" data-a="go" data-t="path"><span class="k" lang="ja">道</span>${pathShort()}</button></div>
+  <div class="top"><span class="date">${date}</span><button class="pill" data-a="path"><span class="k" lang="ja">道</span>${pathShort()}</button></div>
   <button class="lvl" data-a="go" data-t="me" aria-label="Уровень ${L.l}"><b>Ур. ${L.l}</b><span class="bar"><i id="lvBar" style="width:${L.cur / L.need * 100}%"></i></span><span class="num">${fmt(L.cur)} / ${fmt(L.need)}</span></button>
   <section class="card${s.k === 'task' || s.k === 'bed' ? '' : ' calm'}">${cardHtml(s)}</section>
   <button class="more" data-a="list" aria-expanded="${UI.open}"><span>${more}</span><span class="mute">${UI.open ? 'свернуть' : '›'}</span></button>
@@ -233,18 +234,18 @@ function calHtml() {
   <div class="calg">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(x => `<i>${x}</i>`).join('')}${cells}</div></section>`;
 }
 
-function renderPath() {
+function pathHtml() {
   const ms = cleanMs(), dd = Math.floor(ms / DAY), hh = Math.floor(ms % DAY / 36e5), since = new Date(D.cleanSince);
   const rules = Object.entries(D.rules).filter(([, v]) => v);
   const dt = x => new Date(x).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) + ', ' + hm(new Date(x));
-  $('s-path').innerHTML = `
+  return `<section class="pathsec" id="pathSec"><h2 class="sech">Путь</h2>
   <div class="count"><b class="num">${dd}</b><span>${plural(dd, 'день', 'дня', 'дней')} ${hh} ч без срыва</span><small>с ${since.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}, ${hm(since)}</small></div>
   <div class="stats"><div><b class="num">${bestDays()}</b><span>рекорд</span></div><div><b class="num">${clean30()}/30</b><span>за 30 дней</span></div><div><b class="num">${totalClean()}</b><span>чистых всего</span></div></div>
   ${calHtml()}
   <section class="rule"><b>Без порно и без мастурбации.</b><p>Срыв — порно (в т.ч. «просто посмотреть»), мастурбация, оргазм рукой, «почти до конца».</p><p>Не срыв — поллюция во сне, утренняя эрекция, возбуждение без действий, секс и ласки с девушкой.</p></section>
   ${rules.length ? `<section class="rules"><h3>Мои правила</h3>${rules.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</section>` : ''}
   <div class="pacts"><button class="btn-lapse" data-a="lapse">Был срыв</button><button class="btn-text" data-a="start">Изменить начало</button></div>
-  ${D.lapses.length ? `<section class="lapses"><h3>Срывы</h3>${D.lapses.slice(0, 5).map(L => `<div><span class="mute">${dt(L.at)} · после ${L.dd} ${plural(L.dd, 'дня', 'дней', 'дней')}${L.first ? ' · ' + esc(L.first) : ''}</span>${L.lesson ? `<b>${esc(L.lesson)}</b>` : ''}</div>`).join('')}</section>` : ''}`;
+  ${D.lapses.length ? `<section class="lapses"><h3>Срывы</h3>${D.lapses.slice(0, 3).map(L => `<div><span class="mute">${dt(L.at)} · после ${L.dd} ${plural(L.dd, 'дня', 'дней', 'дней')}${L.first ? ' · ' + esc(L.first) : ''}</span>${L.lesson ? `<b>${esc(L.lesson)}</b>` : ''}</div>`).join('')}</section>` : ''}</section>`;
 }
 
 const localDT = d => dkey(d) + 'T' + hm(d);
@@ -274,13 +275,14 @@ function startSheet() {
 /* ---------- «Я» ---------- */
 function renderMe() {
   const L = lvlInfo(D.xp), t = today(), wk = [];
-  for (let i = 6; i >= 0; i--) { const k = shift(t, -i), ds = (D.plans[k] || []).filter(x => x.done); wk.push({ k, n: ds.length, xp: ds.reduce((s, x) => s + (x.gx || x.xp), 0) }); }
+  for (let i = 6; i >= 0; i--) { const k = shift(t, -i), ds = (D.plans[k] || []).filter(x => x.done); const gx = D.g.xp[k] || {}; wk.push({ k, n: ds.length, xp: ds.reduce((s, x) => s + (x.gx || x.xp), 0) + (gx.de || 0) + (gx.fun || 0) }); }
   const mx = Math.max(1, ...wk.map(x => x.xp)), n7 = wk.reduce((s, x) => s + x.n, 0);
   const bak = D.bakAt ? Math.floor((Date.now() - D.bakAt) / DAY) : null;
   $('s-me').innerHTML = `
   <div class="lvbig"><span class="mute">Уровень</span><b class="num">${L.l}</b><span class="bar"><i style="width:${L.cur / L.need * 100}%"></i></span><span class="mute num">${fmt(L.cur)} / ${fmt(L.need)} XP до ${L.l + 1}-го</span></div>
   <div class="stats"><div><b class="num">${fmt(D.xp)}</b><span>XP всего</span></div><div><b class="num">${fmt(D.done)}</b><span>дел сделано</span></div><div><b class="num">${n7}</b><span>за 7 дней</span></div></div>
   <section class="week" aria-label="XP по дням недели">${wk.map(x => `<div><em class="num">${x.xp || ''}</em><i style="height:${Math.max(x.xp ? 6 : 2, x.xp / mx * 100)}%"></i><span>${cap(parseD(x.k).toLocaleDateString('ru-RU', { weekday: 'short' }))}</span></div>`).join('')}</section>
+  ${pathHtml()}
   <section class="set">
     <label class="li"><span>Отбой</span><input type="time" id="bedT" value="${D.bedT}"></label>
     <label class="li"><span>Рост, см</span><input type="number" inputmode="decimal" id="bodyH" value="${D.body.h || ''}" placeholder="—"></label>
@@ -295,6 +297,49 @@ function renderMe() {
   </section>
   <p class="ver">Путь Воина 2 · ${document.querySelector('meta[name="pv-build"]').content}</p>`;
 }
+
+/* ---------- игры ---------- */
+let GR = null, VOICE = null;     // текущая игра: { g, timers }
+function renderGames() {
+  const t = D.g.xp[today()] || {};
+  const card = g => `<button class="gcard" data-a="game" data-g="${g.id}"><b>${g.name}</b><span>${g.sub}</span><em>${esc(g.stat(D.g) || '')}</em></button>`;
+  const part = (k, title) => `<div class="gh"><h2>${title}</h2><span class="mute num">+${t[k] || 0} / ${CAP[k]} XP</span></div><div class="ggrid">${GAMES.filter(g => g.kind === k).map(card).join('')}</div>`;
+  $('s-games').innerHTML = part('de', 'Немецкий') + part('fun', 'Отвлечься');
+}
+function say(text) {
+  if (!D.sound || !window.speechSynthesis) return;
+  try {
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = .95;
+    VOICE = VOICE || speechSynthesis.getVoices().find(v => /^de/i.test(v.lang)); if (VOICE) u.voice = VOICE;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) { }
+}
+function stopGame() { if (!GR) return; for (const t of GR.timers) { clearInterval(t); clearTimeout(t); } GR.timers = []; try { speechSynthesis.cancel(); } catch (e) { } }
+function openGame(id) {
+  const g = GAMES.find(x => x.id === id); if (!g) return;
+  stopGame(); GR = { g, timers: [] };
+  $('gName').textContent = g.name; $('gHud').textContent = ''; $('game').hidden = false;
+  const body = $('gBody'); body.onclick = null; body.innerHTML = ''; body.scrollTop = 0;
+  g.run(body, {
+    G: D.g, today: today(), say, save,
+    ok: () => { tone(SND.ok); buzz(10); }, bad: () => { tone(SND.bad); buzz([30, 40, 30]); }, tick: () => tone(SND.tick),
+    hud: t => { $('gHud').textContent = t; },
+    every: (f, ms) => GR.timers.push(setInterval(f, ms)), after: (f, ms) => GR.timers.push(setTimeout(f, ms)),
+    done: r => gameDone(g, r),
+  });
+}
+function gameDone(g, r) {
+  stopGame();
+  const t = D.g.xp[today()] || (D.g.xp[today()] = {}), left = Math.max(0, CAP[g.kind] - (t[g.kind] || 0)), xp = Math.min(Math.max(0, r.xp | 0), left);
+  if (xp) gain(() => { t[g.kind] = (t[g.kind] || 0) + xp; D.xp += xp; }, 600); else save();
+  tone(r.isBest ? SND.level : SND.done);
+  $('gHud').textContent = '';
+  const body = $('gBody'); body.onclick = null;
+  body.innerHTML = `<div class="gres"><b class="num">${esc(r.score)}</b>${r.isBest ? '<em>Новый рекорд</em>' : r.best ? `<span class="mute">рекорд ${esc(r.best)}</span>` : ''}
+    ${r.line ? `<p class="mute">${esc(r.line)}</p>` : ''}<p class="gxp">${xp ? '+' + xp + ' XP' : r.xp > 0 ? 'XP из игр на сегодня набран' : ''}</p>
+    <button class="btn-main" data-a="gAgain">Ещё раз</button><button class="btn-text" data-a="gClose">Готово</button></div>`;
+}
+function closeGame() { stopGame(); GR = null; $('game').hidden = true; render(); }
 
 /* ---------- копия файлом ---------- */
 async function backupFile() {
@@ -349,14 +394,16 @@ export async function sync(force) {
 /* ---------- навигация и события ---------- */
 export function go(t) {
   UI.tab = t;
-  for (const s of ['now', 'path', 'me']) $('s-' + s).hidden = s !== t;
+  for (const s of ['now', 'games', 'me']) $('s-' + s).hidden = s !== t;
   document.querySelectorAll('#tabs [data-t]').forEach(b => { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-current', b.dataset.t === t ? 'page' : 'false'); });
   render(); window.scrollTo(0, 0);
 }
-export function render() { ({ now: renderNow, path: renderPath, me: renderMe })[UI.tab](); }
+export function render() { ({ now: renderNow, games: renderGames, me: renderMe })[UI.tab](); }
 
 const ACT = {
   go: a => go(a.dataset.t),
+  path: () => { go('me'); const p = $('pathSec'); if (p) p.scrollIntoView({ block: 'start' }); },
+  game: a => openGame(a.dataset.g), gAgain: () => { if (GR) openGame(GR.g.id); }, gClose: closeGame,
   done: a => doneMain(a),
   later: a => { UI.skip = UI.skip.filter(x => x !== a.dataset.id).concat(a.dataset.id); renderNow(true); },
   bed, list: () => { UI.open = !UI.open; renderNow(); }, tog: a => toggle(a.dataset.id), opt: a => optSheet(a.dataset.id), carry, hp: hpSync,
@@ -365,7 +412,7 @@ const ACT = {
   pin: a => { const q = findTask(a.dataset.id); if (q) { q.pin = q.pin ? 0 : 1; save(); } closeSheet(); renderNow(); },
   tmrw: a => { const t = today(), q = findTask(a.dataset.id); if (q) { D.plans[t] = plan(t).filter(x => x !== q); addTask(shift(t, 1), q.t, q); save(); toast('Перенесено на завтра'); } closeSheet(); renderNow(); },
   del: a => { const t = today(); D.plans[t] = plan(t).filter(x => x.id !== a.dataset.id); save(); closeSheet(); renderNow(); },
-  cal: a => { const [y, m] = (UI.cal || today().slice(0, 7)).split('-').map(Number), d = new Date(y, m - 1 + +a.dataset.v, 1); UI.cal = d.getFullYear() + '-' + pad(d.getMonth() + 1); renderPath(); },
+  cal: a => { const [y, m] = (UI.cal || today().slice(0, 7)).split('-').map(Number), d = new Date(y, m - 1 + +a.dataset.v, 1); UI.cal = d.getFullYear() + '-' + pad(d.getMonth() + 1); renderMe(); },
   lapse: () => { UI.lp = { when: 'now', first: '', lesson: null }; lapseSheet(); },
   lpW: a => { lapseRead(); UI.lp.when = a.dataset.v; lapseSheet(); },
   lpF: a => { lapseRead(); const was = UI.lp.first; UI.lp.first = was === a.dataset.v ? '' : a.dataset.v; if (!UI.lp.lesson || UI.lp.lesson === D.rules[was]) UI.lp.lesson = null; lapseSheet(); },
