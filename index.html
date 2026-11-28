@@ -8,10 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Путь Воина">
-<link rel="manifest" href="manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="icon" type="image/png" href="icon-192.png?v=3">
-<meta name="pv-build" content="d7f30b2c51">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="icon" type="image/png" href="icon-192.png?v=4">
+<meta name="pv-build" content="e81c4a6f02">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1315,6 +1315,20 @@ svg.art{display:block;overflow:visible}
 .dly.now{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px -6px var(--glow);animation:dlyP 1.8s ease-in-out infinite}.dly.now small,.dly.now i,.dly.now span{color:#fff}
 @keyframes dlyP{50%{transform:translateY(-3px)}}
 .dlym{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font:700 12px var(--body);color:var(--ink3)}.dlym b{font:900 14px var(--disp);color:var(--gold2)}
+
+/* 28.11: «Следующий шаг» спокойнее (было слишком ярко), «Тянет» — тихая строка под квестами (тяги сейчас нет) */
+.mission{color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 20%,#17132c),color-mix(in srgb,var(--a2) 16%,#110e22));border:1px solid var(--accln);box-shadow:0 12px 30px -18px var(--glow),inset 0 1px 0 rgba(255,255,255,.06)}
+.mission::before{background:radial-gradient(60% 80% at 100% 0%,color-mix(in srgb,var(--a1) 18%,transparent),transparent 70%)}
+.mission::after{opacity:.06;color:var(--a1)}
+.mlb{background:var(--accbg);color:var(--a1);letter-spacing:.08em}
+#nextTxt{text-shadow:none;font-size:20px}
+.nwhy{color:var(--ink2)}
+.mact button{background:var(--panel2);border-color:var(--edge2);color:var(--ink)}
+.mact button.p{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px var(--glow)}
+.mact button.r{background:var(--hpbg);border-color:var(--hpln);color:#ffc2cc}
+.sosrow .btn{min-height:40px;font-size:14px;border-radius:13px;background:transparent;border-color:var(--edge);color:var(--ink3);box-shadow:none}
+#sosBtn{color:#ff9aac;border-color:var(--hpln)}
+#stormBtn{background:transparent;border-color:var(--edge);color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -1348,8 +1362,6 @@ svg.art{display:block;overflow:visible}
     <button class="rt hide" id="cmBar"><b id="cmBarN">0/0</b><em>слово</em><span class="rbar"><u id="rtCb"></u></span><small id="cmBarT" hidden></small></button>
   </div>
 
-  <div class="sosrow" id="sosRow"><button class="btn red" id="sosBtn">Тянет!</button><button class="btn" id="stormBtn">Шторм эмоций</button></div>
-
   <section class="pnl" id="qPnl">
     <div class="ttl"><h2>Квесты</h2><span class="c" id="tCount"></span></div>
     <div id="tasks"></div>
@@ -1357,6 +1369,8 @@ svg.art{display:block;overflow:visible}
     <div class="chips" id="quick"></div>
     <button class="linkbtn hide" id="carryBtn"></button>
   </section>
+
+  <div class="sosrow" id="sosRow"><button class="btn" id="sosBtn">Тянет</button><button class="btn" id="stormBtn">Шторм эмоций</button></div>
 
   <div id="ciCard"></div>
   <section class="pnl eve hide" id="eveCard"></section>
@@ -1719,7 +1733,7 @@ let SEL=today(), follow=true, P={tasks:[],note:'',best:''};
 const planKey=d=>KEY+'_plan_'+d;
 function loadPlan(d){let v=null;try{v=JSON.parse(localStorage.getItem(planKey(d))||'null')}catch(e){}
  if(Array.isArray(v))v={tasks:v};v=v||{};
- P={tasks:(v.tasks||[]).filter(x=>x&&x.t).map(x=>({t:String(x.t).slice(0,140),time:x.time||'',xp:Number(x.xp)||25,c:x.c||catOf(x.t),done:!!x.done,aw:x.aw||null,lt:!!x.lt,pin:x.pin?1:0})),note:v.note||'',best:v.best||'',rids:v.rids||[]}}
+ P={tasks:(v.tasks||[]).filter(x=>x&&x.t).map(x=>({t:String(x.t).slice(0,140),time:x.time||'',xp:(!x.done&&!x.xs&&(Number(x.xp)||25)===25)?xpGuess(x.t):Number(x.xp)||25,xs:x.xs?1:0,c:x.c||catOf(x.t),done:!!x.done,aw:x.aw||null,lt:!!x.lt,pin:x.pin?1:0})),note:v.note||'',best:v.best||'',rids:v.rids||[]}}
 function savePlan(){try{localStorage.setItem(planKey(SEL),JSON.stringify(P))}catch(e){}save()}
 
 /* sync phone <-> PC via private GitHub Gist */
@@ -2183,10 +2197,26 @@ let DONEOPEN=false;
 function togglePlan(i){const p=P.tasks[i];if(!p)return;p.done=!p.done;
  if(p.done){S.quests++;feed(15);p.aw=award(p.xp,p.c,'',{t:p.t,manual:1});p.lt=true}else{S.quests=Math.max(0,S.quests-1);feed(-15);unaward(p.aw);p.aw=null}
  savePlan();checkPerfect();save();render()}
+/* баланс XP для квестов без явной цены (28.11.2026): мелочь 10, быстрое 15, обычное 20–30, важное 40, подвиг 80 */
+function xpGuess(t){t=String(t||'');const q=(typeof QSUG!=='undefined'?QSUG:[]).find(x=>x[0]===t);if(q)return q[1];const L=t.toLowerCase();
+ if(/собеседован|vorstellungsgespr|подписал|договор|vertrag/.test(L))return 80;
+ if(/видео на канал/.test(L))return 40;
+ if(/заявк|bewerb|заявлен|jobcenter|агентур|arbeitsagentur|antrag/.test(L))return 40;
+ if(/позвон.*(фирм|компан|работ|jobcenter)|звонок в/.test(L))return 30;
+ const mm=L.match(/(\d+)\s*(мин|minuten|min)/),hh=L.match(/(\d+(?:[.,]\d)?)\s*(час|ч\b)/),mn=mm?+mm[1]:hh?parseFloat(hh[1].replace(',','.'))*60:0;
+ if(mn)return mn<=10?10:mn<=20?15:mn<=30?(/трен|немец|бег|пробеж/.test(L)?25:20):mn<=60?30:40;
+ if(/тренировк|\bзал\b|пробеж|бег\b|бассейн|плаван/.test(L))return 30;
+ if(/lebenslauf|резюме|анкет|документ|бумаг|письмо|e-?mail|формуляр/.test(L))return 25;
+ if(/немец|deutsch|граммат|b2|урок|учёб|учеб|курс/.test(L))return 20;
+ if(/отжим|присед|подтяг|планк|пресс|растяж|зарядк/.test(L))return 15;
+ if(/вод[аыу]|стакан|витамин|зуб|заправ|душ|умыл|таблетк/.test(L))return 10;
+ if(/прибра|стир|посуд|мусор|продукт|кроссов|пылесос|убра/.test(L))return 10;
+ if(/позвон|напис|маме|другу/.test(L))return 10;
+ return 20}
 function addTask(){const v=$('newTask').value.trim();if(!v)return;SFX.tap();$('newTask').value='';
  let t=v.replace(/^[-*•\s]+/,''),time='';const m=t.match(/^(\d{1,2}[:.]\d{2}(\s*[-–]\s*\d{1,2}[:.]\d{2})?)\s*[-–—:]?\s*/);if(m){time=m[1].replace('.',':');t=t.slice(m[0].length)}
  if(!t)return;if(P.tasks.some(p=>p.t===t))return toast('Такой квест уже есть');
- P.tasks.push({t:t.slice(0,140),time,xp:25,c:catOf(t),done:false,aw:null,lt:false});savePlan();render()}
+ P.tasks.push({t:t.slice(0,140),time,xp:xpGuess(t),c:catOf(t),done:false,aw:null,lt:false});savePlan();render()}
 function checkClean(){const d=cleanDays();S.days[today()]='c';if(S.fell){S.phoenix++;S.fell=false}S.best=Math.max(S.best||0,d);cheer(15);feed(10);addLog('Чистый день');
  award(20+Math.min(d,30)*2,'wil','чистый день',{dmg:40});save();render()}
 /* ================= СРЫВ: психология возврата (Марлатт: эффект нарушения воздержания; DBT: анализ цепочки; самосострадание) ================= */
@@ -4327,7 +4357,7 @@ function renderDay(){
 // [название, XP, характеристика, тема, когда: m утро · d день · e вечер (пусто — всегда), w: 1 только будни · 2 только выходные]
 const QSUG=[
  ['Немецкий 30 минут',25,'int','de','md'],['10 новых немецких слов + фраза с каждым',15,'int','de',''],['Немецкий подкаст или видео 20 минут',15,'int','de',''],
- ['Тандем: 15 минут разговора на немецком',30,'cha','de','de'],['Написать 5 предложений о своём дне на немецком',15,'int','de','e'],['Одна тема грамматики B2 + 10 упражнений',25,'int','de','md'],
+ ['Написать 5 предложений о своём дне на немецком',15,'int','de','e'],['Одна тема грамматики B2 + 10 упражнений',25,'int','de','md'],
  ['Отправить 1 заявку на Ausbildung или EQ',40,'int','job','md',1],['Найти 3 вакансии Ausbildung и сохранить ссылки',20,'int','job','md'],['Проверить почту и портал Jobcenter',10,'int','job','md',1],
  ['Обновить Lebenslauf под одну вакансию',30,'int','job','d'],['Позвонить в одну фирму насчёт Ausbildung',40,'cha','job','d',1],['Разобрать документы 15 минут',15,'wil','job',''],
  ['Тренировка 30 минут',30,'str','body','md'],['Прогулка 30 минут',15,'str','body',''],['20 отжиманий и 20 приседаний',10,'str','body',''],
@@ -4540,7 +4570,7 @@ go('day',1);loadPlan(SEL);render();
 function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:''};try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v)pl=Array.isArray(v)?{tasks:v,note:'',best:''}:v}catch(e){}pl.tasks=pl.tasks||[];pl.rids=pl.rids||[];return pl},
  sv=(d,pl)=>{try{localStorage.setItem(planKey(d),JSON.stringify(pl))}catch(e){}if(d===SEL)loadPlan(SEL)},skip=d=>seen&&d<today();
  if(Array.isArray(o.tasks)&&o.tasks.length){const d=o.date||today();if(!skip(d)){const pl=ld(d);if(!pl.rids.includes(o.id)){pl.rids.push(o.id);let n=0;
-  for(const q of o.tasks){if(!q||!q.t||pl.tasks.some(x=>x.t===q.t))continue;pl.tasks.push({t:String(q.t).slice(0,140),time:q.time||'',xp:Math.max(5,Math.min(200,Number(q.xp)||25)),c:STATS[q.c]?q.c:catOf(q.t),done:false,aw:null,lt:false,pin:q.pin?1:0});n++}
+  for(const q of o.tasks){if(!q||!q.t||pl.tasks.some(x=>x.t===q.t))continue;pl.tasks.push({t:String(q.t).slice(0,140),time:q.time||'',xp:Math.max(5,Math.min(200,Number(q.xp)||xpGuess(q.t))),xs:q.xp?1:0,c:STATS[q.c]?q.c:catOf(q.t),done:false,aw:null,lt:false,pin:q.pin?1:0});n++}
   pl.tasks.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));sv(d,pl);if(n)msg='Новые квесты на '+(d===today()?'сегодня':parseD(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}))+': '+n}}}
  if(Array.isArray(o.remove)){const by={};for(const r of o.remove){if(!r||!r.t)continue;const d=r.date||o.date||today();(by[d]=by[d]||[]).push(r.t)}
   for(const[d,ts]of Object.entries(by)){if(skip(d))continue;const pl=ld(d);if(pl.rids.includes(o.id+'#rm'))continue;pl.rids.push(o.id+'#rm');pl.tasks=pl.tasks.filter(x=>x.done||!ts.includes(x.t));sv(d,pl)}}

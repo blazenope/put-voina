@@ -1,6 +1,6 @@
-const VER='pv-v119', STATIC='pv-static';
+const VER='pv-v120', STATIC='pv-static';
 // при обновлении качается только страница; иконки и манифест лежат в отдельном кэше и не перекачиваются
-const PAGE=['./index.html'],STAT=['./manifest.webmanifest?v=3','./icon-192.png?v=3','./icon-512.png?v=3','./apple-touch-icon.png?v=3'];
+const PAGE=['./index.html'],STAT=['./manifest.webmanifest?v=4','./icon-192.png?v=4','./icon-512.png?v=4','./apple-touch-icon.png?v=4'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const c=await caches.open(VER);await c.addAll(PAGE.map(u=>new Request(u,{cache:'reload'})));
   const s=await caches.open(STATIC);for(const u of STAT){try{if(!(await s.match(u)))await s.add(u)}catch(err){}}})());self.skipWaiting()});
