@@ -394,7 +394,7 @@ details.hint summary::before{content:"▸ "}details.hint[open] summary::before{c
 .float{position:fixed;z-index:85;font-weight:800;font-size:22px;pointer-events:none;animation:floatUp 1.1s ease-out forwards;text-shadow:0 2px 8px #000}
 @keyframes floatUp{to{transform:translateY(-60px);opacity:0}}
 .petb{position:fixed;z-index:85;width:8px;height:8px;border-radius:50% 0;background:var(--a1);pointer-events:none}
-.achb{position:fixed;left:50%;top:calc(10px + var(--st));z-index:95;transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(36,30,18,.96);border:1px solid #d9a441;box-shadow:0 12px 30px -10px #000,0 0 24px -8px #ffc36b;transition:transform .45s var(--spring);text-align:left;max-width:92vw}
+.achb{position:fixed;left:50%;top:calc(68px + var(--st));z-index:95;transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(36,30,18,.96);border:1px solid #d9a441;box-shadow:0 12px 30px -10px #000,0 0 24px -8px #ffc36b;transition:transform .45s var(--spring);text-align:left;max-width:92vw}
 .achb.in{transform:translate(-50%,0)}
 .achb i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#ffd67a,#c8891f);color:#2a1a04;font-size:22px;flex:none}
 .achb small{display:block;font-size:11px;color:var(--gold2);text-transform:uppercase;letter-spacing:.08em}
@@ -2986,7 +2986,10 @@ const achAP=()=>Object.keys(S.ach2||{}).reduce((a,id)=>{const t=+id.split(':')[1
 /* достижение: звук, вибрация, баннер и системное уведомление */
 const ACHQ=[];let achBusy=false;
 function achFx(nm,k,xp){ACHQ.push([nm,k,xp]);if(!achBusy)achNext()}
-function achNext(){const q=ACHQ.shift();if(!q){achBusy=false;return}achBusy=true;const[nm,k,xp]=q;
+function achNext(){let q=ACHQ.shift();if(!q){achBusy=false;return}achBusy=true;
+ // больше двух в очереди — одним баннером
+ if(ACHQ.length>=2){const R=ACHQ.splice(0);q=[q[0]+' и ещё '+R.length,q[1],q[2]+R.reduce((a,r)=>a+(+r[2]||0),0)]}
+ const[nm,k,xp]=q;
  try{SFX.level()}catch(e){}buzz();setTimeout(buzz,180);setTimeout(buzz,360);
  const b=document.createElement('button');b.className='achb';b.innerHTML='<i lang="ja">'+esc(k||'★')+'</i><div><small>Достижение!</small><b>'+esc(nm)+'</b><span>+'+xp+' XP</span></div>';
  b.onclick=()=>{b.remove();try{heroSeg('ach')}catch(e){}};document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));
@@ -3074,7 +3077,7 @@ function renderSteps(){const c=$('hpM');if(!c)return;const d=today(),h=hdGet(d),
   +chip('😴',sl?fmtH(sl):'—','сон',sl?(sl>=7&&sl<=9?'g':sl<6?'b':''):'')
   +chip('📱',sc?fmtM(sc[0]):'—',sc?sc[1]:'экран',sc?(sc[0]<=T?'g':'b'):'');
  if(h.kcal)H+=chip('🔥',h.kcal,'ккал');if(h.ex)H+=chip('⏱',h.ex,'мин');if(h.rhr)H+=chip('❤️',h.rhr,'пульс');
- c.innerHTML=H;$('hpAt').textContent=h.at?'синхр. '+hm(h.at):''}
+ c.innerHTML=H;c.classList.toggle('hide',!st&&!sl&&!sc&&!h.kcal&&!h.ex&&!h.rhr);$('hpAt').textContent=h.at?'синхр. '+hm(h.at):''}
 function scrChart(){const T=S.scrT||180,ds=[];let mx=T*1.5;for(let i=13;i>=0;i--){const k=shift(today(),-i),v=hdGet(k).scr;ds.push([k,v]);if(v>mx)mx=v}
  if(!ds.some(x=>x[1]!=null))return '';
  return '<div class="lbl">14 дней · пунктир — цель</div><div class="scch">'+ds.map(([k,v])=>'<i class="'+(v==null?'n':v<=T?'g':'b')+'" style="height:'+(v==null?4:Math.max(6,Math.round(v/mx*100)))+'%" title="'+k+(v!=null?': '+fmtM(v):'')+'"></i>').join('')+'<u style="bottom:'+Math.round(T/mx*100)+'%"></u></div>'}
@@ -3924,6 +3927,8 @@ function renderDay(){
  // котик
  {const st=stageIdx(),sv=petSVG();if(sv!==PETC){PETC=sv;$('petArt').innerHTML='<div class="bob">'+sv+'</div>'}renderScene();$('petArt').classList.toggle('dim',S.pet.fuel<15);
   $('petName').textContent=S.pet.name||'Котик';$('petStage').textContent=STAGES[st][1]+' · '+(st+1)+'/5';$('petSay').textContent=petLine();$('pFuel').style.width=S.pet.fuel+'%';$('pMood').style.width=S.pet.mood+'%'}
+ // предложения квестов (нужны и «Следующему шагу»)
+ renderSug(diff);
  // следующий шаг
  {let t='',why='',act=null,B=[];const T=allTasks(),undone=T.filter(x=>!x.done),h=new Date().getHours(),ph=phaseNow(),nt=ntGet(),est=isT?sleepEst():null;
   const find=w=>()=>{const el=[...document.querySelectorAll('#tasks .task')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w.t))||$('tasks');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
@@ -3931,9 +3936,10 @@ function renderDay(){
   else if(ph==='night'){t=nt.bed?'Ты уже лёг в '+hm(nt.bed)+'. Телефон — подальше от кровати':'Ночь. Самый сильный ход сейчас — лечь спать';why='сон 7–9 ч = +10% к опыту завтра';act=()=>nightShow(nt.bed?'after':'ask');B=nt.bed?[['Не спится',()=>nightShow('nosleep')],['Тянет',openFight,'r']]:[['Ложусь спать',nightBed,'p'],['Тянет',openFight,'r']]}
   else if(recovOn()&&Date.now()-S.fellAt<DAY&&h>=17){t='Сегодня главное — один раз, не два. Выйди из комнаты, телефон подальше';why='первые сутки после срыва';act=openFight;B=[['Бой с тягой',openFight,'r']]}
   else if(est&&!(S.mood[today()]||{}).s){t='Доброе утро. Сон ≈ '+est.txt;why='отбой '+hm(est.bed)+' → подъём '+hm(est.wake);act=moodSheet;B=[['Верно ✓',()=>sleepOk(est),'p'],['Поправить',moodSheet]]}
-  else if(!P.tasks.length){t='Запиши 1–3 квеста на сегодня';act=()=>$('newTask').focus();B=[['Добавить квест',act,'p']]}
+  else if(!P.tasks.length){t='Запиши 1–3 квеста на сегодня';act=()=>$('newTask').focus();B=SUGL[0]?[['+ '+SUGL[0][0],()=>sugAdd(SUGL[0]),'p'],['Своё',act]]:[['Добавить квест',act,'p']]}
   else if(h>=20&&!eveDone()){t='Закрой день в вечернем ритуале — 1 минута';why=undone.length?'открытых квестов: '+undone.length:'';act=eveSheet;B=[['Вечерний ритуал',eveSheet,'p']]}
   else if(undone.length){const w=nextPick(undone);t=w.t;why=w.why;act=find(w);B=[['✓ Сделано',()=>{SFX.check();togglePlan(w.i)},'p'],['В списке',act]]}
+  else if(!eveDone()&&h<18&&SUGL[0]){const q=SUGL[0];t='План закрыт. Ещё одно: '+q[0];why='+'+q[1]+' XP · или отдыхай до вечера';act=()=>sugAdd(q);B=[['Взять',act,'p'],['Другое',()=>{SUGR++;SFX.tap();render()}]]}
   else if(!eveDone()){t='Все квесты сделаны! Вечером закрой день';act=eveSheet;B=h>=18?[['Вечерний ритуал',eveSheet,'p']]:[]}
   else{t='День закрыт. Отдыхай, герой'}
   $('nextTxt').innerHTML=esc(t)+(why?'<small class="nwhy">'+esc(why)+'</small>':'');$('nextBox').onclick=act||(()=>{});
@@ -3943,8 +3949,6 @@ function renderDay(){
  {const c=isT?ciPick():null,el=$('ciCard');if(!c){el.innerHTML=''}else{el.innerHTML='<section class="pnl ci"><div class="lbl">Вопрос часа · +'+c[3]+' XP</div><p>'+esc(ciText(c))+'</p><div class="row2"><button class="btn gold" id="ciGo">Ответить</button><button class="btn" id="ciNo">Не сейчас</button></div></section>';
   $('ciGo').onclick=()=>ciSheet(c);$('ciNo').onclick=()=>{S.ci=S.ci||{at:0,d:{}};S.ci.at=Date.now();save();render()}}}
  try{renderEveCard(isT);rhythmTick()}catch(e){console.error(e)}
- // предложения квестов
- renderSug(diff);
  // перенос незаконченного со вчера
  {const y=shift(SEL,-1);let yt=[];try{const v=JSON.parse(localStorage.getItem(planKey(y))||'null');yt=((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&!x.done&&!P.tasks.some(p=>p.t===x.t))}catch(e){}
   $('carryBtn').classList.toggle('hide',!(isT&&yt.length));$('carryBtn').textContent='Перенести со вчера: '+yt.length;
@@ -3968,8 +3972,8 @@ function renderDay(){
   if(P.tasks.length&&!open.length){const e=document.createElement('div');e.className='empty';e.textContent='Всё сделано. Сильный день.';box.appendChild(e)}
   if(closed.length){const d=document.createElement('details');d.className='donebox';d.open=DONEOPEN;d.ontoggle=()=>{DONEOPEN=d.open};d.innerHTML='<summary>Выполнено · '+closed.length+'</summary>';closed.forEach(([x,i])=>d.appendChild(taskEl(x,()=>togglePlan(i),null)));box.appendChild(d)}}
  // итог дня
- $('checkSec').classList.toggle('hide',diff>0);
- {const s=S.days[SEL],cb=$('checkBox');
+ {const s=S.days[SEL],cb=$('checkBox'),ph=phaseNow();
+  $('checkSec').classList.toggle('hide',diff>0||(isT&&!s&&ph!=='evening'&&ph!=='night'));
   if(s==='c')cb.innerHTML='<p class="done">✓ Чистый день'+(isT?'. До завтра, герой.':'')+'</p>';
   else if(s==='f')cb.innerHTML='<p class="done f">'+(isT?'Сегодня был срыв, и ты честно его отметил. Завтра — новый день.':'В этот день был срыв.')+'</p>';
   else{cb.innerHTML='<div class="row2"><button class="btn gold" id="cleanBtn">Чистый день</button><button class="btn" id="fallBtn">Был срыв</button></div>';
@@ -3993,8 +3997,10 @@ const QSUG=[
  ['Видео на канал: снять, смонтировать, выложить',40,'int','video','md',2],['Придумать 3 идеи для видео',15,'int','video','']];
 const SUGRX={de:/немец|deutsch|тандем|слов|grammat|граммат|b2/i,job:/заявк|bewerb|ausbild|\beq\b|jobcenter|lebenslauf|вакан|резюме|документ|фирм/i,body:/трен|прогул|отжим|присед|растяж|зал|бег|пробеж|шаг|свет/i,
  home:/прибра|уборк|стир|готов|еду|продукт|посуд/i,sleep:/телефон|экран|план на завтра|отбой|спать/i,soc:/позвон|напиш|написать|друг|мам|small talk|встреч/i,video:/видео/i};
-let SUGR=0;
-function renderSug(diff){const el=$('quick');if(diff<0){el.innerHTML='';return}
+let SUGR=0,SUGL=[];
+function sugAdd(q){if(P.tasks.some(x=>x.t===q[0]))return toast('Такой квест уже есть');SFX.tap();buzz();
+ P.tasks.push({t:q[0],time:'',xp:q[1],c:STATS[q[2]]?q[2]:catOf(q[0]),done:false,aw:null,lt:false});savePlan();render();toast('Квест добавлен: +'+q[1]+' XP')}
+function renderSug(diff){const el=$('quick');SUGL=[];if(diff<0){el.innerHTML='';return}
  const plan=P.tasks.map(x=>x.t),have=new Set(plan),cov=new Set(Object.keys(SUGRX).filter(k=>plan.some(t=>SUGRX[k].test(t))));
  const ph=diff===0?({morning:'m',day:'d',evening:'e',night:'e'})[phaseNow()]:'',wd=parseD(SEL).getDay(),wkend=wd===0||wd===6;
  // повторяющиеся дела из истории: хотя бы 2 разных дня из 21
@@ -4005,11 +4011,10 @@ function renderSug(diff){const el=$('quick');if(diff<0){el.innerHTML='';return}
  const tags=Object.keys(SUGRX).filter(k=>!cov.has(k)),seed=seedPick(SEL+'sg'+SUGR,tags.length,tags.length).map(i=>tags[i]),out=[];
  for(const tg of seed){const L=QSUG.filter(q=>q[3]===tg&&ok(q));if(L.length)out.push(L[seedPick(SEL+tg+SUGR,1,L.length)[0]])}
  if(out.length<4)for(const q of QSUG.filter(ok)){if(out.length>=4)break;if(!out.includes(q)&&!cov.has(q[3]))out.push(q)}
- const S2=hist.concat(out.slice(0,6-hist.length));
+ const S2=hist.concat(out.slice(0,6-hist.length));SUGL=S2;
  el.innerHTML=S2.map((q,i)=>'<button class="chp sug" data-i="'+i+'">+ '+esc(q[0])+' <em>'+q[1]+'</em></button>').join('')+(S2.length?'<button class="chp sug more" id="sugMore" aria-label="Другие предложения">↻</button>':'');
- el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const q=S2[+b.dataset.i];if(P.tasks.some(x=>x.t===q[0]))return toast('Такой квест уже есть');SFX.tap();buzz();
-  P.tasks.push({t:q[0],time:'',xp:q[1],c:STATS[q[2]]?q[2]:catOf(q[0]),done:false,aw:null,lt:false});savePlan();render();toast('Квест добавлен: +'+q[1]+' XP')});
- const m=$('sugMore');if(m)m.onclick=()=>{SUGR++;SFX.tap();renderSug(diff)}}
+ el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>sugAdd(S2[+b.dataset.i]));
+ const m=$('sugMore');if(m)m.onclick=()=>{SUGR++;SFX.tap();render()}}
 
 /* полоса статуса: квесты · Кегель · дракон · обязательства */
 function renderRail(){const tp=todayPlan(),T=(tp.tasks||[]),qd=T.filter(x=>x.done).length,kg=Math.min(3,kgToday()),dpn=DP.filter(x=>dpHas(x[0])).length;
