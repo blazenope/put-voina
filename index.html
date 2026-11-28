@@ -11,6 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" href="icon-192.png?v=3">
+<meta name="pv-build" content="aa02103d8cb6">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 4.0 — дизайн с нуля =====================
@@ -208,6 +209,7 @@ html[data-phase=evening] #sosBtn,html[data-phase=night] #sosBtn{box-shadow:0 0 0
 .add input.cost{flex:none;width:82px}
 .add .btn{min-width:50px;padding:0;font-size:22px}
 #carryBtn{display:block;margin-top:10px}
+.btn.wide{width:100%;margin-top:10px}
 .ci p{font-size:16px;font-weight:600;margin:0}
 .ci .lbl{margin-top:0}
 #checkBox .done{margin:0;color:var(--xp);font-weight:600}
@@ -394,7 +396,7 @@ details.hint summary::before{content:"▸ "}details.hint[open] summary::before{c
 .float{position:fixed;z-index:85;font-weight:800;font-size:22px;pointer-events:none;animation:floatUp 1.1s ease-out forwards;text-shadow:0 2px 8px #000}
 @keyframes floatUp{to{transform:translateY(-60px);opacity:0}}
 .petb{position:fixed;z-index:85;width:8px;height:8px;border-radius:50% 0;background:var(--a1);pointer-events:none}
-.achb{position:fixed;left:50%;top:calc(10px + var(--st));z-index:95;transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(36,30,18,.96);border:1px solid #d9a441;box-shadow:0 12px 30px -10px #000,0 0 24px -8px #ffc36b;transition:transform .45s var(--spring);text-align:left;max-width:92vw}
+.achb{position:fixed;left:50%;top:calc(68px + var(--st));z-index:95;transform:translate(-50%,-140%);display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(36,30,18,.96);border:1px solid #d9a441;box-shadow:0 12px 30px -10px #000,0 0 24px -8px #ffc36b;transition:transform .45s var(--spring);text-align:left;max-width:92vw}
 .achb.in{transform:translate(-50%,0)}
 .achb i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#ffd67a,#c8891f);color:#2a1a04;font-size:22px;flex:none}
 .achb small{display:block;font-size:11px;color:var(--gold2);text-transform:uppercase;letter-spacing:.08em}
@@ -1212,6 +1214,27 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
 .sxgh{display:flex;justify-content:space-between;gap:8px;width:100%;padding:8px 0;border:0;border-bottom:1px dashed var(--edge);background:none;color:var(--ink);font:13px var(--body);cursor:pointer;text-align:left}
 .sxhint{margin:6px 0 0;padding:7px 10px;border-radius:10px;background:rgba(255,190,110,.09);border:1px solid rgba(255,190,110,.25);font:12.5px/1.4 var(--body);color:var(--ink)}
 .sxeb{display:flex;gap:14px;flex-wrap:wrap}
+/* этап 2: вопрос часа строкой, настроение в итоге дня */
+.ciL{display:flex;gap:8px;margin:0 0 14px}
+.ciL button{border:1px solid var(--hair);background:var(--panel);color:inherit;border-radius:14px;font:inherit}
+#ciGo{flex:1;display:flex;align-items:center;gap:10px;padding:11px 12px;text-align:left;font-size:14px;line-height:1.3}
+#ciGo i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--a1);font-weight:700;font-size:13px}
+#ciGo span{flex:1}#ciGo em{font-style:normal;color:var(--xp);font-size:12.5px;font-weight:600}
+#ciNo{width:44px;flex:none;font-size:20px;color:var(--ink3)}
+.mdRow{display:flex;justify-content:space-between;gap:6px;margin:0 0 12px}
+.mdRow button{flex:1;font-size:24px;padding:8px 0;border-radius:12px;border:1px solid var(--hair);background:transparent;opacity:.55}
+.mdRow button.on{opacity:1;border-color:var(--a1);background:var(--accbg)}
+/* этап 3: выбор режима сравнения */
+.rpk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;margin:0 0 8px;border-radius:14px;border:1px solid var(--edge);background:var(--panel2);color:var(--ink);font:inherit}
+.rpk span{font-size:24px;flex:none}.rpk b{display:block;font-size:15px}.rpk small{color:var(--ink3);font-size:12.5px}
+/* этап 5: цифра на Лавке, котик и сцены — лентой */
+.nav-in button.bd::after{content:attr(data-n);width:auto;min-width:16px;height:16px;padding:0 4px;top:3px;right:calc(50% - 22px);border-radius:8px;font-size:10.5px;line-height:16px;font-weight:700;color:#fff;text-align:center;box-sizing:border-box}
+#catShop,#scenes{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+#catShop::-webkit-scrollbar,#scenes::-webkit-scrollbar{display:none}
+#catShop .shopit,#scenes .shopit{flex:0 0 132px;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border:1px solid var(--edge);border-radius:14px;background:var(--panel2);scroll-snap-align:start}
+#catShop .shopit:last-child,#scenes .shopit:last-child{border-bottom:1px solid var(--edge)}
+#catShop .shopit .nm,#scenes .shopit .nm{flex:1}
+#catShop .shopit .btn,#scenes .shopit .btn{width:100%;min-width:0}
 </style>
 </head>
 <body>
@@ -1269,7 +1292,7 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
     <div class="lbl">Сон, часов</div><div class="scale" id="sleepScale"></div>
   </section>
 
-  <section class="pnl hp" id="hpCard"><div class="ttl"><h2>Тело и экран</h2><button class="linkbtn" id="hpAt"></button></div><div class="hpm" id="hpM"></div><div class="row2"><button class="btn" id="hpSync">⟳ Шаги и сон</button><button class="btn" id="hpScr">📱 Экран</button></div></section>
+  <section class="pnl hp" id="hpCard"><div class="ttl"><h2>Тело</h2><button class="linkbtn" id="hpAt"></button></div><div class="hpm" id="hpM"></div><button class="btn wide" id="hpSync">⟳ Шаги и сон</button></section>
 
   <div class="scene" id="scene">
     <div class="sky" id="sky"></div>
@@ -1305,6 +1328,7 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
   <h1 class="scrh">Дракон <span lang="ja">龍</span></h1>
   <div class="segm" id="drgTabs"></div>
   <div data-seg="drg">
+    <section class="pnl"><div class="ttl"><h2>Сегодня</h2><span class="c" id="drgTd"></span></div><div id="drgToday"></div></section>
     <section class="pnl"><div class="ttl"><h2>Дракон</h2><span class="c" id="drgLvN"></span></div><div id="drg"></div></section>
     <section class="pnl"><div class="ttl"><h2>Тренировки</h2><span class="c" id="drgXc"></span></div><div id="drgX"></div></section>
     <section class="pnl"><div class="ttl"><h2>Мои параметры</h2></div><div id="drgMe"></div></section>
@@ -1339,9 +1363,9 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
       <div id="trial"></div>
     </section>
     <section class="pnl"><div class="ttl"><h2>Снаряжение</h2><span class="c" id="eqSum"></span></div><div id="eqBox"></div></section>
-    <section class="pnl"><div class="ttl"><h2>Коллекция</h2><span class="c" id="colCnt"></span></div><div class="chips" id="colF"></div><div class="artg" id="colGrid"></div></section>
     <section class="pnl"><div class="ttl"><h2>Характеристики</h2></div><div id="stats"></div></section>
     <section class="pnl"><div class="ttl"><h2>Навыки</h2></div><div id="skills"></div></section>
+    <section class="pnl"><div class="ttl"><h2>Коллекция</h2><span class="c" id="colCnt"></span></div><div class="chips" id="colF"></div><div class="artg" id="colGrid"></div><button class="linkbtn" id="colAll"></button></section>
   </div>
   <div data-seg="boss">
     <section class="pnl boss">
@@ -1739,7 +1763,7 @@ let AC=null;
 function setSession(){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}}
 document.addEventListener('visibilitychange',()=>{try{if(AC&&document.hidden)AC.suspend()}catch(e){}});
 let RV=null,CMP=null;
-function irBuf(a){const len=Math.floor(a.sampleRate*2.4),b=a.createBuffer(2,len,a.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.4)}return b}
+function irBuf(a){const len=Math.floor(a.sampleRate*2.4),b=a.createBuffer(2,len,a.sampleRate),L=b.getChannelData(0),R=b.getChannelData(1);for(let i=0;i<len;i++){const k=1-i/len,e=k*k*k*Math.pow(k,.4);L[i]=(Math.random()*2-1)*e;R[i]=(Math.random()*2-1)*e}return b}
 const vol=()=>S.vol==null?.8:S.vol;
 function ac(){if(!AC){setSession();try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=2*vol();CMP=AC.createDynamicsCompressor();CMP.threshold.value=-16;CMP.knee.value=8;CMP.ratio.value=5;CMP.attack.value=.003;CMP.release.value=.22;MG.connect(CMP);CMP.connect(AC.destination);
  RV=AC.createConvolver();RV.buffer=irBuf(AC);const rg=AC.createGain();rg.gain.value=.8;RV.connect(rg);rg.connect(MG)}catch(e){return null}}if(AC.state!=='running'){try{AC.resume()}catch(e){}}return AC}
@@ -1998,7 +2022,7 @@ function catTips(){const t=[],h=new Date().getHours(),wd=new Date().getDay(),d=t
   if(h>=23||h<5)t.push(['Пора спать. Телефон на зарядку подальше от кровати — ночью тяга сильнее всего.',null]);
   const need=cmAct().filter(c=>cmDays(c).includes(d)&&!cmMark(c,d));if(need.length&&h>=17)t.push(['Слово «'+need[0].t+'» ждёт отметки. Тапни меня.',()=>{go('path');setTimeout(()=>{const x=$('cmSec');if(x)x.scrollIntoView({behavior:'smooth'})},250)}]);
   if(!S.mood[d]&&h>=5&&h<13)t.push(['Как спал? Отметь сон — за 7–9 часов дам бонус к опыту.',()=>moodSheet()]);
-  if(h>=7&&h<13&&Object.values(S.hd||{}).some(v=>v.scr!=null)&&hdGet(shift(d,-1)).scr==null)t.push(['Как вчера с экраном? Впиши экранное время — до цели дам опыт.',()=>scrSheet()]);
+  
   const k=kgToday();if(k<3&&h>=7&&h<23)t.push(['Кегель '+k+'/3. Подход за полторы минуты? Тапни меня.',()=>kegelSheet()]);
   if(wd>0&&wd<6&&h>=13&&!vidDone(d))t.push(['Видео на канал ещё не вышло. 25 минут монтажа — и я мурчу.',null]);
   if((wd===5||wd===6)&&h>=20)t.push(['Вечер выходных — опасное время. Потянет — тапни меня, сразу пойдём в бой.',()=>openFight()]);
@@ -2857,7 +2881,7 @@ function chReveal(t,name,g,cards,it){CHBUSY=true;const d=document.createElement(
    if(taps>=(top>=2?3:2)){opened=true;d.classList.add('open');box.classList.add('gone');SFX.chest();const r=box.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40);setTimeout(showNext,450)}else d.querySelector('.tapo').textContent=top>=2?'что-то сильное внутри… ещё!':'ещё раз!';return}
   showNext()};
  d.querySelector('.chok').onclick=()=>{d.classList.add('out');setTimeout(()=>{d.remove();CHBUSY=false;chNext()},350)}}
-function navBadge(){const C=chS(),now=Date.now(),ready=Object.values(C.sl).some(Boolean)||now-(C.free||0)>=4*36e5;const b=document.querySelector('#nav [data-s="shop"]');if(b)b.classList.toggle('bd',ready)}
+function navBadge(){const C=chS(),now=Date.now(),n=Object.values(C.sl).filter(Boolean).length+(now-(C.free||0)>=4*36e5?1:0);const b=document.querySelector('#nav [data-s="shop"]');if(b){b.classList.toggle('bd',n>0);b.dataset.n=n||''}}
 setInterval(()=>{if(!document.hidden&&!$('s-shop').classList.contains('hide'))renderChests();navBadge()},15000);
 /* ===== Арсенал: артефакты, оружие и броня — одна система карт и уровней =====
    Предмет находится картой из сундука или на алтаре и растёт картами + золотом до ур. 7 (потолок = ранг + 2).
@@ -3090,7 +3114,10 @@ const achAP=()=>Object.keys(S.ach2||{}).reduce((a,id)=>{const t=+id.split(':')[1
 /* достижение: звук, вибрация, баннер и системное уведомление */
 const ACHQ=[];let achBusy=false;
 function achFx(nm,k,xp){ACHQ.push([nm,k,xp]);if(!achBusy)achNext()}
-function achNext(){const q=ACHQ.shift();if(!q){achBusy=false;return}achBusy=true;const[nm,k,xp]=q;
+function achNext(){let q=ACHQ.shift();if(!q){achBusy=false;return}achBusy=true;
+ // больше двух в очереди — одним баннером
+ if(ACHQ.length>=2){const R=ACHQ.splice(0);q=[q[0]+' и ещё '+R.length,q[1],q[2]+R.reduce((a,r)=>a+(+r[2]||0),0)]}
+ const[nm,k,xp]=q;
  try{SFX.level()}catch(e){}buzz();setTimeout(buzz,180);setTimeout(buzz,360);
  const b=document.createElement('button');b.className='achb';b.innerHTML='<i lang="ja">'+esc(k||'★')+'</i><div><small>Достижение!</small><b>'+esc(nm)+'</b><span>+'+xp+' XP</span></div>';
  b.onclick=()=>{b.remove();try{heroSeg('ach')}catch(e){}};document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));
@@ -3144,59 +3171,38 @@ const STEPG=[[4000,10],[7000,20],[10000,35],[14000,50]];
 function stepsSet(n,src){n=Math.round(+n||0);if(n<=0)return false;const d=today();if(!S.stp||S.stp.d!==d)S.stp={d,n:0,m:0};const was=S.stp.n;S.stp.n=Math.max(S.stp.n,n);let got=0;
  while(S.stp.m<STEPG.length&&S.stp.n>=STEPG[S.stp.m][0]){const[t,x]=STEPG[S.stp.m];const a=award(x,'str','',{t:'Прогулка: '+t.toLocaleString('ru-RU')+' шагов'});got+=a&&a.xp||x;S.stp.m++}
  S.xpd=S.xpd||{};addLog('Шаги за день: '+S.stp.n.toLocaleString('ru-RU')+(src?' ('+src+')':''));save();render();toast('👟 '+S.stp.n.toLocaleString('ru-RU')+' шагов'+(got?' · +'+got+' XP':''));return true}
-/* ===== Тело и экран: синхронизация с iPhone =====
-   Сайт не может сам читать «Здоровье» и Экранное время. Команда iPhone собирает данные в буфер строкой
+/* ===== Тело: шаги и сон с iPhone =====
+   Сайт не может сам читать «Здоровье». Команда iPhone собирает данные в буфер строкой
    «PV steps=8432 sleep=7,4 kcal=420 ex=35 rhr=58 screen=185», в приложении — одно нажатие «⟳».
-   Экранное время Apple не отдаёт даже Командам: его вписывают вручную или через «Запросить ввод» в команде.
    S.hd[дата] = {steps, sleep (ч), kcal, ex (мин), rhr, hrv, mind (мин), scr (мин), pk, scrAw, at}. */
 const hdGet=d=>(S.hd||{})[d]||{};
 function hdSet(d){S.hd=S.hd||{};S.hd[d]=S.hd[d]||{};const ks=Object.keys(S.hd).sort();while(ks.length>120)delete S.hd[ks.shift()];return S.hd[d]}
 const fmtM=m=>{m=Math.round(m);return Math.floor(m/60)+' ч '+pad(m%60)};
 const fmtH=h=>{let H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0}return H+' ч'+(M?' '+pad(M):'')};
-const HPK={steps:'steps',step:'steps','шаги':'steps',sleep:'sleep','сон':'sleep',kcal:'kcal',energy:'kcal','ккал':'kcal',ex:'ex',exercise:'ex',rhr:'rhr',hr:'rhr','пульс':'rhr',hrv:'hrv',mind:'mind',screen:'scr',scr:'scr','экран':'scr',pickups:'pk',pk:'pk'};
+const HPK={steps:'steps',step:'steps','шаги':'steps',sleep:'sleep','сон':'sleep',kcal:'kcal',energy:'kcal','ккал':'kcal',ex:'ex',exercise:'ex',rhr:'rhr',hr:'rhr','пульс':'rhr',hrv:'hrv',mind:'mind',pickups:'pk',pk:'pk'};
 function hpNum(k,s){s=String(s).replace(/[\s ]/g,'').replace(/[.,]$/,'');if(k!=='sleep'&&k!=='rhr'&&k!=='hrv'&&/^\d{1,3}([.,]\d{3})+$/.test(s))return +s.replace(/[.,]/g,'');return parseFloat(s.replace(',','.'))}
 function hpParse(t){t=String(t||'').trim();if(!t||t.length>2000)return null;const o={},re=/([a-zа-яё]+)\s*[=:]\s*(-?\d[\d\s .,]*)/gi;let m;
  while((m=re.exec(t))){const k=HPK[m[1].toLowerCase()];if(!k)continue;const v=hpNum(k,m[2]);if(isFinite(v)&&v>=0)o[k]=v}
  if(!Object.keys(o).length&&t.length<80&&(/^\s*\d[\d\s .,]{2,}\s*$/.test(t)||/шаг|step/i.test(t))){t=(t.match(/\d[\d\s.,]*\d|\d/)||[''])[0];const v=Math.round(hpNum('steps',t));if(v>0)o.steps=v}
  return Object.keys(o).length?o:null}
-function scrSet(v,dk,src){v=v<=16?v*60:v;v=Math.round(v);if(!(v>0&&v<1440))return 0;dk=dk||(new Date().getHours()<12?shift(today(),-1):today());const h=hdSet(dk);h.scr=v;
- const T=S.scrT||180;let xp=0;if(dk<today()&&!h.scrAw&&v<=T){xp=v<=T/2?25:15;h.scrAw=xp;award(xp,'wil','',{t:'Экранное время под контролем: '+fmtM(v),dmg:xp})}
- addLog('Экранное время '+(dk===today()?'сегодня':'за '+parseD(dk).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))+': '+fmtM(v)+(src?' ('+src+')':''));return xp}
 function hpApply(o,src){const d=today(),h=hdSet(d),got=[];
  if(o.sleep>0){let v=o.sleep;v=v>24?(v<=1440?v/60:v/3600):v;if(v>=1&&v<=16){h.sleep=Math.round(v*10)/10;const m=S.mood[d]=Object.assign({},S.mood[d]);if(!m.s)m.s=Math.max(3,Math.min(12,Math.round(v)));got.push('сон '+fmtH(v))}}
  if(o.kcal>0){h.kcal=Math.round(o.kcal);got.push(h.kcal+' ккал')}if(o.ex>0){h.ex=Math.round(o.ex);got.push(h.ex+' мин упражнений')}
  if(o.rhr>0){h.rhr=Math.round(o.rhr);got.push('пульс '+h.rhr)}if(o.hrv>0)h.hrv=Math.round(o.hrv);if(o.mind>0)h.mind=Math.round(o.mind);if(o.pk>0)h.pk=Math.round(o.pk);
- let sx=0;if(o.scr>0){sx=scrSet(o.scr,null,src);got.push('экран '+fmtM(o.scr<=16?o.scr*60:o.scr))}
  h.at=Date.now();S.hpOn=S.stpOn=1;save();
  if(o.steps>0){h.steps=Math.round(o.steps);stepsSet(h.steps,src);if(got.length)setTimeout(()=>toast('⟳ Также: '+got.join(' · ')),2500)}
- else{render();toast('⟳ '+(got.join(' · ')||'синхронизировано')+(sx?' · +'+sx+' XP':''))}}
+ else{render();toast('⟳ '+(got.join(' · ')||'синхронизировано'))}}
 async function hpSync(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}const o=hpParse(t);if(o){hpApply(o,'Здоровье');return}stepsGuide()}
 function renderSteps(){const c=$('hpM');if(!c)return;const d=today(),h=hdGet(d),y=hdGet(shift(d,-1)),st=S.stp&&S.stp.d===d?S.stp.n:0,nx=STEPG.find(g=>st<g[0]),T=S.scrT||180;
- const sl=h.sleep||((S.mood[d]||{}).s)||null,sc=h.scr!=null?[h.scr,'экран сегодня']:y.scr!=null?[y.scr,'экран вчера']:null;
+ const sl=h.sleep||((S.mood[d]||{}).s)||null;
  const chip=(ic,v,l,cl)=>'<span class="hpc'+(cl?' '+cl:'')+'"><i>'+ic+'</i><b>'+v+'</b><small>'+l+'</small></span>';
  let H=chip('👟',st?st.toLocaleString('ru-RU'):'—',st?(nx?'до '+nx[0]/1000+'к: +'+nx[1]+' XP':'все награды'):'шаги',st>=10000?'g':'')
-  +chip('😴',sl?fmtH(sl):'—','сон',sl?(sl>=7&&sl<=9?'g':sl<6?'b':''):'')
-  +chip('📱',sc?fmtM(sc[0]):'—',sc?sc[1]:'экран',sc?(sc[0]<=T?'g':'b'):'');
+  +chip('😴',sl?fmtH(sl):'—','сон',sl?(sl>=7&&sl<=9?'g':sl<6?'b':''):'');
  if(h.kcal)H+=chip('🔥',h.kcal,'ккал');if(h.ex)H+=chip('⏱',h.ex,'мин');if(h.rhr)H+=chip('❤️',h.rhr,'пульс');
- c.innerHTML=H;$('hpAt').textContent=h.at?'синхр. '+hm(h.at):''}
-function scrChart(){const T=S.scrT||180,ds=[];let mx=T*1.5;for(let i=13;i>=0;i--){const k=shift(today(),-i),v=hdGet(k).scr;ds.push([k,v]);if(v>mx)mx=v}
- if(!ds.some(x=>x[1]!=null))return '';
- return '<div class="lbl">14 дней · пунктир — цель</div><div class="scch">'+ds.map(([k,v])=>'<i class="'+(v==null?'n':v<=T?'g':'b')+'" style="height:'+(v==null?4:Math.max(6,Math.round(v/mx*100)))+'%" title="'+k+(v!=null?': '+fmtM(v):'')+'"></i>').join('')+'<u style="bottom:'+Math.round(T/mx*100)+'%"></u></div>'}
-function scrInsight(){const L=[],C=[];for(const[k,v]of Object.entries(S.hd||{})){if(v.scr==null)continue;if(S.days[k]==='f')L.push(v.scr);else if(S.days[k]==='c')C.push(v.scr)}
- if(!L.length||C.length<3)return '';const a=x=>Math.round(x.reduce((s,y)=>s+y,0)/x.length);return '<p class="cmfs" style="margin-top:12px">В дни срыва экран в среднем <b>'+fmtM(a(L))+'</b>, в чистые — <b>'+fmtM(a(C))+'</b>.</p>'}
-function scrSheet(){let dk=new Date().getHours()<12?'y':'t';const T=S.scrT||180;
- sheet('<h3>📱 Экранное время</h3><p class="mut" style="font-size:13.5px;line-height:1.45;margin-top:0">Apple не отдаёт Экранное время ни сайтам, ни Командам. Смотри: <b>Настройки → Экранное время → Вся активность</b>. Утром впиши вчерашнее: до '+fmtM(T)+' — +15 XP, вдвое меньше — +25.</p>'
-  +'<div class="seg2" id="scD"><button data-d="y">Вчера</button><button data-d="t">Сегодня, пока</button></div>'
-  +'<div class="scin"><input type="number" id="scH" inputmode="numeric" min="0" max="23" placeholder="0"><span>ч</span><input type="number" id="scMn" inputmode="numeric" min="0" max="59" placeholder="00"><span>мин</span></div>'
-  +'<div class="lbl">Цель в день</div><div class="seg2" id="scT">'+[90,120,180,240].map(v=>'<button data-v="'+v+'">'+(v%60?fmtM(v):v/60+' ч')+'</button>').join('')+'</div>'
-  +scrChart()+scrInsight()+'<div class="row2" style="margin-top:16px"><button class="btn" id="scNo">Закрыть</button><button class="btn gold" id="scOk">Сохранить</button></div>');
- const seg=()=>{$('scD').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.d===dk));$('scT').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===(S.scrT||180)));
-  const v=hdGet(dk==='y'?shift(today(),-1):today()).scr;$('scH').value=v!=null?Math.floor(v/60):'';$('scMn').value=v!=null?v%60:''};seg();
- $('scD').querySelectorAll('button').forEach(b=>b.onclick=()=>{dk=b.dataset.d;seg()});$('scT').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.scrT=+b.dataset.v;save();seg()});
- $('scNo').onclick=closeSheet;$('scOk').onclick=()=>{const m=(+$('scH').value||0)*60+(+$('scMn').value||0);if(!(m>0&&m<1440))return toast('Впиши часы и минуты');const x=scrSet(m,dk==='y'?shift(today(),-1):today(),'вручную');save();closeSheet();render();toast('📱 '+fmtM(m)+(x?' · +'+x+' XP':''))}}
-$('hpSync').onclick=()=>{buzz();hpSync()};$('hpScr').onclick=()=>{buzz();scrSheet()};$('hpAt').onclick=()=>stepsGuide();
+ c.innerHTML=H;c.classList.toggle('hide',!st&&!sl&&!h.kcal&&!h.ex&&!h.rhr);$('hpAt').textContent=h.at?'синхр. '+hm(h.at):''}
+$('hpSync').onclick=()=>{buzz();hpSync()};$('hpAt').onclick=()=>stepsGuide();
 function stepsGuide(){const P='<p style="font-size:14px;line-height:1.5;margin:4px 0 10px">';
- sheet('<h3>⟳ Шаги с iPhone</h3><p class="mut" style="font-size:13.5px;line-height:1.45;margin-top:0">Сайт не видит «Здоровье». Мостик — маленькая команда в приложении <b>Команды</b> (Shortcuts): она копирует число шагов, а ты здесь жмёшь ⟳. Настраивается один раз, всего 3 действия. Сон приложение считает само по «Ложусь спать», экран — кнопкой 📱.</p>'
+ sheet('<h3>⟳ Шаги с iPhone</h3><p class="mut" style="font-size:13.5px;line-height:1.45;margin-top:0">Сайт не видит «Здоровье». Мостик — маленькая команда в приложении <b>Команды</b> (Shortcuts): она копирует число шагов, а ты здесь жмёшь ⟳. Настраивается один раз, всего 3 действия. Сон приложение считает само по «Ложусь спать».</p>'
  +'<div class="lbl">1. Собери команду</div><ol class="hpg">'
  +'<li>Открой приложение <b>Команды</b> → вкладка «Команды» → <b>＋</b> вверху справа.</li>'
  +'<li>В поиске действий напиши <b>образцы</b> → <b>Найти образцы здоровья</b>. Нажми на синие слова: <b>Тип</b> → <b>Шаги</b>, <b>Дата начала</b> → <b>сегодня</b> (нет такой строки — «Добавить фильтр»).</li>'
@@ -3207,8 +3213,8 @@ function stepsGuide(){const P='<p style="font-size:14px;line-height:1.5;margin:4
  +'<div class="lbl">3. Каждый день</div>'+P+'Запусти команду (▶, «Привет, Siri, Путь Воина» или иконкой: в команде «Поделиться» → «На экран Домой») → открой это приложение → <b>⟳ Синхронизировать</b> → iPhone покажет «Вставить» — нажми.</p>'
  +'<details class="hint"><summary>Без ручного запуска</summary><p class="mut" style="font-size:13px;line-height:1.5">Команды → вкладка <b>Автоматизация</b> → ＋ → <b>Зарядное устройство</b> → Подключено → <b>Запускать сразу</b> → Далее → «Путь Воина». Поставил телефон на зарядку вне кровати — шаги уже в буфере, утром просто ⟳.</p></details>'
  +'<details class="hint"><summary>Шагов вдвое больше, чем в «Здоровье»?</summary><p class="mut" style="font-size:13px;line-height:1.5">Так бывает с Apple Watch — шаги часов и телефона складываются. В действии «Найти образцы здоровья» нажми <b>Показать больше</b> → <b>Группировать по: День</b>.</p></details>'
- +'<details class="hint"><summary>Больше данных: калории, пульс (по желанию)</summary><p class="mut" style="font-size:13px;line-height:1.5">Для каждого — ещё пара «Найти образцы здоровья» + «Вычислить статистику»: <b>Активная энергия</b> (Сумма), <b>Время упражнений</b> (Сумма), <b>Пульс в покое</b> (Среднее). Перед «Скопировать» добавь действие <b>Текст</b> и напиши <code>PV steps= kcal= rhr=</code>; после каждого «=» поставь курсор и тапни над клавиатурой нужную «Статистику» (тап по вставленной покажет, из какого она действия). «Скопировать в буфер» должен брать <b>Текст</b>. Можно дописать <code>screen=</code> с действием «Запросить ввод» (минуты экрана за вчера).</p></details>'
- +'<p class="mut" style="font-size:12.5px">Награды: 4 000 / 7 000 / 10 000 / 14 000 шагов — +10 / +20 / +35 / +50 XP. Сон 7–9 ч — +10% ко всему за день. Экран до цели — +15 XP, вдвое меньше — +25.</p>'
+ +'<details class="hint"><summary>Больше данных: калории, пульс (по желанию)</summary><p class="mut" style="font-size:13px;line-height:1.5">Для каждого — ещё пара «Найти образцы здоровья» + «Вычислить статистику»: <b>Активная энергия</b> (Сумма), <b>Время упражнений</b> (Сумма), <b>Пульс в покое</b> (Среднее). Перед «Скопировать» добавь действие <b>Текст</b> и напиши <code>PV steps= kcal= rhr=</code>; после каждого «=» поставь курсор и тапни над клавиатурой нужную «Статистику» (тап по вставленной покажет, из какого она действия). «Скопировать в буфер» должен брать <b>Текст</b>.</p></details>'
+ +'<p class="mut" style="font-size:12.5px">Награды: 4 000 / 7 000 / 10 000 / 14 000 шагов — +10 / +20 / +35 / +50 XP. Сон 7–9 ч — +10% ко всему за день.</p>'
  +'<div class="row2"><button class="btn" id="stHand">Шаги вручную</button><button class="btn gold" id="stOk">Понятно</button></div>');
  $('stOk').onclick=()=>{S.hpOn=S.stpOn=1;save();closeSheet();render()};$('stHand').onclick=()=>{const v=prompt('Сколько шагов сегодня?');closeSheet();if(v)stepsSet(parseInt(String(v).replace(/\D/g,'')),'вручную')}}
 {const q=new URLSearchParams(location.search),parts=[];q.forEach((v,k)=>{if(HPK[k.toLowerCase()])parts.push(k+'='+v)});if(parts.length){setTimeout(()=>{const o=hpParse(parts.join(' '));if(o)hpApply(o,'Здоровье')},800);history.replaceState(null,'',location.pathname)}}
@@ -3228,13 +3234,13 @@ function renderDrg(){if(!$('drg'))return;const p=drgPow(),i=drgLv(),cur=DRL[i],n
  $('drgLvN').textContent='ур. '+(i+1);
  const wk=Array.from({length:7},(_,k)=>{const x=new Date();x.setDate(x.getDate()-6+k);const kk=dkey(x);return '<u class="'+((S.mwD||{})[kk]?'on':'')+'">'+['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][x.getDay()]+'</u>'}).join('');
  $('drg').innerHTML='<button class="dstage" id="drgK" title="Погладить дракона">'+drgSvg(i,m[0])+'<span class="dtap">погладь</span></button><div class="drgc"><div class="drgb"><b>'+cur[1]+'</b><small>сила '+p+(nx?' · до «'+nx[1]+'» ещё '+(nx[0]-p):' · максимум')+'</small><div class="gauge g-xp"><i style="width:'+(nx?Math.round((p-cur[0])/(nx[0]-cur[0])*100):100)+'%"></i></div><span class="drgm">настроение: '+m[0]+'</span></div></div>'
-  +'<p class="drgld">'+esc(DRLD[i]||'')+'</p><p class="drgsay" id="drgSay">'+esc(m[1])+'</p>'
-  +'<div class="drgrow"><div><b>Дракон рвётся наружу?</b><small>бой с тягой — 90 секунд, и волна спадёт</small></div><button class="btn red" id="drgSos">Тянет</button></div>'
-  +'<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>сжатие '+KGL[kl][2]+' с × '+KGL[kl][4]+' + '+KGL[kl][5]+' быстрых · серия '+(S.kgStr&&S.kgLast&&dkey(new Date(Date.now()-864e5))<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
+  +'<p class="drgld">'+esc(DRLD[i]||'')+'</p><p class="drgsay" id="drgSay">'+esc(m[1])+'</p>';
+ {const lb=!!(S.lib||{})[d];$('drgTd').textContent=[kgT,mwT,lb].filter(Boolean).length+'/3';}
+ $('drgToday').innerHTML='<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>сжатие '+KGL[kl][2]+' с × '+KGL[kl][4]+' + '+KGL[kl][5]+' быстрых · серия '+(S.kgStr&&S.kgLast&&dkey(new Date(Date.now()-864e5))<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
   +'<div class="drgrow"><div><b>Утренний стояк</b><small>признак хорошего сна и кровотока · <button class="linkbtn" id="wdBtn" style="font-size:12px">'+((S.wdD||{})[today()]?'💧 мокрый сон ✓ · отменить':'мокрый сон 💧')+'</button></small><div class="drgw">'+wk+'</div></div><button class="btn'+(mwT?'':' gold')+'" id="mwBtn"'+(mwT?' disabled':'')+'>'+(mwT?'Был ✓':'Был')+'</button></div>'
   +'<div class="drgrow"><div><b>Либидо</b><small>'+((S.lib||{})[d]?'желание '+((S.lib[d].l)||'—')+'/10 · EHS '+((S.lib[d].e)||'—')+'/4':'одна отметка в день')+'</small><div class="lspark">'+libSpark()+'</div></div><button class="btn'+((S.lib||{})[d]?'':' gold')+'" id="libBtn">'+((S.lib||{})[d]?'✓':'Отметить')+'</button></div>'
   +(txDue()?'<div class="drgrow"><div><b>Самопроверка яичек</b><small>раз в месяц · 2 минуты в душе</small></div><button class="btn" id="txBtn">Как</button></div>':'');
- $('kgBtn').onclick=kegelSheet;$('drgSos').onclick=()=>{try{openFight()}catch(e){}};
+ $('kgBtn').onclick=kegelSheet;
  $('drgK').onclick=()=>{const A=DRSAY.concat(DRSAY2);let t;do{t=A[Math.floor(Math.random()*A.length)]}while(A.length>1&&t===$('drgSay').textContent);$('drgSay').textContent=t;const k=$('drgK');k.classList.remove('roar');void k.offsetWidth;k.classList.add('roar');buzz();S.drgPet=(S.drgPet||0)+1;save()};
  $('libBtn').onclick=libSheet;if($('txBtn'))$('txBtn').onclick=txSheet;$('wdBtn').onclick=e=>{e.stopPropagation();wetTap()};
  $('mwBtn').onclick=()=>{if((S.mwD||{})[today()])return;S.mwD=S.mwD||{};S.mwD[today()]=1;const ks=Object.keys(S.mwD).sort();while(ks.length>60)delete S.mwD[ks.shift()];S.mw=(S.mw||0)+1;award(5,'wil','',{t:'Утренний стояк отмечен'});save();render()};
@@ -3734,8 +3740,12 @@ function renderMe(){const el=$('drgMe');if(!el)return;const b=S.body||{};
   out+='<div class="mer">'+r.map(x=>'<div><b>'+x[0]+'</b><em>'+esc(x[1])+'</em></div>').join('')+'</div><details class="hint"><summary>Что это значит</summary>'+r.map(x=>'<p class="mut" style="font-size:12.5px;margin:4px 0"><b style="color:var(--ink2)">'+x[0]+':</b> '+esc(x[2])+'</p>').join('');
   if(b.len>=15.5||b.gir>=13)out+='<p class="mut" style="font-size:12.5px;line-height:1.5;margin:6px 0 0"><b style="color:var(--gold)">Дракон выше среднего — значит, бережность важнее силы.</b> Много смазки, входить медленно, когда она очень возбуждена. Позы, где она управляет глубиной (наездница, ложечки, на боку), и без резких глубоких ударов в начале: шейка матки чувствительная. Спроси «так нормально?» — и она будет тебя хотеть ещё. Хвастаться размером не надо: пусть она сама скажет.</p>';out+='</details>'}
  if(lapses().some(x=>x.first==='Фото/замеры себя'))out+='<div class="rule" style="margin:10px 0"><b>Осторожно: замеры уже были первым звеном срыва</b><span>Меряй не чаще раза в месяц, днём и не один в ванной. Цифры обновляй через Claude. Возбуждён и один — не меряй и не фоткай, сразу выходи из комнаты.</span></div>';
- el.innerHTML=out+'<details class="hint"'+(b.len?'':' open')+'><summary>'+(b.len?'Изменить':'Ввести параметры')+'</summary><p class="mut" style="font-size:12px">Можно поменять здесь или написать Claude в чат.</p><div class="megrid">'+f('len','Длина, см','например 14')+f('gir','Обхват, см','например 12')+f('fl','Длина в покое, см','например 9')+f('fg','Обхват в покое, см','например 9')+f('h','Рост, см','например 178')+f('w','Вес, кг','например 75')+'</div><button class="btn gold" id="meOk" style="width:100%;margin-top:8px">Сохранить</button></details><button class="btn" id="meChk" style="width:100%;margin-top:10px">🩺 Чек-ап на год · '+CHK.filter(([k])=>(S.chk||{})[k]&&(Date.now()-new Date(S.chk[k]).getTime())<365*864e5).length+'/'+CHK.length+'</button><button class="btn gold" id="meRnd" style="width:100%;margin-top:10px">🎲 Сравнить со случайным мужчиной</button><button class="btn" id="meRndH" style="width:100%;margin-top:8px">⚔️ Сильный соперник (лучший из 2)</button><button class="btn" id="meRndD" style="width:100%;margin-top:8px">🐉 Батл драконов</button><button class="btn" id="meRndP" style="width:100%;margin-top:8px">🍆 Батл по членам (в эрекции и в покое)</button>';$('meRnd').onclick=()=>rndSheet();$('meRndH').onclick=()=>rndSheet(true);$('meRndD').onclick=()=>rndSheet(false,true);$('meRndP').onclick=()=>rndSheet(false,false,true);$('meChk').onclick=chkSheet;
- $('meOk').onclick=()=>{const g=k=>{const v=parseFloat(String($('me_'+k).value).replace(',','.'));return v>0?Math.round(v*10)/10:0};S.body={len:g('len'),gir:g('gir'),fl:g('fl'),fg:g('fg'),h:g('h'),w:g('w')};save();renderMe();toast('Сохранено на телефоне')}}
+ el.innerHTML=out+(meLock()?'<p class="mut" style="font-size:12.5px;margin:10px 0 0">Следующий замер — через '+meLock()+' '+plural(meLock(),'день','дня','дней')+'. Раньше — только через Claude в чате.</p>':'<details class="hint"><summary>'+(b.len?'Новый замер (раз в 28 дней)':'Ввести параметры')+'</summary>')+(meLock()?'<div hidden>':'')+'<p class="mut" style="font-size:12px">Можно поменять здесь или написать Claude в чат.</p><div class="megrid">'+f('len','Длина, см','например 14')+f('gir','Обхват, см','например 12')+f('fl','Длина в покое, см','например 9')+f('fg','Обхват в покое, см','например 9')+f('h','Рост, см','например 178')+f('w','Вес, кг','например 75')+'</div><button class="btn gold" id="meOk" style="width:100%;margin-top:8px">Сохранить</button>'+(meLock()?'</div>':'</details>')+'<button class="btn" id="meChk" style="width:100%;margin-top:10px">🩺 Чек-ап на год · '+CHK.filter(([k])=>(S.chk||{})[k]&&(Date.now()-new Date(S.chk[k]).getTime())<365*864e5).length+'/'+CHK.length+'</button><button class="btn gold" id="meRnd" style="width:100%;margin-top:10px">🎲 Сравнить с мужчинами Земли</button>';$('meRnd').onclick=rndPick;$('meChk').onclick=chkSheet;
+ $('meOk').onclick=()=>{const g=k=>{const v=parseFloat(String($('me_'+k).value).replace(',','.'));return v>0?Math.round(v*10)/10:0};S.body={len:g('len'),gir:g('gir'),fl:g('fl'),fg:g('fg'),h:g('h'),w:g('w')};S.bodyAt=Date.now();save();renderMe();toast('Сохранено на телефоне')}}
+const meLock=()=>{const n=28-Math.floor((Date.now()-(S.bodyAt||0))/864e5);return n>0?n:0};
+function rndPick(){const M=[['🎲','Случайный мужчина','Европа, СНГ, США',()=>rndSheet()],['⚔️','Сильный соперник','в каждом раунде лучший из 2',()=>rndSheet(true)],['🐉','Батл драконов','длина, обхват, либидо, Кегель, сон',()=>rndSheet(false,true)],['🍆','Батл по членам','в эрекции и в покое',()=>rndSheet(false,false,true)]];
+ sheet('<h3>Сравнить</h3>'+M.map((x,i)=>'<button class="rpk" data-i="'+i+'"><span>'+x[0]+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></button>').join(''));
+ $('sheetIn').querySelectorAll('.rpk').forEach(b=>b.onclick=()=>{closeSheet();setTimeout(M[+b.dataset.i][3],250)})}
 /* ===== 誓 Обязательства: залог, «когда — то», минимум, резерв, подпись-печать, цепочка ===== */
 // шаблон: [id, название, авто-проверка, идентичность, когда-то, минимум, режим дней, срок]
 const CMT=[['vid','Видео на канал каждый будний день','vid','Я — автор, который выпускает видео, а не ждёт вдохновения','Когда пообедал — сажусь монтировать','хотя бы смонтировать 1 минуту','wd',14],
@@ -3981,8 +3991,10 @@ const ykey=t=>t+(SEGS[t]?':'+segOf(t):'');
 function keepY(){UIS.y[ykey(CUR)]=Math.round(scrollY);uiSave()}
 function restoreY(){const y=UIS.y[ykey(CUR)]||0;requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)))}
 $('nav').innerHTML=TABS.map(([k,n])=>'<button data-s="'+k+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+NAVI[k]+'</svg><span>'+n+'</span></button>').join('');
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
-function go(s){if(!$('s-'+s))s='day';SFX.tap();buzz();if(s==='set'&&CUR!=='set')UIS.back=CUR;
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const bd=b.dataset.s==='shop'&&CUR!=='shop'&&b.classList.contains('bd');go(b.dataset.s);
+ // красная цифра на Лавке — сразу к сундукам и подношению
+ if(bd)setTimeout(()=>{const el=$('chSlots');if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})},80)});
+function go(s,quiet){if(!$('s-'+s))s='day';if(!quiet){SFX.tap();buzz()}if(s==='set'&&CUR!=='set')UIS.back=CUR;
  if(s===CUR&&s!=='set'){scrollTo({top:0,behavior:'smooth'});return}
  keepY();CUR=s;document.querySelectorAll('main.screen').forEach(m=>m.classList.toggle('hide',m.id!=='s-'+s));
  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s));document.body.classList.toggle('noNav',s==='set');
@@ -4028,6 +4040,8 @@ function renderDay(){
  // котик
  {const st=stageIdx(),sv=petSVG();if(sv!==PETC){PETC=sv;$('petArt').innerHTML='<div class="bob">'+sv+'</div>'}renderScene();$('petArt').classList.toggle('dim',S.pet.fuel<15);
   $('petName').textContent=S.pet.name||'Котик';$('petStage').textContent=STAGES[st][1]+' · '+(st+1)+'/5';$('petSay').textContent=petLine();$('pFuel').style.width=S.pet.fuel+'%';$('pMood').style.width=S.pet.mood+'%'}
+ // предложения квестов (нужны и «Следующему шагу»)
+ renderSug(diff);
  // следующий шаг
  {let t='',why='',act=null,B=[];const T=allTasks(),undone=T.filter(x=>!x.done),h=new Date().getHours(),ph=phaseNow(),nt=ntGet(),est=isT?sleepEst():null;
   const find=w=>()=>{const el=[...document.querySelectorAll('#tasks .task')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w.t))||$('tasks');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
@@ -4035,26 +4049,25 @@ function renderDay(){
   else if(ph==='night'){t=nt.bed?'Ты уже лёг в '+hm(nt.bed)+'. Телефон — подальше от кровати':'Ночь. Самый сильный ход сейчас — лечь спать';why='сон 7–9 ч = +10% к опыту завтра';act=()=>nightShow(nt.bed?'after':'ask');B=nt.bed?[['Не спится',()=>nightShow('nosleep')],['Тянет',openFight,'r']]:[['Ложусь спать',nightBed,'p'],['Тянет',openFight,'r']]}
   else if(recovOn()&&Date.now()-S.fellAt<DAY&&h>=17){t='Сегодня главное — один раз, не два. Выйди из комнаты, телефон подальше';why='первые сутки после срыва';act=openFight;B=[['Бой с тягой',openFight,'r']]}
   else if(est&&!(S.mood[today()]||{}).s){t='Доброе утро. Сон ≈ '+est.txt;why='отбой '+hm(est.bed)+' → подъём '+hm(est.wake);act=moodSheet;B=[['Верно ✓',()=>sleepOk(est),'p'],['Поправить',moodSheet]]}
-  else if(!P.tasks.length){t='Запиши 1–3 квеста на сегодня';act=()=>$('newTask').focus();B=[['Добавить квест',act,'p']]}
+  else if(!P.tasks.length){t='Запиши 1–3 квеста на сегодня';act=()=>$('newTask').focus();B=SUGL[0]?[['+ '+SUGL[0][0],()=>sugAdd(SUGL[0]),'p'],['Своё',act]]:[['Добавить квест',act,'p']]}
   else if(h>=20&&!eveDone()){t='Закрой день в вечернем ритуале — 1 минута';why=undone.length?'открытых квестов: '+undone.length:'';act=eveSheet;B=[['Вечерний ритуал',eveSheet,'p']]}
   else if(undone.length){const w=nextPick(undone);t=w.t;why=w.why;act=find(w);B=[['✓ Сделано',()=>{SFX.check();togglePlan(w.i)},'p'],['В списке',act]]}
+  else if(!eveDone()&&h<18&&SUGL[0]){const q=SUGL[0];t='План закрыт. Ещё одно: '+q[0];why='+'+q[1]+' XP · или отдыхай до вечера';act=()=>sugAdd(q);B=[['Взять',act,'p'],['Другое',()=>{SUGR++;SFX.tap();render()}]]}
   else if(!eveDone()){t='Все квесты сделаны! Вечером закрой день';act=eveSheet;B=h>=18?[['Вечерний ритуал',eveSheet,'p']]:[]}
   else{t='День закрыт. Отдыхай, герой'}
   $('nextTxt').innerHTML=esc(t)+(why?'<small class="nwhy">'+esc(why)+'</small>':'');$('nextBox').onclick=act||(()=>{});
   const ma=$('mAct');ma.innerHTML=B.map((b,i)=>'<button class="'+(b[2]||'')+'" data-i="'+i+'">'+esc(b[0])+'</button>').join('');ma.classList.toggle('hide',!B.length);
   ma.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();buzz();B[+x.dataset.i][1]()})}
  // вопрос часа — отдельной карточкой, не вместо следующего шага
- {const c=isT?ciPick():null,el=$('ciCard');if(!c){el.innerHTML=''}else{el.innerHTML='<section class="pnl ci"><div class="lbl">Вопрос часа · +'+c[3]+' XP</div><p>'+esc(ciText(c))+'</p><div class="row2"><button class="btn gold" id="ciGo">Ответить</button><button class="btn" id="ciNo">Не сейчас</button></div></section>';
+ {const c=isT?ciPick():null,el=$('ciCard');if(!c){el.innerHTML=''}else{el.innerHTML='<div class="ciL"><button id="ciGo"><i>?</i><span>'+esc(ciText(c))+'</span><em>+'+c[3]+'</em></button><button id="ciNo" aria-label="Не сейчас">×</button></div>';
   $('ciGo').onclick=()=>ciSheet(c);$('ciNo').onclick=()=>{S.ci=S.ci||{at:0,d:{}};S.ci.at=Date.now();save();render()}}}
  try{renderEveCard(isT);rhythmTick()}catch(e){console.error(e)}
- // предложения квестов
- renderSug(diff);
  // перенос незаконченного со вчера
  {const y=shift(SEL,-1);let yt=[];try{const v=JSON.parse(localStorage.getItem(planKey(y))||'null');yt=((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&!x.done&&!P.tasks.some(p=>p.t===x.t))}catch(e){}
   $('carryBtn').classList.toggle('hide',!(isT&&yt.length));$('carryBtn').textContent='Перенести со вчера: '+yt.length;
   $('carryBtn').onclick=()=>{yt.forEach(x=>P.tasks.push({t:x.t,time:x.time||'',xp:x.xp||25,c:x.c||catOf(x.t),done:false,aw:null,lt:false,pin:x.pin?1:0}));savePlan();SFX.tap();render()}}
  // состояние: только пока не отмечено
- {const m=S.mood[today()]||{};$('moodBox').classList.toggle('hide',!isT||!!(m.m&&m.s));
+ {const m=S.mood[today()]||{};$('moodBox').classList.add('hide');
   const mk=(el,vals,key)=>{el.innerHTML=vals.map(v=>'<button data-v="'+v+'"'+(m[key]==v?' class="on"':'')+'>'+v+'</button>').join('');
    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const first=!S.mood[today()];S.mood[today()]=Object.assign({},S.mood[today()],{[key]:+b.dataset.v});if(first)award(5,'wil','отметка состояния',{dmg:5});SFX.tap();save();
     if(key==='m'&&+b.dataset.v<=3)setTimeout(()=>stormSheet(),400);render()})};
@@ -4072,11 +4085,14 @@ function renderDay(){
   if(P.tasks.length&&!open.length){const e=document.createElement('div');e.className='empty';e.textContent='Всё сделано. Сильный день.';box.appendChild(e)}
   if(closed.length){const d=document.createElement('details');d.className='donebox';d.open=DONEOPEN;d.ontoggle=()=>{DONEOPEN=d.open};d.innerHTML='<summary>Выполнено · '+closed.length+'</summary>';closed.forEach(([x,i])=>d.appendChild(taskEl(x,()=>togglePlan(i),null)));box.appendChild(d)}}
  // итог дня
- $('checkSec').classList.toggle('hide',diff>0);
- {const s=S.days[SEL],cb=$('checkBox');
+ {const s=S.days[SEL],cb=$('checkBox'),ph=phaseNow();
+  $('checkSec').classList.toggle('hide',diff>0||(isT&&!s&&ph!=='evening'&&ph!=='night'));
   if(s==='c')cb.innerHTML='<p class="done">✓ Чистый день'+(isT?'. До завтра, герой.':'')+'</p>';
   else if(s==='f')cb.innerHTML='<p class="done f">'+(isT?'Сегодня был срыв, и ты честно его отметил. Завтра — новый день.':'В этот день был срыв.')+'</p>';
-  else{cb.innerHTML='<div class="row2"><button class="btn gold" id="cleanBtn">Чистый день</button><button class="btn" id="fallBtn">Был срыв</button></div>';
+  else{const mm=isT?(S.mood[today()]||{}).m:null;
+   cb.innerHTML=(isT?'<div class="mdRow" id="mdRow">'+[[2,'😣'],[4,'😕'],[6,'😐'],[8,'🙂'],[10,'😄']].map(([v,e])=>'<button data-v="'+v+'"'+(mm&&Math.abs(mm-v)<=1?' class="on"':'')+' aria-label="настроение '+v+'">'+e+'</button>').join('')+'</div>':'')
+    +'<div class="row2"><button class="btn gold" id="cleanBtn">Чистый день</button><button class="btn" id="fallBtn">Был срыв</button></div>';
+   if(isT)$('mdRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=today(),first=!S.mood[d];S.mood[d]=Object.assign({},S.mood[d],{m:+b.dataset.v});if(first)award(5,'wil','отметка состояния',{dmg:5});SFX.tap();save();render();if(+b.dataset.v<=3)setTimeout(()=>stormSheet(),400)});
    $('cleanBtn').onclick=()=>isT?checkClean():markPast('c');$('fallBtn').onclick=()=>isT?relapseFlow(''):markPast('f')}}}
 
 /* ===== предложения квестов под «Квестами» =====
@@ -4097,8 +4113,10 @@ const QSUG=[
  ['Видео на канал: снять, смонтировать, выложить',40,'int','video','md',2],['Придумать 3 идеи для видео',15,'int','video','']];
 const SUGRX={de:/немец|deutsch|тандем|слов|grammat|граммат|b2/i,job:/заявк|bewerb|ausbild|\beq\b|jobcenter|lebenslauf|вакан|резюме|документ|фирм/i,body:/трен|прогул|отжим|присед|растяж|зал|бег|пробеж|шаг|свет/i,
  home:/прибра|уборк|стир|готов|еду|продукт|посуд/i,sleep:/телефон|экран|план на завтра|отбой|спать/i,soc:/позвон|напиш|написать|друг|мам|small talk|встреч/i,video:/видео/i};
-let SUGR=0;
-function renderSug(diff){const el=$('quick');if(diff<0){el.innerHTML='';return}
+let SUGR=0,SUGL=[];
+function sugAdd(q){if(P.tasks.some(x=>x.t===q[0]))return toast('Такой квест уже есть');SFX.tap();buzz();
+ P.tasks.push({t:q[0],time:'',xp:q[1],c:STATS[q[2]]?q[2]:catOf(q[0]),done:false,aw:null,lt:false});savePlan();render();toast('Квест добавлен: +'+q[1]+' XP')}
+function renderSug(diff){const el=$('quick');SUGL=[];if(diff<0){el.innerHTML='';return}
  const plan=P.tasks.map(x=>x.t),have=new Set(plan),cov=new Set(Object.keys(SUGRX).filter(k=>plan.some(t=>SUGRX[k].test(t))));
  const ph=diff===0?({morning:'m',day:'d',evening:'e',night:'e'})[phaseNow()]:'',wd=parseD(SEL).getDay(),wkend=wd===0||wd===6;
  // повторяющиеся дела из истории: хотя бы 2 разных дня из 21
@@ -4109,11 +4127,10 @@ function renderSug(diff){const el=$('quick');if(diff<0){el.innerHTML='';return}
  const tags=Object.keys(SUGRX).filter(k=>!cov.has(k)),seed=seedPick(SEL+'sg'+SUGR,tags.length,tags.length).map(i=>tags[i]),out=[];
  for(const tg of seed){const L=QSUG.filter(q=>q[3]===tg&&ok(q));if(L.length)out.push(L[seedPick(SEL+tg+SUGR,1,L.length)[0]])}
  if(out.length<4)for(const q of QSUG.filter(ok)){if(out.length>=4)break;if(!out.includes(q)&&!cov.has(q[3]))out.push(q)}
- const S2=hist.concat(out.slice(0,6-hist.length));
+ const S2=hist.concat(out.slice(0,6-hist.length));SUGL=S2;
  el.innerHTML=S2.map((q,i)=>'<button class="chp sug" data-i="'+i+'">+ '+esc(q[0])+' <em>'+q[1]+'</em></button>').join('')+(S2.length?'<button class="chp sug more" id="sugMore" aria-label="Другие предложения">↻</button>':'');
- el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const q=S2[+b.dataset.i];if(P.tasks.some(x=>x.t===q[0]))return toast('Такой квест уже есть');SFX.tap();buzz();
-  P.tasks.push({t:q[0],time:'',xp:q[1],c:STATS[q[2]]?q[2]:catOf(q[0]),done:false,aw:null,lt:false});savePlan();render();toast('Квест добавлен: +'+q[1]+' XP')});
- const m=$('sugMore');if(m)m.onclick=()=>{SUGR++;SFX.tap();renderSug(diff)}}
+ el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>sugAdd(S2[+b.dataset.i]));
+ const m=$('sugMore');if(m)m.onclick=()=>{SUGR++;SFX.tap();render()}}
 
 /* полоса статуса: квесты · Кегель · дракон · обязательства */
 function renderRail(){const tp=todayPlan(),T=(tp.tasks||[]),qd=T.filter(x=>x.done).length,kg=Math.min(3,kgToday()),dpn=DP.filter(x=>dpHas(x[0])).length;
@@ -4196,13 +4213,15 @@ function renderEquip(){const slot=(k,id)=>{if(!id)return '<button class="eqs emp
  const dd=Math.round(artE('d')*100),gg=Math.round(artE('g')*100),xx=Math.round(artE('x')*100);$('eqSum').textContent=[dd?'+'+dd+'% урона':'',gg?'+'+gg+'% золота':'',xx?'+'+xx+'% опыта':''].filter(Boolean).join(' · ');
  $('eqBox').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>itemSheet(b.dataset.id));
  $('eqBox').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{COLF=b.dataset.f;renderCollection();$('colGrid').scrollIntoView({behavior:'smooth',block:'start'})})}
+let COLL=false;
 function renderCollection(){S.art=S.art||{};S.gear=S.gear||{};const F=[['all','Всё'],['weapon','Оружие'],['armor','Броня'],['art','Артефакты']];
  const L=ITEMS().map(IDEF).filter(d=>COLF==='all'||d.slot===COLF).sort((a,b)=>(['weapon','armor','art'].indexOf(a.slot)-['weapon','armor','art'].indexOf(b.slot))||(a.r-b.r));
  const own=ITEMS().filter(id=>istate(id)).length;$('colCnt').textContent=own+' / '+ITEMS().length;
  $('colF').innerHTML=F.map(([k,n])=>'<button class="chp'+(COLF===k?' on':'')+'" data-k="'+k+'">'+n+'</button>').join('');
  $('colF').querySelectorAll('.chp').forEach(b=>b.onclick=()=>{COLF=b.dataset.k;SFX.tap();renderCollection()});
  const eq=new Set(eqAll());
- $('colGrid').innerHTML=L.map(d=>{const s=istate(d.id);if(!s)return '<div class="arti lock" style="--rc:'+ARC[d.r]+'"><i>?</i><b>'+ARN[d.r]+'</b><span>'+SLN[d.slot].toLowerCase()+' · не найдено</span></div>';
+ const lk=L.filter(d=>!istate(d.id)).length;$('colAll').textContent=lk?(COLL?'Скрыть ненайденные':'Показать ненайденные · '+lk):'';$('colAll').onclick=()=>{COLL=!COLL;SFX.tap();renderCollection()};
+ $('colGrid').innerHTML=(L.length===lk&&!COLL?'<p class="mut" style="grid-column:1/-1;font-size:13px;margin:4px 0">Пока ничего не найдено. Предметы выпадают картами из сундуков и с алтаря в Лавке.</p>':'')+L.map(d=>{const s=istate(d.id);if(!s)return !COLL?'':'<div class="arti lock" style="--rc:'+ARC[d.r]+'"><i>?</i><b>'+ARN[d.r]+'</b><span>'+SLN[d.slot].toLowerCase()+' · не найдено</span></div>';
   const need=s.l<AMAX?aNeed(d.id,s.l):0,up=itemUp(d.id);
   return '<button class="arti r'+d.r+(up?' up':'')+(eq.has(d.id)?' on':'')+'" data-a="'+d.id+'" style="--rc:'+ARC[d.r]+'"><i lang="ja">'+d.k+'</i><b>'+esc(d.n)+'</b><span>'+SLN[d.slot].toLowerCase()+' · ур. '+s.l+(eq.has(d.id)?' · надето':'')+'</span>'
    +(s.l<AMAX?'<div class="gauge"><i style="width:'+Math.min(100,s.c/need*100)+'%"></i></div><small>'+s.c+'/'+need+' карт'+(up?' · ↑':'')+'</small>':'<small>максимум</small>')+'</button>'}).join('');
@@ -4267,6 +4286,13 @@ function wetUndo(d){S.wdD=S.wdD||{};if(!S.wdD[d])return '';delete S.wdD[d];S.wdN
  addLog(msg);return msg}
 /* отмена из remote.json — один раз на id, даже если id уже был отмечен старой версией приложения */
 function wetRemote(o){if(!o.wetUndo)return '';S.wuDone=S.wuDone||[];if(S.wuDone.includes(o.id))return '';S.wuDone.push(o.id);const m=wetUndo(String(o.wetUndo));if(m)save();return m}
+/* обновление в фоне: service worker показывает страницу из кэша сразу и докачивает новую версию;
+   если она другая — перезапуск при следующем возврате в приложение (не посреди дела) */
+let UPD=false,TOUCHED=false;addEventListener('pointerdown',()=>{TOUCHED=true},{once:true,capture:true});
+const BUILD=(document.querySelector('meta[name=pv-build]')||{}).content||'';
+async function updCheck(){try{const r=await caches.match('./index.html',{ignoreSearch:true});if(!r)return;const m=/name="pv-build" content="([^"]+)"/.exec(await r.text());if(m&&BUILD&&m[1]!==BUILD)UPD=true}catch(e){}}
+if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='pv-new')UPD=true});setTimeout(updCheck,4000);
+ document.addEventListener('visibilitychange',async()=>{if(document.hidden)return updCheck();if(!UPD)await updCheck();if(UPD){const a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.tagName))location.reload()}})}
 
 /* migrate old saves: old plan done flags carry XP already */
 if(!S.v||S.v<3){S.v=3;save()}
@@ -4279,7 +4305,7 @@ if(S.prog!==1){let l=1,need=100,acc=0;while(S.xp>=acc+need){acc+=need;l++;need=1
  const pre=KEY+'_plan_';for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(pre))continue;const d=k.slice(pre.length);if(d>today())continue;
   try{const v=JSON.parse(localStorage.getItem(k));((v&&(v.tasks||v))||[]).forEach(x=>{if(!x||!x.done||!x.t)return;const s=skOf(x.t,x.c||catOf(x.t)),e=S.sk[s]=S.sk[s]||{x:0,n:0,last:''};e.x+=(x.aw&&x.aw.xp)||x.xp||25;e.n++;if(d>e.last)e.last=d})}catch(e){}}
  S.prog=1;save()}
-go('day');loadPlan(SEL);render();
+go('day',1);loadPlan(SEL);render();
 /* remote updates from Claude: each update applied once per id */
 function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:''};try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v)pl=Array.isArray(v)?{tasks:v,note:'',best:''}:v}catch(e){}pl.tasks=pl.tasks||[];pl.rids=pl.rids||[];return pl},
  sv=(d,pl)=>{try{localStorage.setItem(planKey(d),JSON.stringify(pl))}catch(e){}if(d===SEL)loadPlan(SEL)},skip=d=>seen&&d<today();
@@ -4313,7 +4339,6 @@ function applyRemote(o){S.applied=S.applied||[];if(!o||!o.id)return null;if(S.ap
  if(o.body&&typeof o.body==='object'){S.body=S.body||{};['len','gir','fl','fg','h','w'].forEach(k=>{const v=+o.body[k];if(v>0)S.body[k]=Math.round(v*10)/10});msgs.push('Параметры обновлены')}
  if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.focus.t),why:String(o.focus.why||'')}}if(o.oath==='show')setTimeout(()=>oathSheet(true),900);
  if(o.sx&&typeof o.sx==='object'){let x=0;for(const[k,n]of Object.entries(o.sx)){for(let i=0;i<Math.min(10,+n||0);i++)x+=sxDo(k,o.date)}if(x)msgs.push('Было с ней: +'+x+' XP')}
- if(o.screen>0){const x=scrSet(+o.screen,o.date||null,'чат');msgs.push('Экранное время: '+fmtM(o.screen<=16?o.screen*60:o.screen)+(x?' · +'+x+' XP':''))}
  if(o.wetUndo)msgs.push(wetRemote(o)||'Мокрый сон: отменять нечего');
  if(typeof o.bedT==='string'&&/^\d\d:\d\d$/.test(o.bedT)){S.bedT=o.bedT;msgs.push('Отбой: '+o.bedT)}
  if(o.note){addLog(o.note);msgs.unshift(o.note)}return msgs.join('. ')}
@@ -4329,7 +4354,7 @@ setInterval(()=>{const a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.
 document.addEventListener('visibilitychange',()=>{const a=document.activeElement;if(!document.hidden&&(!a||!/INPUT|TEXTAREA/.test(a.tagName)))render()});
 if('serviceWorker' in navigator){
  const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded)return;if(performance.now()<2500&&!TOUCHED){reloaded=true;location.reload()}else UPD=true});
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{}));
 }
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
