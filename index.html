@@ -4184,7 +4184,7 @@ function wetUndo(d){S.wdD=S.wdD||{};if(!S.wdD[d])return '';delete S.wdD[d];S.wdN
 function wetRemote(o){if(!o.wetUndo)return '';S.wuDone=S.wuDone||[];if(S.wuDone.includes(o.id))return '';S.wuDone.push(o.id);const m=wetUndo(String(o.wetUndo));if(m)save();return m}
 /* обновление в фоне: service worker показывает страницу из кэша сразу и докачивает новую версию;
    если она другая — перезапуск при следующем возврате в приложение (не посреди дела) */
-let UPD=false;
+let UPD=false,TOUCHED=false;addEventListener('pointerdown',()=>{TOUCHED=true},{once:true,capture:true});
 const BUILD=(document.querySelector('meta[name=pv-build]')||{}).content||'';
 async function updCheck(){try{const r=await caches.match('./index.html',{ignoreSearch:true});if(!r)return;const m=/name="pv-build" content="([^"]+)"/.exec(await r.text());if(m&&BUILD&&m[1]!==BUILD)UPD=true}catch(e){}}
 if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='pv-new')UPD=true});setTimeout(updCheck,4000);
@@ -4250,7 +4250,7 @@ setInterval(()=>{const a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.
 document.addEventListener('visibilitychange',()=>{const a=document.activeElement;if(!document.hidden&&(!a||!/INPUT|TEXTAREA/.test(a.tagName)))render()});
 if('serviceWorker' in navigator){
  const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloaded)return;if(performance.now()<2500&&!TOUCHED){reloaded=true;location.reload()}else UPD=true});
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{}));
 }
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
