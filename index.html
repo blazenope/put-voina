@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="9e2bd03cb5">
+<meta name="pv-build" content="badb7e6ac5">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1636,6 +1636,7 @@ body{background:radial-gradient(110% 50% at 100% 0%,rgba(80,110,255,.16),transpa
     <button class="btn hide" id="syncCode">Код для второго устройства</button>
     <p class="mut" id="syncSt"></p>
     <button class="btn hide" id="undoSync" style="width:100%;margin-top:10px"></button>
+    <button class="btn hide" id="histSync" style="width:100%;margin-top:10px">🕘 История облака — вернуть потерянное</button>
   </section>
   <section class="pnl"><button class="linkbtn danger" id="resetBtn">Начать игру заново</button></section>
 </main>
@@ -1849,7 +1850,7 @@ const SK=KEY+'_sync',GF='put-voina.json',GH='https://api.github.com/gists';
 let SY={};try{SY=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
 let syT=0,syBusy=false,syDirty=false;
 function sySave(){try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}}
-function syUI(t){const on=!!(SY.tok&&SY.gist);$('syncAdd').classList.toggle('hide',on);$('syncOn').classList.toggle('hide',!on);$('syncCode').classList.toggle('hide',!on);
+function syUI(t){const on=!!(SY.tok&&SY.gist);$('syncAdd').classList.toggle('hide',on);const hb=$('histSync');if(hb)hb.classList.toggle('hide',!on);$('syncOn').classList.toggle('hide',!on);$('syncCode').classList.toggle('hide',!on);
  $('syncSt').textContent=t!=null?t:(on?'Подключено'+(SY.at?' · '+new Date(SY.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'')}
 const BK=KEY+'_base';
 const stab=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,q)=>(o[q]=v[q],o),{}):v);
@@ -1896,10 +1897,13 @@ async function syRun(){if(!SY.tok||!SY.gist)return;if(syBusy){syDirty=true;retur
    if(lc===tc)setBase(L);
    else if(!B){if(!S.xp)applyO(T);else if(T.s.xp!==L.s.xp||T.s.gold!==L.s.gold){syAsk(L,T);return}else if((T.s.ts||0)>(L.s.ts||0))applyO(T);else{await syWrite(L);setBase(L)}}
    else{const bc=ck(B),mine=lc!==bc,theirs=tc!==bc;
-    if(!mine)applyO(T);else if(!theirs){await syWrite(L);setBase(L)}
+    if(!mine){if(poorer(T,L)){syAsk(L,T);return}applyO(T)}else if(!theirs){await syWrite(L);setBase(L)}
     else{const M=mergeO(B,L,T);applyO(M);await syWrite(M);toast('Прогресс объединён с другим устройством')}}}
   SY.at=Date.now();sySave();syUI()}catch(e){syUI('Нет связи: '+e.message)}
  finally{syBusy=false;if(syDirty){syDirty=false;setTimeout(syRun,500)}}}
+/* облако заметно «беднее» этого устройства (меньше опыта, пропали предметы/поля) — не брать молча */
+function poorer(T,L){const a=T.s||{},b=L.s||{},n=o=>o&&typeof o==='object'?Object.keys(o).length:0;
+ return (+a.xp||0)<(+b.xp||0)||(+a.quests||0)<(+b.quests||0)||n(a)<n(b)*0.85||n(a.art)<n(b.art)||n(a.gear)<n(b.gear)}
 function syAsk(L,T){const lv=o=>'ур. '+lvlInfo(o.s.xp).l+' · '+o.s.gold+' золота · '+o.s.quests+' квестов';
  sheet('<h3>Два разных прогресса</h3><p>На этом устройстве: <b>'+lv(L)+'</b><br>В облаке: <b>'+lv(T)+'</b></p><p class="mut" style="font-size:14px">«Объединить» возьмёт лучшее из обоих: больший опыт и золото, все квесты, дни и записи.</p>'
   +'<button class="btn gold" id="saM" style="width:100%">Объединить</button><div class="row2" style="margin-top:10px"><button class="btn" id="saT">Взять из облака</button><button class="btn" id="saL">Оставить это</button></div>');
@@ -4323,6 +4327,23 @@ $('syncCode').onclick=async()=>{const c='PV1.'+btoa(SY.tok+'|'+SY.gist);try{awai
 $('syncOff').onclick=()=>{SY={};sySave();localStorage.removeItem(BK);syUI();toast('Синхронизация отключена')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(syT){clearTimeout(syT);syPush()}}else syPull()});
 syUI();snapUI();
+/* история gist: GitHub хранит каждую версию файла — находим версию с полным прогрессом и объединяем */
+function revSum(o){const s=o.s||{},n=x=>x&&typeof x==='object'?Object.keys(x).length:0,pl=Object.keys(o.plans||{}).length;
+ return{xp:+s.xp||0,l:lvlInfo(+s.xp||0).l,gold:+s.gold||0,q:+s.quests||0,art:n(s.art),gear:n(s.gear),kg:+s.kg||0,keys:n(s),pl}}
+async function histSheet(){sheet('<h3>История облака</h3><p class="mut" id="hsSt">Ищу сохранения…</p><div id="hsL"></div>');
+ const st=t=>{const e=$('hsSt');if(e)e.textContent=t};
+ try{let cm=[];for(let pg=1;pg<=10;pg++){const a=await gh(GH+'/'+SY.gist+'/commits?per_page=100&page='+pg);cm=cm.concat(a);if(a.length<100)break}
+  const pick=[],seen=new Set();for(const c of cm){const t=new Date(c.committed_at),k=t.toISOString().slice(0,13);const age=(Date.now()-t)/36e5,b=age<48?k:k.slice(0,10)+(t.getUTCHours()<12?'a':'b');if(seen.has(b))continue;seen.add(b);pick.push(c);if(pick.length>=60)break}
+  st('Версий: '+cm.length+'. Проверяю '+pick.length+'…');const out=[];let i=0;
+  await Promise.all([0,1,2,3].map(async()=>{while(i<pick.length){const c=pick[i++];try{const g=await gh(GH+'/'+SY.gist+'/'+c.version),f=g.files&&g.files[GF];if(!f)continue;let t=f.content;if(f.truncated)t=await (await fetch(f.raw_url,{cache:'no-store'})).text();const o=normO(JSON.parse(t));out.push({c,o,m:revSum(o)})}catch(e){}}}));
+  out.sort((a,b)=>b.c.committed_at.localeCompare(a.c.committed_at));const cur=revSum(dumpO()),best=Math.max(...out.map(x=>x.m.xp+x.m.art*50+x.m.gear*50));
+  st('Сейчас на телефоне: ур. '+cur.l+' · '+cur.xp+' XP · артефактов '+cur.art+' · оружия/брони '+cur.gear+'. Выбери версию, где всё было, — «Объединить» вернёт потерянное и оставит новое.');
+  $('hsL').innerHTML=out.map((x,j)=>{const m=x.m,top=m.xp+m.art*50+m.gear*50===best;return'<div class="li" style="display:block;padding:10px 0'+(top?';border-left:3px solid var(--gold);padding-left:8px':'')+'"><b>'+new Date(x.c.committed_at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</b> · ур. '+m.l+' · '+m.xp+' XP · '+m.gold+' з<br><span class="mut" style="font-size:13px">квестов '+m.q+' · артефактов '+m.art+' · оружие/броня '+m.gear+' · Кегель '+m.kg+' · дней в плане '+m.pl+'</span><div class="row2" style="margin-top:6px"><button class="btn sm gold" data-hm="'+j+'">Объединить</button><button class="btn sm" data-hr="'+j+'">Заменить</button></div></div>'}).join('')||'<p>Версий не нашлось</p>';
+  const go=async(x,mode)=>{if(!confirm(mode==='m'?'Объединить текущий прогресс с версией от '+new Date(x.c.committed_at).toLocaleString('ru-RU')+'?':'Заменить текущий прогресс версией от '+new Date(x.c.committed_at).toLocaleString('ru-RU')+'? Нынешний можно будет вернуть кнопкой ↶.'))return;
+   const L=dumpO(),M=mode==='m'?mergeO(null,L,x.o):x.o;applyO(M,mode==='m'?'объединения с историей':'замены из истории');closeSheet();try{await syWrite(dumpO());setBase(dumpO());SY.at=Date.now();sySave();syUI()}catch(e){syUI('Нет связи: '+e.message)}toast('Прогресс восстановлен')};
+  $('hsL').querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>go(out[+b.dataset.hm],'m'));$('hsL').querySelectorAll('[data-hr]').forEach(b=>b.onclick=()=>go(out[+b.dataset.hr],'r'))}
+ catch(e){st('Не получилось: '+e.message)}}
+$('histSync').onclick=histSheet;
 $('undoSync').onclick=()=>{const u=snapGet();if(!u||!u.o)return;if(!confirm('Вернуть прогресс, каким он был '+new Date(u.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'? Нынешний тоже сохранится — можно откатить обратно.'))return;
  const cur=packO(dumpO()),o=normO(u.o);try{localStorage.setItem(UK,JSON.stringify({at:Date.now(),why:'отката',o:cur}))}catch(e){}
  S=hydrate(o.s);S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,JSON.stringify(v))}catch(e){}
