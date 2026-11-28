@@ -3127,12 +3127,12 @@ function renderDrg(){if(!$('drg'))return;const p=drgPow(),i=drgLv(),cur=DRL[i],n
   +'<p class="drgld">'+esc(DRLD[i]||'')+'</p><p class="drgsay" id="drgSay">'+esc(m[1])+'</p>'
   +'<div class="drgrow"><div><b>Дракон рвётся наружу?</b><small>бой с тягой — 90 секунд, и волна спадёт</small></div><button class="btn red" id="drgSos">Тянет</button></div>'
   +'<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>сжатие '+KGL[kl][2]+' с × '+KGL[kl][4]+' + '+KGL[kl][5]+' быстрых · серия '+(S.kgStr&&S.kgLast&&dkey(new Date(Date.now()-864e5))<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
-  +'<div class="drgrow"><div><b>Утренний стояк</b><small>признак хорошего сна и кровотока · <button class="linkbtn" id="wdBtn" style="font-size:12px">мокрый сон 💧</button></small><div class="drgw">'+wk+'</div></div><button class="btn'+(mwT?'':' gold')+'" id="mwBtn"'+(mwT?' disabled':'')+'>'+(mwT?'Был ✓':'Был')+'</button></div>'
+  +'<div class="drgrow"><div><b>Утренний стояк</b><small>признак хорошего сна и кровотока · <button class="linkbtn" id="wdBtn" style="font-size:12px">'+((S.wdD||{})[today()]?'💧 мокрый сон ✓ · отменить':'мокрый сон 💧')+'</button></small><div class="drgw">'+wk+'</div></div><button class="btn'+(mwT?'':' gold')+'" id="mwBtn"'+(mwT?' disabled':'')+'>'+(mwT?'Был ✓':'Был')+'</button></div>'
   +'<div class="drgrow"><div><b>Либидо</b><small>'+((S.lib||{})[d]?'желание '+((S.lib[d].l)||'—')+'/10 · EHS '+((S.lib[d].e)||'—')+'/4':'одна отметка в день')+'</small><div class="lspark">'+libSpark()+'</div></div><button class="btn'+((S.lib||{})[d]?'':' gold')+'" id="libBtn">'+((S.lib||{})[d]?'✓':'Отметить')+'</button></div>'
   +(txDue()?'<div class="drgrow"><div><b>Самопроверка яичек</b><small>раз в месяц · 2 минуты в душе</small></div><button class="btn" id="txBtn">Как</button></div>':'');
  $('kgBtn').onclick=kegelSheet;$('drgSos').onclick=()=>{try{openFight()}catch(e){}};
  $('drgK').onclick=()=>{const A=DRSAY.concat(DRSAY2);let t;do{t=A[Math.floor(Math.random()*A.length)]}while(A.length>1&&t===$('drgSay').textContent);$('drgSay').textContent=t;const k=$('drgK');k.classList.remove('roar');void k.offsetWidth;k.classList.add('roar');buzz();S.drgPet=(S.drgPet||0)+1;save()};
- $('libBtn').onclick=libSheet;if($('txBtn'))$('txBtn').onclick=txSheet;$('wdBtn').onclick=e=>{e.stopPropagation();S.wdN=(S.wdN||0)+1;S.wdD=S.wdD||{};if(!S.wdD[today()]){S.wdD[today()]=1;award(5,'wil','',{t:'Мокрый сон: дракон сбросил пар'})}save();toast('💧 Дракон сбросил пар. Это не срыв — серия цела');render()};
+ $('libBtn').onclick=libSheet;if($('txBtn'))$('txBtn').onclick=txSheet;$('wdBtn').onclick=e=>{e.stopPropagation();wetTap()};
  $('mwBtn').onclick=()=>{if((S.mwD||{})[today()])return;S.mwD=S.mwD||{};S.mwD[today()]=1;const ks=Object.keys(S.mwD).sort();while(ks.length>60)delete S.mwD[ks.shift()];S.mw=(S.mw||0)+1;award(5,'wil','',{t:'Утренний стояк отмечен'});save();render()};
  renderSx();renderKinks();renderDrgX();try{renderMe()}catch(e){}drgEvo(i)}
 /* Кегель: 3 подхода в день, когда удобно (лёжа / сидя / стоя), прогрессия по полным дням 3/3 */
@@ -4150,6 +4150,20 @@ function showLoot(title,it,txt){SFX.win();sheet('<div class="loot"><div class="s
  +(txt?(()=>{const p=String(txt).split(/\.\s+(?=[А-ЯЁA-Z0-9+])/).map(s=>s.trim().replace(/\.$/,'')).filter(Boolean);return p.length>2?'<ul class="lootl">'+p.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'<p style="text-align:center">'+esc(txt)+'</p>'})():'')
  +'<button class="btn gold" id="lOk" style="width:100%">Отлично</button>');$('lOk').onclick=closeSheet}
 
+/* мокрый сон 💧: отметка раз в день (+5 XP, не срыв); повторное нажатие в тот же день — отмена. Из чата: "wetUndo":"YYYY-MM-DD" */
+function wetTap(){const d=today();S.wdD=S.wdD||{};
+ if(S.wdD[d]){sheet('<h3>Отменить мокрый сон?</h3><p>Отметка за сегодня снимется, опыт и золото за неё вернутся.</p><div class="row2"><button class="btn" id="wuNo">Оставить</button><button class="btn gold" id="wuYes">Отменить</button></div>');
+  $('wuNo').onclick=closeSheet;$('wuYes').onclick=()=>{closeSheet();toast(wetUndo(d));save();render()};return}
+ S.wdN=(S.wdN||0)+1;S.wdD[d]=1;S.wdAw=S.wdAw||{};S.wdAw[d]=award(5,'wil','',{t:'Мокрый сон: дракон сбросил пар'});save();toast('💧 Дракон сбросил пар. Это не срыв — серия цела');render()}
+function wetUndo(d){S.wdD=S.wdD||{};if(!S.wdD[d])return '';delete S.wdD[d];S.wdN=Math.max(0,(S.wdN||0)-1);
+ const aw=(S.wdAw||{})[d]||{xp:5,g:3,d:5,c:'wil',day:d};if(S.wdAw)delete S.wdAw[d];unaward(aw);
+ let msg='Мокрый сон '+parseD(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' отменён: −'+aw.xp+' XP, −'+aw.g+' золота';
+ // достижение «Сброс пара», полученное этим же нажатием, тоже снимается
+ if(!S.wdN&&S.ach2&&S.ach2.f_wd===d){delete S.ach2.f_wd;S.xp=Math.max(0,S.xp-50);S.gold=Math.max(0,S.gold-35);msg+=' и достижение «Сброс пара»'}
+ addLog(msg);return msg}
+/* отмена из remote.json — один раз на id, даже если id уже был отмечен старой версией приложения */
+function wetRemote(o){if(!o.wetUndo)return '';S.wuDone=S.wuDone||[];if(S.wuDone.includes(o.id))return '';S.wuDone.push(o.id);const m=wetUndo(String(o.wetUndo));if(m)save();return m}
+
 /* migrate old saves: old plan done flags carry XP already */
 if(!S.v||S.v<3){S.v=3;save()}
 if(S.ifthen&&S.ifthen['Телефон в кровати']){delete S.ifthen['Телефон в кровати'];save()}
@@ -4171,7 +4185,7 @@ function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:
  if(Array.isArray(o.remove)){const by={};for(const r of o.remove){if(!r||!r.t)continue;const d=r.date||o.date||today();(by[d]=by[d]||[]).push(r.t)}
   for(const[d,ts]of Object.entries(by)){if(skip(d))continue;const pl=ld(d);if(pl.rids.includes(o.id+'#rm'))continue;pl.rids.push(o.id+'#rm');pl.tasks=pl.tasks.filter(x=>x.done||!ts.includes(x.t));sv(d,pl)}}
  return msg}
-function applyRemote(o){S.applied=S.applied||[];if(!o||!o.id)return null;if(S.applied.includes(o.id)){planPart(o,true);return null}S.applied.push(o.id);const msgs=[];
+function applyRemote(o){S.applied=S.applied||[];if(!o||!o.id)return null;if(S.applied.includes(o.id)){planPart(o,true);wetRemote(o);return null}S.applied.push(o.id);const msgs=[];
  if(o.cleanSince){const t=new Date(o.cleanSince).getTime();if(t&&t<=Date.now())S.cleanSince=t}
  if(o.chain&&typeof o.chain==='object'){const c=o.chain,t=c.at?new Date(c.at).getTime():S.fellAt;if(t){const L=lapses().find(x=>Math.abs(x.at-t)<6*36e5),dd=c.dd!=null?+c.dd:L?L.dd:(t===S.fellAt&&S.bestMs?Math.floor(S.bestMs/DAY):0);const r=lapseRec(L?L.at:t,{dd,first:c.first||'',halt:Array.isArray(c.halt)?c.halt:[],trig:c.trig||(L&&L.trig)||'',lesson:c.lesson||(L&&L.lesson)||''});if(r.lesson&&r.first&&r.first!=='Другое')S.ifthen[r.first]=r.lesson;msgs.push('Цепочка срыва разобрана: '+(r.first||'звено')+' → правило в бою')}}
  if(o.relapse){const r=o.relapse,t=r.at?new Date(r.at).getTime():Date.now();if(t&&t<=Date.now()&&t>S.cleanSince){const ms=t-S.cleanSince,dd=Math.floor(ms/DAY);S.bestMs=Math.max(S.bestMs||0,ms);S.best=Math.max(S.best||0,dd);S.cleanSince=t;S.fellAt=t;S.days[dkey(new Date(t))]='f';S.fell=true;healBoss(.1);if(r.lesson&&r.trig)S.ifthen[r.trig]=r.lesson;if(r.lesson&&r.first&&r.first!=='Другое')S.ifthen[r.first]=r.lesson;lapseRec(t,{dd,trig:r.trig||'',first:r.first||'',halt:Array.isArray(r.halt)?r.halt:[],lesson:r.lesson||'',src:'claude'},1);S.xp+=5;addLog('Срыв после '+dd+' '+plural(dd,'дня','дней','дней')+' · отмечен через Claude'+(r.lesson?' · урок: '+r.lesson:''));msgs.push('Срыв отмечен, отсчёт заново. Урок записан. +5 XP за честность')}}
@@ -4196,6 +4210,7 @@ function applyRemote(o){S.applied=S.applied||[];if(!o||!o.id)return null;if(S.ap
  if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.focus.t),why:String(o.focus.why||'')}}if(o.oath==='show')setTimeout(()=>oathSheet(true),900);
  if(o.sx&&typeof o.sx==='object'){let x=0;for(const[k,n]of Object.entries(o.sx)){for(let i=0;i<Math.min(10,+n||0);i++)x+=sxDo(k,o.date)}if(x)msgs.push('Было с ней: +'+x+' XP')}
  if(o.screen>0){const x=scrSet(+o.screen,o.date||null,'чат');msgs.push('Экранное время: '+fmtM(o.screen<=16?o.screen*60:o.screen)+(x?' · +'+x+' XP':''))}
+ if(o.wetUndo)msgs.push(wetRemote(o)||'Мокрый сон: отменять нечего');
  if(typeof o.bedT==='string'&&/^\d\d:\d\d$/.test(o.bedT)){S.bedT=o.bedT;msgs.push('Отбой: '+o.bedT)}
  if(o.note){addLog(o.note);msgs.unshift(o.note)}return msgs.join('. ')}
 /* remote.json: при запуске и при каждом возврате в приложение (iPhone держит PWA в памяти часами) */
