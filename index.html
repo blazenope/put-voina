@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="d3b7f0a612">
+<meta name="pv-build" content="9e2bd03cb5">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1635,6 +1635,7 @@ body{background:radial-gradient(110% 50% at 100% 0%,rgba(80,110,255,.16),transpa
     <div class="row2 hide" id="syncOn"><button class="btn" id="syncNow">Синхронизировать</button><button class="btn" id="syncOff">Отключить</button></div>
     <button class="btn hide" id="syncCode">Код для второго устройства</button>
     <p class="mut" id="syncSt"></p>
+    <button class="btn hide" id="undoSync" style="width:100%;margin-top:10px"></button>
   </section>
   <section class="pnl"><button class="linkbtn danger" id="resetBtn">Начать игру заново</button></section>
 </main>
@@ -1833,7 +1834,7 @@ function hydrate(o){const s=Object.assign(fresh(),o||{});const f=fresh();
  return s}
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=hydrate(JSON.parse(r))}catch(e){}
-function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Память телефона заполнена')}syncLater()}
+function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.removeItem(KEY+'_undo');localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){toast('Память телефона заполнена')}}syncLater()}
 
 /* per-day plan */
 let SEL=today(), follow=true, P={tasks:[],note:'',best:''};
@@ -1880,8 +1881,13 @@ function mergeO(B,L,T){B=B||{s:{},plans:{}};const mn=(L.s.ts||0)>=(T.s.ts||0),s=
  if(L.s.qDay!==T.s.qDay){const w=(L.s.qDay||'')>(T.s.qDay||'')?L.s:T.s;for(const k of ['qDay','qList','qDone','hAw','hLoot'])s[k]=w[k]}
  if(Array.isArray(s.log))s.log=s.log.sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,200);
  s.ts=Date.now();return{s,plans:mg(B.plans||{},L.plans,T.plans,'plans',mn)}}
-function applyO(o){clearTimeout(syT);syT=0;S=hydrate(o.s);try{localStorage.setItem(KEY,JSON.stringify(S));for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,JSON.stringify(v))}catch(e){}
- setBase(dumpO());loadPlan(SEL);render()}
+/* снимок «как было» перед любой заменой данных (синхронизация, код, файл) — откат в Настройках */
+const UK=KEY+'_undo';
+function snapKeep(why){try{if(!S||!S.xp)return;localStorage.setItem(UK,JSON.stringify({at:Date.now(),why,o:packO(dumpO())}))}catch(e){}}
+function snapGet(){try{return JSON.parse(localStorage.getItem(UK)||'null')}catch(e){return null}}
+function snapUI(){const u=snapGet(),b=$('undoSync');if(!b)return;b.classList.toggle('hide',!u);if(u)b.textContent='↶ Вернуть как было до «'+u.why+'» ('+new Date(u.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')'}
+function applyO(o,why){clearTimeout(syT);syT=0;if(why||(o.s&&(+o.s.xp||0)<(+S.xp||0))||(o.s&&(+o.s.quests||0)<(+S.quests||0)))snapKeep(why||'синхронизации');S=hydrate(o.s);try{localStorage.setItem(KEY,JSON.stringify(S));for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+ setBase(dumpO());loadPlan(SEL);render();snapUI()}
 const ck=o=>stab({s:Object.assign({},o.s,{ts:0}),plans:o.plans});
 async function syRun(){if(!SY.tok||!SY.gist)return;if(syBusy){syDirty=true;return}syBusy=true;clearTimeout(syT);syT=0;
  try{const raw=await syRead(),L=dumpO(),B=getBase();
@@ -1899,7 +1905,7 @@ function syAsk(L,T){const lv=o=>'ур. '+lvlInfo(o.s.xp).l+' · '+o.s.gold+' з�
   +'<button class="btn gold" id="saM" style="width:100%">Объединить</button><div class="row2" style="margin-top:10px"><button class="btn" id="saT">Взять из облака</button><button class="btn" id="saL">Оставить это</button></div>');
  const fin=async f=>{closeSheet();try{await f();SY.at=Date.now();sySave();syUI()}catch(e){syUI('Нет связи: '+e.message)}};
  $('saM').onclick=()=>fin(async()=>{const M=mergeO(null,L,T);applyO(M);await syWrite(M);toast('Прогресс объединён')});
- $('saT').onclick=()=>fin(async()=>{applyO(T);toast('Прогресс взят из облака')});
+ $('saT').onclick=()=>fin(async()=>{applyO(T,'взять из облака');toast('Прогресс взят из облака')});
  $('saL').onclick=()=>fin(async()=>{await syWrite(L);setBase(L);toast('Прогресс этого устройства сохранён в облако')})}
 function syPush(){return syRun()}
 function syncLater(){if(!SY.tok||!SY.gist)return;clearTimeout(syT);syT=setTimeout(()=>{syT=0;syRun()},2500)}
@@ -4304,7 +4310,7 @@ $('sndBtn').onclick=()=>{S.sound=!S.sound;save();render();if(S.sound)SFX.coin()}
 $('expBtn').onclick=async()=>{const all={s:S,plans:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(KEY+'_plan_'))all.plans[k]=localStorage.getItem(k)}
  const code=btoa(unescape(encodeURIComponent(JSON.stringify(all))));try{await navigator.clipboard.writeText(code);toast('Код скопирован')}catch(e){$('saveBox').classList.remove('hide');$('saveBox').value=code;$('saveBox').select();toast('Скопируй код из поля')}};
 $('impBtn').onclick=()=>{$('saveBox').classList.remove('hide');$('impGo').classList.remove('hide');$('saveBox').value=''};
-$('impGo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('saveBox').value.trim()))));
+$('impGo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('saveBox').value.trim()))));snapKeep('вставки кода');snapUI();
  if(o.s){S=hydrate(o.s);for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,v)}else S=hydrate(o);save();loadPlan(SEL);render();toast('Прогресс загружен');$('saveBox').classList.add('hide');$('impGo').classList.add('hide')}catch(e){toast('Код не подошёл')}};
 $('syncGo').onclick=async()=>{let t=$('syncTok').value.trim(),gid='';if(!t)return toast('Вставь токен или код');
  if(/^PV1\./.test(t)){try{[t,gid]=atob(t.slice(4)).split('|')}catch(e){return toast('Код не подошёл')}}SY={tok:t};syUI('Подключаю…');
@@ -4316,7 +4322,12 @@ $('syncNow').onclick=()=>{syUI('Синхронизирую…');syRun()};
 $('syncCode').onclick=async()=>{const c='PV1.'+btoa(SY.tok+'|'+SY.gist);try{await navigator.clipboard.writeText(c);toast('Код скопирован. На ПК вставь его в поле токена')}catch(e){$('saveBox').value=c;$('saveBox').classList.remove('hide');toast('Скопируй код из поля')}};
 $('syncOff').onclick=()=>{SY={};sySave();localStorage.removeItem(BK);syUI();toast('Синхронизация отключена')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(syT){clearTimeout(syT);syPush()}}else syPull()});
-syUI();
+syUI();snapUI();
+$('undoSync').onclick=()=>{const u=snapGet();if(!u||!u.o)return;if(!confirm('Вернуть прогресс, каким он был '+new Date(u.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'? Нынешний тоже сохранится — можно откатить обратно.'))return;
+ const cur=packO(dumpO()),o=normO(u.o);try{localStorage.setItem(UK,JSON.stringify({at:Date.now(),why:'отката',o:cur}))}catch(e){}
+ S=hydrate(o.s);S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+ loadPlan(SEL);render();snapUI();toast('Прогресс возвращён');
+ if(SY.tok&&SY.gist){const L=dumpO();syWrite(L).then(()=>{setBase(L);SY.at=Date.now();sySave();syUI()}).catch(e=>syUI('Нет связи: '+e.message))}};
 /* резервная копия файлом: share-лист iPhone (Файлы, Telegram, почта) или скачивание */
 function backupObj(){const all={s:S,plans:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(KEY+'_plan_'))all.plans[k]=localStorage.getItem(k)}return all}
 function bakAgo(){return S.bakAt?Math.floor((Date.now()-S.bakAt)/DAY):null}
@@ -4327,7 +4338,7 @@ async function backupFile(){const name='put-voina-'+today()+'.json',blob=new Blo
 $('bakFile').onclick=backupFile;$('bakLoad').onclick=()=>$('bakIn').click();
 $('bakIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());const s0=o.s||o;if(!s0||typeof s0!=='object'||s0.xp==null)throw 0;
  const when=s0.ts?new Date(s0.ts).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'неизвестно';
- if(!confirm('Заменить текущий прогресс копией от '+when+'?'))return;S=hydrate(s0);for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));save();loadPlan(SEL);render();toast('Прогресс загружен из файла')}catch(err){toast('Файл не подошёл')}};
+ if(!confirm('Заменить текущий прогресс копией от '+when+'?'))return;snapKeep('загрузки файла');snapUI();S=hydrate(s0);for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));save();loadPlan(SEL);render();toast('Прогресс загружен из файла')}catch(err){toast('Файл не подошёл')}};
 $('resetBtn').onclick=()=>sheet('<h3>Начать заново?</h3><p>Весь прогресс будет стёрт.</p><div class="row2"><button class="btn" id="zNo">Отмена</button><button class="btn red" id="zYes">Стереть</button></div>')||($('zNo').onclick=closeSheet,$('zYes').onclick=()=>{S=fresh();save();closeSheet();render();toast('Новая игра')});
 
 ['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
