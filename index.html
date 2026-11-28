@@ -1203,6 +1203,15 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
 .trun span{font:600 12px/1.2 var(--body);padding:5px 9px;border-radius:99px;background:var(--accbg,rgba(255,255,255,.05));border:1px solid var(--edge2);color:var(--ink2)}
 /* ===== поверх виджетов ===== */
 #night{z-index:70}
+.sxgl{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.sxgl::-webkit-scrollbar{display:none}
+.sxg{flex:0 0 auto;min-width:96px;max-width:140px;text-align:left;padding:9px 11px;border-radius:14px;border:1px solid var(--edge);background:var(--panel2);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.sxg b{font:700 14px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxg small{font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.sxg.off{opacity:.55}.sxg.add{align-items:center;justify-content:center;min-width:72px;border-style:dashed}.sxg.add b{font-size:20px}
+.sxgi{margin-top:10px}.sxgi small{color:var(--ink2);font-size:12px}.sxgi p{margin:2px 0 0;font:14px/1.45 var(--body);color:var(--ink);white-space:pre-wrap}
+.sxgi.nx{padding:9px 12px;border-radius:12px;background:var(--accbg,rgba(255,200,120,.08));border:1px solid var(--accln,var(--edge));margin-bottom:6px}
+.sxgh{display:flex;justify-content:space-between;gap:8px;width:100%;padding:8px 0;border:0;border-bottom:1px dashed var(--edge);background:none;color:var(--ink);font:13px var(--body);cursor:pointer;text-align:left}
+.sxhint{margin:6px 0 0;padding:7px 10px;border-radius:10px;background:rgba(255,190,110,.09);border:1px solid rgba(255,190,110,.25);font:12.5px/1.4 var(--body);color:var(--ink)}
+.sxeb{display:flex;gap:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1312,7 +1321,7 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
     <section class="pnl" id="wfSec"><div class="ttl"><h2>Вайфу <span lang="ja">恋</span></h2></div><div id="waifu"></div></section>
   </div>
   <div data-seg="sx">
-    <section class="pnl" id="sxSec"><div class="ttl"><h2>Было с ней <span lang="ja">艶</span></h2><span class="c" id="sxCnt"></span></div><div id="sxCal"></div><p class="mut" id="sxStat"></p><div class="lbl">Быстро отметить</div><div class="engrid" id="sxGrid"></div><div id="sxUndo"></div></section>
+    <section class="pnl" id="sxSec"><div class="ttl"><h2>Было с ней <span lang="ja">艶</span></h2><span class="c" id="sxCnt"></span></div><div id="sxCal"></div><div id="sxGirls"></div><p class="mut" id="sxStat"></p><div class="lbl">Быстро отметить</div><div class="engrid" id="sxGrid"></div><div id="sxUndo"></div></section>
   </div>
   <div data-seg="book">
     <section class="pnl"><div class="ttl"><h2>Книга дракона 18+</h2><span class="c" id="kinkCnt"></span></div><div id="kinks"></div></section>
@@ -2221,21 +2230,27 @@ const SX=[ // [id, эмодзи, название, подпись, XP, бону�
  ['cun','👅','Куни','ты ей: сначала дамы',55,50,7],
  ['sex','🍆','Трахнул','секс по взаимному «да»',90,110,12],
  ['again','🔁','Второй раунд','за ту же ночь',30,30,5],
- ['her','💦','Она кончила','главный трофей',50,60,8],
+ ['her','💦','Она кончила','главный трофей',70,60,9],
  ['kink','🎲','Новое в постели','поза или кинк из карты желаний',40,30,5],
  ['anal','🍑','Анал','смазка, медленно, её темп',60,40,8],
  ['night','🌙','Ночь вместе','осталась у тебя или ты у неё',40,40,4],
+ ['talk','💬','Обсудили желания','до: что хочет, чего нет',25,25,3],
+ ['ask','🙋','Спросил, как ей лучше','быстрее, медленнее, где',20,20,2],
+ ['slow','🕯','Долгая прелюдия','15+ минут до главного',25,25,3],
+ ['after','🫂','Aftercare','обнял, остался, написал на следующий день',25,25,3],
  ['safe','🛡','С резинкой','защита на месте',10,10,1],
- ['back','📩','Позвала снова','сама написала или предложила',25,25,3]];
+ ['back','📩','Позвала снова','сама написала или предложила',45,35,5]];
+const SXQ=['talk','ask','slow','after'],SXHB=['her','back'];
 const SXBED=['hand','bj','cun','sex','anal'];
-const SXF={kiss:'Первый поцелуй. Запомни, где это было — это уже история, а не фантазия.',sex:'Первый секс с живой девушкой. Банк спермы выдал вклад по назначению, ладонь официально уволена.',bj:'Королевский приём. Скажи ей, что было охуенно: похвала делает второй раз ещё лучше.',cun:'Сначала дамы — это и есть уровень. Девушки запоминают тех, кто думает о них.',her:'Она кончила. Лучший трофей в игре: её удовольствие — твоя репутация.',night:'Утро вдвоём. Завтрак на двоих сближает сильнее любых слов.',back:'Она сама позвала снова. Значит, ты всё сделал правильно.'};
+const SXF={kiss:'Первый поцелуй. Запомни, где это было — это уже история, а не фантазия.',sex:'Первый секс с живой девушкой. Банк спермы выдал вклад по назначению, ладонь официально уволена.',bj:'Королевский приём. Скажи ей, что было охуенно: похвала делает второй раз ещё лучше.',cun:'Сначала дамы — это и есть уровень. Девушки запоминают тех, кто думает о них.',her:'Она кончила. Лучший трофей в игре: её удовольствие — твоя репутация.',night:'Утро вдвоём. Завтрак на двоих сближает сильнее любых слов.',back:'Она сама позвала снова. Значит, ты всё сделал правильно.',talk:'Сказал словами, чего хочешь, и спросил её. Это и есть взрослый секс: дальше будет только лучше.',ask:'Спросил, как ей лучше. Девушки это помнят дольше, чем любую позу.',slow:'Не спешил. Прелюдия — половина её удовольствия.',after:'Остался рядом после. Так ночь превращается в «позови его снова».'};
 function sxS(){S.sx=S.sx||{};S.sx.n=S.sx.n||{};S.sx.h=S.sx.h||[];S.sx.dd=S.sx.dd||{};return S.sx}
 const sxN=k=>((S.sx||{}).n||{})[k]||0;
 const sxPow=()=>SX.reduce((a,e)=>a+sxN(e[0])*e[6],0);
+const sxCtl=()=>((S.sx||{}).e||[]).filter(e=>e.dur==='60'||e.dur==='90').length*3+sxN('slow')*2;
 const sxNights=()=>Object.keys((S.sx||{}).dd||{}).length;
 function sxDo(k,d){const e=SX.find(x=>x[0]===k);if(!e)return 0;const s=sxS(),first=!s.n[k];d=d||today();
- s.n[k]=(s.n[k]||0)+1;const aws=[award(e[4],'cha','',{t:'Было с ней: '+e[2],dmg:e[4]})];
- if(first&&e[5])aws.push(award(e[5],'cha','первый раз',{t:'Первый раз: '+e[2],dmg:e[5]}));
+ s.n[k]=(s.n[k]||0)+1;const aws=[award(e[4],'cha','',{t:'Было с ней: '+e[2],dmg:e[4],sxk:k})];
+ if(first&&e[5])aws.push(award(e[5],'cha','первый раз',{t:'Первый раз: '+e[2],dmg:e[5],sxk:k}));
  if(SXBED.includes(k)){s.dd[d]=1;S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};if(!S.love.d.intim)S.love.d.intim=1}
  s.h.unshift({id:Date.now().toString(36)+k,k,d,at:Date.now(),aws});s.h=s.h.slice(0,1000);
  addLog('Было с ней: '+e[2]+(first?' — первый раз!':''));cheer(8);
@@ -2243,7 +2258,7 @@ function sxDo(k,d){const e=SX.find(x=>x[0]===k);if(!e)return 0;const s=sxS(),fir
  return aws.reduce((a,x)=>a+x.xp,0)}
 function sxUndo(){const s=sxS(),h=s.h[0];if(!h||Date.now()-h.at>36e5)return;(h.aws||[]).forEach(unaward);s.n[h.k]=Math.max(0,(s.n[h.k]||0)-1);s.h.shift();(s.e||[]).forEach(e=>{if((e.hid||[]).includes(h.id)){e.hid=e.hid.filter(x=>x!==h.id);e.acts=e.acts.filter(x=>x!==h.k)}});if(s.e)s.e=s.e.filter(e=>e.acts.length);
  if(SXBED.includes(h.k)&&!s.h.some(x=>x.d===h.d&&SXBED.includes(x.k)))delete s.dd[h.d];const e=SX.find(x=>x[0]===h.k);addLog('Отменено: '+(e?e[2]:h.k));save();render()}
-function renderSx(){const g=$('sxGrid');if(!g)return;try{renderSxCal()}catch(x){}const s=sxS(),ks=Object.keys(s.dd).sort(),lt=ks[ks.length-1],nn=sxNights(),ago=lt?Math.max(0,Math.round((parseD(today())-parseD(lt))/864e5)):0;
+function renderSx(){const g=$('sxGrid');if(!g)return;try{renderSxCal()}catch(x){}try{renderSxGirls()}catch(x){}const s=sxS(),ks=Object.keys(s.dd).sort(),lt=ks[ks.length-1],nn=sxNights(),ago=lt?Math.max(0,Math.round((parseD(today())-parseD(lt))/864e5)):0;
  $('sxCnt').textContent=nn?nn+' '+plural(nn,'ночь','ночи','ночей'):'жду первую ночь';
  $('sxStat').innerHTML=lt?'секс '+sxN('sex')+' · минет '+sxN('bj')+' · она кончила '+sxN('her'):'Живая девушка — не срыв. Было что-то — жми: Харизма, удар по боссу и сила дракона. Первый раз — бонус.';
  g.innerHTML=SX.map(e=>{const n=sxN(e[0]),td=s.h.some(x=>x.k===e[0]&&x.d===today());return '<button class="encard sxc'+(td?' on':'')+'" data-sx="'+e[0]+'"><span>'+e[1]+'</span><b>'+e[2]+'</b><small>'+e[3]+'</small><em>'+(n?'×'+n+' · +'+e[4]+' XP':'+'+(e[4]+e[5])+' XP впервые')+'</em></button>'}).join('');
@@ -2270,42 +2285,111 @@ function renderSxCal(){const el=$('sxCal');if(!el)return;const s=sxS(),t=today()
  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(k>t)return;sxDaySheet(k)})}
 function sxDaySheet(d){const en=sxE().filter(x=>x.d===d),qa=sxDayActs(d).filter(k=>!en.some(e=>(e.hid||[]).length&&e.acts.includes(k))),nm=k=>{const e=SX.find(x=>x[0]===k);return e?e[1]+' '+e[2]:k};
  sheet('<h3>'+parseD(d).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+'</h3>'
-  +(en.length?en.map(e=>'<div class="sxent"><div class="sxeh"><b>'+(e.who?esc(e.who):'Она')+(e.tm?' · '+e.tm:'')+'</b><span>'+(e.rate?'★'.repeat(e.rate):'')+' '+(e.mood||'')+'</span></div><div class="sxea">'+e.acts.map(nm).join(' · ')+'</div><small>'+[e.safe?'🛡 с резинкой':'',e.her?'💦 она кончила':'',e.me?'ты кончил':'',e.dur?'⏱ '+(SXDUR.find(x=>x[0]===e.dur)||['',''])[1]+(e.dur==='90'?'':' мин'):''].filter(Boolean).join(' · ')+'</small>'+(e.note?'<p>'+esc(e.note)+'</p>':'')+'<div class="sxeb"><button class="linkbtn" data-ed="'+e.id+'">✎ изменить</button><button class="linkbtn" data-del="'+e.id+'">удалить</button></div></div>').join(''):'')
+  +(en.length?en.map(e=>'<div class="sxent"><div class="sxeh"><b>'+(e.who?esc(e.who):'Она')+(e.tm?' · '+e.tm:'')+'</b><span>'+(e.rate?'★'.repeat(e.rate):'')+' '+(e.mood||'')+'</span></div><div class="sxea">'+e.acts.map(nm).join(' · ')+'</div><small>'+[e.safe?'🛡 с резинкой':'',e.her?'💦 она кончила':'',e.me?'ты кончил':'',e.dur?'⏱ '+(SXDUR.find(x=>x[0]===e.dur)||['',''])[1]+(e.dur==='90'?'':' мин'):''].filter(Boolean).join(' · ')+'</small>'+(e.note?'<p>'+esc(e.note)+'</p>':'')+(e.db?'<p>省 '+[e.db.ok.length?'вышло: '+e.db.ok.join(', ').toLowerCase():'',e.db.nx?'в следующий раз: '+e.db.nx.toLowerCase():'',e.db.hr||'',e.db.t?esc(e.db.t):''].filter(Boolean).join(' · ')+'</p>':'')+'<div class="sxeb"><button class="linkbtn" data-ed="'+e.id+'">✎ изменить</button>'+(sxBedE(e)||e.db?'<button class="linkbtn" data-db="'+e.id+'">'+(e.db?'разбор':'+ разбор')+'</button>':'')+(e.who&&sxPGet(e.who)?'<button class="linkbtn" data-gw="'+esc(e.who)+'">карточка</button>':'')+'<button class="linkbtn" data-del="'+e.id+'">удалить</button></div></div>').join(''):'')
   +(qa.length?'<p class="mut" style="font-size:13px">Быстрые отметки: '+qa.map(nm).join(' · ')+'</p>':'')
   +(!en.length&&!qa.length?'<p class="mut">В этот день ничего не записано.</p>':'')
   +'<button class="btn gold" id="sxAdd" style="width:100%;margin-top:12px">+ Запись на этот день</button><button class="linkbtn" id="sxX" style="display:block;margin:10px auto 0">Закрыть</button>');
  $('sxAdd').onclick=()=>sxForm(d);$('sxX').onclick=closeSheet;
  document.querySelectorAll('#sheetIn [data-ed]').forEach(b=>b.onclick=()=>{const e=sxE().find(x=>x.id===b.dataset.ed);if(e)sxForm(e.d,e.id)});
- document.querySelectorAll('#sheetIn [data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Удалить запись? Опыт за неё вернётся.'))return;sxDel(b.dataset.del);sxDaySheet(d)})}
-function sxForm(d,eid){const ed=eid?sxE().find(x=>x.id===eid):null;const names=[...new Set(sxE().map(x=>x.who).filter(Boolean))].slice(-8),sel=new Set(),o={d,her:0,me:0,safe:0,dur:'',rate:0,mood:''};
+ document.querySelectorAll('#sheetIn [data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Удалить запись? Опыт за неё вернётся.'))return;sxDel(b.dataset.del);sxDaySheet(d)});
+ document.querySelectorAll('#sheetIn [data-db]').forEach(b=>b.onclick=()=>sxDebrief(b.dataset.db));document.querySelectorAll('#sheetIn [data-gw]').forEach(b=>b.onclick=()=>sxGirlSheet(b.dataset.gw))}
+/* ===== девушки: карточки только на телефоне (S.sx.p) ===== */
+const SXST=[['on','видимся'],['pz','пауза'],['fr','остались друзьями'],['end','закончили']],SXDEAL=[['','не обсуждали'],['ex','эксклюзив'],['op','не эксклюзив — она знает']];
+const sxP=()=>sxS().p=sxS().p||[];
+const sxPGet=n=>{n=(n||'').trim().toLowerCase();return n?sxP().find(p=>p.n.toLowerCase()===n):null};
+function sxPEnsure(n){n=(n||'').trim().slice(0,24);if(!n)return null;let p=sxPGet(n);if(!p){p={id:Date.now().toString(36)+'p',n,wh:'',met:'',lk:'',no:'',deal:'',prot:'',st:'on',note:''};sxP().push(p);if(S.sx.pDel)S.sx.pDel=S.sx.pDel.filter(x=>x!==n.toLowerCase())}return p}
+const sxBedE=e=>e.acts.some(k=>SXBED.includes(k));
+function sxPSt(n){const E=sxE().filter(e=>(e.who||'').toLowerCase()===n.toLowerCase()).sort((a,b)=>a.d<b.d?-1:1),nights=new Set(E.filter(sxBedE).map(e=>e.d)).size,rt=E.filter(e=>e.rate);
+ return{E,n:E.length,nights,her:E.length?Math.round(E.filter(e=>e.her).length/E.length*100):null,rate:rt.length?rt.reduce((a,e)=>a+e.rate,0)/rt.length:null,rn:rt.length,back:E.filter(e=>e.acts.includes('back')).length,safe:E.filter(sxBedE).length?Math.round(E.filter(e=>sxBedE(e)&&e.safe).length/E.filter(sxBedE).length*100):null,last:E.length?E[E.length-1].d:null,nx:(E.filter(e=>e.db&&e.db.nx).pop()||{db:{}}).db.nx||''}}
+const sxAgo=d=>{if(!d)return'';const n=Math.max(0,Math.round((parseD(today())-parseD(d))/864e5));return n===0?'сегодня':n===1?'вчера':n+' '+plural(n,'день','дня','дней')+' назад'};
+function sxNames(){const L=sxP().map(p=>[p.n,sxPSt(p.n).last||'',p.st]);[...new Set(sxE().map(x=>x.who).filter(Boolean))].forEach(n=>{if(!sxPGet(n))L.push([n,sxPSt(n).last||'','on'])});
+ return L.sort((a,b)=>(a[2]==='on'?0:1)-(b[2]==='on'?0:1)||(a[1]<b[1]?1:-1)).map(x=>x[0])}
+function renderSxGirls(){const el=$('sxGirls');if(!el)return;const pD=S.sx.pDel||[];sxE().forEach(e=>{if(e.who&&!sxPGet(e.who)&&!pD.includes(e.who.toLowerCase()))sxPEnsure(e.who)});const L=sxNames().map(n=>[sxPGet(n),sxPSt(n)]).filter(x=>x[0]);
+ el.innerHTML='<div class="lbl">Девушки <span class="mut">(только на телефоне)</span></div><div class="sxgl">'+L.map(([p,t])=>'<button class="sxg'+(p.st==='on'?'':' off')+'" data-g="'+esc(p.n)+'"><b>'+esc(p.n)+'</b><small>'+(t.nights?t.nights+' '+plural(t.nights,'ночь','ночи','ночей'):'без ночей')+(t.rate?' · '+t.rate.toFixed(1)+'★':'')+'</small><small>'+(p.st==='on'?(t.last?sxAgo(t.last):'новая'):(SXST.find(x=>x[0]===p.st)||['',''])[1])+'</small></button>').join('')+'<button class="sxg add" id="sxGAdd"><b>+</b><small>девушка</small></button></div>';
+ el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>sxGirlSheet(b.dataset.g));$('sxGAdd').onclick=()=>sxGirlForm(null)}
+function sxGirlSheet(n){const p=sxPGet(n);if(!p)return;const t=sxPSt(p.n),row=(a,b)=>'<div class="sxsr"><span>'+a+'</span><b>'+b+'</b></div>',inf=(a,b)=>b?'<div class="sxgi"><small>'+a+'</small><p>'+esc(b)+'</p></div>':'';
+ const warn=t.nights>=2&&!p.deal?'<p class="sxhint">Вы не обсуждали, эксклюзивны ли вы. Короткий честный разговор защищает и её, и тебя.</p>':'';
+ sheet('<h3>'+esc(p.n)+' <span class="mut" style="font-size:14px">· '+(SXST.find(x=>x[0]===p.st)||['',''])[1]+'</span></h3>'+warn
+  +(t.nx?'<div class="sxgi nx"><small>В следующий раз</small><p>'+esc(t.nx)+'</p></div>':'')
+  +row('Встреч',t.n)+row('Ночей',t.nights)+row('Последняя',t.last?sxAgo(t.last):'—')+row('Она кончила',t.her!=null?t.her+'%':'—')+row('Оценка',t.rate?t.rate.toFixed(1)+' ★':'—')+row('Позвала снова',t.back)+row('С резинкой',t.safe!=null?t.safe+'%':'—')
+  +inf('Где познакомились',[p.wh,p.met?parseD(p.met).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):''].filter(Boolean).join(' · '))
+  +inf('Ей нравится',p.lk)+inf('Чего она не хочет',p.no)+inf('Договорённость',(SXDEAL.find(x=>x[0]===p.deal)||['',''])[1]+(p.prot?' · она предохраняется: '+p.prot:''))+inf('Заметка',p.note)
+  +(t.E.length?'<div class="lbl">История</div>'+t.E.slice(-8).reverse().map(e=>'<button class="sxgh" data-dd="'+e.d+'"><span>'+parseD(e.d).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+'</span><span>'+e.acts.map(k=>(SX.find(x=>x[0]===k)||[0,k])[1]).join('')+'</span><span>'+(e.rate?'★'.repeat(e.rate):'')+'</span></button>').join(''):'')
+  +'<button class="btn gold" id="sxGRec" style="width:100%;margin-top:14px">+ Запись с ней</button><div class="row2" style="margin-top:8px"><button class="btn" id="sxGEd">✎ Карточка</button><button class="btn" id="sxGX">Закрыть</button></div>');
+ $('sxGRec').onclick=()=>sxForm(today(),null,p.n);$('sxGEd').onclick=()=>sxGirlForm(p.n);$('sxGX').onclick=closeSheet;
+ document.querySelectorAll('#sheetIn [data-dd]').forEach(b=>b.onclick=()=>sxDaySheet(b.dataset.dd))}
+function sxGirlForm(n){const p=n?sxPGet(n):null,v=p||{n:'',wh:'',met:'',lk:'',no:'',deal:'',prot:'',st:'on',note:''};let st=v.st,deal=v.deal;
+ const chip=(a,val,l,on)=>'<button class="sxch'+(on?' on':'')+'" data-'+a+'="'+val+'">'+l+'</button>';
+ sheet('<h3>'+(p?'Карточка':'Новая девушка')+'</h3><div class="lbl">Имя или прозвище</div><input id="gN" class="inp" maxlength="24" value="'+esc(v.n)+'">'
+  +'<div class="row2"><div><div class="lbl">Где познакомились</div><input id="gW" class="inp" maxlength="40" value="'+esc(v.wh)+'" placeholder="Hinge, бар, улица…"></div><div><div class="lbl">Когда</div><input type="date" id="gM" class="inp" value="'+esc(v.met)+'" max="'+today()+'"></div></div>'
+  +'<div class="lbl">Ей нравится</div><textarea id="gL" class="inp" rows="2" maxlength="300" placeholder="что заводит, что она просила">'+esc(v.lk)+'</textarea>'
+  +'<div class="lbl">Чего она не хочет</div><textarea id="gO" class="inp" rows="2" maxlength="300" placeholder="границы, о чём договорились">'+esc(v.no)+'</textarea>'
+  +'<div class="lbl">Договорённость</div><div class="sxchs">'+SXDEAL.map(x=>chip('dl',x[0],x[1],deal===x[0])).join('')+'</div>'
+  +'<div class="lbl">Она предохраняется</div><input id="gP" class="inp" maxlength="40" value="'+esc(v.prot)+'" placeholder="таблетки, спираль, только резинка…">'
+  +'<div class="lbl">Статус</div><div class="sxchs">'+SXST.map(x=>chip('st',x[0],x[1],st===x[0])).join('')+'</div>'
+  +'<div class="lbl">Заметка</div><textarea id="gT" class="inp" rows="2" maxlength="300">'+esc(v.note)+'</textarea>'
+  +'<button class="btn gold" id="gOk" style="width:100%;margin-top:14px">Сохранить</button>'+(p?'<button class="linkbtn" id="gDel" style="display:block;margin:10px auto 0">Удалить карточку (записи останутся)</button>':'')+'<button class="linkbtn" id="gX" style="display:block;margin:10px auto 0">Отмена</button>');
+ const R=$('sheetIn');R.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{deal=b.dataset.dl;R.querySelectorAll('[data-dl]').forEach(x=>x.classList.toggle('on',x===b))});
+ R.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{st=b.dataset.st;R.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b))});
+ $('gX').onclick=()=>p?sxGirlSheet(p.n):closeSheet();if(p)$('gDel').onclick=()=>{if(!confirm('Удалить карточку «'+p.n+'»?'))return;S.sx.p=sxP().filter(x=>x!==p);S.sx.pDel=(S.sx.pDel||[]).concat(p.n.toLowerCase());save();closeSheet();render()};
+ $('gOk').onclick=()=>{const nn=$('gN').value.trim().slice(0,24);if(!nn)return toast('Напиши имя');const o=sxPGet(nn);if(o&&o!==p)return toast('Такая уже есть');
+  const q=p||sxPEnsure(nn);if(p&&p.n!==nn)sxE().forEach(e=>{if((e.who||'').toLowerCase()===p.n.toLowerCase())e.who=nn});
+  if(S.sx.pDel)S.sx.pDel=S.sx.pDel.filter(x=>x!==nn.toLowerCase());
+  Object.assign(q,{n:nn,wh:$('gW').value.trim(),met:$('gM').value||'',lk:$('gL').value.trim(),no:$('gO').value.trim(),deal,prot:$('gP').value.trim(),st,note:$('gT').value.trim()});
+  save();render();sxGirlSheet(nn)}}
+function sxForm(d,eid,pw){const ed=eid?sxE().find(x=>x.id===eid):null;const names=sxNames().slice(0,10),sel=new Set(),o={d,her:0,me:0,safe:0,back:0,dur:'',rate:0,mood:''};
  const chip=(a,v,l,on)=>'<button class="sxch'+(on?' on':'')+'" data-'+a+'="'+v+'">'+l+'</button>';
  sheet('<h3>'+(ed?'Изменить запись':'Запись')+' 艶</h3><div class="row2"><div><div class="lbl">День</div><input type="date" id="sxD" class="inp" value="'+d+'" max="'+today()+'"></div><div><div class="lbl">Время</div><input type="time" id="sxT" class="inp"></div></div>'
   +'<div class="lbl">С кем <span class="mut">(только на телефоне)</span></div><input id="sxW" class="inp" maxlength="24" placeholder="имя или прозвище" list="sxWl"><datalist id="sxWl">'+names.map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>'
-  +(names.length?'<div class="sxchs">'+names.map(n=>chip('w',esc(n),esc(n))).join('')+'</div>':'')
+  +(names.length?'<div class="sxchs">'+names.map(n=>chip('w',esc(n),esc(n))).join('')+'</div>':'')+'<div id="sxHint"></div>'
   +'<div class="lbl">Что было</div><div class="sxchs">'+SX.filter(e=>!['safe','her','back'].includes(e[0])).map(e=>chip('a',e[0],e[1]+' '+e[2])).join('')+'</div>'
-  +'<div class="lbl">Детали</div><div class="sxchs">'+chip('f','safe','🛡 С резинкой')+chip('f','her','💦 Она кончила')+chip('f','me','Ты кончил')+'</div>'
+  +'<div class="lbl">Детали</div><div class="sxchs">'+chip('f','safe','🛡 С резинкой')+chip('f','her','💦 Она кончила')+chip('f','me','Ты кончил')+chip('f','back','📩 Позвала снова')+'</div>'
   +'<div class="lbl">Сколько длилось</div><div class="sxchs">'+SXDUR.map(x=>chip('u',x[0],x[1])).join('')+'</div>'
   +'<div class="lbl">Как было</div><div class="sxchs">'+[1,2,3,4,5].map(n=>chip('r',n,'★'.repeat(n))).join('')+'</div><div class="sxchs">'+SXMOOD.map(x=>chip('m',x,x)).join('')+'</div>'
   +'<div class="lbl">Заметка</div><textarea id="sxN" class="inp" rows="2" maxlength="300" placeholder="что понравилось, что попробовать в следующий раз"></textarea>'
   +'<button class="btn gold" id="sxOk" style="width:100%;margin-top:14px">'+(ed?'Сохранить изменения':'Сохранить')+'</button>'+(ed?'<p class="mut" style="font-size:12px;text-align:center;margin-top:8px">Опыт пересчитается: убранное вернётся, добавленное начислится</p>':'')+'<button class="linkbtn" id="sxX" style="display:block;margin:10px auto 0">Отмена</button>');
  const R=$('sheetIn'),one=(a,v)=>R.querySelectorAll('[data-'+a+']').forEach(b=>b.classList.toggle('on',b.dataset[a]===String(v)));
- R.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on')});
+ const hint=()=>{const p=sxPGet($('sxW').value),L=[];if(p&&p.no)L.push('Она не хочет: '+esc(p.no));if(p&&p.lk)L.push('Ей нравится: '+esc(p.lk));
+  if((sel.has('kink')||sel.has('anal'))&&!sel.has('talk'))L.push('Новое в постели — обсудили заранее? Тогда отметь 💬');$('sxHint').innerHTML=L.map(x=>'<p class="sxhint">'+x+'</p>').join('')};
+ R.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on');hint()});
  R.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const k=b.dataset.f;o[k]=o[k]?0:1;b.classList.toggle('on')});
- R.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('sxW').value=b.dataset.w;one('w',b.dataset.w)});
+ R.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('sxW').value=b.dataset.w;one('w',b.dataset.w);hint()});$('sxW').oninput=hint;
  R.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{o.dur=o.dur===b.dataset.u?'':b.dataset.u;one('u',o.dur)});
  R.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{o.rate=+b.dataset.r;one('r',o.rate)});
  R.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{o.mood=o.mood===b.dataset.m?'':b.dataset.m;one('m',o.mood)});
+ if(pw&&!ed){$('sxW').value=pw;one('w',pw)}
  if(ed){$('sxT').value=ed.tm||'';$('sxW').value=ed.who||'';$('sxN').value=ed.note||'';one('w',ed.who);
-  ed.acts.filter(k=>k!=='her'&&k!=='safe').forEach(k=>{sel.add(k);const b=R.querySelector('[data-a="'+k+'"]');if(b)b.classList.add('on')});
-  ['safe','her','me'].forEach(k=>{o[k]=ed[k]?1:0;const b=R.querySelector('[data-f="'+k+'"]');if(b)b.classList.toggle('on',!!o[k])});
+  ed.acts.filter(k=>!['her','safe','back'].includes(k)).forEach(k=>{sel.add(k);const b=R.querySelector('[data-a="'+k+'"]');if(b)b.classList.add('on')});
+  o.back=ed.acts.includes('back')?1:0;['safe','her','me','back'].forEach(k=>{if(k!=='back')o[k]=ed[k]?1:0;const b=R.querySelector('[data-f="'+k+'"]');if(b)b.classList.toggle('on',!!o[k])});
   o.dur=ed.dur||'';one('u',o.dur);o.rate=ed.rate||0;one('r',o.rate);o.mood=ed.mood||'';one('m',o.mood)}
- $('sxX').onclick=closeSheet;
- $('sxOk').onclick=()=>{if(!sel.size&&!o.her)return toast('Отметь, что было');if(ed)return sxSave(ed,sel,o);const dd=($('sxD').value||today())>today()?today():($('sxD').value||today()),acts=[...sel];if(o.her)acts.push('her');if(o.safe)acts.push('safe');
-  const s=sxS(),hid=[];for(const k of acts){sxDo(k,dd);hid.push(s.h[0].id)}
-  sxE().push({id:Date.now().toString(36),d:dd,tm:$('sxT').value||'',who:($('sxW').value||'').trim().slice(0,24),acts,hid,safe:o.safe,her:o.her,me:o.me,dur:o.dur,rate:o.rate,mood:o.mood,note:($('sxN').value||'').trim().slice(0,300)});
-  if(s.e.length>400)s.e.shift();save();closeSheet();render()}}
+ hint();$('sxX').onclick=closeSheet;
+ $('sxOk').onclick=()=>{if(!sel.size&&!o.her&&!o.back)return toast('Отметь, что было');if(ed)return sxSave(ed,sel,o);const dd=($('sxD').value||today())>today()?today():($('sxD').value||today()),acts=[...sel];if(o.her)acts.push('her');if(o.safe)acts.push('safe');if(o.back)acts.push('back');
+  const s=sxS(),hid=[];for(const k of acts){sxDo(k,dd);hid.push(s.h[0].id)}const who=($('sxW').value||'').trim().slice(0,24);if(who)sxPEnsure(who);
+  const id=Date.now().toString(36);sxE().push({id,d:dd,tm:$('sxT').value||'',who,acts,hid,safe:o.safe,her:o.her,me:o.me,dur:o.dur,rate:o.rate,mood:o.mood,note:($('sxN').value||'').trim().slice(0,300)});
+  if(s.e.length>400)s.e.shift();save();render();if(acts.some(k=>SXBED.includes(k)))sxDebrief(id);else closeSheet()}}
+/* ===== разбор ночи: 3 тапа + техника из книги на следующий раз ===== */
+const SXOK=['Прелюдия','Её оргазм','Контроль','Разговор','Новая поза','Химия','Утро после'],
+ SXNX=[['Больше прелюдии','Прелюдия на 20 минут'],['Довести её','Её оргазм: правда'],['Дольше продержаться','Если быстро кончил'],['Куни лучше','Куннилингус: база'],['Пальцы','Пальцы и точка G'],['Сказать о желаниях','Как говорить о желаниях'],['Грязные слова','Грязные слова: шпаргалка'],['Остаться после','Объятия после'],['Если не встал','Если не встал']],
+ SXHR=['😍 в восторге','🙂 довольна','😐 непонятно','🙁 не очень'];
+function bookFind(t){for(const b of BOOK){const L=b[2]();for(let i=0;i<L.length;i++)if(L[i][0]===t||L[i][0].startsWith(t))return[b[0]+i,L[i][0],L[i][1]]}return null}
+function bookTip(t,back){const f=bookFind(t);if(!f)return back?back():closeSheet();S.kr2=S.kr2||{};if(!S.kr2[f[0]]){S.kr2[f[0]]=1;save()}
+ sheet('<h3>'+esc(f[1])+'</h3><p style="font:14.5px/1.55 var(--body);color:var(--ink)">'+esc(f[2])+'</p><button class="btn gold" id="btX" style="width:100%;margin-top:14px">Понял</button>');$('btX').onclick=()=>back?back():closeSheet()}
+function sxDebrief(id){const e=sxE().find(x=>x.id===id);if(!e)return closeSheet();const db=Object.assign({ok:[],nx:'',hr:'',t:''},e.db||{}),ok=new Set(db.ok);
+ const chip=(a,v,l,on)=>'<button class="sxch'+(on?' on':'')+'" data-'+a+'="'+esc(v)+'">'+l+'</button>';
+ sheet('<h3>Разбор ночи 省</h3><p class="mut" style="font-size:13px">Три тапа — и следующий раз будет лучше'+(e.dbAw?'':'. +10 XP')+'</p>'
+  +'<div class="lbl">Что получилось</div><div class="sxchs">'+SXOK.map(x=>chip('k',x,x,ok.has(x))).join('')+'</div>'
+  +'<div class="lbl">Что попробовать в следующий раз</div><div class="sxchs">'+SXNX.map(x=>chip('n',x[0],x[0],db.nx===x[0])).join('')+'</div>'
+  +'<div class="lbl">Как она отреагировала</div><div class="sxchs">'+SXHR.map(x=>chip('h',x,x,db.hr===x)).join('')+'</div>'
+  +'<textarea id="dbT" class="inp" rows="2" maxlength="300" placeholder="своими словами (необязательно)" style="margin-top:10px">'+esc(db.t)+'</textarea>'
+  +'<button class="btn gold" id="dbOk" style="width:100%;margin-top:14px">Готово</button><button class="linkbtn" id="dbX" style="display:block;margin:10px auto 0">Пропустить</button>');
+ const R=$('sheetIn');R.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;ok.has(k)?ok.delete(k):ok.add(k);b.classList.toggle('on')});
+ R.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{db.nx=db.nx===b.dataset.n?'':b.dataset.n;R.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x.dataset.n===db.nx))});
+ R.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{db.hr=db.hr===b.dataset.h?'':b.dataset.h;R.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('on',x.dataset.h===db.hr))});
+ $('dbX').onclick=closeSheet;
+ $('dbOk').onclick=()=>{db.ok=[...ok];db.t=$('dbT').value.trim().slice(0,300);if(!db.ok.length&&!db.nx&&!db.hr&&!db.t)return closeSheet();e.db=db;
+  if(!e.dbAw){e.dbAw=award(10,'cha','',{t:'Разбор ночи'});addLog('Разбор ночи')}save();render();const nx=SXNX.find(x=>x[0]===db.nx);if(nx)bookTip(nx[1]);else{closeSheet();toast('Разбор сохранён')}}}
 function sxFixDD(d){const s=sxS();if(s.h.some(x=>x.d===d&&SXBED.includes(x.k)))s.dd[d]=1;else if(s.h.length<1000||d>=s.h[s.h.length-1].d)delete s.dd[d]}
-function sxSave(e,sel,o){const s=sxS(),od=e.d,nd=($('sxD').value||od)>today()?today():($('sxD').value||od),acts=[...sel];if(o.her)acts.push('her');if(o.safe)acts.push('safe');
+function sxSave(e,sel,o){const s=sxS(),od=e.d,nd=($('sxD').value||od)>today()?today():($('sxD').value||od),acts=[...sel];if(o.her)acts.push('her');if(o.safe)acts.push('safe');if(o.back)acts.push('back');const w0=($('sxW').value||'').trim();if(w0)sxPEnsure(w0);
  const old=e.acts.map((k,i)=>[k,(e.hid||[])[i]]),hid=[];
  for(const[k,id]of old){if(acts.includes(k))continue;const h=s.h.find(x=>x.id===id);if(h){(h.aws||[]).forEach(unaward);s.h=s.h.filter(x=>x!==h)}s.n[k]=Math.max(0,(s.n[k]||0)-1)}
  for(const k of acts){const p=old.find(x=>x[0]===k);if(p){const h=s.h.find(x=>x.id===p[1]);if(h)h.d=nd;hid.push(p[1])}else{sxDo(k,nd);hid.push(s.h[0].id)}}
@@ -2313,8 +2397,19 @@ function sxSave(e,sel,o){const s=sxS(),od=e.d,nd=($('sxD').value||od)>today()?to
  sxFixDD(od);sxFixDD(nd);addLog('Запись постели изменена');save();closeSheet();toast('Запись обновлена');render()}
 function sxDel(id){const s=sxS(),i=s.e.findIndex(x=>x.id===id);if(i<0)return;const e=s.e[i];
  for(const h of s.h.filter(x=>(e.hid||[]).includes(x.id))){(h.aws||[]).forEach(unaward);s.n[h.k]=Math.max(0,(s.n[h.k]||0)-1)}
- s.h=s.h.filter(x=>!(e.hid||[]).includes(x.id));s.e.splice(i,1);
+ if(e.dbAw)unaward(e.dbAw);s.h=s.h.filter(x=>!(e.hid||[]).includes(x.id));s.e.splice(i,1);
  sxFixDD(e.d);save();render()}
+const SXDM={'15':10,'30':22,'60':45,'90':75};
+function sxStatsX(row){const E=sxE().slice().sort((a,b)=>a.d<b.d?-1:1),ks=Object.keys(sxS().dd).sort(),t=today(),out=[];
+ const w8=ks.filter(k=>(parseD(t)-parseD(k))/864e5<56).length;out.push(row('Ночей в неделю (8 нед.)',(w8/8).toFixed(1)));
+ if(E.length>=6){const h=Math.min(10,Math.floor(E.length/2)),a=E.slice(-h),b=E.slice(0,-h),pc=L=>Math.round(L.filter(e=>e.her).length/L.length*100);out.push(row('Она кончила: последние '+h+' / раньше',pc(a)+'% / '+pc(b)+'%'+(pc(a)>pc(b)?' ↑':pc(a)<pc(b)?' ↓':'')))}
+ const D=E.filter(e=>SXDM[e.dur]);if(D.length>=4){const h=Math.min(5,Math.floor(D.length/2)),av=L=>Math.round(L.reduce((x,e)=>x+SXDM[e.dur],0)/L.length),a=av(D.slice(-h)),b=av(D.slice(0,-h));out.push(row('Длительность: последние '+h+' / раньше','≈'+a+' / '+b+' мин'+(a>b?' ↑':a<b?' ↓':'')))}
+ const kg30=Object.entries(S.kgH||{}).filter(([k])=>(parseD(t)-parseD(k))/864e5<30).reduce((x,[,n])=>x+n,0);out.push(row('Кегель за 30 дней',kg30+' '+plural(kg30,'подход','подхода','подходов')));
+ const mo={};E.filter(e=>e.rate).forEach(e=>{const m=e.d.slice(0,7);(mo[m]=mo[m]||[]).push(e.rate)});const ms=Object.keys(mo).sort().slice(-6);
+ const best=sxNames().map(n=>[n,sxPSt(n)]).filter(x=>x[1].rn>=2).sort((a,b)=>b[1].rate-a[1].rate)[0];if(best)out.push(row('Лучше всего с',esc(best[0])+' · '+best[1].rate.toFixed(1)+'★'));
+ if(ms.length)out.push('<div class="lbl" style="margin-top:14px">Оценка по месяцам</div>'+ms.map(m=>row(parseD(m+'-01').toLocaleDateString('ru-RU',{month:'long',year:'numeric'}),(mo[m].reduce((a,b)=>a+b,0)/mo[m].length).toFixed(1)+' ★ · '+mo[m].length)).join(''));
+ const dbs=E.filter(e=>e.db&&e.db.nx),nxc={};dbs.forEach(e=>nxc[e.db.nx]=(nxc[e.db.nx]||0)+1);const top=Object.entries(nxc).sort((a,b)=>b[1]-a[1])[0];if(top)out.push(row('Чаще всего хочешь улучшить',top[0]));
+ return out.join('')}
 function sxStats(){const s=sxS(),ks=Object.keys(s.dd).sort(),E=sxE(),t=today();
  const gaps=ks.slice(1).map((k,i)=>Math.round((parseD(k)-parseD(ks[i]))/864e5)),avg=gaps.length?Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length*10)/10:null,mx=gaps.length?Math.max(...gaps):null;
  const sexE=E.filter(x=>x.acts.some(k=>['sex','anal'].includes(k))),pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
@@ -2331,7 +2426,8 @@ function sxStats(){const s=sxS(),ks=Object.keys(s.dd).sort(),E=sxE(),t=today();
   +row('С резинкой',pct(sexE.filter(x=>x.safe).length,sexE.length))+row('Она кончила',pct(E.filter(x=>x.her).length,E.length))+row('Ты кончил',pct(E.filter(x=>x.me).length,E.length))
   +row('Средняя оценка',rated.length?(rated.reduce((a,x)=>a+x.rate,0)/rated.length).toFixed(1)+' ★':'—')
   +'<div class="lbl" style="margin-top:14px">По дням недели</div><div class="sxwd">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n,i)=>'<div><i style="height:'+Math.round(wd[i]/wmax*100)+'%"></i><small>'+n+'</small></div>').join('')+'</div>'
-  +(Object.keys(who).length?'<div class="lbl">С кем</div>'+Object.entries(who).sort((a,b)=>b[1]-a[1]).map(([n,c])=>row(esc(n),c)).join(''):'')
+  +sxStatsX(row)
+  +(Object.keys(who).length?'<div class="lbl">С кем</div>'+Object.entries(who).sort((a,b)=>b[1]-a[1]).map(([n,c])=>{const q=sxPSt(n);return row(esc(n),c+' · '+(q.her!=null?q.her+'% 💦':'')+(q.rate?' · '+q.rate.toFixed(1)+'★':''))}).join(''):'')
   +'<div class="lbl">Всё время</div>'+SX.filter(e=>sxN(e[0])).map(e=>row(e[1]+' '+e[2],sxN(e[0]))).join('')
   +'<p class="mut" style="font-size:12px;margin-top:12px">Всё хранится только на телефоне. Имена и заметки никуда не отправляются.</p><button class="btn gold" id="sxX" style="width:100%;margin-top:10px">Закрыть</button>');$('sxX').onclick=closeSheet}
 
@@ -2770,10 +2866,11 @@ setInterval(()=>{if(!document.hidden&&!$('s-shop').classList.contains('hide'))re
 const ART=[['kaeru','Презерватив-оберег','護',0,'золота за всё',2,'g'],['daruma','Утренний стояк','勃',0,'опыта за дела на 40+ XP',3,'x40'],['geta','Гантеля Казановы','鉄',0,'опыта за дела на Тело',4,'body'],['fude','Словарь грязного немецкого','語',0,'опыта за немецкий',4,'de'],
  ['kitsune','Маска соблазнителя','仮',1,'опыта за общение',5,'soc'],['inro','Резюме жиголо','履',1,'опыта за карьеру',5,'job'],['chochin','Красный фонарь','灯',1,'опыта за Кегель и тренировки дракона',6,'drg'],['tessen','Веер стыдливой гейши','扇',1,'урона по боссу',6,'d'],
  ['oni','Ледяной душ','冷',2,'опыта за путь без срыва (чистые дни, победы над тягой, шторм)',7,'path'],['musashi','Камасутра Мусаси','性',2,'опыта за Харизму (Линия Сердца, близость)',6,'cha'],['maneki','Кот-сводник','招',2,'к шансу сундука с квестов',10,'chest',[[1,'g','золота за всё']]],
- ['yata','Зеркало «Я секси»','鏡',3,'опыта за всё',3,'x',[[2,'g','золота за всё'],[3,'d','урона по боссу']]],['tama','Яйца дракона','玉',3,'опыта за всё',2,'x',[[5,'path','опыта за путь без срыва'],[4,'drg','опыта за Кегель и дракона']]]];
+ ['yata','Зеркало «Я секси»','鏡',3,'опыта за всё',3,'x',[[2,'g','золота за всё'],[3,'d','урона по боссу']]],['tama','Яйца дракона','玉',3,'опыта за всё',2,'x',[[5,'path','опыта за путь без срыва'],[4,'drg','опыта за Кегель и дракона']]],
+ ['ribbon','Шёлковая лента','絹',1,'опыта за «она кончила» и «позвала снова»',8,'sxh'],['scroll','Свиток согласия','諾',2,'опыта за разговор, вопрос, прелюдию и aftercare',10,'sxq',[[5,'sxh','опыта за «она кончила» и «позвала снова»']]]];
 const AUNI={tama:'Победа над тягой приносит сундук на ступень лучше'};
 const ANEEDR=[[0,2,4,10,20,50,100],[0,2,4,8,16,35,70],[0,2,3,6,12,24,45],[0,1,2,4,7,12,20]],aR=id=>(IDEF(id)||{r:0}).r,aNeed=(id,l)=>ANEEDR[aR(id)][l],
- AGOLDB=[0,50,120,300,700,1500,3000],AGM=[1,1.3,1.6,2],aGold=(id,l)=>Math.round((AGOLDB[l]||0)*AGM[aR(id)]/10)*10,AMAX=7,ARC=['#a8b0bf','#86aaff','#c39bff','#ffc36b'],ARN=['Обычный','Редкий','Эпический','Легендарный'],AFUN={kaeru:'Защищает кошелёк так же надёжно, как кое-что другое.',daruma:'Встаёт каждое утро без напоминаний. Учись у него дисциплине.',geta:'Девушки любят руки. Руки любят железо.',fude:'«Schatz», «Mäuschen» и ещё 400 слов, которых нет в учебнике B1. Пригодится на свидании в Мюнхене.',kitsune:'Надеваешь — и small talk сам льётся. Снимаешь — ты всё тот же, но уже уверенней.',inro:'Опыт работы: обаяние, пунктуальность, выносливость.',chochin:'Загорается, когда ты качаешь дракона. Квартал красных фонарей тут ни при чём. Почти.',tessen:'Прикрывает лицо гейши, когда ты бьёшь босса особенно жёстко.',oni:'Лучшее оружие против тяги, проверенное поколениями монахов и студентов.',musashi:'Мусаси писал о стратегии. Эту главу — про девушек — он почему-то не опубликовал.',maneki:'Машет лапкой, и сундуки сами идут к тебе в руки.',yata:'Смотришь в него и говоришь: «А я ничего». И это правда.',tama:'Легендарные. Тяжёлые. Полные энергии, которую ты больше не сливаешь на экран.'};
+ AGOLDB=[0,50,120,300,700,1500,3000],AGM=[1,1.3,1.6,2],aGold=(id,l)=>Math.round((AGOLDB[l]||0)*AGM[aR(id)]/10)*10,AMAX=7,ARC=['#a8b0bf','#86aaff','#c39bff','#ffc36b'],ARN=['Обычный','Редкий','Эпический','Легендарный'],AFUN={kaeru:'Защищает кошелёк так же надёжно, как кое-что другое.',daruma:'Встаёт каждое утро без напоминаний. Учись у него дисциплине.',geta:'Девушки любят руки. Руки любят железо.',fude:'«Schatz», «Mäuschen» и ещё 400 слов, которых нет в учебнике B1. Пригодится на свидании в Мюнхене.',kitsune:'Надеваешь — и small talk сам льётся. Снимаешь — ты всё тот же, но уже уверенней.',inro:'Опыт работы: обаяние, пунктуальность, выносливость.',chochin:'Загорается, когда ты качаешь дракона. Квартал красных фонарей тут ни при чём. Почти.',tessen:'Прикрывает лицо гейши, когда ты бьёшь босса особенно жёстко.',oni:'Лучшее оружие против тяги, проверенное поколениями монахов и студентов.',musashi:'Мусаси писал о стратегии. Эту главу — про девушек — он почему-то не опубликовал.',maneki:'Машет лапкой, и сундуки сами идут к тебе в руки.',yata:'Смотришь в него и говоришь: «А я ничего». И это правда.',ribbon:'Мягкая, красная, вызывает доверие. Чем ей лучше, тем тебе больше.',scroll:'Древний договор двух сторон: «да» — вслух, «нет» — без обид. Самый сексуальный свиток в Японии.',tama:'Легендарные. Тяжёлые. Полные энергии, которую ты больше не сливаешь на экран.'};
 const artCapFor=i=>Math.min(AMAX,i+2),artCap=()=>artCapFor(rankIdx()),artSlotsFor=i=>i>=5?4:3,artSlots=()=>artSlotsFor(rankIdx());
 const rkFirst=f=>RANKS.findIndex((r,i)=>f(i));
 const ACARD=[30,60,150,400],AFATE=200,ALEG_RK=3,altarLim=i=>6+2*i;
@@ -2820,7 +2917,7 @@ const eqAll=()=>artEqL().concat([gearEq('weapon'),gearEq('armor')].filter(Boolea
 function artE(type){let v=0;for(const id of eqAll()){const d=IDEF(id),s=istate(id);if(d&&s)for(const[p,t]of d.fx)if(t===type)v+=p*s.l/100}return v}
 const fxTxt=(p,t,txt)=>t==='regen'?'босс восстанавливается на '+p+'% медленнее':t==='heal'?'срыв лечит босса на '+p+'% меньше':'+'+p+'% '+txt;
 const artDesc=(id,l)=>{const d=IDEF(id);return d.fx.map(([p,t,txt])=>fxTxt(p*l,t,txt)).join(' · ')+(d.uni?' · '+d.uni.toLowerCase():'')};
-function artMods(sk,xp,opt,why,cat){return{x:artE('x')+(xp>=40?artE('x40'):0)+(['body','de','soc','job'].includes(sk)?artE(sk):0)+(ART_PATH.test(why||'')?artE('path'):0)+(ART_DRG.test(opt.t||'')?artE('drg'):0)+(cat==='cha'?artE('cha'):0),
+function artMods(sk,xp,opt,why,cat){return{x:artE('x')+(xp>=40?artE('x40'):0)+(['body','de','soc','job'].includes(sk)?artE(sk):0)+(ART_PATH.test(why||'')?artE('path'):0)+(ART_DRG.test(opt.t||'')?artE('drg'):0)+(cat==='cha'?artE('cha'):0)+(SXQ.includes(opt.sxk)?artE('sxq'):0)+(SXHB.includes(opt.sxk)?artE('sxh'):0),
  g:artE('g')+(xp>=40?artE('g40'):0),d:artE('d')+(xp>=40?artE('d40'):0)+(new Date().getHours()<12?artE('dam'):0)+(cat===weakOf(S.camp.ch)?artE('dcrit'):0)}}
 const regenCut=()=>1-Math.min(.6,artE('regen')),healCut=()=>1-Math.min(.8,artE('heal'));
 const rkName=i=>RANKS[i][1];
@@ -2971,6 +3068,13 @@ const FUN=[
  ['f_again','Второе дыхание','再','Второй раунд за ночь',()=>sxN('again')>=1],
  ['f_night','Завтрак на двоих','朝','Она осталась на ночь',()=>sxN('night')>=1],
  ['f_safe','Каска на месте','盾','10 раз с резинкой',()=>sxN('safe')>=10],
+ ['f_her25','Её главный фанат','歓','Она кончила 25 раз',()=>sxN('her')>=25],
+ ['f_back5','Зовут на бис','招','Позвала снова 5 раз',()=>sxN('back')>=5],
+ ['f_talk','Говорит словами','話','5 раз обсудили желания',()=>sxN('talk')>=5],
+ ['f_after','Объятия после','抱','Aftercare 10 раз',()=>sxN('after')>=10],
+ ['f_slow','Не торопится','緩','10 долгих прелюдий',()=>sxN('slow')>=10],
+ ['f_friend','Остались друзьями','友','Закончили по-доброму и остались в хороших отношениях',()=>sxP().some(p=>p.st==='fr')],
+ ['f_db','Разбор полётов','省','10 разборов ночи',()=>sxE().filter(e=>e.db).length>=10],
  ['f_sex10','Постельный ронин','床','10 раз секс',()=>sxN('sex')>=10],
  ['f_sex50','Ладонь на пенсии','掌','50 раз секс',()=>sxN('sex')>=50],
  ['f_chest','Лудоман на сундуках','箱','Открыть 25 сундуков',()=>(S.chOpen||0)>=25],
@@ -3403,7 +3507,7 @@ function chkSheet(){S.chk=S.chk||{};const fresh=k=>S.chk[k]&&(Date.now()-new Dat
 function dpDay(d){S.dpH=S.dpH||{};return S.dpH[d||today()]||[]}
 function cardioOn(d){if(dpDay(d).includes('cardio')||dpDay(d).includes('lift'))return true;try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(((v&&(v.tasks||v))||[]).some(x=>x&&x.done&&x.c==='str'))return true}catch(e){}if(S.stp&&S.stp.d===d&&S.stp.n>=10000)return true;return !!(S.enD&&S.enD.d===d&&S.enD.l.some(x=>x==='run'||x==='gym'))}
 function dpHas(id,d){d=d||today();if(id==='sleep'){const s=((S.mood||{})[d]||{}).s;if(s>=7&&s<=9)return true}return dpDay(d).includes(id)}
-function drgStats(){const p=S.dpS||{},kr=Object.keys(S.kr2||{}).length;return {h:(p.h||0)+(S.kgFull||0)*3+(S.mw||0),e:(p.e||0)+(S.kg||0),f:(p.f||0)+totalClean()*2+(S.mw||0)*2+sxPow(),m:(p.m||0)+(S.qzOk||0)*3+kr}}
+function drgStats(){const p=S.dpS||{},kr=Object.keys(S.kr2||{}).length;return {h:(p.h||0)+(S.kgFull||0)*3+(S.mw||0),e:(p.e||0)+(S.kg||0)+sxCtl(),f:(p.f||0)+totalClean()*2+(S.mw||0)*2+sxPow(),m:(p.m||0)+(S.qzOk||0)*3+kr}}
 const statLv=v=>Math.floor(Math.sqrt(v/6)),statNx=l=>6*(l+1)*(l+1);
 // индекс «каменности»: средний за 7 дней, максимум 10 баллов в день
 function stoneDay(d){const k=(S.kgH||{})[d]||0;let s=k>=3?2:k?1:0;if(cardioOn(d))s+=2;if(dpHas('sleep',d))s+=1;if(dpHas('food',d))s+=1;if(dpHas('noalc',d))s+=1;if(S.days[d]==='c')s+=1;
