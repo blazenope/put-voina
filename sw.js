@@ -1,10 +1,11 @@
-const VER='pv-v125', STATIC='pv-static';
+const VER='pv-v126', STATIC='pv-static';
 // при обновлении качается только страница; иконки и манифест лежат в отдельном кэше и не перекачиваются
 const PAGE=['./index.html'],STAT=['./manifest.webmanifest?v=4','./icon-192.png?v=4','./icon-512.png?v=4','./apple-touch-icon.png?v=4'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const c=await caches.open(VER);await c.addAll(PAGE.map(u=>new Request(u,{cache:'reload'})));
   const s=await caches.open(STATIC);for(const u of STAT){try{if(!(await s.match(u)))await s.add(u)}catch(err){}}})());self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER&&k!==STATIC).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+// удаляем только свои старые кэши (pv-v…): кэши новой версии pv2-… не трогать
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('pv-v')&&k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // сеть с таймаутом, без сети — последняя копия из кэша
 async function fresh(key,req,ms){const c=await caches.open(VER);
   try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms);
@@ -22,6 +23,7 @@ async function page(e){const c=await caches.open(VER),hit=await c.match('./index
   return fresh('./index.html',new Request('./index.html',{cache:'no-cache'}),15000)}
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;const u=new URL(req.url);if(u.origin!==location.origin)return;
+  if(u.pathname.includes('/v2/'))return; // новая версия (папка v2) — со своим service worker, её не трогаем
   const isPage=req.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html');
   if(isPage){e.respondWith(page(e));return}
   // remote.json: начисления из чата — из сети, кэш только как запасной вариант офлайн
