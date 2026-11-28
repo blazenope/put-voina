@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="f7a2c19d40">
+<meta name="pv-build" content="a93e5d17c2">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -4314,8 +4314,14 @@ const NAVI={day:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2
  hero:'<path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 12.2l2.1 2.1 4.1-4.3"/>',
  shop:'<path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/>'};
 const SEGS={drg:[['drg','Дракон'],['love','Сердце'],['sx','Постель'],['book','Книга']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']]};
-const UIK=KEY+'_ui';let UIS={seg:{},y:{}};try{UIS=Object.assign(UIS,JSON.parse(localStorage.getItem(UIK)||'{}'))}catch(e){}
-function uiSave(){try{localStorage.setItem(UIK,JSON.stringify(UIS))}catch(e){}}
+/* 29.11: вкладки и прокрутка помнятся только пока приложение открыто. Вышел из приложения (дольше 10 с) или открыл заново — «Сегодня» сверху. */
+const UIK=KEY+'_ui';let UIS={seg:{},y:{}};try{localStorage.removeItem(UIK)}catch(e){}
+function uiSave(){}
+let UIHID=0;
+function uiReset(){if(!$('sheet').classList.contains('hide')||$('chfx')||!$('fight').classList.contains('hide')||!$('storm').classList.contains('hide'))return;
+ const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
+ if(CUR!=='day')go('day',1);UIS={seg:{},y:{}};Object.keys(SEGS).forEach(segRender);scrollTo(0,0)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){UIHID=Date.now();return}if(UIHID&&Date.now()-UIHID>1e4)uiReset();UIHID=0});
 let CUR='';
 const segOf=t=>{const L=SEGS[t];return L?(L.some(x=>x[0]===UIS.seg[t])?UIS.seg[t]:L[0][0]):''};
 const ykey=t=>t+(SEGS[t]?':'+segOf(t):'');
