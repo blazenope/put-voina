@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" href="icon-192.png?v=3">
-<meta name="pv-build" content="c2a9f41e7b">
+<meta name="pv-build" content="d7f30b2c51">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1303,6 +1303,18 @@ svg.art{display:block;overflow:visible}
 .chodds b{display:block;font:900 19px var(--disp);color:var(--rc)}.chodds span{font:700 11px var(--body);color:var(--ink3)}
 .chodds i{position:absolute;left:0;bottom:0;height:3px;background:var(--rc)}
 .chin{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}.chin span{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--edge);font:700 12.5px var(--body)}
+
+/* награда дня */
+.dlyr{display:grid;grid-template-columns:repeat(6,1fr) 1.35fr;gap:5px}
+.dly{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:13px;background:var(--panel2);border:1px solid var(--edge);text-align:center;min-width:0}
+.dly small{font:800 10.5px var(--disp);color:var(--ink3)}
+.dly i{font-style:normal;font-size:17px;line-height:1.2;color:var(--ink2)}
+.dly span{font:700 9.5px/1.15 var(--body);color:var(--ink3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dly.big{background:linear-gradient(160deg,rgba(255,194,61,.18),rgba(176,124,255,.14));border-color:var(--goldln)}.dly.big i{color:var(--gold2);font-size:21px}
+.dly.got{opacity:.55;border-color:var(--okln)}.dly.got::after{content:"✓";position:absolute;top:3px;right:5px;font:900 11px var(--disp);color:var(--ok)}
+.dly.now{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px -6px var(--glow);animation:dlyP 1.8s ease-in-out infinite}.dly.now small,.dly.now i,.dly.now span{color:#fff}
+@keyframes dlyP{50%{transform:translateY(-3px)}}
+.dlym{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font:700 12px var(--body);color:var(--ink3)}.dlym b{font:900 14px var(--disp);color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -1462,6 +1474,7 @@ svg.art{display:block;overflow:visible}
 <main class="screen hide" id="s-shop">
   <div class="scrh shophd"><h1>Лавка <span lang="ja">店</span></h1><span class="coins big" id="shopGold"></span></div>
   <div class="rwrate" id="rwRate"></div>
+  <section class="pnl dlyp"><div class="ttl"><h2>Награда дня <span lang="ja">日</span></h2><span class="c" id="dlyCnt"></span></div><div id="dlyBox"></div></section>
   <section class="pnl">
     <div class="ttl"><h2>Мои награды</h2></div>
     <div id="rewards"></div>
@@ -2982,7 +2995,7 @@ function chRoll(d,items,t,done){const W=ODDS[t],all=ITEMS().map(IDEF),win=items.
  setTimeout(()=>{cancelAnimationFrame(raf);const c=tr.children[WI];c.classList.add('win');if(win.r>=2){d.classList.remove('fl2','fl3');void d.offsetWidth;d.classList.add('fl'+win.r);gong(win.r===3?73:98,0,.18)}SFX.chest();buzz();
   const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,16+win.r*14);setTimeout(done,700)},dur+80)}
 function chReveal(t,name,g,cards,it){CHBUSY=true;const d=document.createElement('div');d.id='chfx';
- const items=[{h:'<b class="cg">'+coin(3)+'+'+g+'</b>',n:g+' золота',r:0}].concat(cards.map(([id,k,nw])=>{const a=IDEF(id),s=istate(id)||{l:1,c:0},nd=s.l<AMAX?aNeed(id,s.l):0;
+ const items=(g?[{h:'<b class="cg">'+coin(3)+'+'+g+'</b>',n:g+' золота',r:0}]:[]).concat(cards.map(([id,k,nw])=>{const a=IDEF(id),s=istate(id)||{l:1,c:0},nd=s.l<AMAX?aNeed(id,s.l):0;
   return {h:'<i class="ak r'+a.r+'" lang="ja">'+a.k+'</i>',n:a.n,s:SLN[a.slot]+' · ×'+k+(nw?' · НОВЫЙ!':''),p:nd?Math.min(100,s.c/nd*100):100,pt:nd?(s.c>=nd?'можно улучшить ↑':s.c+'/'+nd+' до ур. '+(s.l+1)):'макс. уровень',nw,r:a.r}})).sort((a,b)=>b.r-a.r);
  d.innerHTML='<div class="rays" style="--rc:'+CHT[t][2]+'"></div><div class="chbox">'+chestSVG(t,190)+'</div><div class="chname">'+esc(name)+'</div><div class="tapo">нажми, чтобы открыть</div><div class="cstage"></div><div class="chrw"></div><div class="chpity"></div><button class="btn gold chok hide">Забрать всё</button>';
  document.body.appendChild(d);let opened=false;const box=d.querySelector('.chbox'),stage=d.querySelector('.cstage'),grid=d.querySelector('.chrw');
@@ -2995,7 +3008,44 @@ function chReveal(t,name,g,cards,it){CHBUSY=true;const d=document.createElement(
     if(items.length>1)chRoll(d,items,t,finish);else finish()},250)}
 };
  d.querySelector('.chok').onclick=()=>{d.classList.add('out');setTimeout(()=>{d.remove();CHBUSY=false;chNext()},350)}}
-function navBadge(){const C=chS(),now=Date.now(),n=Object.values(C.sl).filter(Boolean).length+(now-(C.free||0)>=4*36e5?1:0);const b=document.querySelector('#nav [data-s="shop"]');if(b){b.classList.toggle('bd',n>0);b.dataset.n=n||''}}
+/* Награда дня (28.11.2026): серия входов, неделя из 7 наград (золото, карты оружия/брони/артефактов, сундуки),
+   с каждой неделей серии золото ×1.25…×2 и редкость карт выше; 7-й день — эпик, 28-й — сундук дракона + легенда.
+   Пропустил день — серию спасает заморозка (1 за каждую полную неделю, максимум 2). S.dly={d,n,best,sh,tot} */
+const DLY=[['gold',60,'Золото','金'],['art',3,'3 карты артефактов','宝'],['weapon',1,'Карта оружия','刀'],['chest',1,'Лаковая шкатулка','漆'],['armor',1,'Карта брони','鎧'],['mix',2,'Золото + 2 карты','札'],['epic',1,'Сундук + эпик','龍']];
+function dlyS(){S.dly=S.dly||{d:'',n:0,best:0,sh:0,tot:0};return S.dly}
+/* серия, если забрать сегодня: продолжится, спасётся заморозкой или начнётся заново */
+function dlyNext(){const D=dlyS(),t=today();if(D.d===t)return{n:D.n,keep:1};if(D.d===shift(t,-1))return{n:D.n+1,keep:1};
+ if(D.n&&D.d===shift(t,-2)&&D.sh>0)return{n:D.n+1,keep:1,frz:1};return{n:1,keep:0,lost:D.n}}
+const dlyWeek=n=>Math.floor((n-1)/7)+1,dlyMul=n=>Math.min(2,1+(dlyWeek(n)-1)*.25);
+/* карта предмета нужного вида: редкость по весам недели, не ниже minR */
+function dlyCard(slot,minR,wk){const all=ITEMS().map(IDEF).filter(a=>slot==='any'||a.slot===slot),W=[[60,32,7,1],[45,38,14,3],[32,40,22,6],[22,40,29,9]][Math.min(3,wk-1)];
+ let r=Math.random()*100,i=0;while(i<3&&r>=W[i]){r-=W[i];i++}i=Math.max(i,minR||0);let p=all.filter(a=>a.r===i);while(!p.length&&i>0)p=all.filter(a=>a.r===--i);
+ const a=p[Math.floor(Math.random()*p.length)];return itemGet(a.id,1)}
+function dlyClaim(){const D=dlyS(),t=today();if(D.d===t)return;const x=dlyNext();if(x.frz)D.sh--;D.n=x.n;D.d=t;D.best=Math.max(D.best||0,D.n);D.tot=(D.tot||0)+1;
+ const n=D.n,day=(n-1)%7,wk=dlyWeek(n),m=dlyMul(n),R=DLY[day];let g=0,cards=[],ch=-1;
+ if(R[0]==='gold')g=Math.round(60*m);
+ if(R[0]==='art')for(let k=0;k<3;k++)cards.push(dlyCard('art',0,wk));
+ if(R[0]==='weapon')cards.push(dlyCard('weapon',wk>=2?1:0,wk));
+ if(R[0]==='armor')cards.push(dlyCard('armor',wk>=2?1:0,wk));
+ if(R[0]==='chest')ch=wk>=3?2:1;
+ if(R[0]==='mix'){g=Math.round(150*m);cards.push(dlyCard('any',0,wk),dlyCard('any',1,wk))}
+ if(R[0]==='epic'){ch=n%28===0?4:wk>=2?3:2;cards.push(dlyCard('any',n%28===0?3:2,wk));if(D.sh<2)D.sh++}
+ if(g){S.gold+=g;S.goldTotal+=g}
+ addLog('Награда дня · серия '+n+(g?' · +'+g+' золота':'')+(cards.length?' · карты: '+cards.map(c=>IDEF(c[0]).n).join(', '):'')+(ch>=0?' · '+CHT[ch][0].toLowerCase():'')+(x.frz?' · серию спасла заморозка':''));
+ save();render();closeSheet();
+ setTimeout(()=>{if(cards.length||g)chReveal(ch>=0?ch:Math.min(3,day>=5?2:day>=2?1:0),'Награда дня · '+n+' '+plural(n,'день','дня','дней'),g,cards,null);if(ch>=0)chGive(ch,'награда дня')},300)}
+function dlyRow(){const D=dlyS(),x=dlyNext(),done=D.d===today(),n=done?D.n:x.n,base=Math.floor((n-1)/7)*7,wk=dlyWeek(n);
+ return '<div class="dlyr">'+DLY.map((R,i)=>{const dn=base+i+1,st=dn<n||(dn===n&&done)?'got':dn===n?'now':'',big=i===6;
+  return '<div class="dly '+st+(big?' big':'')+'"><small>'+dn+'</small><i lang="ja">'+(i===6&&dn%28===0?'伝':R[3])+'</i><span>'+esc(i===0?Math.round(60*dlyMul(dn))+' з':i===6&&dn%28===0?'Легенда':R[2])+'</span></div>'}).join('')+'</div>'
+  +'<div class="dlym"><span>🔥 серия <b>'+(done?D.n:D.n&&x.keep?D.n:0)+'</b></span><span>неделя '+wk+' · золото ×'+dlyMul(n)+'</span><span>❄ '+(D.sh||0)+'/2</span><span>рекорд '+(D.best||0)+'</span></div>'}
+function dlySheet(){const D=dlyS(),x=dlyNext(),done=D.d===today();
+ sheet('<h3>Награда дня</h3><p class="mut sm" style="margin:0 0 12px">'+(done?'Сегодня забрано. Возвращайся завтра — серия '+(D.n+1)+'.':x.frz?'Вчера пропуск — серию спасёт заморозка ❄.':x.lost?'Серия '+x.lost+' прервалась. Начинаем заново.':'Заходи каждый день: награды растут, на 7-й день — сундук и эпическая карта.')+'</p>'+dlyRow()
+  +(done?'<button class="btn" style="width:100%;margin-top:14px" onclick="closeSheet()">Ок</button>':'<button class="btn gold" id="dlyGo" style="width:100%;margin-top:14px">Забрать · день '+x.n+'</button>'));
+ if($('dlyGo'))$('dlyGo').onclick=()=>{SFX.chest();buzz();dlyClaim()}}
+function dlyAuto(){const D=dlyS();if(D.d===today()||!(S.oath&&S.oath.done)||!$('sheet').classList.contains('hide')||$('chfx')||!$('night').classList.contains('hide'))return;dlySheet()}
+function renderDly(){if(!$('dlyBox'))return;const D=dlyS(),done=D.d===today();$('dlyCnt').textContent=done?'забрано':'готово!';
+ $('dlyBox').innerHTML=dlyRow()+(done?'':'<button class="btn gold wide" id="dlyB">Забрать награду дня</button>');if($('dlyB'))$('dlyB').onclick=dlySheet}
+function navBadge(){const C=chS(),now=Date.now(),n=Object.values(C.sl).filter(Boolean).length+(now-(C.free||0)>=4*36e5?1:0)+(dlyS().d!==today()?1:0);const b=document.querySelector('#nav [data-s="shop"]');if(b){b.classList.toggle('bd',n>0);b.dataset.n=n||''}}
 setInterval(()=>{if(!document.hidden&&!$('s-shop').classList.contains('hide'))renderChests();navBadge()},15000);
 /* ===== Арсенал: артефакты, оружие и броня — одна система карт и уровней =====
    Предмет находится картой из сундука или на алтаре и растёт картами + золотом до ур. 7 (потолок = ранг + 2).
@@ -4415,7 +4465,7 @@ function renderShopTab(){$('shopGold').innerHTML=coin(2.6)+S.gold;
  {const W=wk();$('offers').innerHTML=offersWeek().map(i=>{const o=OFFERS[i],got=W.bought.includes(i);return '<div class="shopit'+(got?' got':'')+'">'+icon(o[2],o[3],3.6)+'<div class="nm"><b>'+o[0]+'</b><span>'+o[1]+(got?' · куплено':'')+'</span></div>'+(got?'':'<button class="btn gold" data-o="'+i+'"'+(S.gold<o[4]?' disabled':'')+'>'+o[4]+'</button>')+'</div>'}).join('');
   $('offers').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o,o=OFFERS[i],W=wk();if(S.gold<o[4]||W.bought.includes(i))return;if(o[6]){const e=o[6]();if(e)return toast(e)}S.gold-=o[4];W.bought.push(i);SFX.coin();o[5]();save();render();toast(o[0]+': готово')})}
  renderCatShop();renderScenes()}
-function renderChests(){if(!$('chSlots'))return;chFill();const C=chS(),now=Date.now();
+function renderChests(){if(!$('chSlots'))return;chFill();renderDly();const C=chS(),now=Date.now();
  $('chSlots').innerHTML=['s0','s1','s2','s3'].map(k=>{const c=C.sl[k];if(!c)return '<div class="chsl empty"><span>пусто</span></div>';const T=CHT[c.t];
   return '<button class="chsl ready" data-co="'+k+'" style="--rc:'+T[2]+'">'+chestSVG(c.t,64)+'<b>'+T[0]+'</b><span class="ctb gold">Открыть</span></button>'}).join('');
  $('chSlots').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>chInfo(b.dataset.co));
@@ -4530,6 +4580,7 @@ let RMT=0;async function pullRemote(){if(Date.now()-RMT<60000)return;RMT=Date.no
 (async()=>{await syPull();await pullRemote()})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullRemote()});
 if(!S.oath.done)setTimeout(()=>oathSheet(true),400);else setTimeout(evePrompt,2500);
+setTimeout(dlyAuto,1600);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dlyAuto,2200)});setInterval(()=>{if(!document.hidden)dlyAuto()},6e4);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(evePrompt,1500)});
 setInterval(()=>{const a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.tagName))render()},30000);
 document.addEventListener('visibilitychange',()=>{const a=document.activeElement;if(!document.hidden&&(!a||!/INPUT|TEXTAREA/.test(a.tagName)))render()});
