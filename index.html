@@ -1289,12 +1289,6 @@ html[data-phase=evening] .sosrow .sos,html[data-phase=night] .sosrow .sos{box-sh
     <div class="ttl"><h2>Мои правила</h2><button class="linkbtn" id="ruleEdit">изменить</button></div>
     <div id="ruleView"></div>
   </section>
-  <section class="pnl">
-    <div class="ttl"><h2>Карта врага</h2><span class="c" id="urgeCnt"></span></div>
-    <div class="prose" id="insight"></div>
-    <div class="lbl">Причины</div><div id="trigBars"></div>
-    <div class="lbl">Время суток</div><div id="hourBars"></div>
-  </section>
 </main>
 
 <!-- ================= ДРАКОН ================= -->
@@ -4057,13 +4051,7 @@ function renderPath(){const ms=cleanMs(),d=Math.floor(ms/DAY),hh=Math.floor(ms%D
  {const o=S.oath,it=Object.entries(S.ifthen).filter(x=>x[1]);
   $('ruleView').innerHTML='<p>Я — человек, который <b class="acc">'+esc(o.identity||IDENTITY)+'</b>.</p>'+(o.why.length?'<div class="lbl">Зачем</div><ul>'+o.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':'')
    +(it.length?'<div class="lbl">Если — то</div><ul>'+it.map(([k,v])=>'<li>Если <b>'+esc(k.toLowerCase())+'</b> → <b class="acc">'+esc(v)+'</b></li>').join('')+'</ul>':'')}
- // карта врага
- {const n=S.urges||0,tk=Object.entries(S.trig).sort((a,b)=>b[1]-a[1]),hk=Object.entries(S.hours).sort((a,b)=>b[1]-a[1]),U=S.urgeLog.filter(u=>u.to!=null),avg=U.length?[U.reduce((a,u)=>a+u.from,0)/U.length,U.reduce((a,u)=>a+u.to,0)/U.length]:null;
-  $('urgeCnt').textContent=n?n+' '+plural(n,'волна','волны','волн'):'';
-  $('insight').innerHTML=(n?'<p>Пережито волн: <b>'+S.wins+' из '+n+'</b>'+(avg?' · тяга в среднем '+avg[0].toFixed(1)+' → '+avg[1].toFixed(1):'')+'</p>'+(tk.length?'<p>Главный триггер: <b>'+esc(tk[0][0].toLowerCase())+'</b> · опасное время: <b>'+(hk[0]?hk[0][0].toLowerCase():'—')+'</b></p>':''):'<p class="mut">Пока пусто: жми «Тянет!», когда тянет.</p>')+lapseInsight();
-  const bars=(o,keys)=>{const e=(keys||Object.keys(o)).map(k=>[k,o[k]||0]).filter(x=>keys||x[1]>0).sort((a,b)=>keys?0:b[1]-a[1]);const mx=Math.max(1,...e.map(x=>x[1]));
-   return e.map(([k,v])=>'<div class="hb"><span>'+esc(k)+'</span><div class="gauge g-mp"><i style="width:'+(v/mx*100)+'%"></i></div><b>'+v+'</b></div>').join('')};
-  $('trigBars').innerHTML=tk.length?bars(S.trig):'<div class="empty">Нет данных</div>';$('hourBars').innerHTML=n?bars(S.hours,['Утром','Днём','Вечером','Ночью']):'<div class="empty">Нет данных</div>'}}
+}
 $('calPrev').onclick=()=>{calOff--;renderPath()};$('calNext').onclick=()=>{if(calOff<0){calOff++;renderPath()}};$('ruleEdit').onclick=()=>oathSheet(false);
 
 /* ================= ДРАКОН ================= */
