@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" href="icon-192.png?v=3">
-<meta name="pv-build" content="n6e0d7a91c">
+<meta name="pv-build" content="c2a9f41e7b">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1271,6 +1271,38 @@ svg.art{display:block;overflow:visible}
 .nt-br i{border-color:rgba(140,155,255,.6);background:radial-gradient(circle,rgba(140,155,255,.25),rgba(140,155,255,.05));box-shadow:0 0 40px rgba(120,120,255,.35)}
 .nt-br b{color:#dcd9ff}
 .nt-s{border-color:rgba(140,155,255,.4);color:#c9ceff;border-radius:999px}
+
+/* кейсы 2.0: рулетка, гарант, очередь, слияние */
+#chfx .roll{position:relative;width:min(100vw,560px);height:132px;overflow:hidden;margin:0 -20px;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+#chfx .rtrack{display:flex;height:100%;align-items:center;will-change:transform}
+#chfx .rc{flex:none;width:90px;height:116px;margin:0 3px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 4px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 22%,#1a1630),#120f22);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);border-bottom:4px solid var(--rc)}
+#chfx .rc span{font:700 10.5px/1.2 var(--body);color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#chfx .rc .ak{width:46px;height:46px;font-size:24px}
+#chfx .rc.win{transform:scale(1.08);box-shadow:0 0 30px var(--rc),inset 0 0 20px color-mix(in srgb,var(--rc) 35%,transparent);transition:transform .4s var(--spring),box-shadow .4s}
+#chfx .rmark{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(#ffe07a,#ff9a1f);box-shadow:0 0 12px #ffc23d;border-radius:2px}
+#chfx .rmark::before,#chfx .rmark::after{content:"";position:absolute;left:50%;margin-left:-8px;border:8px solid transparent}
+#chfx .rmark::before{top:0;border-top-color:#ffc23d}#chfx .rmark::after{bottom:0;border-bottom-color:#ffc23d}
+#chfx.open .roll~.cstage:empty{display:none}
+#chfx .chrw{max-height:34vh;overflow-y:auto}
+#chfx .rv{background:rgba(255,255,255,.04);border-radius:12px}
+#chfx .rv span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+#chfx .rv small{font:600 10.5px var(--body);color:var(--ink3)}
+#chfx .rv u{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}#chfx .rv u i{display:block;height:100%;background:var(--ok)}
+#chfx .chpity,#chfx .odds small{font:600 11.5px var(--body);color:var(--ink3)}
+#chfx .odds{text-align:center;font:700 12px var(--body)}
+.chsl.ready{border-color:color-mix(in srgb,var(--rc) 50%,transparent);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 70%),var(--panel2)}
+.chq{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border-radius:14px;background:var(--panel);border:1px dashed var(--edge2)}
+.chq span{font:700 12px var(--body);color:var(--ink3);margin-right:4px}.chq em{font:800 12px var(--disp);font-style:normal;color:var(--ink2)}
+.chact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chact .btn{flex:1 1 auto;min-height:42px;font-size:14px}
+.chpit{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;align-items:center;margin-top:12px;font:700 11.5px var(--body);color:var(--ink3)}
+.chpit div{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center}
+.chpit u{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.chpit u i{display:block;height:100%;border-radius:inherit}
+.chpit b{font:800 11.5px var(--disp);color:var(--ink2)}
+.chodds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chodds div{position:relative;padding:10px 6px 12px;border-radius:14px;background:var(--panel2);border:1px solid color-mix(in srgb,var(--rc) 40%,transparent);text-align:center;overflow:hidden}
+.chodds b{display:block;font:900 19px var(--disp);color:var(--rc)}.chodds span{font:700 11px var(--body);color:var(--ink3)}
+.chodds i{position:absolute;left:0;bottom:0;height:3px;background:var(--rc)}
+.chin{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}.chin span{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--edge);font:700 12.5px var(--body)}
 </style>
 </head>
 <body>
@@ -1436,7 +1468,7 @@ svg.art{display:block;overflow:visible}
     <div class="add"><input type="text" id="rwName" placeholder="Своя награда" aria-label="Название награды"><input type="text" id="rwCost" inputmode="numeric" placeholder="Цена" class="cost" aria-label="Цена"><button class="btn gold" id="rwAdd" aria-label="Добавить">+</button></div>
     <div class="chips" id="rwTpl"></div>
   </section>
-  <section class="pnl"><div class="ttl"><h2>Сундуки</h2><span class="c" id="chCnt"></span></div><div class="chslots" id="chSlots"></div><div id="chFree"></div></section>
+  <section class="pnl"><div class="ttl"><h2>Сундуки</h2><span class="c" id="chCnt"></span></div><div class="chslots" id="chSlots"></div><div id="chMore"></div><div id="chFree"></div></section>
   <section class="pnl"><div class="ttl"><h2>Алтарь карт</h2><span class="c" id="altCnt"></span></div><div id="altar"></div></section>
   <section class="pnl"><div class="ttl"><h2>Расходники</h2></div><div id="shop"></div></section>
   <section class="pnl"><div class="ttl"><h2>Товары недели</h2><span class="c">до понедельника</span></div><div id="offers"></div></section>
@@ -2873,8 +2905,6 @@ function moodSheet(){const d=today(),m=S.mood[d]||{};const row=(k,vals)=>'<div c
 const CHT=[['Деревянный ящик','木','#8a6a44',3,[20,40],3,0],['Лаковая шкатулка','漆','#b8281e',8,[50,90],7,1],['Бронзовый сундук','銅','#b07a3e',12,[100,160],14,2],['Золотой сундук','金','#d9b56a',24,[200,320],26,3],['Сундук дракона','龍','#4f86c6',24,[400,600],45,4]];
 function chS(){S.chs=S.chs||{};const C=S.chs;if(!C.sl||Array.isArray(C.sl))C.sl={s0:null,s1:null,s2:null,s3:null};return C}
 const chFree=()=>{const C=chS();return ['s0','s1','s2','s3'].find(k=>!C.sl[k])};
-function chGive(t,src){const C=chS(),k=chFree();if(!k){const g=Math.round(CHT[t][4][0]/2);S.gold+=g;S.goldTotal+=g;setTimeout(()=>toast('Слоты полны: '+CHT[t][0].toLowerCase()+' → +'+g+' золота'),1400);return false}
- C.sl[k]={t,id:Date.now().toString(36)+k,un:1,src:src||''};addLog('Сундук: '+CHT[t][0]+(src?' · '+src:''));CHQ.push(k);setTimeout(chNext,1500);return true}
 const CHQ=[];let CHBUSY=false;
 function chNext(){if(CHBUSY||document.getElementById('chfx'))return setTimeout(chNext,1500);const k=CHQ.shift();if(!k)return;const c=chS().sl[k];if(!c)return chNext();chDrop(k)}
 const ODDS=[[78,18,3,1],[66,25,7,2],[55,28,13,4],[45,30,17,8],[35,30,22,13]];
@@ -2901,22 +2931,69 @@ function chestSVG(t,s){const c=CHT[t][2],u='g'+t+Math.random().toString(36).slic
  +'<circle cx="60" cy="66" r="20" fill="url(#'+u+'g)" opacity=".7"/><rect x="48" y="54" width="24" height="26" rx="5" fill="url(#'+u+'m)" stroke="#5a3c14" stroke-width="1"/>'
  +'<text x="60" y="73" text-anchor="middle" font-size="15" font-weight="800" fill="#3a2408" font-family="'+MF+'">'+CHT[t][1]+'</text>'
  +'<path d="M30 30 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2z" fill="#fff" opacity=".85" class="spk"/></svg>'}
-function chOpen(k){const C=chS(),c=C.sl[k];if(!c||CHBUSY)return;const T=CHT[c.t];C.sl[k]=null;C.n=(C.n||0)+1;S.chOpen=(S.chOpen||0)+1;if(c.t===4)S.chDragon=1;
- const g=Math.round(T[4][0]+Math.random()*(T[4][1]-T[4][0]));S.gold+=g;S.goldTotal+=g;const cards=artRoll(T[5],T[6]);const it=null;
- addLog('Открыт '+T[0].toLowerCase()+': +'+g+' золота'+(cards.length?', карты: '+cards.map(x=>IDEF(x[0]).n+' ×'+x[1]).join(', '):''));save();render();chReveal(c.t,T[0],g,cards,it)}
+/* Кейсы 2.0 (28.11.2026): рулетка при открытии, гарант (эпик за 8, легендарка за 30 сундуков), очередь сундуков C.q до 12,
+   слияние 3 одинаковых → 1 сундук выше, «Открыть все», карточка сундука с шансами и содержимым, прогресс карт до уровня. */
+const CHQMAX=12,PITY_E=8,PITY_L=30;
+function chGive(t,src){const C=chS(),k=chFree();C.q=C.q||[];
+ if(!k){if(C.q.length<CHQMAX){C.q.push({t,src:src||''});addLog('Сундук в очередь: '+CHT[t][0]+(src?' · '+src:''));setTimeout(()=>toast('Слоты полны: '+CHT[t][0].toLowerCase()+' ждёт в очереди'),1400);return true}
+  const g=Math.round(CHT[t][4][0]/2);S.gold+=g;S.goldTotal+=g;setTimeout(()=>toast('Очередь полна: '+CHT[t][0].toLowerCase()+' → +'+g+' золота'),1400);return false}
+ C.sl[k]={t,id:Date.now().toString(36)+k,un:1,src:src||''};addLog('Сундук: '+CHT[t][0]+(src?' · '+src:''));CHQ.push(k);setTimeout(chNext,1500);return true}
+/* свободный слот — забирает сундук из очереди */
+function chFill(){const C=chS();C.q=C.q||[];let k;while(C.q.length&&(k=chFree())){const x=C.q.shift();C.sl[k]={t:x.t,id:Date.now().toString(36)+k,un:1,src:x.src}}}
+function chMerge(t){const C=chS(),ks=['s0','s1','s2','s3'].filter(k=>C.sl[k]&&C.sl[k].t===t),qi=[];(C.q||[]).forEach((x,i)=>{if(x.t===t)qi.push(i)});
+ if(t>=4||ks.length+qi.length<3)return;let n=3;for(const k of ks){if(!n)break;C.sl[k]=null;n--}C.q=(C.q||[]).filter((x,i)=>!(n>0&&qi.includes(i)&&n--));
+ chFill();const k=chFree();if(k)C.sl[k]={t:t+1,id:Date.now().toString(36)+k,un:1,src:'слияние'};else C.q.unshift({t:t+1,src:'слияние'});
+ S.chMerge=(S.chMerge||0)+1;addLog('Слияние: 3 × '+CHT[t][0].toLowerCase()+' → '+CHT[t+1][0].toLowerCase());SFX.chest();buzz();save();render();toast('Получен '+CHT[t+1][0].toLowerCase()+'!')}
+function chMergeable(){const C=chS(),n=[0,0,0,0,0];Object.values(C.sl).forEach(c=>c&&n[c.t]++);(C.q||[]).forEach(x=>n[x.t]++);return n.map((v,t)=>t<4&&v>=3?t:-1).filter(t=>t>=0)}
+/* одна карта случайного предмета нужной редкости (для гаранта) */
+function artAddR(r){const pool=ITEMS().map(IDEF).filter(a=>a.r===r),a=pool[Math.floor(Math.random()*pool.length)];return itemGet(a.id,1)}
+/* содержимое сундука + гарант */
+function chLoot(t){const C=chS(),T=CHT[t],g=Math.round(T[4][0]+Math.random()*(T[4][1]-T[4][0])),cards=artRoll(T[5],T[6]);
+ let top=Math.max(-1,...cards.map(x=>IDEF(x[0]).r));C.pe=(C.pe||0)+1;C.pl=(C.pl||0)+1;
+ if(top<3&&C.pl>=PITY_L){cards.push(artAddR(3));top=3}if(top<2&&C.pe>=PITY_E){cards.push(artAddR(2));top=2}
+ if(top>=2)C.pe=0;if(top>=3)C.pl=0;return{g,cards}}
+const chPityTxt=()=>{const C=chS();return 'эпик гарантирован через '+Math.max(1,PITY_E-(C.pe||0))+' · легенда через '+Math.max(1,PITY_L-(C.pl||0))};
+function chOpen(k){const C=chS(),c=C.sl[k];if(!c||CHBUSY)return;C.sl[k]=null;C.n=(C.n||0)+1;S.chOpen=(S.chOpen||0)+1;if(c.t===4)S.chDragon=1;
+ const L=chLoot(c.t);S.gold+=L.g;S.goldTotal+=L.g;chFill();
+ addLog('Открыт '+CHT[c.t][0].toLowerCase()+': +'+L.g+' золота'+(L.cards.length?', карты: '+L.cards.map(x=>IDEF(x[0]).n+' ×'+x[1]).join(', '):''));save();render();chReveal(c.t,CHT[c.t][0],L.g,L.cards,null)}
+function chOpenAll(){const C=chS();if(CHBUSY)return;const ks=['s0','s1','s2','s3'].filter(k=>C.sl[k]);if(!ks.length)return;let g=0,best=0,n=0;const acc={};
+ const take=t=>{const L=chLoot(t);g+=L.g;best=Math.max(best,t);n++;C.n=(C.n||0)+1;S.chOpen=(S.chOpen||0)+1;if(t===4)S.chDragon=1;L.cards.forEach(([id,k,nw])=>{acc[id]=acc[id]||[id,0,false];acc[id][1]+=k;acc[id][2]=acc[id][2]||nw})};
+ ks.forEach(k=>{take(C.sl[k].t);C.sl[k]=null});chFill();
+ S.gold+=g;S.goldTotal+=g;const cards=Object.values(acc);addLog('Открыто сундуков: '+n+' · +'+g+' золота, карт: '+cards.reduce((s,x)=>s+x[1],0));save();render();chReveal(best,n+' '+plural(n,'сундук','сундука','сундуков'),g,cards,null)}
+/* лист сундука: шансы, что внутри, гарант */
+function chInfo(k){const c=chS().sl[k];if(!c)return;const T=CHT[c.t],m=chMergeable().includes(c.t);
+ sheet('<div style="text-align:center">'+chestSVG(c.t,120)+'<h3 style="margin:6px 0 2px">'+esc(T[0])+'</h3><p class="mut sm" style="margin:0 0 12px">'+(c.src?'награда: '+esc(c.src):'')+'</p></div>'
+  +'<div class="chodds">'+ODDS[c.t].map((p,i)=>'<div style="--rc:'+ARC[i]+'"><b>'+p+'%</b><span>'+ARN[i].toLowerCase()+'</span><i style="width:'+Math.max(4,p)+'%"></i></div>').join('')+'</div>'
+  +'<div class="chin"><span>'+coin(3)+' '+T[4][0]+'–'+T[4][1]+'</span><span>🎴 ~'+Math.round(T[5]*1.5)+' карт</span>'+(c.t>=3?'<span style="color:'+ARC[2]+'">эпик внутри</span>':'')+(c.t===4?'<span style="color:'+ARC[3]+'">легенда внутри</span>':'')+'</div>'
+  +'<p class="mut sm" style="text-align:center;margin:10px 0 14px">'+chPityTxt()+'</p>'
+  +'<button class="btn gold" id="chiO" style="width:100%">Открыть</button>'+(m?'<button class="btn" id="chiM" style="width:100%;margin-top:8px">Слить 3 → '+esc(CHT[c.t+1][0].toLowerCase())+'</button>':''));
+ $('chiO').onclick=()=>{closeSheet();setTimeout(()=>chOpen(k),250)};if($('chiM'))$('chiM').onclick=()=>{closeSheet();chMerge(c.t)}}
+/* рулетка: лента карт крутится и останавливается на главном призе */
+function chRoll(d,items,t,done){const W=ODDS[t],all=ITEMS().map(IDEF),win=items.reduce((a,x)=>x.r>a.r?x:a,items[0]),N=46,WI=40;
+ const fake=rf=>{let r=Math.random()*100,i=0;while(i<3&&r>=W[i]){r-=W[i];i++}if(rf!=null)i=rf;else if(Math.random()<.18)return{h:'<b class="cg">'+coin(3)+'</b>',n:'золото',r:0};const p=all.filter(a=>a.r===i),a=p[Math.floor(Math.random()*p.length)];return{h:'<i class="ak r'+a.r+'" lang="ja">'+a.k+'</i>',n:a.n,r:a.r}};
+ const L=Array.from({length:N},(_,i)=>i===WI?win:fake());
+ // «почти»: рядом с призом — карта повыше, чтобы сердце ёкнуло
+ if(win.r<3)L[WI+1]=fake(win.r+1);
+ const box=document.createElement('div');box.className='roll';box.innerHTML='<div class="rtrack">'+L.map(x=>'<div class="rc r'+x.r+'" style="--rc:'+ARC[x.r]+'">'+x.h+'<span>'+esc(x.n)+'</span></div>').join('')+'</div><i class="rmark"></i>';
+ d.querySelector('.cstage').before(box);const tr=box.querySelector('.rtrack'),cw=96,off=WI*cw+cw/2-box.clientWidth/2+(Math.random()*.6-.3)*cw;
+ const fast=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=fast?300:5200;let last=-1,raf;
+ requestAnimationFrame(()=>{tr.style.transition='transform '+dur+'ms cubic-bezier(.08,.72,.1,1)';tr.style.transform='translateX('+(-off)+'px)'});
+ const tick=()=>{const x=-new DOMMatrix(getComputedStyle(tr).transform).m41,i=Math.floor((x+box.clientWidth/2)/cw);if(i!==last){last=i;SFX.tap();if(navigator.vibrate)try{navigator.vibrate(6)}catch(e){}}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+ setTimeout(()=>{cancelAnimationFrame(raf);const c=tr.children[WI];c.classList.add('win');if(win.r>=2){d.classList.remove('fl2','fl3');void d.offsetWidth;d.classList.add('fl'+win.r);gong(win.r===3?73:98,0,.18)}SFX.chest();buzz();
+  const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,16+win.r*14);setTimeout(done,700)},dur+80)}
 function chReveal(t,name,g,cards,it){CHBUSY=true;const d=document.createElement('div');d.id='chfx';
- const items=[{h:'<b class="cg">'+coin(3)+'+'+g+'</b>',n:'золото',r:0}].concat(cards.map(([id,k,nw])=>{const a=IDEF(id);return {h:'<i class="ak r'+a.r+'" lang="ja">'+a.k+'</i>',n:a.n,s:SLN[a.slot]+' · ×'+k+(nw?' · НОВЫЙ!':''),r:a.r}}));
- const top=Math.max(...items.map(x=>x.r));
- d.innerHTML='<div class="rays" style="--rc:'+CHT[t][2]+'"></div><div class="chbox">'+chestSVG(t,190)+'</div><div class="chname">'+esc(name)+'</div><div class="tapo">нажми, чтобы открыть</div><div class="cstage"></div><div class="chrw"></div><button class="btn gold chok hide">Забрать всё</button>';
- document.body.appendChild(d);let taps=0,i=0,opened=false;const box=d.querySelector('.chbox'),stage=d.querySelector('.cstage'),grid=d.querySelector('.chrw');
- const showNext=()=>{if(i>=items.length){stage.innerHTML='';d.querySelector('.chok').classList.remove('hide');d.querySelector('.tapo').textContent='';return}
-  const x=items[i++];stage.innerHTML='<div class="bigc r'+x.r+'" style="--rc:'+ARC[x.r]+'"><div class="bci">'+x.h+'</div><b>'+esc(x.n)+'</b><span>'+(x.s?esc(x.s)+' · ':'')+['обычный','редкий','эпический','ЛЕГЕНДАРНЫЙ'][x.r]+'</span></div>';
-  d.querySelector('.tapo').textContent=i<items.length?'нажми — ещё '+(items.length-i+1-1)+' '+plural(items.length-i,'награда','награды','наград'):'нажми, чтобы забрать';
-  if(x.r>=2){d.classList.remove('fl2','fl3');void d.offsetWidth;d.classList.add('fl'+x.r);gong(x.r===3?73:98,0,.18)}SFX.coin();buzz();const r=stage.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,10+x.r*12);
-  grid.insertAdjacentHTML('beforeend','<div class="rv r'+x.r+'">'+x.h+'<span>'+esc(x.n)+'</span></div>')};
- d.onpointerdown=e=>{if(e.target.closest('.chok')||e.button>0)return;e.preventDefault();if(!opened){taps++;box.classList.remove('sh');void box.offsetWidth;box.classList.add('sh');SFX.tap();buzz();
-   if(taps>=(top>=2?3:2)){opened=true;d.classList.add('open');box.classList.add('gone');SFX.chest();const r=box.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40);setTimeout(showNext,450)}else d.querySelector('.tapo').textContent=top>=2?'что-то сильное внутри… ещё!':'ещё раз!';return}
-  showNext()};
+ const items=[{h:'<b class="cg">'+coin(3)+'+'+g+'</b>',n:g+' золота',r:0}].concat(cards.map(([id,k,nw])=>{const a=IDEF(id),s=istate(id)||{l:1,c:0},nd=s.l<AMAX?aNeed(id,s.l):0;
+  return {h:'<i class="ak r'+a.r+'" lang="ja">'+a.k+'</i>',n:a.n,s:SLN[a.slot]+' · ×'+k+(nw?' · НОВЫЙ!':''),p:nd?Math.min(100,s.c/nd*100):100,pt:nd?(s.c>=nd?'можно улучшить ↑':s.c+'/'+nd+' до ур. '+(s.l+1)):'макс. уровень',nw,r:a.r}})).sort((a,b)=>b.r-a.r);
+ d.innerHTML='<div class="rays" style="--rc:'+CHT[t][2]+'"></div><div class="chbox">'+chestSVG(t,190)+'</div><div class="chname">'+esc(name)+'</div><div class="tapo">нажми, чтобы открыть</div><div class="cstage"></div><div class="chrw"></div><div class="chpity"></div><button class="btn gold chok hide">Забрать всё</button>';
+ document.body.appendChild(d);let opened=false;const box=d.querySelector('.chbox'),stage=d.querySelector('.cstage'),grid=d.querySelector('.chrw');
+ const finish=()=>{const w=items[0],rl=d.querySelector('.roll');if(rl)rl.remove();stage.innerHTML='<div class="bigc r'+w.r+'" style="--rc:'+ARC[w.r]+'"><div class="bci">'+w.h+'</div><b>'+esc(w.n)+'</b><span>'+(w.s?esc(w.s)+' · ':'')+['обычный','редкий','эпический','ЛЕГЕНДАРНЫЙ'][w.r]+'</span></div>';
+  grid.innerHTML=items.map((x,i)=>'<div class="rv r'+x.r+'" style="animation-delay:'+(i*.07)+'s">'+x.h+'<span>'+esc(x.n)+(x.pt?'<small>'+esc(x.pt)+'</small><u><i style="width:'+x.p+'%"></i></u>':'')+'</span></div>').join('');
+  d.querySelector('.chpity').textContent=chPityTxt();d.querySelector('.tapo').textContent='';d.querySelector('.chok').classList.remove('hide');SFX.coin()};
+ d.onpointerdown=e=>{if(e.target.closest('.chok')||e.button>0)return;e.preventDefault();
+  if(!opened){opened=true;box.classList.remove('sh');void box.offsetWidth;box.classList.add('sh');SFX.tap();buzz();
+   setTimeout(()=>{d.classList.add('open');box.classList.add('gone');d.querySelector('.tapo').textContent=items.length>1?'крутится…':'';
+    if(items.length>1)chRoll(d,items,t,finish);else finish()},250)}
+};
  d.querySelector('.chok').onclick=()=>{d.classList.add('out');setTimeout(()=>{d.remove();CHBUSY=false;chNext()},350)}}
 function navBadge(){const C=chS(),now=Date.now(),n=Object.values(C.sl).filter(Boolean).length+(now-(C.free||0)>=4*36e5?1:0);const b=document.querySelector('#nav [data-s="shop"]');if(b){b.classList.toggle('bd',n>0);b.dataset.n=n||''}}
 setInterval(()=>{if(!document.hidden&&!$('s-shop').classList.contains('hide'))renderChests();navBadge()},15000);
@@ -3139,7 +3216,7 @@ const FUN=[
  ['f_db','Разбор полётов','省','10 разборов ночи',()=>sxE().filter(e=>e.db).length>=10],
  ['f_sex10','Постельный ронин','床','10 раз секс',()=>sxN('sex')>=10],
  ['f_sex50','Ладонь на пенсии','掌','50 раз секс',()=>sxN('sex')>=50],
- ['f_chest','Лудоман на сундуках','箱','Открыть 25 сундуков',()=>(S.chOpen||0)>=25],
+ ['f_chest','Лудоман на сундуках','箱','Открыть 25 сундуков',()=>(S.chOpen||0)>=25],['f_merge','Алхимик сундуков','合','Слить три сундука в один',()=>(S.chMerge||0)>=1],
  ['f_rich','Жмот','財','Накопить 2000 золота на руках',()=>S.gold>=2000],
  ['f_de','Без гугл-переводчика','独','30 дел по немецкому',()=>skE('de').n>=30],
  ['f_kink','Кинк-энциклопедист','典','Прочитать 10 статей энциклопедии',()=>Object.keys(S.kr2||S.kr||{}).length>=10],
@@ -4338,14 +4415,19 @@ function renderShopTab(){$('shopGold').innerHTML=coin(2.6)+S.gold;
  {const W=wk();$('offers').innerHTML=offersWeek().map(i=>{const o=OFFERS[i],got=W.bought.includes(i);return '<div class="shopit'+(got?' got':'')+'">'+icon(o[2],o[3],3.6)+'<div class="nm"><b>'+o[0]+'</b><span>'+o[1]+(got?' · куплено':'')+'</span></div>'+(got?'':'<button class="btn gold" data-o="'+i+'"'+(S.gold<o[4]?' disabled':'')+'>'+o[4]+'</button>')+'</div>'}).join('');
   $('offers').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o,o=OFFERS[i],W=wk();if(S.gold<o[4]||W.bought.includes(i))return;if(o[6]){const e=o[6]();if(e)return toast(e)}S.gold-=o[4];W.bought.push(i);SFX.coin();o[5]();save();render();toast(o[0]+': готово')})}
  renderCatShop();renderScenes()}
-function renderChests(){if(!$('chSlots'))return;const C=chS(),now=Date.now();
+function renderChests(){if(!$('chSlots'))return;chFill();const C=chS(),now=Date.now();
  $('chSlots').innerHTML=['s0','s1','s2','s3'].map(k=>{const c=C.sl[k];if(!c)return '<div class="chsl empty"><span>пусто</span></div>';const T=CHT[c.t];
-  return '<button class="chsl ready" data-co="'+k+'">'+chestSVG(c.t,64)+'<b>'+T[0]+'</b><span class="ctb gold">Открыть</span></button>'}).join('');
- $('chSlots').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>chOpen(b.dataset.co));
+  return '<button class="chsl ready" data-co="'+k+'" style="--rc:'+T[2]+'">'+chestSVG(c.t,64)+'<b>'+T[0]+'</b><span class="ctb gold">Открыть</span></button>'}).join('');
+ $('chSlots').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>chInfo(b.dataset.co));
+ {const n=Object.values(C.sl).filter(Boolean).length,q=C.q||[],mg=chMergeable();
+  $('chMore').innerHTML=(q.length?'<div class="chq"><span>Очередь '+q.length+'/'+CHQMAX+'</span>'+q.slice(0,8).map(x=>chestSVG(x.t,30)).join('')+(q.length>8?'<em>+'+(q.length-8)+'</em>':'')+'</div>':'')
+   +(n>1||mg.length?'<div class="chact">'+(n>1?'<button class="btn gold" id="chAll">Открыть все · '+n+'</button>':'')+mg.map(t=>'<button class="btn" data-mg="'+t+'">3 × '+esc(CHT[t][1])+' → '+esc(CHT[t+1][1])+'</button>').join('')+'</div>':'')
+   +'<div class="chpit"><span>Гарант</span><div><small>эпик</small><u><i style="width:'+Math.min(100,(C.pe||0)/PITY_E*100)+'%;background:'+ARC[2]+'"></i></u><b>'+(C.pe||0)+'/'+PITY_E+'</b></div><div><small>легенда</small><u><i style="width:'+Math.min(100,(C.pl||0)/PITY_L*100)+'%;background:'+ARC[3]+'"></i></u><b>'+(C.pl||0)+'/'+PITY_L+'</b></div></div>';
+  if($('chAll'))$('chAll').onclick=chOpenAll;$('chMore').querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>chMerge(+b.dataset.mg))}
  const fl=Math.max(0,(C.free||0)+4*36e5-now);
  $('chFree').innerHTML='<div class="chfree"><span lang="ja">供</span><div><b>Подношение у храма</b><small>'+(fl?'через '+fmtLeft(fl):'готово: золото и карты')+'</small></div><button class="btn'+(fl?'" disabled':' gold"')+' id="chFr">Взять</button></div>';
  $('chFr').onclick=()=>{if(Math.max(0,(C.free||0)+4*36e5-Date.now()))return;C.free=Date.now();const g=12+Math.round(Math.random()*12);S.gold+=g;S.goldTotal+=g;const cards=artRoll(2+Math.round(Math.random()*2),0);addLog('Подношение у храма: +'+g+' золота');save();render();chReveal(0,'Подношение у храма',g,cards,null)};
- $('chCnt').textContent=Object.values(C.sl).filter(Boolean).length+'/4'}
+ $('chCnt').textContent=Object.values(C.sl).filter(Boolean).length+'/4'+((C.q||[]).length?' + '+C.q.length+' в очереди':'')}
 function renderAltar(){const ri=rankIdx(),lf=altarLeft();$('altCnt').textContent=lf+' из '+altarLim(ri)+' сегодня';
  $('altar').innerHTML='<div class="altar"><button class="btn gold" id="artFate"'+(lf&&S.gold>=AFATE?'':' disabled')+'>🎴 Карта судьбы · '+AFATE+' з</button><button class="btn" id="artCol">Коллекция →</button></div>'
   +'<div class="mut sm">Карта найденного предмета: '+ACARD.map((p,r)=>'<span style="color:'+ARC[r]+'">'+p+'</span>').join(' · ')+' з'+(ri<ALEG_RK?' · легендарные — с ранга «'+esc(rkName(ALEG_RK))+'»':'')+'</div>';
