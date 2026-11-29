@@ -224,6 +224,15 @@ test('partial replacement writes restore the previous save and plans', () => {
   assert.equal(storage.has('putvoina_v1_plan_new'), false);
 });
 
+test('expedition state is hydrated, merged and rollback-safe', () => {
+  assert.match(html, /<div class="exp-map" id="expMap"/);
+  assert.match(html, /exp:\{ch:0,node:0/);
+  assert.ok(html.includes('exp\\.(node|shield|focus|steps|res'));
+  assert.match(html, /const before=dumpO\(\)/);
+  assert.match(html, /if\(!save\(\)\)return restoreO\(before\)/);
+  assert.match(functionSource('expEnsure'), /S\.exp\.res\.str=Math\.max/);
+});
+
 test('backup parsing accepts only plan keys and both imports use rollback-safe replacement', () => {
   const normalize = functionSource('normO');
   const context = {
