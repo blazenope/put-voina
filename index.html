@@ -4618,8 +4618,8 @@ function sugAdd(q){if(P.tasks.some(x=>x.t===q[0]))return toast('Такой кв�
 function renderSug(diff){const el=$('quick');SUGL=[];if(diff<0){el.innerHTML='';return}
  const plan=P.tasks.map(x=>x.t),have=new Set(plan),cov=new Set(Object.keys(SUGRX).filter(k=>plan.some(t=>SUGRX[k].test(t))));
  const ph=diff===0?({morning:'m',day:'d',evening:'e',night:'e'})[phaseNow()]:'',wd=parseD(SEL).getDay(),wkend=wd===0||wd===6;
- // повторяющиеся дела из истории: хотя бы 2 разных дня из 21
- const seen={};for(let i=1;i<=21;i++){const k=planKey(shift(SEL,-i));try{const v=JSON.parse(localStorage.getItem(k)||'null');new Set(((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&!x.g&&!/^[А-ЯЁ][а-яё]+(л|ла|ли|лся|лась)\s/.test(x.t)).map(x=>JSON.stringify([x.t,x.xp||25,x.c||catOf(x.t)]))).forEach(j=>{const[t]=JSON.parse(j);if(!seen[t])seen[t]={j,n:0};seen[t].n++})}catch(e){}}
+ // повторяющиеся дела из истории: ВЫПОЛНЕННЫЕ хотя бы в 2 разных дня из 21 (разовые и висевшие невыполненными — не предлагать)
+ const seen={};for(let i=1;i<=21;i++){const k=planKey(shift(SEL,-i));try{const v=JSON.parse(localStorage.getItem(k)||'null');new Set(((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&x.done&&!x.g&&!/^[А-ЯЁ][а-яё]+(л|ла|ли|лся|лась)\s/.test(x.t)).map(x=>JSON.stringify([x.t,x.xp||25,x.c||catOf(x.t)]))).forEach(j=>{const[t]=JSON.parse(j);if(!seen[t])seen[t]={j,n:0};seen[t].n++})}catch(e){}}
  const hist=Object.entries(seen).filter(([t,o])=>o.n>=2&&!have.has(t)&&t!==VIDT&&!QSUG.some(q=>q[0]===t)).sort((a,b)=>b[1].n-a[1].n).slice(0,2).map(([,o])=>JSON.parse(o.j));
  // подборка: по одной из незакрытых тем, порядок тем меняется каждый день и по ↻
  const ok=q=>!have.has(q[0])&&(!ph||!q[4]||q[4].includes(ph))&&!(q[5]===1&&wkend)&&!(q[5]===2&&!wkend)&&!(q[3]==='video'&&!wkend&&!q[0].startsWith('Придумать'));
