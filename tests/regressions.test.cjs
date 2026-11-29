@@ -168,7 +168,7 @@ test('remote data IDs are unique and the app tabs/cache version stay aligned', (
   assert.match(version, /^pv-v\d+$/);
   for (const id of ['s-day', 's-path', 's-drg', 's-hero', 's-shop']) assert.ok(html.includes(`id="${id}"`));
   assert.match(html, /const TABS=\[\['day','Сегодня'\],\['path','Путь'\],\['drg','Дракон'\],\['hero','Герой'\],\['shop','Лавка'\]\]/);
-  assert.match(html, /const SEGS=\{drg:\[\['drg','Дракон'\],\['love','Сердце'\],\['sx','Постель'\],\['book','Книга'\]\],hero:\[\['me','Герой'\],\['boss','Босс'\],\['ach','Слава'\],\['log','Летопись'\]\]\}/);
+  assert.match(html, /const SEGS=\{drg:\[\['drg','Дракон'\],\['sx','Постель'\],\['book','Книга'\]\],hero:\[\['me','Герой'\],\['boss','Босс'\],\['ach','Слава'\],\['log','Летопись'\]\]\}/);
 });
 
 test('daily reward is saved with its chest before the reveal animation', () => {
