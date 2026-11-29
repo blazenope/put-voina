@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="359058ff2a">
+<meta name="pv-build" content="kg7a29n26">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -4750,7 +4750,7 @@ function applyRemote(o){S.applied=S.applied||[];if(!o||!o.id)return null;if(S.ap
  if(Array.isArray(o.oath)){for(const q of o.oath){if(!q||!q.t)continue;const c=cmAct().find(x=>x.t.toLowerCase().includes(String(q.t).toLowerCase()));if(c){c.m=c.m||{};c.m[q.date||o.date||today()]=['y','m','n'].includes(q.v)?q.v:'y'}}msgs.push('Обязательства отмечены');try{cmCheck()}catch(e){}}
  if(o.bodyClear){S.body={};msgs.push('Параметры удалены')}
  if(o.body&&typeof o.body==='object'){S.body=S.body||{};['len','gir','fl','fg','h','w'].forEach(k=>{const v=+o.body[k];if(v>0)S.body[k]=Math.round(v*10)/10});msgs.push('Параметры обновлены')}
- if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
+ if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
  if(was<3&&nn>=3){const y=dkey(new Date(parseD(kd).getTime()-864e5));S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
  msgs.push('Кегель: '+nn+' подхода засчитано')}}
 if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.focus.t),why:String(o.focus.why||'')}}if(o.oath==='show')setTimeout(()=>oathSheet(true),900);
