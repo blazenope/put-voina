@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="2689f96063">
+<meta name="pv-build" content="8b02ffe0c1">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1435,6 +1435,32 @@ body{background:radial-gradient(110% 50% at 100% 0%,rgba(80,110,255,.16),transpa
 .sheet{background:#121930}
 .toast{background:#1b2442}
 #night{background:#080b16}
+/* аудит 29.11: пауза анимаций (батарея), «Книга» без сдвига вбок, крупнее ☆ и ×, полоска «Отменить» */
+html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.dj *{animation:none!important}}
+.segm.bk{margin:0;overflow-x:auto;scrollbar-width:none}.segm.bk::-webkit-scrollbar{display:none}
+.task .pn,.task .x{position:relative}.task .pn::after,.task .x::after{content:'';position:absolute;inset:-9px -7px}
+#undoBar{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#18203a;color:var(--ink);border:1px solid rgba(79,184,255,.35);font-size:14px}
+/* И1 свиток */
+.scrl .scrh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.scrl .scrh>span{font-size:34px;line-height:1;color:var(--a1)}.scrl .scrh h3{margin:0}.scrl .scrh small{display:block;color:var(--mut);font-size:13px;font-weight:500}
+.scrl-l{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto}
+.scrr{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:baseline;padding:9px 12px;border-radius:10px;background:#18203a;animation:scrIn .45s both}
+.scrr span{min-width:0;overflow-wrap:anywhere}.scrr b{color:#4fb8ff;font-variant-numeric:tabular-nums}.scrr em{font-style:normal;color:var(--gold);font-size:13px}
+@keyframes scrIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.scrb{margin:12px 0 6px}.scrbt{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}.scrbt b{color:var(--hp)}.scrb small{display:block;margin-top:4px;color:var(--mut)}
+.scrt,.wkg{display:flex;gap:8px;flex-wrap:wrap}.scrt>div,.wkg>div{flex:1 1 0;min-width:0;text-align:center;padding:8px 4px;border-radius:10px;background:#121930}
+.scrt b,.wkg b{display:block;font:800 20px var(--disp);font-variant-numeric:tabular-nums}.scrt small,.wkg small{color:var(--mut);font-size:12px}
+/* И3 итог недели */
+.wks h3{text-align:center;margin:2px 0 6px}.wks>small{display:block;text-align:center}.wkst{display:flex;justify-content:center;gap:6px;font-size:34px;margin:4px 0}
+.wkst i{font-style:normal;color:#2a3352}.wkst i.on{color:var(--gold);animation:wkPop .5s both}@keyframes wkPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.25)}100%{transform:none;opacity:1}}
+/* И4 босс из жизни */
+#lbCard{margin:10px 0}.lbc{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:#121930;border:1px solid rgba(255,110,110,.35);color:var(--ink)}
+.lbk{font-size:28px;color:var(--hp);flex:0 0 auto}.lbt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.lbt small{color:var(--mut);font-size:12px}.lbt b{font-size:15px;overflow-wrap:anywhere}.lbt em{font-style:normal;font-size:12px;color:var(--mut)}.lbt .gauge{height:6px}
+/* И2 метка просьбы котика · И5 фонари */
+.cwm{font-style:normal;margin-right:4px}
+.amf{display:inline-flex;gap:1px;align-items:center;font-size:13px;margin-left:8px}.amf i{font-style:normal;opacity:.25;filter:grayscale(1)}.amf i.on{opacity:1;filter:none}.amf em{font-style:normal;font-size:11px;color:var(--gold);margin-left:4px}
+@media (prefers-reduced-motion:reduce){.scrr,.wkst i.on{animation:none}}
+#undoBar button{background:none;border:0;color:#4fb8ff;font-weight:700;font-size:14px;padding:6px 4px}
 #swb{position:fixed;left:-14px;top:50%;width:44px;height:44px;border-radius:50%;background:var(--panel2,#18203a);color:var(--ink,#fff);display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;padding-left:10px;box-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;transform:translate(0,-50%);pointer-events:none;z-index:9999;transition:opacity .15s}
 </style>
 </head>
@@ -1462,7 +1488,7 @@ body{background:radial-gradient(110% 50% at 100% 0%,rgba(80,110,255,.16),transpa
 
   <div class="scene" id="scene">
     <div class="sky" id="sky"></div>
-    <div class="sc-top"><span class="sc-k" lang="ja" id="scK"></span><span id="scTime"></span></div>
+    <div class="sc-top"><span class="sc-k" lang="ja" id="scK"></span><span id="scTime"></span><span class="amf" id="amFire" aria-label="Огонь утра"></span></div>
     <div class="say" id="petSay"></div>
     <div class="fx" id="catFx"></div>
     <button class="pet-art" id="petArt" aria-label="Погладить котика"></button>
@@ -1481,6 +1507,7 @@ body{background:radial-gradient(110% 50% at 100% 0%,rgba(80,110,255,.16),transpa
     <button class="rt hide" id="cmBar"><b id="cmBarN">0/0</b><em>слово</em><span class="rbar"><u id="rtCb"></u></span><small id="cmBarT" hidden></small></button>
   </div>
 
+  <div id="lbCard" class="hide"></div>
   <section class="pnl" id="qPnl">
     <div class="ttl"><h2>Квесты</h2><span class="c" id="tCount"></span></div>
     <div id="tasks"></div>
@@ -1752,33 +1779,7 @@ const abilOf=ch=>ABIL[ch%NB]+(ch>=NB?' · круг '+(circ(ch)+1):'');
 const regenOf=ch=>REGEN[ch%NB]*(1+circ(ch)*.25);
 const baseHp=ch=>Math.round(CHAPTERS[ch%NB][2]*(1+circ(ch)*.5));
 const bossOf=ch=>{const c=CHAPTERS[ch%NB],mx=ch===S.camp.ch&&S.camp.mx?S.camp.mx:baseHp(ch);return [ch<NB?c[0]:c[0]+' · круг '+(circ(ch)+1),c[1],mx,c[3]]};
-const PHRASES=['Это просто волна. Она поднимается, достигает пика и уходит. Я переждал уже много волн.',
- 'Тяга — это сигнал мозга, а не приказ. Я могу заметить её и не подчиняться.',
- 'Мне не нужно бороться с тягой. Достаточно дать ей пройти мимо.',
- 'Через 20 минут я буду гордиться собой или жалеть. Я выбираю гордиться.',
- 'Желание сейчас кажется огромным, но через несколько минут оно станет в два раза слабее.',
- 'Я не обязан верить каждой мысли в своей голове.',
- 'Каждый раз, когда я выдерживаю, связь «скука → срыв» в мозге слабеет.',
- 'Мне сейчас неуютно, и это нормально. Неуютно — не значит опасно.',
- 'Я сильнее, чем эта минута.',
- 'Что я на самом деле чувствую под этой тягой? Скуку, усталость, одиночество?',
- 'Короткое удовольствие против уважения к себе завтра утром. Я знаю, что важнее.',
- 'Я уже сделал самое трудное — заметил тягу и нажал эту кнопку.',
- 'Дыши медленно. Вдох на 4, выдох на 6. Тело успокаивается, и тяга вместе с ним.',
- 'Я не «не могу», я «не делаю». Это мой выбор, а не запрет.',
- 'Представь, как ты ложишься спать сегодня с чистой совестью.',
- 'Мой мозг перестраивается. Это неприятно, но это значит, что всё работает.',
- 'Срыв ничего не решит. Чувство, от которого я бегу, останется и после.',
- 'Я — человек, который держит слово. Даже когда трудно. Особенно когда трудно.',
- 'Эта волна не последняя, но каждая следующая будет слабее.',
- 'Всё, что нужно сейчас, — пережить следующие пять минут. Только их.',
- 'Мои чувства сейчас настоящие, и они имеют право быть. Но они не обязаны решать за меня.',
- 'Сейчас эмоции на 10, а через час будут на 4. Я уже проживал такое.',
- 'Стоп. Шаг назад. Наблюдаю. Действую осознанно, а не на автомате.',
- 'Холодная вода на лицо на 30 секунд успокаивает тело быстрее любых уговоров.',
- 'Я могу чувствовать сильное и не делать резкого. Чувство и действие — разные вещи.',
- 'Что бы я посоветовал другу, если бы он был сейчас на моём месте?',
- 'Я делаю лучшее, что могу сейчас. И я могу делать лучше. Обе мысли правда.'];
+
 const ACTIONS=['Встань и выйди из комнаты','20 отжиманий или приседаний','Умой лицо холодной водой','Выйди на улицу','Выпей стакан воды','Напиши кому-нибудь','Включи немецкий урок','Положи телефон в другую комнату','Сделай один квест из списка','Приберись на столе 3 минуты'];
 const HALT={'Голоден':'Поешь что-нибудь нормальное','Злюсь':'Выйди, пройдись быстрым шагом 5 минут','Одиноко':'Напиши или позвони кому-нибудь','Устал':'Ляг без телефона, телефон в другой комнате'};
 const TRIGS=['Скука','Стресс','Одиночество','Телефон в кровати','Не спится','Соцсети','Усталость','Другое'];
@@ -1835,15 +1836,20 @@ function hydrate(o){const s=Object.assign(fresh(),o||{});const f=fresh();
  for(const k of ['days','trig','hours','hAw','votes','ifthen','mood'])if(!s[k]||typeof s[k]!=='object')s[k]={};
  return s}
 let S=fresh();
-try{const r=localStorage.getItem(KEY);if(r)S=hydrate(JSON.parse(r))}catch(e){}
-function save(){const ts=S.ts;S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){S.ts=ts;toast('Не удалось сохранить данные: память телефона заполнена');return false}syncLater();return true}
+let BROKEN=false;
+try{const r=localStorage.getItem(KEY);if(r){let o=null;try{o=JSON.parse(r)}catch(e){}
+ if(o&&typeof o==='object'&&!Array.isArray(o))S=hydrate(o);
+ else{BROKEN=true;try{if(!localStorage.getItem(KEY+'_bad'))localStorage.setItem(KEY+'_bad',r)}catch(e){}}}}catch(e){}
+/* страховочная копия раз в день: «Найти старые данные на телефоне» (scanLS) её видит */
+function prevKeep(){try{const p=JSON.parse(localStorage.getItem(KEY+'_prev')||'null');if(p&&p.d===today())return;if(!S.xp)return;localStorage.setItem(KEY+'_prev',JSON.stringify({d:today(),at:Date.now(),s:S}))}catch(e){}}
+function save(){const ts=S.ts;S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){S.ts=ts;toast('Не удалось сохранить данные: память телефона заполнена');return false}}syncLater();return true}
 
 /* per-day plan */
 let SEL=today(), follow=true, P={tasks:[],note:'',best:''};
 const planKey=d=>KEY+'_plan_'+d;
 function loadPlan(d){let v=null;try{v=JSON.parse(localStorage.getItem(planKey(d))||'null')}catch(e){}
  if(Array.isArray(v))v={tasks:v};v=v||{};
- P={tasks:(v.tasks||[]).filter(x=>x&&x.t).map(x=>({t:String(x.t).slice(0,140),time:x.time||'',xp:(!x.done&&!x.xs&&(Number(x.xp)||25)===25)?xpGuess(x.t):Number(x.xp)||25,xs:x.xs?1:0,c:x.c||catOf(x.t),done:!!x.done,aw:x.aw||null,lt:!!x.lt,pin:x.pin?1:0})),note:v.note||'',best:v.best||'',rids:v.rids||[]}}
+ P={tasks:(v.tasks||[]).filter(x=>x&&x.t).map(x=>({t:String(x.t).slice(0,140),time:x.time||'',xp:(!x.done&&!x.xs&&(Number(x.xp)||25)===25)?xpGuess(x.t):Number(x.xp)||25,xs:x.xs?1:0,c:x.c||catOf(x.t),done:!!x.done,aw:x.aw||null,lt:!!x.lt,pin:x.pin?1:0,g:x.g?1:0})),note:v.note||'',best:v.best||'',rids:v.rids||[]}}
 function putPlan(d,pl){try{localStorage.setItem(planKey(d),JSON.stringify(pl));return true}catch(e){toast('Не удалось сохранить план: память телефона заполнена');return false}}
 function savePlan(){if(!snapKeep('изменения плана')){toast('Не удалось создать снимок отката. План не сохранён.');return false}
  if(!putPlan(SEL,P))return false;return save()}
@@ -1884,10 +1890,14 @@ function mergeO(B,L,T){B=B||{s:{},plans:{}};const mn=(L.s.ts||0)>=(T.s.ts||0),s=
  if(L.s.camp&&T.s.camp&&L.s.camp.ch!==T.s.camp.ch)s.camp=L.s.camp.ch>T.s.camp.ch?L.s.camp:T.s.camp;else if(s.camp&&s.camp.mx)s.camp.hp=Math.max(1,Math.min(s.camp.hp,s.camp.mx));
  if(L.s.qDay!==T.s.qDay){const w=(L.s.qDay||'')>(T.s.qDay||'')?L.s:T.s;for(const k of ['qDay','qList','qDone','hAw','hLoot'])s[k]=w[k]}
  if(Array.isArray(s.log))s.log=s.log.sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,200);
+ /* одно и то же обновление из чата применили оба устройства после прошлой синхронизации — его XP/золото посчитаны дважды */
+ if(B.s&&Array.isArray(B.s.applied)){const ba=new Set(B.s.applied),ta=new Set(T.s.applied||[]),ra=T.s.rAw||{},la=L.s.rAw||{};
+  for(const id of (L.s.applied||[])){if(ba.has(id)||!ta.has(id))continue;const r=ra[id],q=la[id];if(!r||!q)continue;
+   s.xp=Math.max(0,(+s.xp||0)-Math.min(r.x,q.x));s.gold=Math.max(0,(+s.gold||0)-Math.min(r.g,q.g));s.goldTotal=Math.max(0,(+s.goldTotal||0)-Math.min(r.t,q.t))}}
  s.ts=Date.now();return{s,plans:mg(B.plans||{},L.plans,T.plans,'plans',mn)}}
 /* снимок «как было» перед любой заменой данных (синхронизация, код, файл) — откат в Настройках */
 const UK=KEY+'_undo';
-function snapKeep(why){try{localStorage.setItem(UK,JSON.stringify({at:Date.now(),why,o:packO(dumpO())}));return true}catch(e){return false}}
+function snapKeep(why){const v=JSON.stringify({at:Date.now(),why,o:packO(dumpO())});try{localStorage.setItem(UK,v);return true}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.setItem(UK,v);return true}catch(e2){return false}}}
 function snapGet(){try{return JSON.parse(localStorage.getItem(UK)||'null')}catch(e){return null}}
 function snapUI(){const u=snapGet(),b=$('undoSync');if(!b)return;b.classList.toggle('hide',!u);if(u)b.textContent='↶ Вернуть как было до «'+u.why+'» ('+new Date(u.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')'}
 function writeO(o){const n=normO(o),pre=KEY+'_plan_',keep=new Set(Object.keys(n.plans||{}));
@@ -1895,7 +1905,7 @@ function writeO(o){const n=normO(o),pre=KEY+'_plan_',keep=new Set(Object.keys(n.
  for(const[k,v]of Object.entries(n.plans||{}))localStorage.setItem(k,JSON.stringify(v));
  localStorage.setItem(KEY,JSON.stringify(n.s));S=hydrate(n.s)}
 function restoreO(o){const old=dumpO();try{writeO(o)}catch(e){try{writeO(old)}catch(x){}throw e}}
-function applyO(o,why){clearTimeout(syT);syT=0;if(!snapKeep(why||'синхронизации'))throw new Error('Не удалось создать снимок отката. Освободи место в памяти; прогресс не заменён.');
+function applyO(o,why){clearTimeout(syT);syT=0;BROKEN=false;if(!snapKeep(why||'синхронизации'))throw new Error('Не удалось создать снимок отката. Освободи место в памяти; прогресс не заменён.');
  const next=hydrate(o.s);try{localStorage.setItem(KEY,JSON.stringify(next));for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,JSON.stringify(v))}catch(e){let rolled=false;try{restoreO(snapGet().o);rolled=true}catch(x){}
   throw new Error('Не удалось сохранить новый прогресс.'+(rolled?' Прежние данные восстановлены.':' Снимок прежних данных оставлен для отката.'))}
  S=next;
@@ -1903,13 +1913,14 @@ function applyO(o,why){clearTimeout(syT);syT=0;if(!snapKeep(why||'синхрон
 const ck=o=>stab({s:Object.assign({},o.s,{ts:0}),plans:o.plans});
 async function syRun(){if(!SY.tok||!SY.gist)return;if(syBusy){syDirty=true;return}syBusy=true;clearTimeout(syT);syT=0;
  try{const raw=await syRead(),L=dumpO(),B=getBase();
+  if(BROKEN&&raw&&raw.s&&+raw.s.xp>0){applyO(normO(raw),'восстановления из облака');toast('Прогресс восстановлен из облака');SY.at=Date.now();sySave();syUI();return}
   if(!raw||!raw.s){await syWrite(L);setBase(L)}
   else{const T=normO(raw),lc=ck(L),tc=ck(T);
    if(lc===tc)setBase(L);
    else if(!B){if(!S.xp)applyO(T);else if(T.s.xp!==L.s.xp||T.s.gold!==L.s.gold){syAsk(L,T);return}else if((T.s.ts||0)>(L.s.ts||0))applyO(T);else{await syWrite(L);setBase(L)}}
    else{const bc=ck(B),mine=lc!==bc,theirs=tc!==bc;
     if(!mine){if(poorer(T,L)){syAsk(L,T);return}applyO(T)}else if(!theirs){await syWrite(L);setBase(L)}
-    else{const M=mergeO(B,L,T);applyO(M);await syWrite(M);toast('Прогресс объединён с другим устройством')}}}
+    else{const M=mergeO(B,L,T);await syWrite(M);applyO(M);toast('Прогресс объединён с другим устройством')}}}
   SY.at=Date.now();sySave();syUI()}catch(e){syUI('Ошибка: '+e.message)}
  finally{syBusy=false;if(syDirty){syDirty=false;setTimeout(syRun,500)}}}
 /* облако заметно «беднее» этого устройства (меньше опыта, пропали предметы/поля) — не брать молча */
@@ -1919,7 +1930,7 @@ function syAsk(L,T){const lv=o=>'ур. '+lvlInfo(o.s.xp).l+' · '+o.s.gold+' з�
  sheet('<h3>Два разных прогресса</h3><p>На этом устройстве: <b>'+lv(L)+'</b><br>В облаке: <b>'+lv(T)+'</b></p><p class="mut" style="font-size:14px">«Объединить» возьмёт лучшее из обоих: больший опыт и золото, все квесты, дни и записи.</p>'
   +'<button class="btn gold" id="saM" style="width:100%">Объединить</button><div class="row2" style="margin-top:10px"><button class="btn" id="saT">Взять из облака</button><button class="btn" id="saL">Оставить это</button></div>');
  const fin=async f=>{closeSheet();try{await f();SY.at=Date.now();sySave();syUI()}catch(e){syUI('Ошибка: '+e.message)}};
- $('saM').onclick=()=>fin(async()=>{const M=mergeO(null,L,T);applyO(M);await syWrite(M);toast('Прогресс объединён')});
+ $('saM').onclick=()=>fin(async()=>{const M=mergeO(null,L,T);await syWrite(M);applyO(M);toast('Прогресс объединён')});
  $('saT').onclick=()=>fin(async()=>{applyO(T,'взять из облака');toast('Прогресс взят из облака')});
  $('saL').onclick=()=>fin(async()=>{await syWrite(L);setBase(L);toast('Прогресс этого устройства сохранён в облако')})}
 function syPush(){return syRun()}
@@ -1976,6 +1987,9 @@ const statLvl=x=>Math.floor(Math.sqrt(x/15))+1;
 const statProg=x=>{const l=statLvl(x),a=15*(l-1)**2,b=15*l**2;return(x-a)/(b-a)};
 const stageIdx=()=>{const d=totalClean();let i=0;STAGES.forEach((s,k)=>{if(d>=s[0])i=k});return i};
 function addLog(t){S.log.unshift({d:today(),t});S.log=S.log.slice(0,200)}
+/* полоска «Отменить» на 5 секунд */
+function undoBar(t,fn){let e=$('undoBar');if(e)e.remove();e=document.createElement('div');e.id='undoBar';e.innerHTML='<span>'+esc(t)+'</span><button>Отменить</button>';document.body.appendChild(e);
+ const tm=setTimeout(()=>e.remove(),5000);e.querySelector('button').onclick=()=>{clearTimeout(tm);e.remove();SFX.tap();fn()}}
 let tt;function toast(t){if(/Впиши|уже есть|не подошёл/.test(t))SFX.err();const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2300)}
 function floatTxt(txt,col,x,y){const e=document.createElement('div');e.className='float';e.textContent=txt;e.style.color=col;e.style.left=(x||window.innerWidth/2-30)+'px';e.style.top=(y||window.innerHeight/2)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1100)}
 function petTick(){const p=S.pet,now=Date.now(),h=(now-p.t)/36e5;if(h>0){p.fuel=clamp(p.fuel-h*3);p.mood=clamp(p.mood-h);p.t=now}}
@@ -1989,7 +2003,9 @@ let RV=null,CMP=null;
 function irBuf(a){const len=Math.floor(a.sampleRate*2.4),b=a.createBuffer(2,len,a.sampleRate),L=b.getChannelData(0),R=b.getChannelData(1);for(let i=0;i<len;i++){const k=1-i/len,e=k*k*k*Math.pow(k,.4);L[i]=(Math.random()*2-1)*e;R[i]=(Math.random()*2-1)*e}return b}
 const vol=()=>S.vol==null?.8:S.vol;
 function ac(){if(!AC){setSession();try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=2*vol();CMP=AC.createDynamicsCompressor();CMP.threshold.value=-16;CMP.knee.value=8;CMP.ratio.value=5;CMP.attack.value=.003;CMP.release.value=.22;MG.connect(CMP);CMP.connect(AC.destination);
- RV=AC.createConvolver();RV.buffer=irBuf(AC);const rg=AC.createGain();rg.gain.value=.8;RV.connect(rg);rg.connect(MG)}catch(e){return null}}if(AC.state!=='running'){try{AC.resume()}catch(e){}}return AC}
+ RV=AC.createConvolver();RV.buffer=irBuf(AC);const rg=AC.createGain();rg.gain.value=.8;RV.connect(rg);rg.connect(MG)}catch(e){return null}}if(AC.state!=='running'){try{AC.resume()}catch(e){}}
+ clearTimeout(ACT);ACT=setTimeout(()=>{try{if(AC&&!(S.sound&&S.amb)&&AC.state==='running')AC.suspend()}catch(e){}},8000);return AC}
+let ACT=0;
 function out(n,wet){const a=AC;n.connect(MG);if(wet&&RV){const g=a.createGain();g.gain.value=wet;n.connect(g);g.connect(RV)}}
 let MG=null;
 function unlockAudio(){if(!S.sound)return;ambTick();const a=ac();if(!a)return;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
@@ -2150,21 +2166,23 @@ function rewardCalc(xp,cat,why,opt,D){opt=opt||{};D=D||((S.ds||{})[today()]||{})
  const bc=S.camp.ch%NB,streakB=Math.min(.5,actStreak()*.05),crit=cat===weakOf(S.camp.ch);
  const armor=(bc===4||bc===9)&&!crit?.8:1,paper=bc===6&&xp<20?.5:1,tired=D[cat]>=6?.5:1;
  const skk=skOf(opt.t||why,cat),am=artMods(skk,xp,opt,why,cat),md=opt.manual?dayMods():{m:1,L:[]};
- return{ax:Math.round(xp*(1+b.xp+am.x)*md.m),ag:Math.round(goldOf(xp)*(1+b.gold+streakB+am.g)*tired),
+ const fire=opt.day&&opt.day<today()?0:Math.min(3,D.am||0)*.1;
+ return{ax:Math.round(xp*(1+b.xp+am.x)*md.m),ag:Math.round(goldOf(xp)*(1+b.gold+streakB+am.g+fire)*tired),
   ad:Math.round((opt.dmg||dmgOf(xp))*(1+b.dmg+am.d)*(crit?2:1)*armor*paper),crit,skk,md}}
-function award(xp,cat,why,opt){opt=opt||{};const D=ds(),{ax,ag,ad,crit,skk,md}=rewardCalc(xp,cat,why,opt,D);
+function award(xp,cat,why,opt){opt=opt||{};const AD=opt.day&&/^\d{4}-\d\d-\d\d$/.test(opt.day)&&opt.day<today()?opt.day:today();
+ const D=ds(AD),{ax,ag,ad,crit,skk,md}=rewardCalc(xp,cat,why,opt,D);
  if(md.m!==1)why=(why?why+' · ':'')+md.L.filter(x=>x[1].startsWith('Ночь')||x[1].startsWith('Истощ')||x[1].startsWith('Высп')).map(x=>x[1].split(':')[0].toLowerCase()+(md.m<1?' ':' ')+x[1].split(':')[1].trim()).join(', ');
- D[cat]++;D.n++;if(new Date().getHours()<12)D.am++;if(xp>=40)D.big++;if(crit)D.crit++;D.dmg+=ad;
- if(!S.act)S.act={};S.act[today()]=1;
- const before=lvlInfo(S.xp).l;S.xp+=ax;S.xpd=S.xpd||{};S.xpd[today()]=(S.xpd[today()]||0)+ax;S.gold+=ag;S.goldTotal+=ag;S.st[cat]=(S.st[cat]||0)+ax;skAdd(skk,ax);if(opt.manual){const h2=new Date().getHours();if(h2>=4&&h2<7)S.early7=1;chSpeed(30);if(Math.random()<(opt.rit?.08:xp>=40?.3:.2)*(1+artE('chest'))){const r=Math.random();chGive(r<.7?0:r<.93?1:2,'с квеста')}}
+ const auto=/^(Прогулка|Кегель):/.test(opt.t||'');if(!auto)D[cat]++;D.n++;const amF=AD===today()&&new Date().getHours()<12;if(amF){D.am++;if(D.am<=3)setTimeout(()=>{toast('🏮 Огонь утра '+D.am+'/3 · +'+D.am*10+'% золота до вечера');try{renderScene()}catch(e){}},1500)}if(xp>=40)D.big++;if(crit)D.crit++;D.dmg+=ad;
+ if(!S.act)S.act={};S.act[AD]=1;
+ const before=lvlInfo(S.xp).l;S.xp+=ax;S.xpd=S.xpd||{};S.xpd[AD]=(S.xpd[AD]||0)+ax;S.gold+=ag;S.goldTotal+=ag;S.st[cat]=(S.st[cat]||0)+ax;skAdd(skk,ax);if(opt.manual){const h2=new Date().getHours();if(h2>=4&&h2<7)S.early7=1;if(!opt.noLoot){chSpeed(30);if(Math.random()<(opt.rit?.08:xp>=40?.3:.2)*(1+artE('chest'))){const r=Math.random();chGive(r<.7?0:r<.93?1:2,'с квеста')}}}
  const lv=lvlInfo(S.xp).l;SFX.hit();buzz();if(ag>0)setTimeout(()=>coinFly(Math.ceil(ag/8)),80);setTimeout(()=>catReact('joy'),250);
  if(lv>before){SFX.level();const r0=rankOf(before)[1],r1=rankOf(lv)[1];lvlFx(lv,rankOf(lv)[2][0]);addLog('Уровень '+lv+(r0!==r1?' · ранг '+r1:''));setTimeout(()=>lootSheet('Новый уровень!',null,'Уровень '+lv+(r0!==r1?'. Новый ранг: '+r1:'')+'. Ты становишься тем, кем решил стать.'),2700)}
  else{toast('+'+ax+' XP · +'+ag+' золота'+(why?' · '+why:''))}
- floatTxt((crit?'КРИТ -':'-')+ad,crit?'#ffd67a':'#ff9a8f');hitBoss(ad);
- return{xp:ax,g:ag,d:ad,c:cat,day:today(),cr:crit,big:xp>=40,sk:skk}}
-function unaward(aw){if(!aw)return;SFX.undo();S.xp=Math.max(0,S.xp-aw.xp);S.gold=Math.max(0,S.gold-aw.g);S.st[aw.c]=Math.max(0,(S.st[aw.c]||0)-aw.xp);if(aw.sk&&S.sk&&S.sk[aw.sk]){const e=S.sk[aw.sk];e.x=Math.max(0,e.x-aw.xp);e.n=Math.max(0,e.n-1)}
- const D=S.ds&&aw.day&&S.ds[aw.day];if(D){const dn=k=>D[k]=Math.max(0,(D[k]||0)-1);dn(aw.c);dn('n');if(aw.cr)dn('crit');if(aw.big)dn('big');D.dmg=Math.max(0,D.dmg-aw.d)}
- const mx=bossOf(S.camp.ch)[2];S.camp.hp=Math.min(mx,S.camp.hp+aw.d);toast('−'+aw.xp+' XP · −'+aw.g+' золота')}
+ floatTxt((crit?'КРИТ -':'-')+ad,crit?'#ffd67a':'#ff9a8f');hitBoss(ad);const lbd=auto?0:lbHit(opt.t||why,xp);
+ return{xp:ax,g:ag,d:ad,c:cat,day:AD,cr:crit,big:xp>=40,sk:skk,am:amF?1:0,au:auto?1:0,lb:lbd}}
+function unaward(aw){if(!aw)return;SFX.undo();S.xp=Math.max(0,S.xp-aw.xp);S.gold=Math.max(0,S.gold-aw.g);S.goldTotal=Math.max(0,(S.goldTotal||0)-aw.g);if(S.xpd&&aw.day&&S.xpd[aw.day])S.xpd[aw.day]=Math.max(0,S.xpd[aw.day]-aw.xp);S.st[aw.c]=Math.max(0,(S.st[aw.c]||0)-aw.xp);if(aw.sk&&S.sk&&S.sk[aw.sk]){const e=S.sk[aw.sk];e.x=Math.max(0,e.x-aw.xp);e.n=Math.max(0,e.n-1)}
+ const D=S.ds&&aw.day&&S.ds[aw.day];if(D){const dn=k=>D[k]=Math.max(0,(D[k]||0)-1);if(!aw.au)dn(aw.c);dn('n');if(aw.am)dn('am');if(aw.cr)dn('crit');if(aw.big)dn('big');D.dmg=Math.max(0,D.dmg-aw.d)}
+ const mx=bossOf(S.camp.ch)[2];S.camp.hp=Math.min(mx,S.camp.hp+aw.d);if(aw.lb&&S.lb&&!S.lb.done)S.lb.hp=Math.min(S.lb.mx,S.lb.hp+aw.lb);toast('−'+aw.xp+' XP · −'+aw.g+' золота')}
 /* boss HP adapts to your average daily damage so each boss lasts about BDAYS days */
 function avgDmg(){const ks=Object.keys(S.ds||{}).filter(k=>k<today()).sort().slice(-14);if(ks.length<3)return 0;return ks.reduce((a,k)=>a+(S.ds[k].dmg||0),0)/ks.length}
 function spawnBoss(){const ch=S.camp.ch,base=baseHp(ch),a=avgDmg();
@@ -2189,18 +2207,18 @@ function vidAuto(){const d=today();if(S.vidA===d)return;const wd=new Date().getD
  let pl={tasks:[]};try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v)pl=Array.isArray(v)?{tasks:v}:v}catch(e){}pl.tasks=pl.tasks||[];
  if(pl.tasks.some(x=>x&&/видео/i.test(x.t))){S.vidA=d;return}pl.tasks.push({t:VIDT,time:'',xp:40,c:'int',done:false,aw:null,lt:false});
  if(!putPlan(d,pl))return;S.vidA=d;if(SEL===d)loadPlan(d)}
-function ensureDay(){try{vidAuto()}catch(e){}const d=today();if(S.qDay!==d){{const y=shift(d,-1);if((S.shield||0)>0&&S.act&&!S.act[y]&&!(S.rest||{})[y]&&S.act[shift(d,-2)]){S.rest=S.rest||{};S.rest[y]=1;S.shield--;addLog('Щит серии спас серию активности')}}bossRegen();if(S.ds){const old=shift(d,-70);for(const k of Object.keys(S.ds))if(k<old)delete S.ds[k]}S.qDay=d;save()}
+function ensureDay(){try{vidAuto()}catch(e){}const d=today();if(SEL===d)follow=true;if(S.qDay!==d){follow=true;{const y=shift(d,-1);if((S.shield||0)>0&&S.act&&!S.act[y]&&!(S.rest||{})[y]&&S.act[shift(d,-2)]){S.rest=S.rest||{};S.rest[y]=1;S.shield--;addLog('Щит серии спас серию активности')}}bossRegen();if(S.ds){const old=shift(d,-70);for(const k of Object.keys(S.ds))if(k<old)delete S.ds[k]}S.qDay=d;save()}
  if(follow&&SEL!==d)selectDay(d)}
 function seedPick(key,n,len){let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;const idx=[...Array(len).keys()],out=[];
  while(out.length<n&&idx.length){h=(h*1103515245+12345)>>>0;out.push(idx.splice(h%idx.length,1)[0])}return out}
 const weekStart=()=>shift(today(),-((parseD(today()).getDay()+6)%7));
-function wk(){const id=weekStart();if(!S.wk||S.wk.id!==id)S.wk={id,done:[],ct:0,all:false,bought:[]};return S.wk}
+function wk(){const id=weekStart();if(!S.wk||S.wk.id!==id){if(S.wk&&S.wk.id)S.wkLast={id:S.wk.id,done:(S.wk.done||[]).slice(),all:!!S.wk.all};S.wk={id,done:[],ct:0,all:false,bought:[]}}return S.wk}
 const weekDays=()=>[0,1,2,3,4,5,6].map(i=>shift(weekStart(),i)).filter(d=>d<=today());
 const WEEKLY=[
  ['Тренировки: 4 дня с делом на силу',()=>weekDays().filter(d=>((S.ds||{})[d]||{}).str).length,4],
  ['Учёба: 5 дней с делом на разум',()=>weekDays().filter(d=>((S.ds||{})[d]||{}).int).length,5],
  ['Чистые дни: 6',()=>weekDays().filter(d=>S.days[d]==='c').length,6],
- ['Кегель 3/3: 5 дней',()=>weekDays().filter(d=>((S.kgH||{})[d]||0)>=3).length,5],
+ ['Шаги 10к: 4 дня',()=>weekDays().filter(d=>(((S.hd||{})[d]||{}).steps||0)>=10000).length,4],
  ['Видео на канал: 5',()=>weekDays().filter(vidDone).length,5]];
 let gained=false;function gain(x,g){S.xp+=x;S.gold+=g;S.goldTotal+=g;gained=true}
 function checkGoals(){gained=false;const W=wk();
@@ -2232,7 +2250,7 @@ function nextPick(U){const d=new Date(),now=d.getHours()*60+d.getMinutes(),tm=x=
 function allTasks(){return P.tasks.map((x,i)=>({k:'p',i,...x}))}
 function taskEl(x,onT,onD,ex){const el=document.createElement('label');el.className='task'+(x.done?' done':'')+(x.pin&&!x.done?' pin':'');
  const calc=x.done&&x.aw?null:rewardCalc(x.xp,x.c,'',{t:x.t,manual:1}),rw=x.done&&x.aw?x.aw:{xp:calc.ax,g:calc.ag};
- el.innerHTML='<input type="checkbox"'+(x.done?' checked':'')+'>'+(ex?'<button class="pn" aria-label="'+(x.pin?'Убрать из избранного':'В избранное — наверх')+'">'+(x.pin?'★':'☆')+'</button>':'')+'<span class="t">'+(x.time?'<span class="tm">'+esc(x.time)+'</span>':'')+esc(x.t)+'</span><span class="chip c-'+x.c+'">'+STATS[x.c][0]+(x.c===weakOf(S.camp.ch)&&!x.done?' ×2':'')+'</span>'
+ el.innerHTML='<input type="checkbox"'+(x.done?' checked':'')+'>'+(ex?'<button class="pn" aria-label="'+(x.pin?'Убрать из избранного':'В избранное — наверх')+'">'+(x.pin?'★':'☆')+'</button>':'')+'<span class="t">'+(x.time?'<span class="tm">'+esc(x.time)+'</span> ':'')+(S.cw&&S.cw.d===today()&&!S.cw.got&&!x.done&&cwN(S.cw.t)===cwN(x.t)?'<i class="cwm" title="Просьба котика">🐾</i>':'')+esc(x.t)+'</span><span class="chip c-'+x.c+'">'+STATS[x.c][0]+(x.c===weakOf(S.camp.ch)&&!x.done?' ×2':'')+'</span>'
   +(onD?'<button class="x" aria-label="Удалить">×</button>':'')+'<span class="rw">+'+rw.xp+'<em>+'+rw.g+'з</em></span>';
  el.querySelector('input').onchange=e=>{buzz();if(e.target.checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('leaving');SFX.check();setTimeout(onT,700)}else onT()};const d=el.querySelector('.x');if(d)d.onclick=e=>{e.preventDefault();onD()};
  if(ex)el.querySelector('.pn').onclick=e=>{e.preventDefault();e.stopPropagation();buzz();ex.pin()};return el}
@@ -2244,15 +2262,16 @@ const CAT18=['Ноябрь — месяц No Nut November. Ты участвуе
 /* котик-помощник: говорит по делу, по тапу — быстрые действия */
 let CATACT=null;
 function catTips(){const t=[],h=new Date().getHours(),wd=new Date().getDay(),d=today();
- try{if(recovOn()){const L=lapses()[0]||{};t.push([(L.lesson?'Мяу. Помни своё правило: «'+L.lesson+'». ':'Мяу. После срыва 72 часа — зона риска. ')+'Потянет — тапни меня.',()=>openFight()])}
-  if(h>=23||h<5)t.push(['Пора спать. Телефон на зарядку подальше от кровати — ночью тяга сильнее всего.',null]);
+ try{{const c=cwPick();if(c&&!c.got&&h>=6)t.push(['Мяу! Просьба дня: «'+c.t+'». Сделаешь — принесу находку.',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})(c.t)])}
+  if(wkSumDue())t.push(['Итог недели готов: звёзды и сундук. Тапни меня.',()=>wkSumSheet()]);if(recovOn()){const L=lapses()[0]||{};t.push([(L.lesson?'Мяу. Помни своё правило: «'+L.lesson+'». ':'Мяу. После срыва 72 часа — зона риска. ')+'Потянет — тапни меня.',()=>openFight()])}
+  if(h>=23||h<5)t.push(['Пора спать. Телефон на зарядку подальше от кровати — ночью тяга сильнее всего.',()=>nightShow('ask')]);
+  {const b=bakAgo();if(h>=18&&h<23&&(b==null||b>=7))t.push(['Копия прогресса '+(b==null?'ещё ни разу не сохранялась':b+' '+plural(b,'день','дня','дней')+' назад')+'. Тапни — сохраню файл.',()=>backupFile()])}
   const need=cmAct().filter(c=>cmDays(c).includes(d)&&!cmMark(c,d));if(need.length&&h>=17)t.push(['Слово «'+need[0].t+'» ждёт отметки. Тапни меня.',()=>{go('path');setTimeout(()=>{const x=$('cmSec');if(x)x.scrollIntoView({behavior:'smooth'})},250)}]);
   if(!S.mood[d]&&h>=5&&h<13)t.push(['Как спал? Отметь сон — за 7–9 часов дам бонус к опыту.',()=>moodSheet()]);
   
-  const k=kgToday();if(k<3&&h>=7&&h<23)t.push(['Кегель '+k+'/3. Подход за полторы минуты? Тапни меня.',()=>kegelSheet()]);
-  if(wd>0&&wd<6&&h>=13&&!vidDone(d))t.push(['Видео на канал ещё не вышло. 25 минут монтажа — и я мурчу.',null]);
+  if(wd>0&&wd<6&&h>=13&&!vidDone(d))t.push(['Видео на канал ещё не вышло. 25 минут монтажа — и я мурчу.',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>!w||((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})('Видео')]);
   if((wd===5||wd===6)&&h>=20)t.push(['Вечер выходных — опасное время. Потянет — тапни меня, сразу пойдём в бой.',()=>openFight()]);
-  const T=allTasks().filter(x=>!x.done);if(T.length)t.push(['Осталось '+T.length+' '+plural(T.length,'квест','квеста','квестов')+'. Начни с «'+(nextPick?nextPick(T).t:T[0].t)+'».',null]);
+  const T=allTasks().filter(x=>!x.done);if(T.length)t.push(['Осталось '+T.length+' '+plural(T.length,'квест','квеста','квестов')+'. Начни с «'+(nextPick?nextPick(T).t:T[0].t)+'».',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>!w||((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})((nextPick?nextPick(T).t:T[0].t))]);
  }catch(e){}return t}
 function petLine(){{const T=catTips();if(T.length&&!catAsleep()){const x=T[Math.floor(Date.now()/45000)%T.length];CATACT=x[1];return x[0]}CATACT=null}if(!catAsleep()&&S.days[today()]!=='f'&&S.pet.fuel>=15&&Math.floor(Date.now()/48e4)%2===0)return CAT18[Math.floor(Date.now()/48e4/2)%CAT18.length];const p=S.pet,st=stageIdx(),T=allTasks(),left=T.filter(x=>!x.done).length,h=new Date().getHours(),nx=STAGES[st+1];
  if(catAsleep())return 'Мрр… я сплю. И тебе пора — сон тоже часть пути.';
@@ -2328,11 +2347,13 @@ function checkPerfect(){if(SEL!==today())return;const T=allTasks();
   setTimeout(()=>{render();lootSheet('Идеальный день!',null,'Все квесты дня выполнены. +50 XP и +30 золота.')},1200)}}
 let DONEOPEN=false;
 function togglePlan(i){const p=P.tasks[i];if(!p)return;
+ if(p.done&&p.aw&&S.gold<p.aw.g){toast('Золото за этот квест уже потрачено — отметка остаётся');render();return}
  if(!snapKeep('отметки квеста'))return toast('Не удалось создать снимок отката. Отметка не изменена.');
  const oldS=JSON.parse(JSON.stringify(S)),oldP=JSON.parse(JSON.stringify(P)),oldRaw=localStorage.getItem(planKey(SEL));p.done=!p.done;
- if(p.done){S.quests++;feed(15);p.aw=award(p.xp,p.c,'',{t:p.t,manual:1});p.lt=true}else{S.quests=Math.max(0,S.quests-1);feed(-15);unaward(p.aw);p.aw=null}
+ if(p.done){S.quests++;feed(15);p.aw=award(p.xp,p.c,'',{t:p.t,manual:1,noLoot:p.lt});p.lt=true}else{S.quests=Math.max(0,S.quests-1);feed(-15);unaward(p.aw);p.aw=null}
  if(!putPlan(SEL,P)||!save()){S=oldS;P=oldP;try{if(oldRaw==null)localStorage.removeItem(planKey(SEL));else localStorage.setItem(planKey(SEL),oldRaw)}catch(e){}
   toast('Отметка не сохранена; прежний прогресс восстановлен или доступен через ↶.');render();return}
+ if(p.done&&SEL===today())cwDone(p.t);
  checkPerfect();render()}
 /* баланс XP для квестов без явной цены (28.11.2026): мелочь 10, быстрое 15, обычное 20–30, важное 40, подвиг 80 */
 function xpGuess(t){t=String(t||'');let q=null;try{q=QSUG.find(x=>x[0]===t)}catch(e){}if(q)return q[1];const L=t.toLowerCase();
@@ -2350,7 +2371,7 @@ function xpGuess(t){t=String(t||'');let q=null;try{q=QSUG.find(x=>x[0]===t)}catc
  if(/прибра|стир|посуд|мусор|продукт|кроссов|пылесос|убра/.test(L))return 10;
  if(/позвон|напис|маме|другу/.test(L))return 10;
  return 20}
-function addTask(){const v=$('newTask').value.trim();if(!v)return;SFX.tap();$('newTask').value='';
+function addTask(){const v=$('newTask').value.trim();if(!v)return;if(follow&&SEL!==today())selectDay(today());SFX.tap();$('newTask').value='';
  let t=v.replace(/^[-*•\s]+/,''),time='';const m=t.match(/^(\d{1,2}[:.]\d{2}(\s*[-–]\s*\d{1,2}[:.]\d{2})?)\s*[-–—:]?\s*/);if(m){time=m[1].replace('.',':');t=t.slice(m[0].length)}
  if(!t)return;if(P.tasks.some(p=>p.t===t))return toast('Такой квест уже есть');
  P.tasks.push({t:t.slice(0,140),time,xp:xpGuess(t),c:catOf(t),done:false,aw:null,lt:false});savePlan();render()}
@@ -2374,9 +2395,9 @@ function lapseInsight(){const L=lapses();if(!L.length)return '';const cnt=a=>{co
  if(g.length>=2){const up=g[g.length-1]>=g[g.length-2];s+='<p class="mut" style="margin:4px 0;font-size:13px">Дней между срывами: '+g.join(' → ')+(up?' — промежутки растут, это и есть прогресс.':' — короче прошлого. Не катастрофа: смотри, какое звено повторяется.')+'</p>'}
  return s}
 function addToday(list){const keep=SEL;if(SEL!==today()){SEL=today();loadPlan(SEL)}let n=0;for(const [t,xp] of list){if(P.tasks.some(x=>x.t===t))continue;P.tasks.push({t,time:'',xp,c:'wil',done:false,aw:null,lt:false});n++}savePlan();if(keep!==SEL){SEL=keep;loadPlan(SEL)}return n}
-function relapse(src,lesson,trig,ch){ch=ch||{};const ms=cleanMs(),dd=Math.floor(ms/DAY),now=Date.now();S.bestMs=Math.max(S.bestMs||0,ms);S.best=Math.max(S.best||0,dd);
+function relapse(src,lesson,trig,ch){ch=ch||{};let now=Date.now();if(ch.y){const m=new Date();m.setHours(0,0,0,0);now=Math.max(S.cleanSince+1,m.getTime()-6e4)}try{autoClean(dkey(new Date(now)))}catch(e){}const ms=Math.max(0,now-S.cleanSince),dd=Math.floor(ms/DAY);S.bestMs=Math.max(S.bestMs||0,ms);S.best=Math.max(S.best||0,dd);
  const again=S.fellAt&&now-S.fellAt<DAY;
- S.cleanSince=now;S.fellAt=now;S.days[today()]='f';SFX.sad();healBoss(S.camp.ch%NB===2?.1:S.camp.ch%NB===11?.15:0);S.fell=true;cheer(-15);healBoss(.1);
+ S.cleanSince=now;S.fellAt=now;S.days[dkey(new Date(now))]='f';SFX.sad();healBoss(S.camp.ch%NB===2?.1:S.camp.ch%NB===11?.15:0);S.fell=true;cheer(-15);healBoss(.1);
  if(lesson&&trig)S.ifthen[trig]=lesson;if(lesson&&ch.first&&ch.first!=='Другое')S.ifthen[ch.first]=lesson;
  lapseRec(now,{dd,trig:trig||'',first:ch.first||'',halt:ch.halt||[],lesson:lesson||'',fix:ch.fix||[],src:'app'},1);
  const n=ch.fix&&ch.fix.length?addToday(REPAIR.filter(r=>ch.fix.includes(r[0])).map(r=>['Возврат: '+r[0].toLowerCase(),r[1]])):0;
@@ -2397,8 +2418,8 @@ function relapseFlow(src,presetTrig){const R={halt:[],first:'',trig:presetTrig||
    +'<p>Срыв — это <b>эпизод</b>, а не новая жизнь. Опаснее самого срыва мысль <b>«всё, уже всё равно, можно ещё»</b>. В психологии это называют эффектом нарушения воздержания: именно он превращает один раз в неделю отката.</p>'
    +(again?'<p style="color:var(--gold2)">Сегодня это уже не первый раз. Ничего: остановиться сейчас — самое сильное, что ты можешь сделать за весь путь.</p>':'<p>Правило на 24 часа: <b>один раз — не два.</b> Не «завтра начну», а прямо сейчас.</p>')
    +'<p class="mut" style="font-size:13px">Что остаётся: '+m.c+' из 30 последних дней чистые, рекорд '+bestDays()+' дн., всего '+totalClean()+' чистых. Это никуда не девается.</p>'
-   +'<div class="rule" style="margin-top:8px"><b>Скажи себе</b><span>'+esc(KIND[R.k])+'</span></div>'+nav('Отмена','Разобрать цепочку →'));
-   $('rBk').onclick=closeSheet;$('rFw').onclick=()=>{step=1;draw()}}
+   +'<div class="rule" style="margin-top:8px"><b>Скажи себе</b><span>'+esc(KIND[R.k])+'</span></div>'+(new Date().getHours()<5?'<div class="chips" id="rY" style="margin-top:10px"><button class="chp'+(R.y?' on':'')+'">Это было вчера, до полуночи</button></div>':'')+nav('Отмена','Разобрать цепочку →'));
+   if($('rY'))$('rY').querySelector('.chp').onclick=e=>{R.y=!R.y;e.target.classList.toggle('on',R.y)};$('rBk').onclick=closeSheet;$('rFw').onclick=()=>{step=1;draw()}}
   else if(step===1){sheet(dots()+'<h3>Цепочка: что было до</h3><p class="mut" style="font-size:13px">Срыв не начинается с порно. Он начинается за 30–60 минут — с маленького «безобидного» шага. Найди его, и ты знаешь, где рвать.</p>'
    +'<div class="lbl">Состояние (можно несколько)</div>'+chips('rHalt',VULN,R.halt,true)
    +'<div class="lbl" style="margin-top:10px">Первое звено — с чего началось</div>'+chips('rFirst',FIRSTS,R.first,false)
@@ -2415,7 +2436,7 @@ function relapseFlow(src,presetTrig){const R={halt:[],first:'',trig:presetTrig||
    +chips('rFix',REPAIR.map(r=>r[0]),R.fix,true)
    +'<p class="mut" style="font-size:12.5px;margin-top:10px">Следующие 72 часа — зона риска. На «Сегодня» будет протокол возврата, а «Тянет!» всегда под рукой.</p>'+nav('← Назад','Записать и вернуться'));
    bind('rFix','fix',true);$('rBk').onclick=()=>{step=2;draw()};
-   $('rFw').onclick=()=>{closeSheet();relapse(src||(R.trig?R.trig.toLowerCase():''),R.lesson||'',R.trig,{first:R.first,halt:R.halt,fix:R.fix})}}}
+   $('rFw').onclick=()=>{closeSheet();relapse(src||(R.trig?R.trig.toLowerCase():''),R.lesson||'',R.trig,{first:R.first,halt:R.halt,fix:R.fix,y:R.y})}}}
  draw()}
 function recovBanner(isT){const el=$('recov');if(!el)return;const on=isT&&recovOn();el.classList.toggle('hide',!on);if(!on)return;
  const h=Math.floor((Date.now()-S.fellAt)/36e5),L=lapses().find(x=>x.at===S.fellAt)||lapses().find(x=>Math.abs(x.at-S.fellAt)<6*36e5)||{},rule=L.lesson||(L.first&&S.ifthen[L.first])||'';
@@ -2431,11 +2452,11 @@ function relapseChain(L){const R={halt:L.halt||[],first:L.first||''};sheet('<h3>
  $('cH').querySelectorAll('.chp').forEach(c=>c.onclick=()=>{const t=c.dataset.t;R.halt=R.halt.includes(t)?R.halt.filter(x=>x!==t):[...R.halt,t];c.classList.toggle('on')});
  $('cF').querySelectorAll('.chp').forEach(c=>c.onclick=()=>{R.first=R.first===c.dataset.t?'':c.dataset.t;$('cF').querySelectorAll('.chp').forEach(x=>x.classList.toggle('on',x.dataset.t===R.first));if(!$('cL').value&&FIRSTFIX[R.first])$('cL').value=FIRSTFIX[R.first]});
  $('cN').onclick=closeSheet;$('cY').onclick=()=>{const l=$('cL').value.trim().slice(0,120),nw=!L.first&&R.first;lapseRec(S.fellAt||Date.now(),{halt:R.halt,first:R.first,lesson:l});if(l&&R.first&&R.first!=='Другое')S.ifthen[R.first]=l;if(nw)S.xp+=10;save();closeSheet();render();toast('Цепочка записана'+(nw?' · +10 XP':''))}}
-function autoClean(){if(!S.cleanSince)return;let k=shift(dkey(new Date(S.cleanSince)),1),n=0;const t=today();while(k<t){if(!S.days[k]){S.days[k]='c';n++}k=shift(k,1)}
+function autoClean(lim){if(!S.cleanSince)return;let k=shift(dkey(new Date(S.cleanSince)),1),n=0;const t=lim||(new Date().getHours()<5?shift(today(),-1):today());while(k<t){if(!S.days[k]){S.days[k]='c';n++}k=shift(k,1)}
  if(n){addLog('Засчитано без срыва: '+n+' '+plural(n,'день','дня','дней'));award(20*n,'wil',n+' '+plural(n,'чистый день','чистых дня','чистых дней')+' засчитано',{dmg:20*n});save()}}
-function recovTick(){if(!recovOn())return;S.recA=S.recA||{};const h=(Date.now()-S.fellAt)/36e5,k=String(S.fellAt);
+function recovTick(){if(!S.fellAt||S.cleanSince!==S.fellAt)return;S.recA=S.recA||{};const h=(Date.now()-S.fellAt)/36e5,k=String(S.fellAt);if(h>=96&&!S.recA[k])return;
  if(h>=24&&S.recA[k]!==24&&S.recA[k]!==72){S.recA[k]=24;award(25,'wil','сутки без второго раза',{t:'Сутки после срыва без второго раза',dmg:25});toast('Сутки без второго раза · +25 XP')}
- if(h>=72&&S.recA[k]!==72){S.recA[k]=72;award(50,'wil','феникс поднялся',{t:'72 часа после срыва: Феникс поднялся',dmg:50});toast('🔥 Феникс поднялся · +50 XP')}}
+ if(h>=72&&h<96&&S.recA[k]!==72){S.recA[k]=72;award(50,'wil','феникс поднялся',{t:'72 часа после срыва: Феникс поднялся',dmg:50});toast('🔥 Феникс поднялся · +50 XP')}}
 
 /* ================= LOVE LINE ================= */
 const LOVE=[
@@ -2545,7 +2566,7 @@ const sxE=()=>sxS().e=sxS().e||[];
 function sxDayActs(d){const s=sxS();return s.h.filter(x=>x.d===d).map(x=>x.k)}
 function renderSxCal(){const el=$('sxCal');if(!el)return;const s=sxS(),t=today(),ks=Object.keys(s.dd).sort(),lt=ks[ks.length-1],ago=lt?Math.max(0,Math.round((parseD(t)-parseD(lt))/864e5)):null;
  const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+sxMo);const y=base.getFullYear(),m=base.getMonth(),dim=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
- const mk=y+'-'+pad(m+1),mn=ks.filter(k=>k.startsWith(mk)).length,l30=ks.filter(k=>(parseD(t)-parseD(k))/864e5<30).length;
+ const mk=y+'-'+pad(m+1),mn=ks.filter(k=>k.startsWith(mk)).length,l30=ks.filter(k=>dDiff(k,t)<30).length;
  let cells='';for(let i=0;i<off;i++)cells+='<i></i>';
  for(let d=1;d<=dim;d++){const k=mk+'-'+pad(d),bed=!!s.dd[k],any=bed||s.h.some(x=>x.d===k)||sxE().some(x=>x.d===k),en=sxE().filter(x=>x.d===k),her=en.some(x=>x.her)||s.h.some(x=>x.d===k&&x.k==='her');
   cells+='<button class="sxd'+(bed?' bed':any?' any':'')+(k===t?' now':'')+(k>t?' fut':'')+'" data-d="'+k+'">'+d+(her?'<em>💦</em>':en.length?'<em>•</em>':'')+'</button>'}
@@ -2674,10 +2695,10 @@ function sxDel(id){const s=sxS(),i=s.e.findIndex(x=>x.id===id);if(i<0)return;con
  sxFixDD(e.d);save();render()}
 const SXDM={'15':10,'30':22,'60':45,'90':75};
 function sxStatsX(row){const E=sxE().slice().sort((a,b)=>a.d<b.d?-1:1),ks=Object.keys(sxS().dd).sort(),t=today(),out=[];
- const w8=ks.filter(k=>(parseD(t)-parseD(k))/864e5<56).length;out.push(row('Ночей в неделю (8 нед.)',(w8/8).toFixed(1)));
+ const w8=ks.filter(k=>dDiff(k,t)<56).length;out.push(row('Ночей в неделю (8 нед.)',(w8/8).toFixed(1)));
  if(E.length>=6){const h=Math.min(10,Math.floor(E.length/2)),a=E.slice(-h),b=E.slice(0,-h),pc=L=>Math.round(L.filter(e=>e.her).length/L.length*100);out.push(row('Она кончила: последние '+h+' / раньше',pc(a)+'% / '+pc(b)+'%'+(pc(a)>pc(b)?' ↑':pc(a)<pc(b)?' ↓':'')))}
  const D=E.filter(e=>SXDM[e.dur]);if(D.length>=4){const h=Math.min(5,Math.floor(D.length/2)),av=L=>Math.round(L.reduce((x,e)=>x+SXDM[e.dur],0)/L.length),a=av(D.slice(-h)),b=av(D.slice(0,-h));out.push(row('Длительность: последние '+h+' / раньше','≈'+a+' / '+b+' мин'+(a>b?' ↑':a<b?' ↓':'')))}
- const kg30=Object.entries(S.kgH||{}).filter(([k])=>(parseD(t)-parseD(k))/864e5<30).reduce((x,[,n])=>x+n,0);out.push(row('Кегель за 30 дней',kg30+' '+plural(kg30,'подход','подхода','подходов')));
+ const kg30=Object.entries(S.kgH||{}).filter(([k])=>dDiff(k,t)<30).reduce((x,[,n])=>x+n,0);out.push(row('Кегель за 30 дней',kg30+' '+plural(kg30,'подход','подхода','подходов')));
  const mo={};E.filter(e=>e.rate).forEach(e=>{const m=e.d.slice(0,7);(mo[m]=mo[m]||[]).push(e.rate)});const ms=Object.keys(mo).sort().slice(-6);
  const best=sxNames().map(n=>[n,sxPSt(n)]).filter(x=>x[1].rn>=2).sort((a,b)=>b[1].rate-a[1].rate)[0];if(best)out.push(row('Лучше всего с',esc(best[0])+' · '+best[1].rate.toFixed(1)+'★'));
  if(ms.length)out.push('<div class="lbl" style="margin-top:14px">Оценка по месяцам</div>'+ms.map(m=>row(parseD(m+'-01').toLocaleDateString('ru-RU',{month:'long',year:'numeric'}),(mo[m].reduce((a,b)=>a+b,0)/mo[m].length).toFixed(1)+' ★ · '+mo[m].length)).join(''));
@@ -2692,7 +2713,7 @@ function sxStats(){const s=sxS(),ks=Object.keys(s.dd).sort(),E=sxE(),t=today();
  const cyc=avg&&ks.length>=3?(()=>{const n=new Date(parseD(ks[ks.length-1]).getTime()+Math.round(avg)*864e5);return dkey(n)<t?'уже пора 😏':n.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})})():null;
  const row=(a,b)=>'<div class="sxsr"><span>'+a+'</span><b>'+b+'</b></div>';
  sheet('<h3>Статистика постели</h3>'
-  +row('Ночей всего',ks.length)+row('За 30 дней',ks.filter(k=>(parseD(t)-parseD(k))/864e5<30).length)
+  +row('Ночей всего',ks.length)+row('За 30 дней',ks.filter(k=>dDiff(k,t)<30).length)
   +row('Средний перерыв',avg!=null?avg+' дн.':'—')+row('Самый долгий перерыв',mx!=null?mx+' дн.':'—')
   +(cyc?row('Твой ритм: следующая ночь',cyc):'')
   +row('Лучший месяц',bestM?parseD(bestM[0]+'-01').toLocaleDateString('ru-RU',{month:'long',year:'numeric'})+' · '+bestM[1]:'—')
@@ -2702,7 +2723,7 @@ function sxStats(){const s=sxS(),ks=Object.keys(s.dd).sort(),E=sxE(),t=today();
   +sxStatsX(row)
   +(Object.keys(who).length?'<div class="lbl">С кем</div>'+Object.entries(who).sort((a,b)=>b[1]-a[1]).map(([n,c])=>{const q=sxPSt(n);return row(esc(n),c+' · '+(q.her!=null?q.her+'% 💦':'')+(q.rate?' · '+q.rate.toFixed(1)+'★':''))}).join(''):'')
   +'<div class="lbl">Всё время</div>'+SX.filter(e=>sxN(e[0])).map(e=>row(e[1]+' '+e[2],sxN(e[0]))).join('')
-  +'<p class="mut" style="font-size:12px;margin-top:12px">Всё хранится только на телефоне. Имена и заметки никуда не отправляются.</p><button class="btn gold" id="sxX" style="width:100%;margin-top:10px">Закрыть</button>');$('sxX').onclick=closeSheet}
+  +'<p class="mut" style="font-size:12px;margin-top:12px">Всё хранится на телефоне. Если включена синхронизация с ПК — ещё и в твоём приватном облаке (gist). Больше никуда.</p><button class="btn gold" id="sxX" style="width:100%;margin-top:10px">Закрыть</button>');$('sxX').onclick=closeSheet}
 
 /* ===== waifu: virtual girlfriend who leads the love line (original character; own photo stays on device) ===== */
 const WFL=[[0,'Незнакомка'],[60,'Знакомая'],[180,'Подруга'],[400,'Девушка'],[800,'Жинка']];
@@ -2804,13 +2825,7 @@ function scrollRead(i){const s=SCROLLS[i],rd=S.love.read=S.love.read||[],was=rd.
  $('scBack').onclick=scrollList;$('scOk').onclick=()=>{if(!rd.includes(s[0])){rd.push(s[0]);award(15,'cha','свиток');addLog('Прочитан свиток: '+s[1]);save();render()}scrollList()}}
 $('loveScrolls').onclick=scrollList;
 /* ================= STORM (DBT) ================= */
-const STORM=[['Стоп','Замри. Не говори и не пиши ничего важного. Шаг назад, один медленный вдох. Пик эмоции длится минуты.',15],
- ['Остуди тело','Холодная вода на лицо или лёд к запястьям на 30 секунд. Или 5 минут быстрой ходьбы или приседаний. Потом медленно: вдох 4, выдох 6. Не дыши часто и глубоко.',25],
- ['Назови чувство','Скажи себе: «Я сейчас чувствую ___, и это пройдёт». Названная эмоция слабеет.',15],
- ['Проверь факты','Что на самом деле произошло? Что я додумал? Насколько вероятно, что всё так плохо, как кажется?',15],
- ['Противоположное действие','Хочется закрыться — напиши кому-то. Хочется наорать — уйди и сделай что-то руками. Хочется всё бросить — сделай одно маленькое дело.',15],
- ['Успокой 5 чувств','Тёплый чай, душ, музыка, приятный запах, плед. Позаботься о себе как о друге.',10],
- ['Принятие','«Сейчас так. Мне это не нравится, но я могу это выдержать». Борьба с реальностью добавляет боли сверху.',5]];
+
 const EMOX={
  'Злость':[['Выпусти пар телом','Отжимания или приседания до жжения, подушку в кулаки, быстрая ходьба 10 минут. Тело переработает адреналин. Никаких сообщений, пока злость выше 5.'],['Тише и медленнее','Говори тише и медленнее, чем хочется. Злость на человека? Напиши черновик и не отправляй до утра.']],
  'Тревога':[['Земля под ногами','5–4–3–2–1: назови 5 вещей, которые видишь, 4 — которые слышишь, 3 — что чувствует тело, 2 запаха, 1 вкус. Тревога живёт в будущем, это возвращает в «сейчас».'],['Один шаг на завтра','Тревожит переезд, Jobcenter, деньги? Выпиши каждую тревогу и одно действие на завтра для неё. Остальное — не сегодня.']],
@@ -2869,7 +2884,9 @@ function sheet(html){const si=$('sheetIn');si.innerHTML=html;si.style.transform=
 function closeSheet(){const s=$('sheet');if(s.classList.contains('hide'))return;s.classList.add('out');setTimeout(()=>{s.classList.add('hide');s.classList.remove('out');if(LQ.length)setTimeout(nextLoot,120)},210)}
 $('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
 const LQ=[];function lootSheet(title,it,txt){LQ.push([title,it,txt]);if($('sheet').classList.contains('hide'))nextLoot()}
-function nextLoot(){const q=LQ.shift();if(q)showLoot(q[0],q[1],q[2])}
+function nextLoot(){const q=LQ.shift();if(!q)return;if(typeof q[0]==='function')q[0]();else showLoot(q[0],q[1],q[2])}
+/* лист в общую очередь наград: не перебивает открытое окно */
+function sheetQ(fn){LQ.push([fn]);if($('sheet').classList.contains('hide'))nextLoot()}
 function oathSheet(first){const o=S.oath;
  sheet('<h3>'+(first?'Клятва героя':'Клятва')+'</h3><p>'+(first?'Перед походом ответь на три вопроса. Свои слова держат сильнее чужих. Всё хранится только на телефоне.':'Обнови свои причины и планы.')+'</p>'
  +'<label class="lbl" for="oId">Я — человек, который…</label><textarea id="oId" rows="2">'+esc(o.identity||IDENTITY)+'</textarea>'
@@ -3010,7 +3027,7 @@ $('weekBtn').onclick=()=>{const days=[];for(let i=6;i>=0;i--)days.push(shift(tod
 /* ===== living scene ===== */
 let SCK='';
 function phaseOf(t){return t<5?['night','夜','ночь']:t<7.5?['dawn','暁','рассвет']:t<16.5?['day','昼','день']:t<19.5?['dusk','夕','закат']:['night','夜','ночь']}
-function renderScene(){const n=new Date(),t=n.getHours()+n.getMinutes()/60,ph=phaseOf(t);$('scTime').textContent=pad(n.getHours())+':'+pad(n.getMinutes())+' · '+ph[2];$('scK').textContent=ph[1];
+function renderScene(){const n=new Date(),t=n.getHours()+n.getMinutes()/60,ph=phaseOf(t);{const af=$('amFire');if(af){const n0=Math.min(3,(((S.ds||{})[today()]||{}).am)||0),hr=n.getHours();af.classList.toggle('hide',!(hr>=5&&hr<12)&&!n0);af.innerHTML=[0,1,2].map(i=>'<i class="'+(i<n0?'on':'')+'">🏮</i>').join('')+(n0?'<em>+'+n0*10+'% з</em>':'')}}{const P0=PH[phaseNow()];$('scTime').textContent=pad(n.getHours())+':'+pad(n.getMinutes())+' · '+String(P0[1]).toLowerCase();$('scK').textContent=P0[0]}
  const key=ph[0]+Math.floor(t*6)+(S.scnOn||'')+(((S.pet.acc||{}).on||[]).includes('furin')?'f':'');if(key===SCK)return;SCK=key;
  const P={night:['#05070f','#101a33','#2a2747','#1a2236','#121827','#0b0f18','#3a2b20'],dawn:['#262a52','#a2506b','#f0a374','#5b4a63','#3c3346','#211c25','#4a3324'],day:['#7fa4c2','#bcd0d6','#f2e8d2','#9aa7aa','#6f7c7e','#3f4645','#5a3f2a'],dusk:['#211d3d','#9b3b2e','#efa055','#5a3a3f','#3a2730','#1c1418','#47301f']}[ph[0]];
  const night=ph[0]==='night',sc=S.scnOn||'fuji';let s='<svg viewBox="0 0 400 262" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P[0]+'"/><stop offset=".6" stop-color="'+P[1]+'"/><stop offset="1" stop-color="'+P[2]+'"/></linearGradient>'
@@ -3211,7 +3228,9 @@ function dlySheet(){const D=dlyS(),x=dlyNext(),done=D.d===today();
  sheet('<h3>Награда дня</h3><p class="mut sm" style="margin:0 0 12px">'+(done?'Сегодня забрано. Возвращайся завтра — серия '+(D.n+1)+'.':x.frz?'Вчера пропуск — серию спасёт заморозка ❄.':x.lost?'Серия '+x.lost+' прервалась. Начинаем заново.':'Заходи каждый день: награды растут, на 7-й день — сундук и эпическая карта.')+'</p>'+dlyRow()
   +(done?'<button class="btn" style="width:100%;margin-top:14px" onclick="closeSheet()">Ок</button>':'<button class="btn gold" id="dlyGo" style="width:100%;margin-top:14px">Забрать · день '+x.n+'</button>'));
  if($('dlyGo'))$('dlyGo').onclick=()=>{SFX.chest();buzz();dlyClaim()}}
-function dlyAuto(){const D=dlyS();if(D.d===today()||!(S.oath&&S.oath.done)||!$('sheet').classList.contains('hide')||$('chfx')||!$('night').classList.contains('hide'))return;dlySheet()}
+/* идёт набор текста (скрытый чекбокс вибрации не считается) */
+function typing(){const a=document.activeElement;return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|button|range|file)$/.test(a.type)))}
+function dlyAuto(){const D=dlyS();if(D.d===today()||S.dlyPop===today()||phaseNow()==='night'||typing()||!(S.oath&&S.oath.done)||!$('sheet').classList.contains('hide')||$('chfx')||!$('night').classList.contains('hide'))return;S.dlyPop=today();dlySheet()}
 function renderDly(){if(!$('dlyBox'))return;const D=dlyS(),done=D.d===today();$('dlyCnt').textContent=done?'забрано':'готово!';
  $('dlyBox').innerHTML=dlyRow()+(done?'':'<button class="btn gold wide" id="dlyB">Забрать награду дня</button>');if($('dlyB'))$('dlyB').onclick=dlySheet}
 function navBadge(){const C=chS(),now=Date.now(),n=Object.values(C.sl).filter(Boolean).length+(now-(C.free||0)>=4*36e5?1:0)+(dlyS().d!==today()?1:0);const b=document.querySelector('#nav [data-s="shop"]');if(b){b.classList.toggle('bd',n>0);b.dataset.n=n||''}}
@@ -3504,7 +3523,7 @@ function renderChron(){const F=['Все','Подвиги','Путь','Сердц
 const STEPG=[[4000,10],[7000,20],[10000,35],[14000,50]];
 function stepsSet(n,src){n=Math.round(+n||0);if(n<=0)return false;const d=today();if(!S.stp||S.stp.d!==d)S.stp={d,n:0,m:0};const was=S.stp.n;S.stp.n=Math.max(S.stp.n,n);let got=0;
  while(S.stp.m<STEPG.length&&S.stp.n>=STEPG[S.stp.m][0]){const[t,x]=STEPG[S.stp.m];const a=award(x,'str','',{t:'Прогулка: '+t.toLocaleString('ru-RU')+' шагов'});got+=a&&a.xp||x;S.stp.m++}
- S.xpd=S.xpd||{};addLog('Шаги за день: '+S.stp.n.toLocaleString('ru-RU')+(src?' ('+src+')':''));save();render();toast('👟 '+S.stp.n.toLocaleString('ru-RU')+' шагов'+(got?' · +'+got+' XP':''));return true}
+ try{const h=hdSet(d);h.steps=Math.max(h.steps||0,S.stp.n)}catch(e){}addLog('Шаги за день: '+S.stp.n.toLocaleString('ru-RU')+(src?' ('+src+')':''));save();render();toast('👟 '+S.stp.n.toLocaleString('ru-RU')+' шагов'+(got?' · +'+got+' XP':''));return true}
 /* ===== Тело: шаги и сон с iPhone =====
    Сайт не может сам читать «Здоровье». Команда iPhone собирает данные в буфер строкой
    «PV steps=8432 sleep=7,4 kcal=420 ex=35 rhr=58 screen=185», в приложении — одно нажатие «⟳».
@@ -3570,7 +3589,7 @@ function renderDrg(){if(!$('drg'))return;const p=drgPow(),i=drgLv(),cur=DRL[i],n
  $('drg').innerHTML='<button class="dstage" id="drgK" title="Погладить дракона">'+drgSvg(i,m[0])+'<span class="dtap">погладь</span></button><div class="drgc"><div class="drgb"><b>'+cur[1]+'</b><small>сила '+p+(nx?' · до «'+nx[1]+'» ещё '+(nx[0]-p):' · максимум')+'</small><div class="gauge g-xp"><i style="width:'+(nx?Math.round((p-cur[0])/(nx[0]-cur[0])*100):100)+'%"></i></div><span class="drgm">настроение: '+m[0]+'</span></div></div>'
   +'<p class="drgld">'+esc(DRLD[i]||'')+'</p><p class="drgsay" id="drgSay">'+esc(m[1])+'</p>';
  {const lb=!!(S.lib||{})[d];$('drgTd').textContent=[kgT,mwT,lb].filter(Boolean).length+'/3';}
- $('drgToday').innerHTML='<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>сжатие '+KGL[kl][2]+' с × '+KGL[kl][4]+' + '+KGL[kl][5]+' быстрых · серия '+(S.kgStr&&S.kgLast&&dkey(new Date(Date.now()-864e5))<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
+ $('drgToday').innerHTML='<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>сжатие '+KGL[kl][2]+' с × '+KGL[kl][4]+' + '+KGL[kl][5]+' быстрых · серия '+(S.kgStr&&S.kgLast&&shift(today(),-1)<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
   +'<div class="drgrow"><div><b>Утренний стояк</b><small>признак хорошего сна и кровотока · <button class="linkbtn" id="wdBtn" style="font-size:12px">'+((S.wdD||{})[today()]?'💧 мокрый сон ✓ · отменить':'мокрый сон 💧')+'</button></small><div class="drgw">'+wk+'</div></div><button class="btn'+(mwT?'':' gold')+'" id="mwBtn"'+(mwT?' disabled':'')+'>'+(mwT?'Был ✓':'Был')+'</button></div>'
   +'<div class="drgrow"><div><b>Либидо</b><small>'+((S.lib||{})[d]?'желание '+((S.lib[d].l)||'—')+'/10 · EHS '+((S.lib[d].e)||'—')+'/4':'одна отметка в день')+'</small><div class="lspark">'+libSpark()+'</div></div><button class="btn'+((S.lib||{})[d]?'':' gold')+'" id="libBtn">'+((S.lib||{})[d]?'✓':'Отметить')+'</button></div>'
   +(txDue()?'<div class="drgrow"><div><b>Самопроверка яичек</b><small>раз в месяц · 2 минуты в душе</small></div><button class="btn" id="txBtn">Как</button></div>':'');
@@ -3591,7 +3610,7 @@ function renderKgBar(){const b=$('kgBar');if(!b)return;const n=kgToday();$('kgBa
 function kgDone(){kgMig();const d=today(),n=(S.kgH[d]||0)+1;S.kgH[d]=n;S.kg=(S.kg||0)+1;const ks=Object.keys(S.kgH).sort();while(ks.length>90)delete S.kgH[ks.shift()];
  let msg=n>3?'Бонусный подход '+n+(n<=6?' · +4 XP':''):'Подход '+n+'/3';
  if(n<=3)award(8,'str','',{t:'Кегель: подход '+n+'/3'});else if(n<=6)award(4,'str','',{t:'Кегель: бонусный подход '+n});
- if(n===3){const y=dkey(new Date(Date.now()-864e5)),lv0=kgLv();S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=d;S.kgD=d;S.kgFull++;
+ if(n===3){const y=shift(today(),-1),lv0=kgLv();S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=d;S.kgD=d;S.kgFull++;
   award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.');msg='День Кегеля закрыт · серия '+S.kgStr;
   const lv1=kgLv();if(lv1>lv0){msg='Новый уровень Кегеля: '+KGL[lv1][1]+' — сжатие '+KGL[lv1][2]+' с';addLog(msg)}}
  save();render();toast('締 '+msg)}
@@ -3631,14 +3650,7 @@ function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H,R,NS,NF]=L,n=kgToday(),
    prog()};
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.oncontextmenu=e=>e.preventDefault()}}
 $('kgBar').onclick=kegelSheet;
-const ENERGY=[['cold','🚿','Холодный душ','60 секунд под холодной водой. Мат разрешён, но без него — ачивка.',20,'wil'],
- ['push','💪','Отжимания до отказа','Сколько сможешь. Потом ещё один раз.',15,'str'],['squat','🦵','50 приседаний','Ноги — самая большая мышца. Туда и уходит энергия.',15,'str'],
- ['gym','🏋️','Силовая на максимум','Лучший способ переработать тестостерон в мышцы.',35,'str'],['run','🏃','Пробежка 20 минут','Или быстрая ходьба. Голова очищается к 10-й минуте.',25,'str'],
- ['box','🥊','Бой с тенью','3 раунда по 2 минуты. Бей тень по-настоящему.',20,'str'],['dance','🕺','Танцы под 3 трека','Как будто никто не видит. Потому что никто не видит.',15,'cha'],
- ['sing','🎤','Петь в душе','Во весь голос. Соседи переживут.',10,'cha'],['clean','🧹','Уборка под музыку','15 минут. Энергия уходит, комната становится чище.',15,'wil'],
- ['art','🎬','Монтаж или рисование','30 минут творчества. Сублимация — это когда энергия становится искусством.',25,'int'],['de','📚','20 карточек немецкого','Мозг занят — тяга голодает.',15,'int'],
- ['walk','🚶','Выйти на улицу','10 минут, телефон в кармане.',10,'wil'],['call','📞','Написать другу','Живой человек вместо экрана. Можно просто мем.',15,'cha'],
- ['write','✍️','Выписать мысли','Что сейчас чувствуешь — на бумагу. 5 минут.',10,'wil'],['breath','🌬','Медленное дыхание','Вдох 4, выдох 6. Две минуты, без усилия.',10,'wil']];
+
 const KINKS=[['Стоп-слово','Не кинк, а фундамент всех кинков. «Красный» — стоп, «жёлтый» — помедленнее. Без него никакой экзотики.'],
  ['Praise kink','Многих заводит похвала: «ты такая красивая», «мне так нравится, как ты…». Самый недооценённый кинк, и он бесплатный.'],
  ['Грязные разговоры','Dirty talk начинается не с фраз из порно, а с честного «мне нравится, когда ты…». Начни шёпотом и смотри на реакцию.'],
@@ -3728,37 +3740,7 @@ const MYTH2=[
  ['«Большой член — главное»','Для большинства женщин внимание, ритм и клитор важнее размера. Слишком большой часто вообще проблема.'],
  ['«Анальный секс — гей-тема»','Простата есть у всех мужчин, и ориентация не зависит от того, что тебе приятно.'],
  ['«Секс с бывшей — плохая идея всегда»','Не всегда, но в 90% случаев это билет назад в то, от чего ушёл. Дракон советует: оставь прошлое в прошлом.']];
-const QZ=[
- ['Сколько процентов женщин регулярно кончают только от проникновения?',['Около 70%','Около 20–30%','Почти все'],1,'Большинству нужна стимуляция клитора. Поэтому руки и язык — не «прелюдия», а основная программа.'],
- ['Средняя длина члена в эрекции?',['~13 см','~18 см','~20 см'],0,'Около 13 см. Порно-актёров отбирают как баскетболистов по росту.'],
- ['Что делать, если не встал с новой девушкой?',['Извиниться и уйти','Пошутить и переключиться на неё','Объяснять 20 минут'],1,'Снять давление и уделить внимание ей. Часто всё возвращается само.'],
- ['Какую смазку нельзя с латексным презервативом?',['Водную','Силиконовую','Масло'],2,'Масло разрушает латекс за минуты.'],
- ['Где точка G?',['Задняя стенка, глубоко','Передняя стенка, 3–5 см внутри','Это миф'],1,'Передняя стенка, движение «иди сюда».'],
- ['Главная ошибка в куннилингусе?',['Слишком медленно','Менять ритм, когда она заводится','Слишком нежно'],1,'Нашёл ритм, который работает — держи его.'],
- ['Что значит энтузиазм «да»?',['Она не сказала «нет»','Она явно хочет и участвует','Она молчит'],1,'Молчание и «ну ладно» — не согласие.'],
- ['Сколько эрекций за ночь у здорового мужчины?',['0–1','3–5','10+'],1,'3–5 за ночь, в фазе быстрого сна.'],
- ['Надел презерватив наизнанку. Что делать?',['Перевернуть','Выкинуть и взять новый','Оставить'],1,'На кончике уже могла быть смазка со сперматозоидами.'],
- ['Чем опасна игра с удушением?',['Ничем','Потерей сознания и смертью за секунды','Только синяками'],1,'Самый опасный кинк. Не стоит того.'],
- ['Какая поза лучше всего даёт ей контроль?',['Догги','Наездница','Стоя'],1,'Сверху она рулит темпом и углом.'],
- ['Чего у женщин обычно нет после оргазма?',['Рефрактерного периода','Удовольствия','Пульса'],0,'Поэтому «сначала она» — стратегия.'],
- ['Идеальная длительность проникновения по опросам сексологов?',['1–2 минуты','7–13 минут','Час и больше'],1,'7–13 минут. Марафоны переоценены.'],
- ['Можно ли из ануса во влагалище без смены презерватива?',['Да','Нет','Если быстро'],1,'Нет — бактерии из кишечника вызывают инфекции.'],
- ['Что лучше всего отправить первым в секстинге?',['Фото члена','Намёк или воспоминание','Ничего'],1,'Пусть градус растёт постепенно. Дикпик первым — бан.'],
- ['Сколько примерно длиной весь клитор?',['1 см','~10 см','Это только кнопка'],1,'Большая часть спрятана внутри.'],
- ['Хламидии чаще всего…',['Сразу болят','Протекают без симптомов','Не передаются орально'],1,'Поэтому тесты, а не «вроде всё ок».'],
- ['Что даёт Кегель мужчине?',['Ничего','Контроль эякуляции и твёрдость','Только рост бицепса'],1,'Мышцы тазового дна держат кровь в члене и помогают контролю.'],
- ['Она пьяная в хлам и «вроде хочет». Что делать?',['Продолжить','Уложить спать, воды, утром поговорить','Снять на видео'],1,'Согласие пьяного человека не считается. Будь тем, кому можно доверять.'],
- ['Как начать разговор о фантазиях?',['В момент секса внезапно','За ужином или в игре «да / нет / может быть»','Никогда'],1,'Вне спальни и без давления.'],
- ['Почему после порно реальный секс может «не работать»?',['Сломался навсегда','Мозг привык к суперстимулу и новизне','Девушка не та'],1,'Обратимо: перерыв от порно, сон, спорт, живой контакт.'],
- ['Что такое aftercare?',['Уборка','Забота после секса и игр','Душ отдельно'],1,'Обнимашки, вода, тёплые слова.'],
- ['Быстро кончил в первый раз. Лучший ход?',['Уйти в депрессию','Доставить ей удовольствие руками/ртом и второй раунд','Притвориться, что не было'],1,'Второй раунд почти всегда дольше.'],
- ['Секс во время месячных?',['Опасно','Можно, если обоим ок','Запрещено законом'],1,'Полотенце, душ, презерватив — и вперёд, если оба хотят.'],
- ['Где простата?',['В животе','~5 см внутри прямой кишки к животу','Это миф'],1,'Её стимуляция многим даёт мощный оргазм.'],
- ['Что делать, если она говорит «стоп» посреди секса?',['Ещё минутку','Остановиться сразу и спросить, всё ли ок','Обидеться'],1,'Сразу. Без вопросов «почему».'],
- ['Тесный презерватив…',['Лучше держится','Может порваться и мешает эрекции','Нормально'],1,'Размер важен — в презервативах точно.'],
- ['Кто дольше разгоняется до оргазма обычно?',['Мужчины','Женщины','Одинаково'],1,'Поэтому 20 минут прелюдии — не трата времени.'],
- ['Лучший ответ на «нет» на свидании?',['Уговаривать','«Понял, без проблем» и тёплый вечер дальше','Обидеться и уйти'],1,'Уважение к «нет» — то, что делает тебя безопасным и привлекательным.'],
- ['Сколько чистых дней нужно, чтобы стать драконом?',['Один','Сколько потребуется — дракон растёт каждый день','Нисколько, купи в Лавке'],1,'Каждый день на счету. Рррр.']];
+
 const DRSAY2=['Ещё одна вкладка «Инкогнито»? Я дракон, а не бурундук. Закрой.','Я храню силы для живой девушки, а не для пикселей в 1080p.','Если чешется — зал. Если ноет — холодный душ. Если скучно — немецкий. Если одиноко — напиши другу.','Пятница, вечер, один дома. Самое время для… отжиманий, да.','Дракон, который кончает в носок, не летает. Это физика.','Хочешь узнать секрет длинного секса? Кегель, сон и не дрочить на скорость. Всё.','Я как вино: лучше с выдержкой, но не до скисания.','Ты видел ту девушку в метро? Вот. Это реальность. Она пахнет, смеётся и может сказать «да».','Мой любимый кинк — когда хозяин высыпается.','Порно — это фастфуд. Я гурман. Жди ресторан.','Когда ты делаешь Кегель, я качаюсь. Когда скроллишь — я толстею.','Утренняя эрекция — это я говорю «доброе утро, мы живы».','Говорят, у драконов огненное дыхание. У меня — медленное: вдох 4, выдох 6.','Дрочить на экран — это как рассказывать дракону сказку про охоту вместо охоты.','Не корми меня картинками. Корми меня смелостью подойти и заговорить.','У меня есть план: зал, Hinge, свидание, кофе, её смех, а дальше разберёмся.','Я не злой. Я просто голодный до жизни.','Девушки любят уверенных. Уверенность — это когда ты спал, тренировался и не стыдишься себя.','Каждый срыв — это я падаю с неба. Но я дракон. Я снова взлетаю.','Хочешь меня порадовать? Поцелуй живую девушку. Хочешь расстроить? Открой браузер в 2 ночи.','Мне 18+, тебе 18+, ей 18+. Вот это я понимаю — все взрослые люди.','Тайный ингредиент лучшего секса — не поза. Это «тебе так нравится?».','Я не Горыныч ещё, но уже не червяк. Работаем.','Ночью мы оба глупые. Спать, пока я не придумал глупость.'];
 const DRLD=['Только вылупился. Пищит при виде вкладок.','Гибкий, но слабый. Учится не реагировать на каждый пиксель.','Обвивает тягу и душит её. Первые девушки начинают замечать твой взгляд.','Хладнокровный и терпеливый. Энергия идёт в зал и в дела.','Огромный, уверенный, спокойный. Ходит на свидания, а не в браузер.','Три головы: тело, разум, харизма. Девушки чувствуют силу, а ты — контроль.','Легенда. Желание служит тебе, а не наоборот.','Правит своим телом как империей: сон, кардио, контроль — всё по расписанию.','Летает выше тяги. Внизу остались вкладки, наверху — живая жизнь.','Вершина пути. Каменный, спокойный, свободный. Дракон, которым гордятся предки.'];
 function bookN(){return 999;Math.max(5,5+totalClean()+Math.floor(lvlInfo(S.xp).l/2)+drgLv()*2)}
@@ -3826,7 +3808,7 @@ Object.assign(DRILL,{
  redir:['Перенаправление',()=>[['20 приседаний или отжиманий в своём темпе',60,'open'],['Встряхни руки, медленный выдох',15,'']],'Возбуждение — в мышцы. Темп свой, без рывков.']});
 const DPG=[['Таз и контроль',['rev','bridge','hips','kglift','kghold']],['Тестостерон',['lift','sleep','sun','prot','noalc','cold']],['Сперма и яйца',['nuts','food','cool','naked']],['Желание и голова',['wish','fant','flirt','posture','breath','scan','psy','redir']],['Быт',['sit']]];
 function tDay(d){return ['sleep','lift','sun','prot','noalc'].filter(x=>dpHas(x,d)).length}
-function tWeek(){let t=0;for(let i=0;i<7;i++)t+=tDay(dkey(new Date(Date.now()-i*864e5)));return Math.round(t/35*100)}
+function tWeek(){let t=0;for(let i=0;i<7;i++)t+=tDay(shift(today(),-i));return Math.round(t/35*100)}
 function fantSheet(){S.fant=S.fant||{};const d=today();sheet('<h3>💭 Фантазия дня</h3><p class="mut" style="font-size:13px">Реальная девушка, взаимное желание. Где вы, как начали, что почувствовал. Только для тебя — хранится на телефоне.</p><textarea class="sfin" id="fnT" rows="5" maxlength="800">'+esc(S.fant[d]||'')+'</textarea><button class="btn gold" id="fnOk" style="width:100%;margin-top:10px">Сохранить</button>');
  $('fnOk').onclick=()=>{const v=$('fnT').value.trim();if(!v)return toast('Хотя бы пара строк');S.fant[d]=v;const ks=Object.keys(S.fant).sort();while(ks.length>60)delete S.fant[ks.shift()];closeSheet();if(!dpHas('fant'))dpDo('fant');else{save();toast('Сохранено')}}}
 function libSheet(){S.lib=S.lib||{};const d=today(),v=S.lib[d]||{};
@@ -3836,7 +3818,7 @@ function libSheet(){S.lib=S.lib||{};const d=today(),v=S.lib[d]||{};
  sheet('<h3>Либидо-дневник</h3><div class="lbl">Желание сегодня, 1–10</div>'+sc('l',10)+'<div class="lbl">Твёрдость утром (шкала EHS)</div>'+sc('e',4)+'<p class="mut" style="font-size:11.5px;margin:4px 0 0">1 — увеличен, но не твёрдый · 2 — твёрдый, но недостаточно · 3 — достаточно, но не полностью · 4 — полностью твёрдый</p><div class="snote" style="margin-top:12px"><small>Что влияет именно на тебя</small>'+esc(ins)+'</div><button class="btn gold" id="lbOk" style="width:100%;margin-top:12px">Готово</button>');
  $('sheetIn').querySelectorAll('.libs button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k;v[k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));buzz()});
  $('lbOk').onclick=()=>{if(v.l||v.e){const was=S.lib[d];S.lib[d]=v;const ks=Object.keys(S.lib).sort();while(ks.length>120)delete S.lib[ks.shift()];if(!was)award(5,'wil','',{t:'Либидо-дневник'});save();render()}closeSheet()}}
-function libSpark(){const L=S.lib||{};return Array.from({length:14},(_,i)=>{const k=dkey(new Date(Date.now()-(13-i)*864e5)),x=L[k];return '<i style="height:'+(x&&x.l?Math.max(12,x.l*10):6)+'%;'+(x&&x.l?'':'opacity:.25')+'"></i>'}).join('')}
+function libSpark(){const L=S.lib||{};return Array.from({length:14},(_,i)=>{const k=shift(today(),-(13-i)),x=L[k];return '<i style="height:'+(x&&x.l?Math.max(12,x.l*10):6)+'%;'+(x&&x.l?'':'opacity:.25')+'"></i>'}).join('')}
 const txDue=()=>!S.tx||(Date.now()-new Date(S.tx).getTime())>28*864e5;
 function txSheet(){sheet('<h3>Самопроверка яичек</h3><p class="mut" style="font-size:13px">Рак яичка чаще всего бывает в 15–35 лет и почти всегда излечим, если найти рано. 2 минуты раз в месяц.</p><div class="mut" style="font-size:13.5px;line-height:1.55;color:var(--ink2)">1. В тёплом душе, когда мошонка расслаблена.<br>2. Каждое яичко по очереди мягко покатай между большим и остальными пальцами.<br>3. Норма: гладкое, упругое, как варёное яйцо без скорлупы. Одно может быть чуть больше — это нормально.<br>4. Сзади сверху — придаток (мягкий «шнур»), это нормально.<br>5. Насторожить должны: твёрдый узелок, уплотнение, изменение размера, тяжесть, боль.</div><p class="mut" style="font-size:12.5px">Нашёл что-то необычное — не паникуй, но в ближайшие 2 недели к урологу. Чаще всего это безобидно.</p><button class="btn gold" id="txOk" style="width:100%">Проверил ✓</button>');
  $('txOk').onclick=()=>{S.tx=today();S.txN=(S.txN||0)+1;award(15,'wil','',{t:'Самопроверка яичек'});addLog('Самопроверка яичек');save();closeSheet();render()}}
@@ -3852,7 +3834,7 @@ const statLv=v=>Math.floor(Math.sqrt(v/6)),statNx=l=>6*(l+1)*(l+1);
 // индекс «каменности»: средний за 7 дней, максимум 10 баллов в день
 function stoneDay(d){const k=(S.kgH||{})[d]||0;let s=k>=3?2:k?1:0;if(cardioOn(d))s+=2;if(dpHas('sleep',d))s+=1;if(dpHas('food',d))s+=1;if(dpHas('noalc',d))s+=1;if(S.days[d]==='c')s+=1;
  if(['rev','bridge','hips'].some(x=>dpHas(x,d)))s+=1;if(['breath','scan'].some(x=>dpHas(x,d)))s+=1;return Math.min(10,s)}
-function stoneIdx(){let t=0;for(let i=0;i<7;i++){t+=stoneDay(dkey(new Date(Date.now()-i*864e5)))}return Math.round(t/70*100)}
+function stoneIdx(){let t=0;for(let i=0;i<7;i++){t+=stoneDay(shift(today(),-i))}return Math.round(t/70*100)}
 const STONE=[[0,'Варёная макаронина','🍝'],[15,'Сосиска','🌭'],[30,'Огурец','🥒'],[45,'Рабочий инструмент','🔧'],[60,'Крепыш','💪'],[75,'Каменный','🗿'],[90,'Алмазный','💎']];
 const stoneT=v=>{let r=STONE[0];STONE.forEach(x=>{if(v>=x[0])r=x});return r};
 function stoneTip(){const d=today(),g=[];if(kgToday()<3)g.push(['Кегель '+kgToday()+'/3','до +2']);if(!cardioOn(today()))g.push(['Спорт (любой квест на Силу) / 10 000 шагов','+2']);if(!dpHas('sleep'))g.push(['Сон 7–9 ч','+1']);if(!dpHas('food'))g.push(['Еда для сосудов','+1']);if(!dpHas('noalc'))g.push(['Без алкоголя','+1']);
@@ -3860,7 +3842,7 @@ function stoneTip(){const d=today(),g=[];if(kgToday()<3)g.push(['Кегель '+
 function dpDo(id){const e=DP.find(x=>x[0]===id),d=today();S.dpH=S.dpH||{};if(dpDay(d).includes(id))return toast('Сегодня уже засчитано');
  S.dpH[d]=dpDay(d).concat(id);if(id==='naked')S.nkN=(S.nkN||0)+1;if(id==='flirt'){try{if(loveCnt('eye')<5){S.love=S.love||{d:{},rej:0};S.love.d.eye=(S.love.d.eye||0)+1}}catch(x){}}const ks=Object.keys(S.dpH).sort();while(ks.length>45)delete S.dpH[ks.shift()];
  S.dpS=S.dpS||{};const st=drgStats(),before={};DST.forEach(([k])=>before[k]=statLv(st[k]));Object.entries(e[7]).forEach(([k,v])=>S.dpS[k]=(S.dpS[k]||0)+v);S.dp=(S.dp||0)+Object.values(e[7]).reduce((a,b)=>a+b,0)*2;S.dpN=(S.dpN||0)+1;
- award(e[5],e[6],'',{t:'Тренировка дракона: '+e[2]});const st2=drgStats();let up='';DST.forEach(([k,n])=>{if(statLv(st2[k])>before[k])up=n+' → ур. '+statLv(st2[k])});
+ award(e[5],e[6],'',{t:'Тренировка дракона: '+e[2]});const st2=drgStats();let up='';DST.forEach(([k,n])=>{if(statLv(st2[k])>before[k])up=n+' растёт'});
  if(dpDay(d).length===DP.length-1)award(25,'wil','',{t:'Дракон: почти все тренировки за день'});
  addLog('Тренировка дракона: '+e[2]);try{dpPlanCheck()}catch(x){}buzz();save();render();toast(e[1]+' '+e[2]+(up?' · '+up:''))}
 const dpRow=e=>{const on=dpHas(e[0]),auto=on&&!dpDay(today()).includes(e[0]);return '<details class="dpr'+(on?' on':'')+'" data-k="dp_'+e[0]+'"><summary><span>'+e[1]+'</span><b>'+e[2]+'</b><em>'+(on?'✓':'+'+e[5])+'</em></summary><p>'+esc(e[3])+'</p><p class="mut">'+esc(e[4])+' <i class="btag" style="color:'+BTAG[e[8]][1]+'">'+BTAG[e[8]][0]+'</i></p>'
@@ -3874,13 +3856,13 @@ const dpBtn=(e,on)=>e[0]==='wish'?'<button class="btn'+(on?'':' gold')+'" data-w
 function renderDrgX(){const el=$('drgX');if(!el)return;const st=drgStats(),si=stoneIdx(),t=stoneT(si),tips=stoneTip(),d=today();
  $('drgXc').textContent=DP.filter(x=>dpHas(x[0])).length+' / '+DP.length+' сегодня';
  const plan=dpPlan().map(id=>DP.find(e=>e[0]===id)).filter(Boolean),pd=plan.filter(e=>dpHas(e[0])).length,pmin=plan.reduce((a,e)=>{const D=DRILL[e[0]];return a+(D?Math.ceil(D[1]().reduce((x,p)=>x+p[1],0)/60):3)},0);
- const wk=Array.from({length:7},(_,i)=>{const dd=dkey(new Date(Date.now()-(6-i)*864e5)),v=stoneDay(dd);return '<i style="height:'+Math.max(8,v*10)+'%" class="'+(i===6?'td':'')+'" title="'+dd+': '+v+'/10"></i>'}).join('');
+ const wk=Array.from({length:7},(_,i)=>{const dd=shift(today(),-(6-i)),v=stoneDay(dd);return '<i style="height:'+Math.max(8,v*10)+'%" class="'+(i===6?'td':'')+'" title="'+dd+': '+v+'/10"></i>'}).join('');
  el.innerHTML='<div class="dplan"><div class="dplh"><b>Программа на сегодня</b><span>'+pd+' / '+plan.length+' · ~'+pmin+' мин · бонус +20 XP</span></div>'
   +plan.map((e,i)=>{const on=dpHas(e[0]);return '<div class="dpl'+(on?' on':'')+'"><span>'+e[1]+'</span><div><small>'+DPLAN[i][0]+'</small><b>'+esc(e[2])+'</b><em>'+esc(e[3].split('. ')[0])+'.</em></div>'+dpBtn(e,on)+'</div>'}).join('')
   +(pd===plan.length?'<p class="dpdone">Программа выполнена. Дракон доволен.</p>':'')+'</div>'
   +'<div class="stone"><div class="stoneh"><span>'+t[2]+'</span><div><b>'+t[1]+'</b><small>индекс твёрдости '+si+'% · форма за 7 дней</small></div><div class="swk">'+wk+'</div></div><div class="gauge g-gold"><i style="width:'+si+'%"></i></div>'
   +(tips.length?'<p class="mut" style="font-size:12px;margin:8px 0 0">Сегодня поднимет: '+tips.slice(0,4).map(x=>x[0]+' <b style="color:var(--gold)">'+x[1]+'</b>').join(' · ')+'</p>':'<p class="mut" style="font-size:12px;margin:8px 0 0">Сегодня всё, что поднимает индекс, сделано. Дракон в камне.</p>')+'</div>'
-  +'<div class="dstats">'+DST.map(([k,n,j,w])=>{const v=st[k],l=statLv(v),a=6*l*l,b=statNx(l);return '<div><span lang="ja">'+j+'</span><b>'+n+' <em>ур. '+l+'</em></b><small>'+w+'</small><div class="gauge g-xp"><i style="width:'+Math.round((v-a)/(b-a)*100)+'%"></i></div></div>'}).join('')+'</div>'
+  +'<div class="dstats">'+DST.map(([k,n,j,w])=>{const v=st[k],l=statLv(v),a=6*l*l,b=statNx(l);return '<div><span lang="ja">'+j+'</span><b>'+n+'</b><small>'+w+'</small><div class="gauge g-xp"><i style="width:'+Math.round((v-a)/(b-a)*100)+'%"></i></div></div>'}).join('')+'</div>'
   +'<p class="tday">Т-день: <b>'+tDay(d)+' / 5</b> · неделя '+tWeek()+'% <span>сон · силовая · свет · белок · без алкоголя — всё, что держит тестостерон</span></p>'
   +'<details class="dpall" data-k="dpall"><summary><b>Все тренировки</b><em>'+DP.filter(x=>dpHas(x[0])).length+' / '+DP.length+'</em></summary>'+DPG.map(([g,ids])=>{const L=ids.map(x=>DP.find(e=>e[0]===x)).filter(Boolean),dn=L.filter(e=>dpHas(e[0])).length;return '<details class="dpg" data-k="dpg_'+g+'"><summary><b>'+g+'</b><em>'+dn+' / '+L.length+'</em></summary>'+L.map(dpRow).join('')+'</details>'}).join('')+'</details>'
   ;
@@ -3921,8 +3903,7 @@ TECH.push(
  ['Игрушки для простаты','Только специальные, с широким ограничителем у основания: всё, что без ограничителя, может «уехать» внутрь, и это поездка в травмпункт. Материал — медицинский силикон, мыть после каждого раза, силиконовую смазку с силиконовой игрушкой не использовать (портит материал — бери водную). Есть массажёры, которые двигаются от сокращений мышц: Кегель тут работает как педаль газа.'],
  ['Простата с партнёршей','Отличная тема для карты желаний «да / нет / может быть»: многие девушки сами любопытны. Говорить заранее, не посреди процесса. Её руки — тоже ногти и перчатка/смазка. Комбо «рот или рука на члене + палец на простате» многие описывают как лучший оргазм жизни. Но это не обязательная ступень: «нет» — нормальный ответ с любой стороны.'],
  ['Массаж простаты и лечение — честно','Раньше урологи массировали простату при хроническом простатите. Сейчас доказательства слабые: в рекомендациях это в лучшем случае вспомогательный метод, а не лечение. Важно: при остром простатите (температура, боль, жжение) массаж нельзя — он может разнести инфекцию. Тянущая боль в промежности, частые ночные позывы, кровь в моче или сперме — к урологу, а не к массажу. Регулярная эякуляция и расслабление тазового дна (обратный Кегель) — то, что реально полезно простате.']);
-QZ.push(['Что обязательно у любой игрушки для простаты?',['Вибрация','Широкий ограничитель у основания','Подсветка'],1,'Без ограничителя игрушка может уйти внутрь целиком — это реальная причина вызовов скорой.'],
- ['Можно ли делать массаж простаты при остром простатите?',['Да, это лечит','Нет, может разнести инфекцию','Только утром'],1,'При остром воспалении (температура, боль) — только к врачу.']);
+
 BOOK.splice(4,0,['psy','Голова',()=>PSY]);
 const ENRG=[
  ['Что такое «сексуальная энергия» на самом деле','Никакой ауры, которую можно измерить, нет. Но девушки правда считывают парня за секунды — по набору сигналов: осанка, голос, взгляд, движения, запах, внимание к ней и спокойствие. Когда после месяца без порно «девушки стали смотреть», это обычно не магия семени, а изменившееся поведение: ты дольше держишь взгляд, меньше суетишься, больше выходишь к людям. Хорошая новость: каждый сигнал прокачивается.'],
@@ -4084,7 +4065,7 @@ function wBoss(){const a=Array.from({length:2},wHuman),p={...a[0]},best=(f)=>a.r
  p.kg=a.some(q=>q.kg);p.sport=best(q=>q.sport).sport;p.job=a.some(q=>q.job);p.rel=a.some(q=>q.rel);const DL={'нет':0,A1:1,A2:2,B1:3,B2:4,C1:5,'родной':6};p.de=best(q=>DL[q.de]).de;p.len=best(q=>q.len).len;p.gir=best(q=>q.gir).gir;p.ehs=best(q=>q.ehs).ehs;p.lib=best(q=>q.lib).lib;p.mw7=best(q=>q.mw7).mw7;p.fl=best(q=>q.fl).fl;p.fg=best(q=>q.fg).fg;p.name='Сборная двоих';return p}
 function rndSheet(hard,drg,pen){hard=hard===true;drg=drg===true;pen=pen===true;const b=S.body||{},p=hard?wBoss():wHuman(),st=(S.stp&&S.stp.d===today())?S.stp.n:0,sl=((S.mood||{})[today()]||{}).s||((S.mood||{})[shift(today(),-1)]||{}).s||0,cd=cleanDays(),kgOn=(S.kgFull||0)>0;
  let me=0,they=0;const rows=[];const add=(lab,a,bv,fmt,better)=>{let r='',ic='＝';if(better!=null){if(better>0){me++;r='me';ic='◀'}else if(better<0){they++;r='th';ic='▶'}}rows.push('<div class="cr '+r+'"><span>'+lab+'</span><b>'+fmt(a)+(r==='me'?' 🏆':'')+'</b><i>'+ic+'</i><b>'+fmt(bv)+(r==='th'?' 🏆':'')+'</b></div>')};
- const myS=Array.from({length:7},(_,i)=>dkey(new Date(Date.now()-i*864e5))).filter(x=>{try{return cardioOn(x)}catch(e){return false}}).length,myJob=!!(S.flags||{}).job,myRel=!!((S.love||{}).d||{}).intim,DEL={'нет':0,A1:1,A2:2,B1:3,B2:4,C1:5,'родной':6},myDe=(S.flags||{}).b2?'B2':'B1';
+ const myS=Array.from({length:7},(_,i)=>shift(today(),-i)).filter(x=>{try{return cardioOn(x)}catch(e){return false}}).length,myJob=!!(S.flags||{}).job,myRel=!!((S.love||{}).d||{}).intim,DEL={'нет':0,A1:1,A2:2,B1:3,B2:4,C1:5,'родной':6},myDe=(S.flags||{}).b2?'B2':'B1';
  if(pen){const lb=[0,1,2,3].map(i=>(S.lib||{})[shift(today(),-i)]).find(x=>x&&(x.e||x.l))||{},mw7=Array.from({length:7},(_,i)=>shift(today(),-i)).filter(x=>(S.mwD||{})[x]).length;
   if(b.len)add('Длина в эрекции',b.len,p.len,v=>v+' см',Math.sign(b.len-p.len));
   if(b.gir)add('Обхват в эрекции',b.gir,p.gir,v=>v+' см',Math.sign(b.gir-p.gir));
@@ -4153,11 +4134,11 @@ const cmL=()=>(S.cmt=S.cmt||[]);
 const cmAct=()=>cmL().filter(c=>c.st==='on');
 function cmDays(c){const a=[];let d=c.start;while(a.length<c.len){const wd=parseD(d).getDay();if(c.mode!=='wd'||(wd>0&&wd<6))a.push(d);d=shift(d,1)}return a}
 function cmAuto(c,d){if(c.auto==='vid')return vidDone(d);if(c.auto==='kg')return ((S.kgH||{})[d]||0)>=3;if(c.auto==='clean')return S.days[d]==='c';return false}
-function cmMark(c,d){const m=(c.m||{})[d];if(m)return m;if(cmAuto(c,d))return 'y';return ''}
+function cmMark(c,d){const m=(c.m||{})[d];if(m)return m;if(cmAuto(c,d))return 'y';if(c.auto==='clean'&&S.days[d]==='f')return 'n';return ''}
 function cmEval(c){const days=cmDays(c),t=today();let miss=0,kept=0;days.forEach(d=>{const m=cmMark(c,d);if(m==='y'||m==='m')kept++;else if(m==='n'||(d<shift(t,-1)&&!m))miss++});return {days,miss,kept,res:Math.max(1,Math.floor(c.len/7)),end:days[days.length-1]}}
 function cmCheck(){let ch=false;cmAct().forEach(c=>{const e=cmEval(c);
  if(e.miss>e.res){c.st='lost';c.fin=today();S.cmLost=(S.cmLost||0)+1;addLog('Обязательство не удержано: '+c.t);ch=true;setTimeout(()=>cmEndSheet(c,false),700)}
- else if(today()>e.end||(e.kept+e.miss>=e.days.length&&e.days.every(d=>cmMark(c,d)))){c.st='won';c.fin=today();S.cmWon=(S.cmWon||0)+1;const g=c.stake*2;if(g){S.gold+=g;S.goldTotal+=g}award(Math.min(200,c.len*8),'wil','обязательство сдержано',{t:'Обязательство сдержано: '+c.t,dmg:Math.min(200,c.len*8)});try{chGive(c.len>=21?3:2,'сдержанное слово')}catch(x){}addLog('Слово сдержано: '+c.t+(g?' · залог ×2: +'+g+' золота':''));ch=true;setTimeout(()=>cmEndSheet(c,true),700)}});
+ else if(today()>shift(e.end,1)||(e.kept+e.miss>=e.days.length&&e.days.every(d=>cmMark(c,d)))){c.st='won';c.fin=today();S.cmWon=(S.cmWon||0)+1;const g=c.stake*2;if(g){S.gold+=g;S.goldTotal+=g}award(Math.min(200,c.len*8),'wil','обязательство сдержано',{t:'Обязательство сдержано: '+c.t,dmg:Math.min(200,c.len*8)});try{chGive(c.len>=21?3:2,'сдержанное слово')}catch(x){}addLog('Слово сдержано: '+c.t+(g?' · залог ×2: +'+g+' золота':''));ch=true;setTimeout(()=>cmEndSheet(c,true),700)}});
  if(ch)save();return ch}
 function cmDo(id,v,d){const c=cmL().find(x=>x.id===id);if(!c||c.st!=='on')return;d=d||today();c.m=c.m||{};const was=c.m[d];c.m[d]=v;
  if(!was&&v==='y')award(8,'wil','',{t:'Слово дня: '+c.t});else if(!was&&v==='m')award(4,'wil','',{t:'Минимум по слову: '+c.t});
@@ -4314,9 +4295,9 @@ document.documentElement.dataset.phase=phaseNow();
 $('bedBtn').onclick=bedSheet;
 const RULE='<div class="rule"><b>Правило пути: без порно и без мастурбации.</b><span>Срыв — порно (в т.ч. «просто посмотреть»), мастурбация, оргазм рукой, «почти до конца». <br>Не срыв — поллюция во сне, утренняя эрекция, возбуждение без действий, секс и ласки с девушкой.</span></div>';
 function cleanSheet(){const d=new Date(S.cleanSince),v=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
- sheet('<h3>Начало отсчёта</h3><p class="mut" style="font-size:14px;margin:0 0 10px">Сейчас: '+(()=>{const ms=cleanMs();return Math.floor(ms/DAY)+' дн. '+Math.floor(ms%DAY/36e5)+' ч '+Math.floor(ms%36e5/6e4)+' мин · идёт '+dayNum()+'-й день · всего чистых: '+totalClean()})()+'</p>'+RULE+''+(lapses().length?'<details class="hint" open><summary>Мои срывы и что их запускает</summary>'+lapseInsight()+lapses().slice(0,5).map(x=>'<p class="mut" style="font-size:12.5px;margin:4px 0">'+new Date(x.at).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+' · после '+x.dd+' дн.'+(x.first?' · '+esc(x.first):'')+(x.lesson?' → <b style="color:var(--gold2)">'+esc(x.lesson)+'</b>':'')+'</p>').join('')+'</details>':'')+'<p>С какого момента ты без срыва? Укажи честно.</p><input type="datetime-local" id="csIn" value="'+v+'" max="'+new Date().toISOString().slice(0,16)+'" style="width:100%;background:var(--bg2);border:1px solid var(--edge2);border-radius:10px;padding:12px;color:var(--ink);font-family:var(--body)"><div class="row2" style="margin-top:14px"><button class="btn" id="csNo">Отмена</button><button class="btn gold" id="csYes">Сохранить</button></div>');
+ sheet('<h3>Начало отсчёта</h3><p class="mut" style="font-size:14px;margin:0 0 10px">Сейчас: '+(()=>{const ms=cleanMs();return Math.floor(ms/DAY)+' дн. '+Math.floor(ms%DAY/36e5)+' ч '+Math.floor(ms%36e5/6e4)+' мин · идёт '+dayNum()+'-й день · всего чистых: '+totalClean()})()+'</p>'+RULE+''+(lapses().length?'<details class="hint" open><summary>Мои срывы и что их запускает</summary>'+lapseInsight()+lapses().slice(0,5).map(x=>'<p class="mut" style="font-size:12.5px;margin:4px 0">'+new Date(x.at).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+' · после '+x.dd+' дн.'+(x.first?' · '+esc(x.first):'')+(x.lesson?' → <b style="color:var(--gold2)">'+esc(x.lesson)+'</b>':'')+'</p>').join('')+'</details>':'')+'<p>С какого момента ты без срыва? Укажи честно.</p><input type="datetime-local" id="csIn" value="'+v+'" max="'+(()=>{const n=new Date();return dkey(n)+'T'+pad(n.getHours())+':'+pad(n.getMinutes())})()+'" style="width:100%;background:var(--bg2);border:1px solid var(--edge2);border-radius:10px;padding:12px;color:var(--ink);font-family:var(--body)"><div class="row2" style="margin-top:14px"><button class="btn" id="csNo">Отмена</button><button class="btn gold" id="csYes">Сохранить</button></div>');
  $('csNo').onclick=closeSheet;$('csYes').onclick=()=>{const t=new Date($('csIn').value).getTime();if(!t||t>Date.now())return toast('Впиши дату не позже сегодняшней');
-  S.cleanSince=t;if(S.days[today()]==='f'&&t<new Date().setHours(0,0,0,0))delete S.days[today()];{let k=dkey(new Date(t)),n=0;while(k<today()){if(!S.days[k]){S.days[k]='c';n++}k=shift(k,1)}if(n){award(20*n,'wil',n+' '+plural(n,'чистый день','чистых дня','чистых дней'),{dmg:40*n})}}addLog('Отсчёт без срыва с '+new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));save();closeSheet();render();toast('Отсчёт обновлён')}}
+  S.cleanSince=t;if(S.days[today()]==='f'&&t<new Date().setHours(0,0,0,0))delete S.days[today()];{let k=shift(dkey(new Date(t)),1),n=0;while(k<today()){if(!S.days[k]){S.days[k]='c';n++}k=shift(k,1)}if(n){award(20*n,'wil',n+' '+plural(n,'чистый день','чистых дня','чистых дней'),{dmg:40*n})}}addLog('Отсчёт без срыва с '+new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}));save();closeSheet();render();toast('Отсчёт обновлён')}}
 function buffSheet(){const d=dayNum(),x=true;
  sheet('<h3>Бафы пути</h3>'
   +(x?'<p class="mut" style="font-size:13px">Откровенно, с юмором и честно: где есть наука, где опыт сообществ, а где миф. Без стыда: желание, мастурбация и фетиши нормальны. Цель — свобода от компульсивного порно, а не война с сексуальностью.</p>':'<p>Что ждёт тебя на каждом этапе без срыва. Эффекты индивидуальны.</p>')
@@ -4350,7 +4331,6 @@ $('syncGo').onclick=async()=>{let t=$('syncTok').value.trim(),gid='';if(!t)retur
 $('syncNow').onclick=()=>{syUI('Синхронизирую…');syRun()};
 $('syncCode').onclick=async()=>{const c='PV1.'+btoa(SY.tok+'|'+SY.gist);try{await navigator.clipboard.writeText(c);toast('Код скопирован. На ПК вставь его в поле токена')}catch(e){$('saveBox').value=c;$('saveBox').classList.remove('hide');toast('Скопируй код из поля')}};
 $('syncOff').onclick=()=>{SY={};sySave();localStorage.removeItem(BK);syUI();toast('Синхронизация отключена')};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(syT){clearTimeout(syT);syPush()}}else syPull()});
 syUI();snapUI();
 /* история gist: GitHub хранит каждую версию файла — находим версию с полным прогрессом и объединяем */
 function revSum(o){const s=o.s||{},n=x=>x&&typeof x==='object'?Object.keys(x).length:0,pl=Object.keys(o.plans||{}).length;
@@ -4394,7 +4374,7 @@ async function backupFile(){const name='put-voina-'+today()+'.json',blob=new Blo
 $('bakFile').onclick=backupFile;$('bakLoad').onclick=()=>$('bakIn').click();
 $('bakIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let raw;
  try{raw=JSON.parse(await f.text())}catch(err){return toast('Файл не подошёл')}
- const s0=raw&&raw.s||raw;if(!s0||typeof s0!=='object'||s0.xp==null)return toast('Файл не содержит сохранения прогресса.');
+ const s0=raw&&raw.s||raw;if(!s0||typeof s0!=='object'||typeof s0.xp!=='number'||!isFinite(s0.xp))return toast('Файл не содержит сохранения прогресса.');
  const when=s0.ts?new Date(s0.ts).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'неизвестно';
  if(!confirm('Заменить текущий прогресс копией от '+when+'?'))return;
  try{const o=normO(raw&&raw.s?raw:{s:raw,plans:{}});o.s.ts=Date.now();applyO(o,'загрузки файла');syncLater();toast('Прогресс загружен из файла')}
@@ -4421,7 +4401,7 @@ function uiSave(){}
 let UIHID=0;
 function uiReset(){if(!$('sheet').classList.contains('hide')||$('chfx')||!$('fight').classList.contains('hide')||!$('storm').classList.contains('hide'))return;
  const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
- if(CUR!=='day')go('day',1);NAVH=[];UIS={seg:{},y:{}};Object.keys(SEGS).forEach(segRender);scrollTo(0,0)}
+ if(CUR!=='day')go('day',1);NAVH=[];if(SEL!==today())selectDay(today());UIS={seg:{},y:{}};Object.keys(SEGS).forEach(segRender);scrollTo(0,0)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){UIHID=Date.now();return}if(UIHID&&Date.now()-UIHID>1e4)uiReset();UIHID=0});
 let CUR='';
 const segOf=t=>{const L=SEGS[t];return L?(L.some(x=>x[0]===UIS.seg[t])?UIS.seg[t]:L[0][0]):''};
@@ -4429,6 +4409,9 @@ const ykey=t=>t+(SEGS[t]?':'+segOf(t):'');
 /* 29.11: позиция прокрутки больше не запоминается — любая вкладка и раздел открываются сверху */
 function keepY(){}
 function restoreY(){requestAnimationFrame(()=>scrollTo(0,0))}
+/* батарея: через 45 с без касаний и вне экрана бесконечные анимации сцены и дракона на паузе */
+{let PZT=0;const pz=()=>{document.documentElement.classList.remove('pz');clearTimeout(PZT);PZT=setTimeout(()=>document.documentElement.classList.add('pz'),45000)};addEventListener('pointerdown',pz,{passive:true,capture:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)pz()});pz();
+ try{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));io.observe($('petArt'));io.observe($('drg'))}catch(e){}}
 $('nav').innerHTML=TABS.map(([k,n])=>'<button data-s="'+k+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+NAVI[k]+'</svg><span>'+n+'</span></button>').join('');
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const bd=b.dataset.s==='shop'&&CUR!=='shop'&&b.classList.contains('bd');go(b.dataset.s);
  // красная цифра на Лавке — сразу к сундукам и подношению
@@ -4438,7 +4421,7 @@ function go(s,quiet){if(!$('s-'+s))s='day';if(!quiet){SFX.tap();buzz()}if(s==='s
  if(s===CUR&&s!=='set'){scrollTo({top:0,behavior:'smooth'});return}
  keepY();CUR=s;document.querySelectorAll('main.screen').forEach(m=>m.classList.toggle('hide',m.id!=='s-'+s));
  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s));document.body.classList.toggle('noNav',s==='set');
- if(DIRTY.has(s)||s==='set')renderScr(s);restoreY()}
+ if(DIRTY.has(s)||s==='set')renderScr(s);if(s==='day'&&RT&&Date.now()-RT>25000)render();restoreY()}
 function segRender(t){const el=$(t+'Tabs');if(!el)return;const cur=segOf(t);
  el.innerHTML=SEGS[t].map(([k,n])=>'<button class="'+(k===cur?'on':'')+'" data-k="'+k+'">'+n+'</button>').join('');
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>setSeg(t,b.dataset.k));
@@ -4464,7 +4447,7 @@ $('hudSet').onclick=()=>go('set');$('setBack').onclick=()=>{if(!navBack())go(UIS
 const SCRR={path:renderPath,drg:renderDrgTab,hero:renderHeroTab,shop:renderShopTab,set:renderSet};let DIRTY=new Set(Object.keys(SCRR));
 function renderScr(k){const f=SCRR[k];if(!f)return;DIRTY.delete(k);try{f()}catch(e){console.error(e)}}
 function render(){const op=new Set([...document.querySelectorAll('details[open]')].map(dtKey));try{render0()}finally{document.querySelectorAll('details:not([open])').forEach(d=>{if(op.has(dtKey(d)))d.open=true})}}
-function render0(){try{goldStamp();ecoMig();gearMig()}catch(e){console.error(e)}try{recovTick()}catch(e){}try{autoClean()}catch(e){}
+let RT=0;function render0(){RT=Date.now();if(!BROKEN)try{prevKeep()}catch(e){}try{goldStamp();ecoMig();gearMig()}catch(e){console.error(e)}try{recovTick()}catch(e){}try{autoClean()}catch(e){}
  ensureDay();checkGoals();checkAch();checkRank();try{cmCheck()}catch(e){}
  renderHUD();try{renderDay();checkPerfect()}catch(e){console.error(e)}try{renderSteps();renderKgBar();renderCmBar();renderRail()}catch(e){console.error(e)}try{navBadge()}catch(e){}
  DIRTY=new Set(Object.keys(SCRR));if(SCRR[CUR])renderScr(CUR)}
@@ -4475,6 +4458,66 @@ function renderHUD(){const li=lvlInfo(S.xp),rk=RANKS[rankIdx()];$('hudFace').inn
  $('hudGold').innerHTML=(bf?'<em>'+bf+'</em>':'')+coin(2.4)+'<span class="hgN">'+(HG==null?S.gold:HG)+'</span>';tickGold()}
 
 /* ================= СЕГОДНЯ ================= */
+/* ===== И1 · Свиток от Claude: дела из чата приходят церемонией ===== */
+let RSC=null;
+function scrollSheet(L,msgs,chs){const X=L.reduce((a,x)=>a+x.x,0),G=L.reduce((a,x)=>a+x.g,0),Dm=L.reduce((a,x)=>a+x.d,0),LB=L.reduce((a,x)=>a+(x.lb||0),0),b=bossOf(S.camp.ch),fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const rest=msgs.join('. ').split(/\.\s+(?=[А-ЯЁA-Z0-9+])/).map(x=>x.trim().replace(/\.$/,'')).filter(x=>x&&!/^\+\d+ XP и \+\d+ золота за/.test(x));
+ sheet('<div class="scrl"><div class="scrh"><span lang="ja">巻</span><div><h3>Свиток от Claude</h3><small>'+L.length+' '+plural(L.length,'дело','дела','дел')+' из чата</small></div></div>'
+  +'<div class="scrl-l">'+L.map((x,i)=>'<div class="scrr" style="animation-delay:'+(fast?0:.15+i*.22)+'s"><span>'+esc(x.t)+'</span><b>+'+x.x+'</b><em>+'+x.g+' з</em></div>').join('')+'</div>'
+  +'<div class="scrb"><div class="scrbt"><span>'+esc(b[0])+'</span><b id="scrD">−0</b></div><div class="gauge g-hp"><i style="width:'+Math.max(0,Math.round(S.camp.hp/b[2]*100))+'%"></i></div>'+(LB&&S.lb?'<small>Босс из жизни «'+esc(S.lb.t)+'»: −'+LB+'</small>':'')+'</div>'
+  +'<div class="scrt"><div><b id="scrX">0</b><small>XP</small></div><div><b id="scrG">0</b><small>золота</small></div>'+(chs?'<div><b>'+chs+'</b><small>'+plural(chs,'сундук','сундука','сундуков')+'</small></div>':'')+'</div>'
+  +(rest.length?'<ul class="lootl">'+rest.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')
+  +'<button class="btn gold" id="scrOk" style="width:100%;margin-top:12px">Забрать</button></div>');
+ SFX.win();const t0=performance.now(),dur=fast?1:900+L.length*220,tk=()=>{const k=Math.min(1,(performance.now()-t0)/dur),e=1-Math.pow(1-k,3);const a=$('scrX'),g=$('scrG'),d=$('scrD');if(!a)return;a.textContent=Math.round(X*e);g.textContent=Math.round(G*e);d.textContent='−'+Math.round(Dm*e);if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk);
+ $('scrOk').onclick=()=>{closeSheet();buzz();for(let i=0;i<chs;i++){const r=Math.random();chGive(r<.7?0:r<.93?1:2,'свиток от Claude')}if(chs)save();setTimeout(()=>catReact('joy'),300)}}
+
+/* ===== И2 · Котик просит: одно дело дня — за него находка ===== */
+const cwN=t=>String(t||'').trim().toLowerCase().replace(/\s+/g,' ');
+function cwPick(){const d=today();if(SEL!==d)return S.cw&&S.cw.d===d?S.cw:null;if(S.cw&&S.cw.d===d&&(S.cw.got||P.tasks.some(x=>cwN(x.t)===cwN(S.cw.t)&&!x.done)))return S.cw;
+ const U=P.tasks.filter(x=>!x.done&&x.t!==VIDT),L=U.filter(x=>(x.xp||0)>=15&&(x.xp||0)<=40),pool=L.length?L:U;if(!pool.length)return S.cw&&S.cw.d===d?S.cw:null;
+ const q=pool[seedPick(d+'cw',1,pool.length)[0]];S.cw={d,t:q.t};return S.cw}
+function cwDone(t){const c=S.cw;if(!c||c.d!==today()||c.got||cwN(c.t)!==cwN(t))return;c.got=1;S.cwN=(S.cwN||0)+1;
+ const r=Math.random();let txt='',g=0;
+ if(r<.4){g=40+Math.floor(Math.random()*50);S.gold+=g;S.goldTotal+=g;txt='Котик притащил монетки: +'+g+' золота.'}
+ else if(r<.75){const c2=dlyCard('any',0,1);txt='Котик принёс карту: '+IDEF(c2[0]).n+'.'}
+ else{cheer(40);feed(20);g=20;S.gold+=g;S.goldTotal+=g;S.pet.nip=Date.now()+36e5;txt='Котик нашёл кошачью мяту и монетку: настроение вверх, +'+g+' золота.'}
+ addLog('Просьба котика выполнена: '+c.t);save();setTimeout(()=>{catReact('joy');lootSheet('Котик принёс находку',null,'Ты сделал «'+c.t+'». '+txt)},900)}
+
+/* ===== И3 · Итог недели: звёзды за цели и сундук ===== */
+function wkSumTarget(){const ws=weekStart(),wd=parseD(today()).getDay(),h=new Date().getHours();
+ if(wd===0&&h>=18){const W=wk();return {id:ws,done:W.done.length}}
+ const pw=shift(ws,-7);if(S.wkLast&&S.wkLast.id===pw&&dDiff(ws,today())<=2)return {id:pw,done:(S.wkLast.done||[]).length};return null}
+function wkSumDue(){const t=wkSumTarget();return t&&S.wkSum!==t.id?t:null}
+function wkSumSheet(){const t=wkSumDue();if(!t)return;const ds7=[0,1,2,3,4,5,6].map(i=>shift(t.id,i)).filter(d=>d<=today());
+ const xp=ds7.reduce((a,d)=>a+((S.xpd||{})[d]||0),0),cl=ds7.filter(d=>S.days[d]==='c').length,st=ds7.reduce((a,d)=>a+(((S.hd||{})[d]||{}).steps||0),0),vd=ds7.filter(vidDone).length;
+ let q=0;ds7.forEach(d=>{try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');q+=((v&&(v.tasks||v))||[]).filter(x=>x&&x.done).length}catch(e){}});
+ const n=Math.min(5,t.done),ch=[-1,0,1,1,2,3][n],g=40*n;
+ sheet('<div class="wks"><small class="mut">Неделя '+parseD(t.id).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+' – '+parseD(shift(t.id,6)).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+'</small><h3>Итог недели</h3>'
+  +'<div class="wkst">'+[0,1,2,3,4].map(i=>'<i class="'+(i<n?'on':'')+'" style="animation-delay:'+(.2+i*.25)+'s">★</i>').join('')+'</div><p class="mut" style="text-align:center;margin:0 0 10px">'+n+' из 5 целей недели</p>'
+  +'<div class="wkg"><div><b>'+q+'</b><small>квестов</small></div><div><b>'+xp.toLocaleString('ru-RU')+'</b><small>XP</small></div><div><b>'+cl+'</b><small>чистых дней</small></div><div><b>'+vd+'</b><small>видео</small></div><div><b>'+Math.round(st/1000)+'к</b><small>шагов</small></div></div>'
+  +'<button class="btn gold" id="wkGo" style="width:100%;margin-top:14px">Забрать'+(g?' · +'+g+' золота':'')+(ch>=0?' · '+CHT[ch][0].toLowerCase():'')+'</button></div>');
+ $('wkGo').onclick=()=>{if(S.wkSum===t.id)return;S.wkSum=t.id;if(g){S.gold+=g;S.goldTotal+=g}addLog('Итог недели: '+n+'/5 целей'+(g?' · +'+g+' золота':''));save();closeSheet();SFX.chest();buzz();if(ch>=0)setTimeout(()=>chGive(ch,'итог недели'),400);render()}}
+function wkAuto(){const t=wkSumDue();if(!t||S.wkPop===t.id||phaseNow()==='night'||typing()||!$('sheet').classList.contains('hide')||$('chfx')||!$('night').classList.contains('hide'))return;S.wkPop=t.id;save();wkSumSheet()}
+
+/* ===== И4 · Босс из жизни: реальное событие, дела по теме бьют ×2 ===== */
+function lbRx(){try{return S.lb&&S.lb.rx?new RegExp(S.lb.rx,'i'):null}catch(e){return null}}
+function lbHit(t,xp){const B=S.lb;if(!B||B.done||!xp)return 0;const rx=lbRx();if(!rx||!rx.test(String(t||'')))return 0;const d=Math.min(B.hp,Math.round(xp*2));if(!d)return 0;B.hp-=d;
+ setTimeout(()=>toast('⚔ '+B.t+': −'+d+(B.hp<=0?' · готов к бою':'')),1400);return d}
+function lbWin(src){const B=S.lb;if(!B||B.done)return '';B.done=today();B.hp=0;S.lbWon=(S.lbWon||0)+1;S.lbH=(S.lbH||[]).concat([{t:B.t,d:today()}]).slice(-30);
+ award(100,'wil','подвиг',{t:'Подвиг: '+B.t,dmg:100});chGive(3,'босс из жизни');addLog('Босс из жизни повержен: '+B.t);
+ setTimeout(()=>{burst(innerWidth/2,innerHeight/3,36);lvlFx('Подвиг','勝')},400);return 'Босс из жизни повержен: '+B.t+'. +100 XP и золотой сундук'}
+function renderLb(){const el=$('lbCard');if(!el)return;const B=S.lb;if(!B||(B.done&&B.done!==today())||SEL!==today()){el.innerHTML='';el.classList.add('hide');return}el.classList.remove('hide');
+ const left=B.date?dDiff(today(),B.date):null,p=B.mx?Math.round(B.hp/B.mx*100):0;
+ el.innerHTML='<button class="lbc" id="lbGo"><span class="lbk" lang="ja">'+(B.done?'勝':'鬼')+'</span><span class="lbt"><small>'+(B.done?'Повержен сегодня':'Босс из жизни'+(left!=null?(left>0?' · через '+left+' '+plural(left,'день','дня','дней'):left===0?' · сегодня!':' · '+(-left)+' дн. назад'):''))+'</small><b>'+esc(B.t)+'</b>'
+  +(B.done?'':'<span class="gauge g-hp"><i style="width:'+p+'%"></i></span><em>'+(B.hp>0?B.hp+' / '+B.mx+' HP · дела по теме ×2':'готов к бою — осталось само событие')+'</em>')+'</span></button>';
+ $('lbGo').onclick=lbSheet}
+function lbSheet(){const B=S.lb;if(!B)return;sheet('<h3>'+esc(B.t)+'</h3>'+(B.why?'<p>'+esc(B.why)+'</p>':'')+'<p class="mut">'+(B.done?'Повержен '+parseD(B.done).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+'.':'HP '+B.hp+' / '+B.mx+'. Квесты по теме бьют его ×2. Победа — когда событие состоялось.')+'</p>'
+  +(B.done?'<button class="btn" style="width:100%" onclick="closeSheet()">Ок</button>':'<button class="btn gold" id="lbWin" style="width:100%">Свершилось ✓</button><button class="btn" style="width:100%;margin-top:8px" onclick="closeSheet()">Пока нет</button>'));
+ if($('lbWin'))$('lbWin').onclick=()=>{closeSheet();const m=lbWin('приложение');save();render();if(m)lootSheet('Подвиг!',null,m)}}
+
+/* невыполненное со вчера, которого ещё нет в плане */
+function yLeft(){if(SEL!==today())return [];const y=shift(SEL,-1);try{const v=JSON.parse(localStorage.getItem(planKey(y))||'null');return ((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&!x.done&&!P.tasks.some(p=>p.t===x.t))}catch(e){return []}}
+function carryAll(){yLeft().forEach(x=>P.tasks.push({t:x.t,time:x.time||'',xp:x.xp||25,xs:x.xs?1:0,c:x.c||catOf(x.t),done:false,aw:null,lt:false,pin:x.pin?1:0}));savePlan();SFX.tap();render()}
 function renderDay(){
  const isT=SEL===today(),diff=Math.round((parseD(SEL)-parseD(today()))/DAY),sd=parseD(SEL);
  const hk=Object.entries(S.hours).sort((a,b)=>b[1]-a[1]),cur=bucket(),dz=S.urges>=3&&hk[0]&&hk[0][0]===cur&&isT;
@@ -4492,7 +4535,7 @@ function renderDay(){
  {const st=stageIdx(),sv=petSVG();if(sv!==PETC){PETC=sv;$('petArt').innerHTML='<div class="bob">'+sv+'</div>'}renderScene();$('petArt').classList.toggle('dim',S.pet.fuel<15);
   $('petName').textContent=S.pet.name||'Котик';$('petStage').textContent=STAGES[st][1]+' · '+(st+1)+'/5';$('petSay').textContent=petLine();$('pFuel').style.width=S.pet.fuel+'%';$('pMood').style.width=S.pet.mood+'%'}
  // предложения квестов (нужны и «Следующему шагу»)
- renderSug(diff);
+ renderSug(diff);try{renderLb()}catch(e){console.error(e)}
  // следующий шаг
  {let t='',why='',act=null,B=[];const T=allTasks(),undone=T.filter(x=>!x.done),h=new Date().getHours(),ph=phaseNow(),nt=ntGet(),est=isT?sleepEst():null;
   const find=w=>()=>{const el=[...document.querySelectorAll('#tasks .task')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w.t))||$('tasks');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
@@ -4500,6 +4543,7 @@ function renderDay(){
   else if(ph==='night'){t=nt.bed?'Ты уже лёг в '+hm(nt.bed)+'. Телефон — подальше от кровати':'Ночь. Самый сильный ход сейчас — лечь спать';why='сон 7–9 ч = +10% к опыту завтра';act=()=>nightShow(nt.bed?'after':'ask');B=nt.bed?[['Не спится',()=>nightShow('nosleep')],['Тянет',openFight,'r']]:[['Ложусь спать',nightBed,'p'],['Тянет',openFight,'r']]}
   else if(recovOn()&&Date.now()-S.fellAt<DAY&&h>=17){t='Сегодня главное — один раз, не два. Выйди из комнаты, телефон подальше';why='первые сутки после срыва';act=openFight;B=[['Бой с тягой',openFight,'r']]}
   else if(est&&!(S.mood[today()]||{}).s){t='Доброе утро. Сон ≈ '+est.txt;why='отбой '+hm(est.bed)+' → подъём '+hm(est.wake);act=moodSheet;B=[['Верно ✓',()=>sleepOk(est),'p'],['Поправить',moodSheet]]}
+  else if(yLeft().length&&h<14&&S.cDis!==today()){const L=yLeft();t='Вчера осталось '+L.length+' '+plural(L.length,'квест','квеста','квестов')+': '+L.slice(0,2).map(x=>x.t).join(', ')+(L.length>2?'…':'');why='перенести на сегодня?';act=carryAll;B=[['Перенести',carryAll,'p'],['Не надо',()=>{S.cDis=today();save();render()}]]}
   else if(!P.tasks.length){t='Запиши 1–3 квеста на сегодня';act=()=>$('newTask').focus();B=SUGL[0]?[['+ '+SUGL[0][0],()=>sugAdd(SUGL[0]),'p'],['Своё',act]]:[['Добавить квест',act,'p']]}
   else if(undone.length){const w=nextPick(undone);t=w.t;why=w.why;act=find(w);B=[['✓ Сделано',()=>{SFX.check();togglePlan(w.i)},'p'],['В списке',act]]}
   else if(h<18&&SUGL[0]){const q=SUGL[0];t='План закрыт. Ещё одно: '+q[0];why='+'+q[1]+' XP · или отдыхай до вечера';act=()=>sugAdd(q);B=[['Взять',act,'p'],['Другое',()=>{SUGR++;SFX.tap();render()}]]}
@@ -4514,7 +4558,7 @@ function renderDay(){
  // перенос незаконченного со вчера
  {const y=shift(SEL,-1);let yt=[];try{const v=JSON.parse(localStorage.getItem(planKey(y))||'null');yt=((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&!x.done&&!P.tasks.some(p=>p.t===x.t))}catch(e){}
   $('carryBtn').classList.toggle('hide',!(isT&&yt.length));$('carryBtn').textContent='Перенести со вчера: '+yt.length;
-  $('carryBtn').onclick=()=>{yt.forEach(x=>P.tasks.push({t:x.t,time:x.time||'',xp:x.xp||25,c:x.c||catOf(x.t),done:false,aw:null,lt:false,pin:x.pin?1:0}));savePlan();SFX.tap();render()}}
+  $('carryBtn').onclick=carryAll}
  // состояние: только пока не отмечено
  {const m=S.mood[today()]||{};$('moodBox').classList.add('hide');
   const mk=(el,vals,key)=>{el.innerHTML=vals.map(v=>'<button data-v="'+v+'"'+(m[key]==v?' class="on"':'')+'>'+v+'</button>').join('');
@@ -4529,7 +4573,7 @@ function renderDay(){
  if(!P.tasks.length)box.innerHTML='<div class="empty">'+(diff<0?'В этот день квестов не было.':'Пусто. Запиши первый квест.')+'</div>';
  {const nowT=pad(new Date().getHours())+':'+pad(new Date().getMinutes());let nl=!isT||!open.some(a=>a[0].time);
   open.forEach(([x,i])=>{if(!nl&&!x.pin&&(!x.time||x.time.slice(0,5).padStart(5,'0')>nowT)){nl=true;const n=document.createElement('div');n.className='nowl';n.textContent='сейчас '+nowT;box.appendChild(n)}
-   box.appendChild(taskEl(x,()=>togglePlan(i),()=>{P.tasks.splice(i,1);savePlan();render()},diff<0?null:{pin:()=>{x.pin=x.pin?0:1;savePlan();SFX.tap();render()}}))});
+   box.appendChild(taskEl(x,()=>togglePlan(i),()=>{const x0=P.tasks.splice(i,1)[0],d0=SEL;savePlan();render();undoBar('Квест удалён',()=>{if(SEL!==d0)return;P.tasks.splice(Math.min(i,P.tasks.length),0,x0);savePlan();render()})},diff<0?null:{pin:()=>{x.pin=x.pin?0:1;savePlan();SFX.tap();render()}}))});
   if(!nl){const n=document.createElement('div');n.className='nowl';n.textContent='сейчас '+nowT;box.appendChild(n)}
   if(P.tasks.length&&!open.length){const e=document.createElement('div');e.className='empty';e.textContent='Всё сделано. Сильный день.';box.appendChild(e)}
   if(closed.length){const d=document.createElement('details');d.className='donebox';d.open=DONEOPEN;d.ontoggle=()=>{DONEOPEN=d.open};d.innerHTML='<summary>Выполнено · '+closed.length+'</summary>';closed.forEach(([x,i])=>d.appendChild(taskEl(x,()=>togglePlan(i),null)));box.appendChild(d)}}
@@ -4569,15 +4613,15 @@ function renderSug(diff){const el=$('quick');SUGL=[];if(diff<0){el.innerHTML='';
  const plan=P.tasks.map(x=>x.t),have=new Set(plan),cov=new Set(Object.keys(SUGRX).filter(k=>plan.some(t=>SUGRX[k].test(t))));
  const ph=diff===0?({morning:'m',day:'d',evening:'e',night:'e'})[phaseNow()]:'',wd=parseD(SEL).getDay(),wkend=wd===0||wd===6;
  // повторяющиеся дела из истории: хотя бы 2 разных дня из 21
- const seen={};for(let i=1;i<=21;i++){const k=planKey(shift(SEL,-i));try{const v=JSON.parse(localStorage.getItem(k)||'null');new Set(((v&&(v.tasks||v))||[]).filter(x=>x&&x.t).map(x=>JSON.stringify([x.t,x.xp||25,x.c||catOf(x.t)]))).forEach(j=>{const[t]=JSON.parse(j);if(!seen[t])seen[t]={j,n:0};seen[t].n++})}catch(e){}}
+ const seen={};for(let i=1;i<=21;i++){const k=planKey(shift(SEL,-i));try{const v=JSON.parse(localStorage.getItem(k)||'null');new Set(((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&!x.g&&!/^[А-ЯЁ][а-яё]+(л|ла|ли|лся|лась)\s/.test(x.t)).map(x=>JSON.stringify([x.t,x.xp||25,x.c||catOf(x.t)]))).forEach(j=>{const[t]=JSON.parse(j);if(!seen[t])seen[t]={j,n:0};seen[t].n++})}catch(e){}}
  const hist=Object.entries(seen).filter(([t,o])=>o.n>=2&&!have.has(t)&&t!==VIDT&&!QSUG.some(q=>q[0]===t)).sort((a,b)=>b[1].n-a[1].n).slice(0,2).map(([,o])=>JSON.parse(o.j));
  // подборка: по одной из незакрытых тем, порядок тем меняется каждый день и по ↻
  const ok=q=>!have.has(q[0])&&(!ph||!q[4]||q[4].includes(ph))&&!(q[5]===1&&wkend)&&!(q[5]===2&&!wkend)&&!(q[3]==='video'&&!wkend&&!q[0].startsWith('Придумать'));
  const tags=Object.keys(SUGRX).filter(k=>!cov.has(k)),seed=seedPick(SEL+'sg'+SUGR,tags.length,tags.length).map(i=>tags[i]),out=[];
  for(const tg of seed){const L=QSUG.filter(q=>q[3]===tg&&ok(q));if(L.length)out.push(L[seedPick(SEL+tg+SUGR,1,L.length)[0]])}
  if(out.length<4)for(const q of QSUG.filter(ok)){if(out.length>=4)break;if(!out.includes(q)&&!cov.has(q[3]))out.push(q)}
- const S2=hist.concat(out.slice(0,6-hist.length));SUGL=S2;
- el.innerHTML=S2.map((q,i)=>'<button class="chp sug" data-i="'+i+'">+ '+esc(q[0])+' <em>'+q[1]+'</em></button>').join('')+(S2.length?'<button class="chp sug more" id="sugMore" aria-label="Другие предложения">↻</button>':'');
+ const S2=hist.concat(out.slice(0,6-hist.length)),more=QSUG.filter(q=>ok(q)&&!cov.has(q[3])).length>S2.length-hist.length;SUGL=S2;
+ el.innerHTML=S2.map((q,i)=>'<button class="chp sug" data-i="'+i+'">+ '+esc(q[0])+' <em>'+q[1]+'</em></button>').join('')+(S2.length&&more?'<button class="chp sug more" id="sugMore" aria-label="Другие предложения">↻</button>':'');
  el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>sugAdd(S2[+b.dataset.i]));
  const m=$('sugMore');if(m)m.onclick=()=>{SUGR++;SFX.tap();render()}}
 
@@ -4587,7 +4631,7 @@ function renderRail(){const tp=todayPlan(),T=(tp.tasks||[]),qd=T.filter(x=>x.don
  [['rtQ','rtQb',v[0]],['kgBar','rtKb',v[1]],['rtD','rtDb',v[2]]].forEach(([b,u,x])=>{$(u).style.width=Math.round(Math.min(1,x)*100)+'%';$(b).classList.toggle('done',x>=1)});
  {const A=cmAct(),t=today(),need=A.filter(c=>cmDays(c).includes(t)&&!cmMark(c,t)).length,due=A.filter(c=>cmDays(c).includes(t)).length;$('rtCb').style.width=(due?Math.round((due-need)/due*100):100)+'%';$('cmBar').classList.toggle('done',!need)}
  $('rail').classList.toggle('four',!$('cmBar').classList.contains('hide'));
- if(v.every(x=>x>=1)&&S.ringDay!==today()){S.ringDay=today();S.ringN=(S.ringN||0)+1;chGive(2,'все кольца дня');save();setTimeout(()=>{const r=$('rail').getBoundingClientRect();burst(r.left+r.width/2,r.top+30,28);SFX.win();toast('Все кольца дня закрыты!')},600)}}
+ if(v[0]>=1&&v[2]>=1&&S.ringDay!==today()){S.ringDay=today();S.ringN=(S.ringN||0)+1;chGive(2,'все квесты и тренировки дня');save();setTimeout(()=>{burst(innerWidth/2,innerHeight/3,28);SFX.win();toast('Все квесты и тренировки дракона за день!')},600)}}
 $('rtQ').onclick=()=>$('qPnl').scrollIntoView({behavior:'smooth',block:'start'});$('rtD').onclick=()=>drgSeg('drg');
 $('cmBar').onclick=()=>{go('path');setTimeout(()=>$('cmSec').scrollIntoView({behavior:'smooth',block:'start'}),150)};
 $('pathRing').onclick=()=>go('path');
@@ -4680,7 +4724,11 @@ function renderCollection(){S.art=S.art||{};S.gear=S.gear||{};const F=[['all','�
 function renderShopTab(){$('shopGold').innerHTML=coin(2.6)+S.gold;
  {const gr=goldRate();$('rwRate').textContent='Доход ≈ '+(gr||DAYG)+' золота в день'+(gr?'':' (оценка)')}
  $('rewards').innerHTML=S.rewards.length?S.rewards.map((r,i)=>'<div class="shopit"><div class="nm"><b>'+esc(r.t)+'</b><span>'+daysTxt(r.cost)+(r.n?' · куплено: '+r.n:'')+'</span>'+(S.gold<r.cost?'<div class="gauge g-gold rwg"><i style="width:'+Math.round(S.gold/r.cost*100)+'%"></i></div>':'')+'</div><button class="x" data-del="'+i+'" aria-label="Удалить">×</button><button class="btn gold" data-r="'+i+'"'+(S.gold<r.cost?' disabled':'')+'>'+r.cost+'</button></div>').join(''):'<div class="empty">Добавь свою награду или возьми из списка ниже.</div>';
- $('rewards').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=S.rewards[b.dataset.r];if(S.gold<r.cost)return;S.gold-=r.cost;r.n=(r.n||0)+1;addLog('Награда себе: '+r.t);save();render();lootSheet('Заслужено!',null,'«'+r.t+'» — наслаждайся без вины. Ты это заработал.')});
+ $('rewards').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=S.rewards[b.dataset.r];if(!r||S.gold<r.cost)return;
+  const buy=()=>{if(S.gold<r.cost)return;S.gold-=r.cost;r.n=(r.n||0)+1;addLog('Награда себе: '+r.t);save();render();lootSheet('Заслужено!',null,'«'+r.t+'» — наслаждайся без вины. Ты это заработал.')};
+  if(r.cost<(goldRate()||DAYG))return buy();
+  sheet('<h3>Купить «'+esc(r.t)+'»?</h3><p class="mut">'+r.cost.toLocaleString('ru-RU')+' золота · '+daysTxt(r.cost)+'. Останется '+(S.gold-r.cost).toLocaleString('ru-RU')+'.</p><div class="row2"><button class="btn" id="rbNo">Отмена</button><button class="btn gold" id="rbYes">Купить</button></div>');
+  $('rbNo').onclick=closeSheet;$('rbYes').onclick=()=>{$('sheet').classList.add('hide');buy()}});
  $('rewards').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.rewards.splice(b.dataset.del,1);save();render()});
  renderRwTpl();renderChests();renderAltar();
  const act={'Свиток ярости':left('buffDmg'),'Свиток удачи':left('buffGold')};
@@ -4746,7 +4794,7 @@ let UPD=false,TOUCHED=false;addEventListener('pointerdown',()=>{TOUCHED=true},{o
 const BUILD=(document.querySelector('meta[name=pv-build]')||{}).content||'';
 async function updCheck(){try{const r=await caches.match('./index.html',{ignoreSearch:true});if(!r)return;const m=/name="pv-build" content="([^"]+)"/.exec(await r.text());if(m&&BUILD&&m[1]!==BUILD)UPD=true}catch(e){}}
 if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='pv-new')UPD=true});setTimeout(updCheck,4000);
- document.addEventListener('visibilitychange',async()=>{if(document.hidden)return updCheck();if(!UPD)await updCheck();if(UPD){const a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.tagName))location.reload()}})}
+ document.addEventListener('visibilitychange',async()=>{if(document.hidden)return updCheck();if(!UPD)await updCheck();if(UPD){const busy=!$('sheet').classList.contains('hide')||$('chfx')||!$('fight').classList.contains('hide')||!$('storm').classList.contains('hide');if(!busy&&!typing())location.reload()}})}
 
 /* migrate old saves: old plan done flags carry XP already */
 if(!S.v||S.v<3){S.v=3;save()}
@@ -4769,16 +4817,23 @@ function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:
  if(Array.isArray(o.remove)){const by={};for(const r of o.remove){if(!r||!r.t)continue;const d=r.date||o.date||today();(by[d]=by[d]||[]).push(r.t)}
   for(const[d,ts]of Object.entries(by)){if(skip(d))continue;const pl=ld(d);if(pl.rids.includes(o.id+'#rm'))continue;pl.rids.push(o.id+'#rm');pl.tasks=pl.tasks.filter(x=>x.done||!ts.includes(x.t));sv(d,pl)}}
  return msg}
-function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id)){planPart(o,true);wetRemote(o);return null}const msgs=[];
+/* поля remote.json, которые понимает этот код. Обновление с незнакомым полем не отмечается применённым:
+   оно дождётся новой версии страницы (раньше старая страница из кэша «съедала» новые поля — kegel, kgFull, wetUndo). */
+const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone']);
+/* Кегель из чата: идемпотентно (по уже записанным подходам и максимуму kgFull) — можно безопасно повторить */
+function rKg(o,msgs){if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
+ if(was<3&&nn>=3){const y=shift(kd,-1);S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
+ msgs.push('Кегель: '+nn+' подхода засчитано')}}}
+function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id)){planPart(o,true);wetRemote(o);return null}const msgs=[]; if(o.lifeBoss&&o.lifeBoss.t){const b=o.lifeBoss,mx=Math.max(50,Math.min(3000,Math.round(+b.hp||300)));S.lb={id:String(b.id||o.id),t:String(b.t).slice(0,80),why:String(b.why||'').slice(0,160),rx:String(b.rx||'').slice(0,300),date:/^\d{4}-\d\d-\d\d$/.test(b.date||'')?b.date:'',mx,hp:mx,at:today()};addLog('Босс из жизни: '+S.lb.t);msgs.push('Новый босс из жизни: '+S.lb.t+' · дела по теме бьют ×2')} if(o.lifeBossDone&&S.lb&&!S.lb.done&&(o.lifeBossDone===true||String(o.lifeBossDone)===S.lb.id)){const m=lbWin('чат');if(m)msgs.push(m)} 
  if(o.cleanSince){const t=new Date(o.cleanSince).getTime();if(t&&t<=Date.now())S.cleanSince=t}
  if(o.chain&&typeof o.chain==='object'){const c=o.chain,t=c.at?new Date(c.at).getTime():S.fellAt;if(t){const L=lapses().find(x=>Math.abs(x.at-t)<6*36e5),dd=c.dd!=null?+c.dd:L?L.dd:(t===S.fellAt&&S.bestMs?Math.floor(S.bestMs/DAY):0);const r=lapseRec(L?L.at:t,{dd,first:c.first||'',halt:Array.isArray(c.halt)?c.halt:[],trig:c.trig||(L&&L.trig)||'',lesson:c.lesson||(L&&L.lesson)||''});if(r.lesson&&r.first&&r.first!=='Другое')S.ifthen[r.first]=r.lesson;msgs.push('Цепочка срыва разобрана: '+(r.first||'звено')+' → правило в бою')}}
- if(o.relapse){const r=o.relapse,t=r.at?new Date(r.at).getTime():Date.now();if(t&&t<=Date.now()&&t>S.cleanSince){const ms=t-S.cleanSince,dd=Math.floor(ms/DAY);S.bestMs=Math.max(S.bestMs||0,ms);S.best=Math.max(S.best||0,dd);S.cleanSince=t;S.fellAt=t;S.days[dkey(new Date(t))]='f';S.fell=true;healBoss(.1);if(r.lesson&&r.trig)S.ifthen[r.trig]=r.lesson;if(r.lesson&&r.first&&r.first!=='Другое')S.ifthen[r.first]=r.lesson;lapseRec(t,{dd,trig:r.trig||'',first:r.first||'',halt:Array.isArray(r.halt)?r.halt:[],lesson:r.lesson||'',src:'claude'},1);S.xp+=5;addLog('Срыв после '+dd+' '+plural(dd,'дня','дней','дней')+' · отмечен через Claude'+(r.lesson?' · урок: '+r.lesson:''));msgs.push('Срыв отмечен, отсчёт заново. Урок записан. +5 XP за честность')}}
+ if(o.relapse){const r=o.relapse,t=r.at?new Date(r.at).getTime():Date.now();if(t&&t<=Date.now()&&t>S.cleanSince){try{autoClean(dkey(new Date(t)))}catch(e){}const ms=t-S.cleanSince,dd=Math.floor(ms/DAY);S.bestMs=Math.max(S.bestMs||0,ms);S.best=Math.max(S.best||0,dd);S.cleanSince=t;S.fellAt=t;S.days[dkey(new Date(t))]='f';S.fell=true;healBoss(.1);if(r.lesson&&r.trig)S.ifthen[r.trig]=r.lesson;if(r.lesson&&r.first&&r.first!=='Другое')S.ifthen[r.first]=r.lesson;lapseRec(t,{dd,trig:r.trig||'',first:r.first||'',halt:Array.isArray(r.halt)?r.halt:[],lesson:r.lesson||'',src:'claude'},1);S.xp+=5;addLog('Срыв после '+dd+' '+plural(dd,'дня','дней','дней')+' · отмечен через Claude'+(r.lesson?' · урок: '+r.lesson:''));msgs.push('Срыв отмечен, отсчёт заново. Урок записан. +5 XP за честность')}}
  let n=0;for(const[k,v]of Object.entries(o.days||{})){if(S.days[k]!==v){if(v==='c')n++;S.days[k]=v}}
  if(n)award(20*n,'wil',n+' '+plural(n,'чистый день','чистых дня','чистых дней'),{dmg:40*n});
  if(Array.isArray(o.grants)&&o.grants.length){const d=o.date||today(),key=planKey(d);let pl={tasks:[],note:'',best:''};try{const v=JSON.parse(localStorage.getItem(key)||'null');if(v)pl=Array.isArray(v)?{tasks:v,note:'',best:''}:v}catch(e){}
   let sum=0,gold0=S.gold;for(const g of o.grants){if(!g||!g.t)continue;const xp=Math.max(5,Math.min(200,Number(g.xp)||25)),c=STATS[g.c]?g.c:catOf(g.t);
-   const ex=(pl.tasks||[]).find(x=>x.t===g.t);if(ex&&ex.done)continue;const aw=award(xp,c,'',{t:g.t});sum+=aw.xp;
-   if(ex){ex.done=true;ex.aw=aw;ex.lt=true}else pl.tasks.push({t:String(g.t).slice(0,140),time:g.time||'',xp,c,done:true,aw,lt:true});S.quests++;feed(10)}
+   const nt=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' '),ex=(pl.tasks||[]).find(x=>nt(x.t)===nt(g.t));if(ex&&ex.done)continue;const aw=award(xp,c,'',{t:g.t,day:d});sum+=aw.xp;if(RSC)RSC.push({t:String(g.t),x:aw.xp,g:aw.g,d:aw.d,lb:aw.lb||0});if(d===today())cwDone(g.t);
+   if(ex){ex.done=true;ex.aw=aw;ex.lt=true}else pl.tasks.push({t:String(g.t).slice(0,140),time:g.time||'',xp,c,done:true,aw,lt:true,g:1});S.quests++;feed(10)}
   if(!putPlan(d,pl))throw new Error('Не удалось сохранить выполненные квесты remote.json.');if(d===SEL)loadPlan(SEL);
   if(sum)msgs.push('+'+sum+' XP и +'+(S.gold-gold0)+' золота за '+o.grants.length+' '+plural(o.grants.length,'дело','дела','дел'))}
  if(o.love&&typeof o.love==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};let lx=0;const all=LOVE.flatMap(s=>s[2]);
@@ -4791,33 +4846,43 @@ function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id
  if(Array.isArray(o.oath)){for(const q of o.oath){if(!q||!q.t)continue;const c=cmAct().find(x=>x.t.toLowerCase().includes(String(q.t).toLowerCase()));if(c){c.m=c.m||{};c.m[q.date||o.date||today()]=['y','m','n'].includes(q.v)?q.v:'y'}}msgs.push('Обязательства отмечены');try{cmCheck()}catch(e){}}
  if(o.bodyClear){S.body={};msgs.push('Параметры удалены')}
  if(o.body&&typeof o.body==='object'){S.body=S.body||{};['len','gir','fl','fg','h','w'].forEach(k=>{const v=+o.body[k];if(v>0)S.body[k]=Math.round(v*10)/10});msgs.push('Параметры обновлены')}
- if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
- if(was<3&&nn>=3){const y=dkey(new Date(parseD(kd).getTime()-864e5));S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
- msgs.push('Кегель: '+nn+' подхода засчитано')}}
+ if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}rKg(o,msgs);
 if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.focus.t),why:String(o.focus.why||'')}}if(o.oath==='show')setTimeout(()=>oathSheet(true),900);
  if(o.sx&&typeof o.sx==='object'){let x=0;for(const[k,n]of Object.entries(o.sx)){for(let i=0;i<Math.min(10,+n||0);i++)x+=sxDo(k,o.date)}if(x)msgs.push('Было с ней: +'+x+' XP')}
  if(o.wetUndo)msgs.push(wetRemote(o)||'Мокрый сон: отменять нечего');
- if(o.steps&&typeof o.steps==='object'){let x=0;const nn=[];const ms=n=>STEPG.filter(g=>n>=g[0]).reduce((t,g)=>t+g[1],0);for(const[d,v]of Object.entries(o.steps)){const n=Math.round(+v||0);if(!(n>0)||!/^\d{4}-\d\d-\d\d$/.test(d)||d>today())continue;nn.push(d.slice(8)+'.'+d.slice(5,7)+': '+n.toLocaleString('ru-RU'));if(d===today()){stepsSet(n,'Здоровье');hdSet(d).steps=Math.max(hdGet(d).steps||0,n);continue}const h=hdSet(d),old=h.steps||0;if(n<=old)continue;h.steps=n;const dx=ms(n)-ms(old);if(dx>0)x+=award(dx,'str','',{t:'Прогулка: '+n.toLocaleString('ru-RU')+' шагов'}).xp}if(nn.length)msgs.push('Шаги: '+nn.join(' · ')+(x?' · +'+x+' XP':''))}
+ if(o.steps&&typeof o.steps==='object'){let x=0;const nn=[];const ms=n=>STEPG.filter(g=>n>=g[0]).reduce((t,g)=>t+g[1],0);for(const[d,v]of Object.entries(o.steps)){const n=Math.round(+v||0);if(!(n>0)||!/^\d{4}-\d\d-\d\d$/.test(d)||d>today())continue;nn.push(d.slice(8)+'.'+d.slice(5,7)+': '+n.toLocaleString('ru-RU'));if(d===today()){stepsSet(n,'Здоровье');hdSet(d).steps=Math.max(hdGet(d).steps||0,n);continue}const h=hdSet(d),old=h.steps||0;if(n<=old)continue;h.steps=n;const dx=ms(n)-ms(old);if(dx>0)x+=award(dx,'str','',{t:'Прогулка: '+n.toLocaleString('ru-RU')+' шагов',day:d}).xp}if(nn.length)msgs.push('Шаги: '+nn.join(' · ')+(x?' · +'+x+' XP':''))}
  if(typeof o.bedT==='string'&&/^\d\d:\d\d$/.test(o.bedT)){S.bedT=o.bedT;msgs.push('Отбой: '+o.bedT)}
  if(o.note){addLog(o.note);msgs.unshift(o.note)}S.applied.push(o.id);return msgs.join('. ')}
 function remoteUpdateValid(o){return !!o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.id==='string'&&o.id===o.id.trim()&&o.id.length>0&&o.id.length<=160}
-function applyRemote(o){if(!remoteUpdateValid(o))throw new Error('Некорректное обновление в remote.json: нужен уникальный текстовый id.');
- S.applied=S.applied||[];if(S.applied.includes(o.id))return applyRemoteUnsafe(o);
- const before=dumpO();if(!snapKeep('remote.json · '+o.id))throw new Error('Не удалось создать снимок отката; обновление remote.json не применено.');
- try{const msg=applyRemoteUnsafe(o);if(!save())throw new Error('Не удалось сохранить применённое обновление.');
+function applyRemote(o,fx){if(!remoteUpdateValid(o))throw new Error('Некорректное обновление в remote.json: нужен уникальный текстовый id.');
+ S.applied=S.applied||[];if(S.applied.includes(o.id)){const m=applyRemoteUnsafe(o);if(fx&&(o.kegel||o.kgFull)){const ms=[];rKg(o,ms);return ms.join('. ')||null}return m}
+ const before=dumpO(),x0=+S.xp||0,g0=+S.gold||0,t0=+S.goldTotal||0;if(!snapKeep('remote.json · '+o.id))throw new Error('Не удалось создать снимок отката; обновление remote.json не применено.');
+ try{const msg=applyRemoteUnsafe(o);
+  {const dx=(+S.xp||0)-x0,dg=(+S.gold||0)-g0,dt=(+S.goldTotal||0)-t0;if(dx||dg||dt){S.rAw=S.rAw||{};S.rAw[o.id]={x:dx,g:dg,t:dt};const ks=Object.keys(S.rAw);if(ks.length>300)ks.slice(0,ks.length-300).forEach(k=>delete S.rAw[k])}}
+  if(!save())throw new Error('Не удалось сохранить применённое обновление.');
   return msg||'Удалённое обновление применено'}catch(e){clearTimeout(syT);syT=0;let rolled=false;try{restoreO(before);loadPlan(SEL);rolled=true}catch(x){}
   throw new Error('Обновление remote.json не сохранено ('+e.message+').' +(rolled?' Исходные данные восстановлены.':' Снимок исходных данных оставлен для отката.'))}}
 /* remote.json: при запуске и при каждом возврате в приложение (iPhone держит PWA в памяти часами) */
-let RMT=0;async function pullRemote(){if(Date.now()-RMT<60000)return;RMT=Date.now();let out=[];try{const r=await fetch('./remote.json?t='+Date.now(),{cache:'no-store'});if(!r.ok){console.error('remote.json request failed:',r.status);return}const o=await r.json();if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('Некорректный формат remote.json.');
- const list=Array.isArray(o.updates)?o.updates:[o],ids=new Set();for(const u of list){if(!remoteUpdateValid(u))throw new Error('В remote.json есть обновление без корректного id.');if(ids.has(u.id))throw new Error('Повторяющийся id в remote.json: '+u.id);ids.add(u.id)}
- for(const u of list){const m=applyRemote(u);if(m)out.push(m)}
- if(out.length){render();lootSheet('Награда от Claude',null,out.join('. '))}}catch(e){if(out.length)render();console.error('remote.json was not applied:',e);if(!(e instanceof TypeError))toast('Обновление remote.json не применено: '+e.message)}}
+let RMT=0;async function pullRemote(){if(Date.now()-RMT<60000)return;RMT=Date.now();let out=[];RSC=[];let chs=0;const errs=[];try{const r=await fetch('./remote.json?t='+Date.now(),{cache:'no-store'});if(!r.ok){console.error('remote.json request failed:',r.status);RSC=null;return}const o=await r.json();if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('Некорректный формат remote.json.');
+ const list=Array.isArray(o.updates)?o.updates:[o],ids=new Set(),fx=!S.rfx1;
+ for(const u of list){if(!remoteUpdateValid(u)){errs.push('обновление без корректного id');continue}if(ids.has(u.id)){errs.push('Повторяющийся id в remote.json: '+u.id);continue}ids.add(u.id);
+  // новое поле, которого этот код не знает: не отмечать, дождаться новой версии страницы
+  if(!(S.applied||[]).includes(u.id)&&Object.keys(u).some(k=>!RK.has(k)))continue;
+  const k0=RSC.length;let m=null;try{m=applyRemote(u,fx)}catch(e){console.error(e);errs.push(e.message);continue}if(m)out.push(m);
+  // свиток: за обновление с делами — шанс сундука как за ручную отметку, не больше одного
+  const it=RSC.slice(k0);if(it.length&&Math.random()<(it.some(x=>x.x>=40)?.3:.2))chs++}
+ if(fx){S.rfx1=1;save()}
+ const SC=RSC;RSC=null;
+ if(out.length){render();if(SC.length)sheetQ(()=>scrollSheet(SC,out,chs));else lootSheet('Награда от Claude',null,out.join('. '))}
+ if(errs.length)toast('Обновление remote.json не применено: '+errs[0])}catch(e){RSC=null;if(out.length)render();console.error('remote.json was not applied:',e);if(!(e instanceof TypeError))toast('Обновление remote.json не применено: '+e.message)}}
 (async()=>{await syPull();await pullRemote()})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullRemote()});
-if(!S.oath.done)setTimeout(()=>oathSheet(true),400);else setTimeout(evePrompt,2500);
-setTimeout(dlyAuto,1600);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dlyAuto,2200)});setInterval(()=>{if(!document.hidden)dlyAuto()},6e4);
+if(BROKEN)setTimeout(()=>lootSheet('Сохранение не прочиталось',null,'Старая запись отложена, ничего не стёрто. Если включена синхронизация — прогресс вернётся из облака сам. Иначе: Настройки → «Найти старые данные на телефоне» или «Из файла».'),600);
+else if(!S.oath.done)setTimeout(()=>oathSheet(true),400);else setTimeout(evePrompt,2500);
+setTimeout(dlyAuto,1600);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dlyAuto,2200)});setInterval(()=>{if(!document.hidden){dlyAuto();setTimeout(wkAuto,4000)}},6e4);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(evePrompt,1500)});
-setInterval(()=>{const a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.tagName))render()},30000);
+setInterval(()=>{if(document.hidden||typing())return;
+ if(CUR==='day'||S.qDay!==today()||(follow&&SEL!==today()))render();else try{renderHUD();navBadge()}catch(e){}},30000);
 document.addEventListener('visibilitychange',()=>{const a=document.activeElement;if(!document.hidden&&(!a||!/INPUT|TEXTAREA/.test(a.tagName)))render()});
 if('serviceWorker' in navigator){
  const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
