@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="au29idea1">
+<meta name="pv-build" content="au29merge1">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1826,12 +1826,12 @@ const IDENTITY='держит слово и управляет собой';
 
 const freshPet=()=>({fuel:70,mood:70,t:Date.now(),pets:0,petDay:''});
 const fresh=()=>({v:3,xp:0,gold:0,goldTotal:0,wins:0,quests:0,perfect:0,phoenix:0,fell:false,cleanSince:Date.now(),bestMs:0,best:0,
- days:{},trig:{},hours:{},urges:0,urgeLog:[],qDay:'',qList:[],qDone:[],hAw:{},hLoot:[],perfectDay:'',log:[],ach:[],pet:freshPet(),
+ days:{},trig:{},hours:{},urges:0,urgeLog:[],qDay:'',qList:[],qDone:[],hAw:{},hLoot:[],perfectDay:'',log:[],ach:[],applied:[],pet:freshPet(),
  st:{str:0,int:0,cha:0,wil:0},camp:{ch:0,hp:Math.round(CHAPTERS[0][2]*.85)},inv:[],eq:{weapon:null,armor:null,amulet:null},
  sound:true,soundLoud:true,mood:{},buffXp:0,buffDmg:0,buffGold:0,armTab:'weapon',rewards:[],chestDay:'',loginStreak:0,votes:{},oath:{done:false,why:[],identity:IDENTITY},ifthen:{},lapses:[],recA:{},ts:0});
 function hydrate(o){const s=Object.assign(fresh(),o||{});const f=fresh();
  for(const k of ['pet','st','camp','eq','oath'])s[k]=Object.assign(f[k],(o||{})[k]);
- for(const k of ['inv','rewards','urgeLog','log','ach','qList','qDone','hLoot','lapses'])if(!Array.isArray(s[k]))s[k]=f[k];
+ for(const k of ['inv','rewards','urgeLog','log','ach','applied','qList','qDone','hLoot','lapses'])if(!Array.isArray(s[k]))s[k]=f[k];
  for(const k of ['days','trig','hours','hAw','votes','ifthen','mood'])if(!s[k]||typeof s[k]!=='object')s[k]={};
  return s}
 let S=fresh();
@@ -1841,7 +1841,7 @@ try{const r=localStorage.getItem(KEY);if(r){let o=null;try{o=JSON.parse(r)}catch
  else{BROKEN=true;try{if(!localStorage.getItem(KEY+'_bad'))localStorage.setItem(KEY+'_bad',r)}catch(e){}}}}catch(e){}
 /* страховочная копия раз в день: «Найти старые данные на телефоне» (scanLS) её видит */
 function prevKeep(){try{const p=JSON.parse(localStorage.getItem(KEY+'_prev')||'null');if(p&&p.d===today())return;if(!S.xp)return;localStorage.setItem(KEY+'_prev',JSON.stringify({d:today(),at:Date.now(),s:S}))}catch(e){}}
-function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.removeItem(KEY+'_undo');localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){toast('Память телефона заполнена — сохрани копию в Настройках')}}syncLater()}
+function save(){const ts=S.ts;S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){S.ts=ts;toast('Не удалось сохранить данные: память телефона заполнена');return false}}syncLater();return true}
 
 /* per-day plan */
 let SEL=today(), follow=true, P={tasks:[],note:'',best:''};
@@ -1849,7 +1849,9 @@ const planKey=d=>KEY+'_plan_'+d;
 function loadPlan(d){let v=null;try{v=JSON.parse(localStorage.getItem(planKey(d))||'null')}catch(e){}
  if(Array.isArray(v))v={tasks:v};v=v||{};
  P={tasks:(v.tasks||[]).filter(x=>x&&x.t).map(x=>({t:String(x.t).slice(0,140),time:x.time||'',xp:(!x.done&&!x.xs&&(Number(x.xp)||25)===25)?xpGuess(x.t):Number(x.xp)||25,xs:x.xs?1:0,c:x.c||catOf(x.t),done:!!x.done,aw:x.aw||null,lt:!!x.lt,pin:x.pin?1:0,g:x.g?1:0})),note:v.note||'',best:v.best||'',rids:v.rids||[]}}
-function savePlan(){const v=JSON.stringify(P);try{localStorage.setItem(planKey(SEL),v)}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.removeItem(KEY+'_undo');localStorage.setItem(planKey(SEL),v)}catch(e2){}}save()}
+function putPlan(d,pl){try{localStorage.setItem(planKey(d),JSON.stringify(pl));return true}catch(e){toast('Не удалось сохранить план: память телефона заполнена');return false}}
+function savePlan(){if(!snapKeep('изменения плана')){toast('Не удалось создать снимок отката. План не сохранён.');return false}
+ if(!putPlan(SEL,P))return false;return save()}
 
 /* sync phone <-> PC via private GitHub Gist */
 const SK=KEY+'_sync',GF='put-voina.json',GH='https://api.github.com/gists';
@@ -1862,7 +1864,7 @@ const BK=KEY+'_base';
 const stab=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,q)=>(o[q]=v[q],o),{}):v);
 const same=(a,b)=>stab(a)===stab(b);
 function dumpO(){const all={s:JSON.parse(JSON.stringify(S)),plans:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(KEY+'_plan_'))try{all.plans[k]=JSON.parse(localStorage.getItem(k))}catch(e){}}return all}
-function normO(o){const p={};for(const[k,v]of Object.entries(o.plans||{}))try{p[k]=typeof v==='string'?JSON.parse(v):v}catch(e){}return{s:JSON.parse(JSON.stringify(hydrate(o.s))),plans:p}}
+function normO(o){const p={},pre=KEY+'_plan_';for(const[k,v]of Object.entries(o.plans||{}))if(k.startsWith(pre))try{p[k]=typeof v==='string'?JSON.parse(v):v}catch(e){}return{s:JSON.parse(JSON.stringify(hydrate(o.s))),plans:p}}
 function packO(o){const p={};for(const[k,v]of Object.entries(o.plans||{}))p[k]=JSON.stringify(v);return{s:o.s,plans:p}}
 function dump(){return packO(dumpO())}
 const getBase=()=>{try{return JSON.parse(localStorage.getItem(BK)||'null')}catch(e){return null}},setBase=o=>{try{localStorage.setItem(BK,JSON.stringify(o))}catch(e){}};
@@ -1894,10 +1896,18 @@ function mergeO(B,L,T){B=B||{s:{},plans:{}};const mn=(L.s.ts||0)>=(T.s.ts||0),s=
  s.ts=Date.now();return{s,plans:mg(B.plans||{},L.plans,T.plans,'plans',mn)}}
 /* снимок «как было» перед любой заменой данных (синхронизация, код, файл) — откат в Настройках */
 const UK=KEY+'_undo';
-function snapKeep(why){try{if(!S||!S.xp)return;localStorage.setItem(UK,JSON.stringify({at:Date.now(),why,o:packO(dumpO())}))}catch(e){}}
+function snapKeep(why){const v=JSON.stringify({at:Date.now(),why,o:packO(dumpO())});try{localStorage.setItem(UK,v);return true}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.setItem(UK,v);return true}catch(e2){return false}}}
 function snapGet(){try{return JSON.parse(localStorage.getItem(UK)||'null')}catch(e){return null}}
 function snapUI(){const u=snapGet(),b=$('undoSync');if(!b)return;b.classList.toggle('hide',!u);if(u)b.textContent='↶ Вернуть как было до «'+u.why+'» ('+new Date(u.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')'}
-function applyO(o,why){clearTimeout(syT);syT=0;BROKEN=false;if(why||(o.s&&(+o.s.xp||0)<(+S.xp||0))||(o.s&&(+o.s.quests||0)<(+S.quests||0)))snapKeep(why||'синхронизации');S=hydrate(o.s);try{localStorage.setItem(KEY,JSON.stringify(S));for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+function writeO(o){const n=normO(o),pre=KEY+'_plan_',keep=new Set(Object.keys(n.plans||{}));
+ for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith(pre)&&!keep.has(k))localStorage.removeItem(k)}
+ for(const[k,v]of Object.entries(n.plans||{}))localStorage.setItem(k,JSON.stringify(v));
+ localStorage.setItem(KEY,JSON.stringify(n.s));S=hydrate(n.s)}
+function restoreO(o){const old=dumpO();try{writeO(o)}catch(e){try{writeO(old)}catch(x){}throw e}}
+function applyO(o,why){clearTimeout(syT);syT=0;BROKEN=false;if(!snapKeep(why||'синхронизации'))throw new Error('Не удалось создать снимок отката. Освободи место в памяти; прогресс не заменён.');
+ const next=hydrate(o.s);try{localStorage.setItem(KEY,JSON.stringify(next));for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,JSON.stringify(v))}catch(e){let rolled=false;try{restoreO(snapGet().o);rolled=true}catch(x){}
+  throw new Error('Не удалось сохранить новый прогресс.'+(rolled?' Прежние данные восстановлены.':' Снимок прежних данных оставлен для отката.'))}
+ S=next;
  setBase(dumpO());loadPlan(SEL);render();snapUI()}
 const ck=o=>stab({s:Object.assign({},o.s,{ts:0}),plans:o.plans});
 async function syRun(){if(!SY.tok||!SY.gist)return;if(syBusy){syDirty=true;return}syBusy=true;clearTimeout(syT);syT=0;
@@ -1910,7 +1920,7 @@ async function syRun(){if(!SY.tok||!SY.gist)return;if(syBusy){syDirty=true;retur
    else{const bc=ck(B),mine=lc!==bc,theirs=tc!==bc;
     if(!mine){if(poorer(T,L)){syAsk(L,T);return}applyO(T)}else if(!theirs){await syWrite(L);setBase(L)}
     else{const M=mergeO(B,L,T);await syWrite(M);applyO(M);toast('Прогресс объединён с другим устройством')}}}
-  SY.at=Date.now();sySave();syUI()}catch(e){syUI('Нет связи: '+e.message)}
+  SY.at=Date.now();sySave();syUI()}catch(e){syUI('Ошибка: '+e.message)}
  finally{syBusy=false;if(syDirty){syDirty=false;setTimeout(syRun,500)}}}
 /* облако заметно «беднее» этого устройства (меньше опыта, пропали предметы/поля) — не брать молча */
 function poorer(T,L){const a=T.s||{},b=L.s||{},n=o=>o&&typeof o==='object'?Object.keys(o).length:0;
@@ -1918,7 +1928,7 @@ function poorer(T,L){const a=T.s||{},b=L.s||{},n=o=>o&&typeof o==='object'?Objec
 function syAsk(L,T){const lv=o=>'ур. '+lvlInfo(o.s.xp).l+' · '+o.s.gold+' золота · '+o.s.quests+' квестов';
  sheet('<h3>Два разных прогресса</h3><p>На этом устройстве: <b>'+lv(L)+'</b><br>В облаке: <b>'+lv(T)+'</b></p><p class="mut" style="font-size:14px">«Объединить» возьмёт лучшее из обоих: больший опыт и золото, все квесты, дни и записи.</p>'
   +'<button class="btn gold" id="saM" style="width:100%">Объединить</button><div class="row2" style="margin-top:10px"><button class="btn" id="saT">Взять из облака</button><button class="btn" id="saL">Оставить это</button></div>');
- const fin=async f=>{closeSheet();try{await f();SY.at=Date.now();sySave();syUI()}catch(e){syUI('Нет связи: '+e.message)}};
+ const fin=async f=>{closeSheet();try{await f();SY.at=Date.now();sySave();syUI()}catch(e){syUI('Ошибка: '+e.message)}};
  $('saM').onclick=()=>fin(async()=>{const M=mergeO(null,L,T);await syWrite(M);applyO(M);toast('Прогресс объединён')});
  $('saT').onclick=()=>fin(async()=>{applyO(T,'взять из облака');toast('Прогресс взят из облака')});
  $('saL').onclick=()=>fin(async()=>{await syWrite(L);setBase(L);toast('Прогресс этого устройства сохранён в облако')})}
@@ -2151,11 +2161,15 @@ const coin=s=>'<svg class="art" viewBox="0 0 24 24" width="'+(8*(s||2.5))+'" hei
 function ds(d){S.ds=S.ds||{};d=d||today();return S.ds[d]||(S.ds[d]={str:0,int:0,cha:0,wil:0,n:0,am:0,big:0,crit:0,dmg:0})}
 const dmgOf=xp=>Math.round(xp*(1+Math.min(xp,150)/150));   // hard deeds hit harder
 const goldOf=xp=>Math.max(1,Math.round(xp*.5));               // золото = половина XP (мелкие отметки больше не дают золота больше, чем опыта)
-function award(xp,cat,why,opt){opt=opt||{};const b=bonus(),AD=opt.day&&/^\d{4}-\d\d-\d\d$/.test(opt.day)&&opt.day<today()?opt.day:today();
- const D=ds(AD),bc=S.camp.ch%NB,streakB=Math.min(.5,actStreak()*.05),crit=cat===weakOf(S.camp.ch);
+function rewardCalc(xp,cat,why,opt,D){opt=opt||{};D=D||((S.ds||{})[today()]||{});const b=bonus();
+ const bc=S.camp.ch%NB,streakB=Math.min(.5,actStreak()*.05),crit=cat===weakOf(S.camp.ch);
  const armor=(bc===4||bc===9)&&!crit?.8:1,paper=bc===6&&xp<20?.5:1,tired=D[cat]>=6?.5:1;
  const skk=skOf(opt.t||why,cat),am=artMods(skk,xp,opt,why,cat),md=opt.manual?dayMods():{m:1,L:[]};
- const fire=AD===today()?Math.min(3,D.am||0)*.1:0,ax=Math.round(xp*(1+b.xp+am.x)*md.m),ag=Math.round(goldOf(xp)*(1+b.gold+streakB+am.g+fire)*tired),ad=Math.round((opt.dmg||dmgOf(xp))*(1+b.dmg+am.d)*(crit?2:1)*armor*paper);
+ const fire=opt.day&&opt.day<today()?0:Math.min(3,D.am||0)*.1;
+ return{ax:Math.round(xp*(1+b.xp+am.x)*md.m),ag:Math.round(goldOf(xp)*(1+b.gold+streakB+am.g+fire)*tired),
+  ad:Math.round((opt.dmg||dmgOf(xp))*(1+b.dmg+am.d)*(crit?2:1)*armor*paper),crit,skk,md}}
+function award(xp,cat,why,opt){opt=opt||{};const AD=opt.day&&/^\d{4}-\d\d-\d\d$/.test(opt.day)&&opt.day<today()?opt.day:today();
+ const D=ds(AD),{ax,ag,ad,crit,skk,md}=rewardCalc(xp,cat,why,opt,D);
  if(md.m!==1)why=(why?why+' · ':'')+md.L.filter(x=>x[1].startsWith('Ночь')||x[1].startsWith('Истощ')||x[1].startsWith('Высп')).map(x=>x[1].split(':')[0].toLowerCase()+(md.m<1?' ':' ')+x[1].split(':')[1].trim()).join(', ');
  const auto=/^(Прогулка|Кегель):/.test(opt.t||'');if(!auto)D[cat]++;D.n++;const amF=AD===today()&&new Date().getHours()<12;if(amF){D.am++;if(D.am<=3)setTimeout(()=>{toast('🏮 Огонь утра '+D.am+'/3 · +'+D.am*10+'% золота до вечера');try{renderScene()}catch(e){}},1500)}if(xp>=40)D.big++;if(crit)D.crit++;D.dmg+=ad;
  if(!S.act)S.act={};S.act[AD]=1;
@@ -2188,10 +2202,10 @@ function healBoss(f){const mx=bossOf(S.camp.ch)[2];S.camp.hp=Math.min(mx,Math.ro
 /* ================= DAY ROLLOVER ================= */
 const VIDT='Видео на канал: снять, смонтировать, выложить';
 function vidDone(d){try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');return ((v&&(v.tasks||v))||[]).some(x=>x&&x.done&&/видео/i.test(x.t))}catch(e){return false}}
-function vidAuto(){const d=today();if(S.vidA===d)return;S.vidA=d;const wd=new Date().getDay();if(wd===0||wd===6)return;
+function vidAuto(){const d=today();if(S.vidA===d)return;const wd=new Date().getDay();if(wd===0||wd===6){S.vidA=d;return}
  let pl={tasks:[]};try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v)pl=Array.isArray(v)?{tasks:v}:v}catch(e){}pl.tasks=pl.tasks||[];
- if(pl.tasks.some(x=>x&&/видео/i.test(x.t)))return;pl.tasks.push({t:VIDT,time:'',xp:40,c:'int',done:false,aw:null,lt:false});
- try{localStorage.setItem(planKey(d),JSON.stringify(pl))}catch(e){}if(SEL===d)loadPlan(d)}
+ if(pl.tasks.some(x=>x&&/видео/i.test(x.t))){S.vidA=d;return}pl.tasks.push({t:VIDT,time:'',xp:40,c:'int',done:false,aw:null,lt:false});
+ if(!putPlan(d,pl))return;S.vidA=d;if(SEL===d)loadPlan(d)}
 function ensureDay(){try{vidAuto()}catch(e){}const d=today();if(SEL===d)follow=true;if(S.qDay!==d){follow=true;{const y=shift(d,-1);if((S.shield||0)>0&&S.act&&!S.act[y]&&!(S.rest||{})[y]&&S.act[shift(d,-2)]){S.rest=S.rest||{};S.rest[y]=1;S.shield--;addLog('Щит серии спас серию активности')}}bossRegen();if(S.ds){const old=shift(d,-70);for(const k of Object.keys(S.ds))if(k<old)delete S.ds[k]}S.qDay=d;save()}
  if(follow&&SEL!==d)selectDay(d)}
 function seedPick(key,n,len){let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;const idx=[...Array(len).keys()],out=[];
@@ -2233,9 +2247,10 @@ function nextPick(U){const d=new Date(),now=d.getHours()*60+d.getMinutes(),tm=x=
  const P2=U.filter(x=>x.k==='p'&&tm(x)==null).sort((a,b)=>(b.xp||0)-(a.xp||0)||(b.c===wk)-(a.c===wk));const w=P2[0]||U[0];
  return {...w,why:((w.xp||0)>=40?'самое важное из открытого':'быстрая победа')+' · +'+(w.xp||0)+' XP'+crit(w)}}
 function allTasks(){return P.tasks.map((x,i)=>({k:'p',i,...x}))}
-function taskEl(x,onT,onD,ex){const el=document.createElement('label');el.className='task'+(x.done?' done':'')+(x.pin&&!x.done?' pin':'');const b=bonus();
+function taskEl(x,onT,onD,ex){const el=document.createElement('label');el.className='task'+(x.done?' done':'')+(x.pin&&!x.done?' pin':'');
+ const calc=x.done&&x.aw?null:rewardCalc(x.xp,x.c,'',{t:x.t,manual:1}),rw=x.done&&x.aw?x.aw:{xp:calc.ax,g:calc.ag};
  el.innerHTML='<input type="checkbox"'+(x.done?' checked':'')+'>'+(ex?'<button class="pn" aria-label="'+(x.pin?'Убрать из избранного':'В избранное — наверх')+'">'+(x.pin?'★':'☆')+'</button>':'')+'<span class="t">'+(x.time?'<span class="tm">'+esc(x.time)+'</span> ':'')+(S.cw&&S.cw.d===today()&&!S.cw.got&&!x.done&&cwN(S.cw.t)===cwN(x.t)?'<i class="cwm" title="Просьба котика">🐾</i>':'')+esc(x.t)+'</span><span class="chip c-'+x.c+'">'+STATS[x.c][0]+(x.c===weakOf(S.camp.ch)&&!x.done?' ×2':'')+'</span>'
-  +(onD?'<button class="x" aria-label="Удалить">×</button>':'')+'<span class="rw">+'+Math.round(x.xp*(1+b.xp))+'<em>+'+Math.round(goldOf(x.xp)*(1+b.gold))+'з</em></span>';
+  +(onD?'<button class="x" aria-label="Удалить">×</button>':'')+'<span class="rw">+'+rw.xp+'<em>+'+rw.g+'з</em></span>';
  el.querySelector('input').onchange=e=>{buzz();if(e.target.checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('leaving');SFX.check();setTimeout(onT,700)}else onT()};const d=el.querySelector('.x');if(d)d.onclick=e=>{e.preventDefault();onD()};
  if(ex)el.querySelector('.pn').onclick=e=>{e.preventDefault();e.stopPropagation();buzz();ex.pin()};return el}
 function renderWeek(){const sel=parseD(SEL),mon=new Date(sel);mon.setDate(sel.getDate()-((sel.getDay()+6)%7));let h='';const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
@@ -2325,13 +2340,20 @@ function ciSheet(c){let body='';
 
 /* ================= ACTIONS ================= */
 function checkPerfect(){if(SEL!==today())return;const T=allTasks();
- if(T.length>=4&&T.every(t=>t.done)&&S.perfectDay!==today()){S.perfectDay=today();S.perfect++;cheer(15);addLog('Идеальный день');setTimeout(()=>{S.xp+=50;S.gold+=30;S.goldTotal+=30;save();render();lootSheet('Идеальный день!',null,'Все квесты дня выполнены. +50 XP и +30 золота.')},1200)}}
+ if(T.length>=4&&T.every(t=>t.done)&&S.perfectDay!==today()){const old={perfectDay:S.perfectDay,perfect:S.perfect,xp:S.xp,gold:S.gold,goldTotal:S.goldTotal,log:S.log.slice()};
+  S.perfectDay=today();S.perfect++;S.xp+=50;S.gold+=30;S.goldTotal+=30;cheer(15);addLog('Идеальный день');
+  if(!save()){Object.assign(S,old);return}
+  setTimeout(()=>{render();lootSheet('Идеальный день!',null,'Все квесты дня выполнены. +50 XP и +30 золота.')},1200)}}
 let DONEOPEN=false;
 function togglePlan(i){const p=P.tasks[i];if(!p)return;
  if(p.done&&p.aw&&S.gold<p.aw.g){toast('Золото за этот квест уже потрачено — отметка остаётся');render();return}
- p.done=!p.done;
- if(p.done){S.quests++;feed(15);p.aw=award(p.xp,p.c,'',{t:p.t,manual:1,noLoot:p.lt});p.lt=true;if(SEL===today())cwDone(p.t)}else{S.quests=Math.max(0,S.quests-1);feed(-15);unaward(p.aw);p.aw=null}
- savePlan();checkPerfect();save();render()}
+ if(!snapKeep('отметки квеста'))return toast('Не удалось создать снимок отката. Отметка не изменена.');
+ const oldS=JSON.parse(JSON.stringify(S)),oldP=JSON.parse(JSON.stringify(P)),oldRaw=localStorage.getItem(planKey(SEL));p.done=!p.done;
+ if(p.done){S.quests++;feed(15);p.aw=award(p.xp,p.c,'',{t:p.t,manual:1,noLoot:p.lt});p.lt=true}else{S.quests=Math.max(0,S.quests-1);feed(-15);unaward(p.aw);p.aw=null}
+ if(!putPlan(SEL,P)||!save()){S=oldS;P=oldP;try{if(oldRaw==null)localStorage.removeItem(planKey(SEL));else localStorage.setItem(planKey(SEL),oldRaw)}catch(e){}
+  toast('Отметка не сохранена; прежний прогресс восстановлен или доступен через ↶.');render();return}
+ if(p.done&&SEL===today())cwDone(p.t);
+ checkPerfect();render()}
 /* баланс XP для квестов без явной цены (28.11.2026): мелочь 10, быстрое 15, обычное 20–30, важное 40, подвиг 80 */
 function xpGuess(t){t=String(t||'');let q=null;try{q=QSUG.find(x=>x[0]===t)}catch(e){}if(q)return q[1];const L=t.toLowerCase();
  if(/собеседован|vorstellungsgespr|подписал|договор|vertrag/.test(L))return 80;
@@ -3182,7 +3204,7 @@ const dlyWeek=n=>Math.floor((n-1)/7)+1,dlyMul=n=>Math.min(2,1+(dlyWeek(n)-1)*.25
 function dlyCard(slot,minR,wk){const all=ITEMS().map(IDEF).filter(a=>slot==='any'||a.slot===slot),W=[[60,32,7,1],[45,38,14,3],[32,40,22,6],[22,40,29,9]][Math.min(3,wk-1)];
  let r=Math.random()*100,i=0;while(i<3&&r>=W[i]){r-=W[i];i++}i=Math.max(i,minR||0);let p=all.filter(a=>a.r===i);while(!p.length&&i>0)p=all.filter(a=>a.r===--i);
  const a=p[Math.floor(Math.random()*p.length)];return itemGet(a.id,1)}
-function dlyClaim(){const D=dlyS(),t=today();if(D.d===t)return;const x=dlyNext();if(x.frz)D.sh--;D.n=x.n;D.d=t;D.best=Math.max(D.best||0,D.n);D.tot=(D.tot||0)+1;
+function dlyClaim(){const before=dumpO(),D=dlyS(),t=today();if(D.d===t)return;const x=dlyNext();if(x.frz)D.sh--;D.n=x.n;D.d=t;D.best=Math.max(D.best||0,D.n);D.tot=(D.tot||0)+1;
  const n=D.n,day=(n-1)%7,wk=dlyWeek(n),m=dlyMul(n),R=DLY[day];let g=0,cards=[],ch=-1;
  if(R[0]==='gold')g=Math.round(60*m);
  if(R[0]==='art')for(let k=0;k<3;k++)cards.push(dlyCard('art',0,wk));
@@ -3193,8 +3215,10 @@ function dlyClaim(){const D=dlyS(),t=today();if(D.d===t)return;const x=dlyNext()
  if(R[0]==='epic'){ch=n%28===0?4:wk>=2?3:2;cards.push(dlyCard('any',n%28===0?3:2,wk));if(D.sh<2)D.sh++}
  if(g){S.gold+=g;S.goldTotal+=g}
  addLog('Награда дня · серия '+n+(g?' · +'+g+' золота':'')+(cards.length?' · карты: '+cards.map(c=>IDEF(c[0]).n).join(', '):'')+(ch>=0?' · '+CHT[ch][0].toLowerCase():'')+(x.frz?' · серию спасла заморозка':''));
- save();render();closeSheet();
- setTimeout(()=>{if(cards.length||g)chReveal(ch>=0?ch:Math.min(3,day>=5?2:day>=2?1:0),'Награда дня · '+n+' '+plural(n,'день','дня','дней'),g,cards,null);if(ch>=0)chGive(ch,'награда дня')},300)}
+ if(ch>=0)chGive(ch,'награда дня');if(!save()){let restored=false;try{restoreO(before);loadPlan(SEL);restored=true}catch(e){}
+  if(!restored)toast('Награда не сохранилась целиком. Не закрывай приложение: прежняя копия доступна через ↶.');return}
+ render();closeSheet();
+ setTimeout(()=>{if(cards.length||g)chReveal(ch>=0?ch:Math.min(3,day>=5?2:day>=2?1:0),'Награда дня · '+n+' '+plural(n,'день','дня','дней'),g,cards,null)},300)}
 function dlyRow(){const D=dlyS(),x=dlyNext(),done=D.d===today(),n=done?D.n:x.n,base=Math.floor((n-1)/7)*7,wk=dlyWeek(n);
  return '<div class="dlyr">'+DLY.map((R,i)=>{const dn=base+i+1,st=dn<n||(dn===n&&done)?'got':dn===n?'now':'',big=i===6;
   return '<div class="dly '+st+(big?' big':'')+'"><small>'+dn+'</small><i lang="ja">'+(i===6&&dn%28===0?'伝':R[3])+'</i><span>'+esc(i===0?Math.round(60*dlyMul(dn))+' з':i===6&&dn%28===0?'Легенда':R[2])+'</span></div>'}).join('')+'</div>'
@@ -4184,14 +4208,16 @@ function eveSheet(){const d=today(),D=ds(),T=allTasks(),dn=T.filter(x=>x.done).l
   +'<a class="btn icsb" href="./reminder.ics" target="_blank" rel="noopener">Напоминание в Календарь iPhone · 21:30</a></div>');
  if($('evC'))$('evC').onclick=()=>{checkClean();eveSheet()};if($('evF'))$('evF').onclick=()=>{closeSheet();setTimeout(()=>relapseFlow(''),350)};
  if($('evM'))$('evM').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.mood[d]=Object.assign({},S.mood[d],{m:+b.dataset.v});SFX.tap();save();$('evM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
- $('evOk').onclick=()=>{const best=$('evBest').value.trim().slice(0,400),top=$('evTop').value.trim();
-  if(SEL===today()){P.best=best;savePlan()}else{const p=todayPlan();p.best=best;try{localStorage.setItem(planKey(d),JSON.stringify(p))}catch(e){}}
+ $('evOk').onclick=()=>{const best=$('evBest').value.trim().slice(0,400),top=$('evTop').value.trim(),before=dumpO();
+  if(!snapKeep('итог дня'))return toast('Не удалось создать снимок отката. Итог дня не сохранён.');
+  if(SEL===today()){P.best=best;if(!putPlan(d,P)){try{restoreO(before);loadPlan(SEL)}catch(e){}return}}
+  else{const p=todayPlan();p.best=best;if(!putPlan(d,p)){try{restoreO(before);loadPlan(SEL)}catch(e){}return}}
   if(top){let v=null;try{v=JSON.parse(localStorage.getItem(planKey(tom))||'null')}catch(e){}const pl=v&&!Array.isArray(v)?v:{tasks:Array.isArray(v)?v:[],note:'',best:''};pl.tasks=pl.tasks||[];
    let t=top,time='';const mt=t.match(/^(\d{1,2}[:.]\d{2})\s*[-–—:]?\s*/);if(mt){time=mt[1].replace('.',':');t=t.slice(mt[0].length)}
    if(pl.top&&pl.top!==t)pl.tasks=pl.tasks.filter(x=>x.done||x.t!==pl.top);if(t&&!pl.tasks.some(x=>x.t===t))pl.tasks.push({t:t.slice(0,140),time,xp:30,c:catOf(t),done:false,aw:null,lt:false});pl.top=t;
-   try{localStorage.setItem(planKey(tom),JSON.stringify(pl))}catch(e){}}
+   if(!putPlan(tom,pl)){try{restoreO(before);loadPlan(SEL)}catch(e){}return}}
   S.eve=S.eve||{};const first=!S.eve[d];S.eve[d]=1;if(best)addLog('Лучший момент: '+best.slice(0,80));
-  if(first){award(15,'wil','вечерний ритуал',{dmg:15});addLog('День закрыт')}save();closeSheet();render();
+  if(first){award(15,'wil','вечерний ритуал',{dmg:15});addLog('День закрыт')}if(!save()){try{restoreO(before);loadPlan(SEL)}catch(e){}return}closeSheet();render();
   if(first)setTimeout(()=>toast('День закрыт. Котик уже сворачивается клубком'),400)}}
 function evePrompt(){return;const hr=new Date().getHours();if(!$('night').classList.contains('hide'))return;if(hr<21||eveDone()||S.evePop===today())return;if(!$('sheet').classList.contains('hide'))return;S.evePop=today();save();eveSheet()}
 /* ================= РИТМ ДНЯ: утро · день · вечер · ночь =================
@@ -4293,8 +4319,8 @@ $('sndBtn').onclick=()=>{S.sound=!S.sound;save();render();if(S.sound)SFX.coin()}
 $('expBtn').onclick=async()=>{const all={s:S,plans:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(KEY+'_plan_'))all.plans[k]=localStorage.getItem(k)}
  const code=btoa(unescape(encodeURIComponent(JSON.stringify(all))));try{await navigator.clipboard.writeText(code);toast('Код скопирован')}catch(e){$('saveBox').classList.remove('hide');$('saveBox').value=code;$('saveBox').select();toast('Скопируй код из поля')}};
 $('impBtn').onclick=()=>{$('saveBox').classList.remove('hide');$('impGo').classList.remove('hide');$('saveBox').value=''};
-$('impGo').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('saveBox').value.trim()))));snapKeep('вставки кода');snapUI();
- if(o.s){S=hydrate(o.s);for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,v)}else S=hydrate(o);save();loadPlan(SEL);render();toast('Прогресс загружен');$('saveBox').classList.add('hide');$('impGo').classList.add('hide')}catch(e){toast('Код не подошёл')}};
+$('impGo').onclick=()=>{try{const raw=JSON.parse(decodeURIComponent(escape(atob($('saveBox').value.trim())))),o=normO(raw&&raw.s?raw:{s:raw,plans:{}});
+ if(!o.s||o.s.xp==null)throw new Error('В коде нет сохранения прогресса.');o.s.ts=Date.now();applyO(o,'вставки кода');syncLater();toast('Прогресс загружен');$('saveBox').classList.add('hide');$('impGo').classList.add('hide')}catch(e){toast(e.message||'Код не подошёл')}};
 $('syncGo').onclick=async()=>{let t=$('syncTok').value.trim(),gid='';if(!t)return toast('Вставь токен или код');
  if(/^PV1\./.test(t)){try{[t,gid]=atob(t.slice(4)).split('|')}catch(e){return toast('Код не подошёл')}}SY={tok:t};syUI('Подключаю…');
  try{if(!gid){const list=await gh(GH+'?per_page=100'),g=list.find(x=>x.files&&x.files[GF]);gid=g?g.id:''}
@@ -4318,7 +4344,7 @@ async function histSheet(){sheet('<h3>История облака</h3><p class="
   st('Сейчас на телефоне: ур. '+cur.l+' · '+cur.xp+' XP · артефактов '+cur.art+' · оружия/брони '+cur.gear+'. Выбери версию, где всё было, — «Объединить» вернёт потерянное и оставит новое.');
   $('hsL').innerHTML=out.map((x,j)=>{const m=x.m,top=m.xp+m.art*50+m.gear*50===best;return'<div class="li" style="display:block;padding:10px 0'+(top?';border-left:3px solid var(--gold);padding-left:8px':'')+'"><b>'+new Date(x.c.committed_at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</b> · ур. '+m.l+' · '+m.xp+' XP · '+m.gold+' з<br><span class="mut" style="font-size:13px">квестов '+m.q+' · артефактов '+m.art+' · оружие/броня '+m.gear+' · Кегель '+m.kg+' · дней в плане '+m.pl+'</span><div class="row2" style="margin-top:6px"><button class="btn sm gold" data-hm="'+j+'">Объединить</button><button class="btn sm" data-hr="'+j+'">Заменить</button></div></div>'}).join('')||'<p>Версий не нашлось</p>';
   const go=async(x,mode)=>{if(!confirm(mode==='m'?'Объединить текущий прогресс с версией от '+new Date(x.c.committed_at).toLocaleString('ru-RU')+'?':'Заменить текущий прогресс версией от '+new Date(x.c.committed_at).toLocaleString('ru-RU')+'? Нынешний можно будет вернуть кнопкой ↶.'))return;
-   const L=dumpO(),M=mode==='m'?mergeO(null,L,x.o):x.o;applyO(M,mode==='m'?'объединения с историей':'замены из истории');closeSheet();try{await syWrite(dumpO());setBase(dumpO());SY.at=Date.now();sySave();syUI()}catch(e){syUI('Нет связи: '+e.message)}toast('Прогресс восстановлен')};
+   try{const L=dumpO(),M=mode==='m'?mergeO(null,L,x.o):x.o;applyO(M,mode==='m'?'объединения с историей':'замены из истории');closeSheet();try{await syWrite(dumpO());setBase(dumpO());SY.at=Date.now();sySave();syUI()}catch(e){syUI('Ошибка: '+e.message)}toast('Прогресс восстановлен')}catch(e){toast(e.message)}};
   $('hsL').querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>go(out[+b.dataset.hm],'m'));$('hsL').querySelectorAll('[data-hr]').forEach(b=>b.onclick=()=>go(out[+b.dataset.hr],'r'))}
  catch(e){st('Не получилось: '+e.message)}}
 $('histSync').onclick=histSheet;
@@ -4329,12 +4355,12 @@ function scanLS(){const cur=revSum(dumpO()),found=[];
   for(const c of cand){try{const o=normO(c);if(o.s&&o.s.xp!=null)found.push({k,o,m:revSum(o)})}catch(e){}}}
  const row=(t,m)=>'<b>'+t+'</b> · ур. '+m.l+' · '+m.xp+' XP · '+m.gold+' з<br><span class="mut" style="font-size:13px">квестов '+m.q+' · артефактов '+m.art+' · оружие/броня '+m.gear+' · Кегель '+m.kg+' · полей '+m.keys+' · дней в плане '+m.pl+'</span>';
  sheet('<h3>Данные на телефоне</h3><div class="li" style="display:block;padding:10px 0">'+row('Сейчас',cur)+'</div>'+(found.length?found.map((x,j)=>'<div class="li" style="display:block;padding:10px 0">'+row(x.k,x.m)+'<div class="row2" style="margin-top:6px"><button class="btn sm gold" data-sm="'+j+'">Объединить</button><button class="btn sm" data-sr="'+j+'">Заменить</button></div></div>').join(''):'<p class="mut">Других сохранений в памяти нет.</p>'));
- const go=(x,mode)=>{if(!confirm(mode==='m'?'Объединить текущий прогресс с «'+x.k+'»?':'Заменить текущий прогресс на «'+x.k+'»? Нынешний можно вернуть кнопкой ↶.'))return;const L=dumpO();applyO(mode==='m'?mergeO(null,L,x.o):x.o,mode==='m'?'объединения со старыми данными':'замены старыми данными');closeSheet();syncLater();toast('Готово')};
+ const go=(x,mode)=>{if(!confirm(mode==='m'?'Объединить текущий прогресс с «'+x.k+'»?':'Заменить текущий прогресс на «'+x.k+'»? Нынешний можно вернуть кнопкой ↶.'))return;try{const L=dumpO();applyO(mode==='m'?mergeO(null,L,x.o):x.o,mode==='m'?'объединения со старыми данными':'замены старыми данными');closeSheet();syncLater();toast('Готово')}catch(e){toast(e.message)}};
  $('sheetIn').querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>go(found[+b.dataset.sm],'m'));$('sheetIn').querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>go(found[+b.dataset.sr],'r'))}
 $('scanLS').onclick=scanLS;
 $('undoSync').onclick=()=>{const u=snapGet();if(!u||!u.o)return;if(!confirm('Вернуть прогресс, каким он был '+new Date(u.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'? Нынешний тоже сохранится — можно откатить обратно.'))return;
- const cur=packO(dumpO()),o=normO(u.o);try{localStorage.setItem(UK,JSON.stringify({at:Date.now(),why:'отката',o:cur}))}catch(e){}
- S=hydrate(o.s);S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+ const o=normO(u.o);if(!snapKeep('отката'))return toast('Не удалось сохранить текущий прогресс для обратного отката. Освободи место в памяти.');
+ o.s.ts=Date.now();try{restoreO(o)}catch(e){return toast('Не удалось вернуть прогресс. Снимок прежних данных оставлен для отката.')}
  loadPlan(SEL);render();snapUI();toast('Прогресс возвращён');
  if(SY.tok&&SY.gist){const L=dumpO();syWrite(L).then(()=>{setBase(L);SY.at=Date.now();sySave();syUI()}).catch(e=>syUI('Нет связи: '+e.message))}};
 /* резервная копия файлом: share-лист iPhone (Файлы, Telegram, почта) или скачивание */
@@ -4345,10 +4371,14 @@ async function backupFile(){const name='put-voina-'+today()+'.json',blob=new Blo
  try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Путь Воина — копия'});ok();toast('Копия сохранена');return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);ok();toast('Файл копии скачан')}
 $('bakFile').onclick=backupFile;$('bakLoad').onclick=()=>$('bakIn').click();
-$('bakIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());const s0=o.s||o;if(!s0||typeof s0!=='object'||typeof s0.xp!=='number'||!isFinite(s0.xp))throw 0;
+$('bakIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let raw;
+ try{raw=JSON.parse(await f.text())}catch(err){return toast('Файл не подошёл')}
+ const s0=raw&&raw.s||raw;if(!s0||typeof s0!=='object'||typeof s0.xp!=='number'||!isFinite(s0.xp))return toast('Файл не содержит сохранения прогресса.');
  const when=s0.ts?new Date(s0.ts).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'неизвестно';
- if(!confirm('Заменить текущий прогресс копией от '+when+'?'))return;snapKeep('загрузки файла');snapUI();S=hydrate(s0);for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));save();loadPlan(SEL);render();toast('Прогресс загружен из файла')}catch(err){toast('Файл не подошёл')}};
-$('resetBtn').onclick=()=>sheet('<h3>Начать заново?</h3><p>Весь прогресс будет стёрт.</p><div class="row2"><button class="btn" id="zNo">Отмена</button><button class="btn red" id="zYes">Стереть</button></div>')||($('zNo').onclick=closeSheet,$('zYes').onclick=()=>{S=fresh();save();closeSheet();render();toast('Новая игра')});
+ if(!confirm('Заменить текущий прогресс копией от '+when+'?'))return;
+ try{const o=normO(raw&&raw.s?raw:{s:raw,plans:{}});o.s.ts=Date.now();applyO(o,'загрузки файла');syncLater();toast('Прогресс загружен из файла')}
+ catch(err){toast(err.message||'Не удалось загрузить копию')}};
+$('resetBtn').onclick=()=>sheet('<h3>Начать заново?</h3><p>Весь прогресс будет стёрт.</p><div class="row2"><button class="btn" id="zNo">Отмена</button><button class="btn red" id="zYes">Стереть</button></div>')||($('zNo').onclick=closeSheet,$('zYes').onclick=()=>{if(!snapKeep('сброса'))return toast('Не удалось создать снимок отката. Освободи место в памяти; прогресс не сброшен.');const old=S;S=fresh();if(!save()){S=hydrate(old);return}closeSheet();render();snapUI();toast('Новая игра')});
 
 ['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
@@ -4406,7 +4436,7 @@ function renderScr(k){const f=SCRR[k];if(!f)return;DIRTY.delete(k);try{f()}catch
 function render(){const op=new Set([...document.querySelectorAll('details[open]')].map(dtKey));try{render0()}finally{document.querySelectorAll('details:not([open])').forEach(d=>{if(op.has(dtKey(d)))d.open=true})}}
 let RT=0;function render0(){RT=Date.now();if(!BROKEN)try{prevKeep()}catch(e){}try{goldStamp();ecoMig();gearMig()}catch(e){console.error(e)}try{recovTick()}catch(e){}try{autoClean()}catch(e){}
  ensureDay();checkGoals();checkAch();checkRank();try{cmCheck()}catch(e){}
- renderHUD();try{renderDay()}catch(e){console.error(e)}try{renderSteps();renderKgBar();renderCmBar();renderRail()}catch(e){console.error(e)}try{navBadge()}catch(e){}
+ renderHUD();try{renderDay();checkPerfect()}catch(e){console.error(e)}try{renderSteps();renderKgBar();renderCmBar();renderRail()}catch(e){console.error(e)}try{navBadge()}catch(e){}
  DIRTY=new Set(Object.keys(SCRR));if(SCRR[CUR])renderScr(CUR)}
 
 function renderHUD(){const li=lvlInfo(S.xp),rk=RANKS[rankIdx()];$('hudFace').innerHTML=heroSVG(2.2);$('hudRank').textContent=rk[1];
@@ -4767,7 +4797,7 @@ if(S.prog!==1){let l=1,need=100,acc=0;while(S.xp>=acc+need){acc+=need;l++;need=1
 go('day',1);loadPlan(SEL);render();
 /* remote updates from Claude: each update applied once per id */
 function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:''};try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v)pl=Array.isArray(v)?{tasks:v,note:'',best:''}:v}catch(e){}pl.tasks=pl.tasks||[];pl.rids=pl.rids||[];return pl},
- sv=(d,pl)=>{try{localStorage.setItem(planKey(d),JSON.stringify(pl))}catch(e){}if(d===SEL)loadPlan(SEL)},skip=d=>seen&&d<today();
+ sv=(d,pl)=>{if(!putPlan(d,pl))throw new Error('Не удалось сохранить квесты remote.json.');if(d===SEL)loadPlan(SEL)},skip=d=>seen&&d<today();
  if(Array.isArray(o.tasks)&&o.tasks.length){const d=o.date||today();if(!skip(d)){const pl=ld(d);if(!pl.rids.includes(o.id)){pl.rids.push(o.id);let n=0;
   for(const q of o.tasks){if(!q||!q.t||pl.tasks.some(x=>x.t===q.t))continue;pl.tasks.push({t:String(q.t).slice(0,140),time:q.time||'',xp:Math.max(5,Math.min(200,Number(q.xp)||xpGuess(q.t))),xs:q.xp?1:0,c:STATS[q.c]?q.c:catOf(q.t),done:false,aw:null,lt:false,pin:q.pin?1:0});n++}
   pl.tasks.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));sv(d,pl);if(n)msg='Новые квесты на '+(d===today()?'сегодня':parseD(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}))+': '+n}}}
@@ -4781,13 +4811,7 @@ const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSinc
 function rKg(o,msgs){if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
  if(was<3&&nn>=3){const y=shift(kd,-1);S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
  msgs.push('Кегель: '+nn+' подхода засчитано')}}}
-function applyRemote(o,fx){if(!o||!o.id)return null;S.applied=S.applied||[];
- if(S.applied.includes(o.id)){const m=applyRemote0(o);if(fx&&(o.kegel||o.kgFull)){const ms=[];rKg(o,ms);return ms.join('. ')||null}return m}
- if(Object.keys(o).some(k=>!RK.has(k)))return null;
- const snap=JSON.stringify(S),x0=+S.xp||0,g0=+S.gold||0,t0=+S.goldTotal||0;try{const m=applyRemote0(o);
-  const dx=(+S.xp||0)-x0,dg=(+S.gold||0)-g0,dt=(+S.goldTotal||0)-t0;if(dx||dg||dt){S.rAw=S.rAw||{};S.rAw[o.id]={x:dx,g:dg,t:dt};const ks=Object.keys(S.rAw);if(ks.length>300)ks.slice(0,ks.length-300).forEach(k=>delete S.rAw[k])}return m}
- catch(e){console.error(e);S=hydrate(JSON.parse(snap));return null}}
-function applyRemote0(o){S.applied=S.applied||[];if(!o||!o.id)return null;if(S.applied.includes(o.id)){planPart(o,true);wetRemote(o);return null}S.applied.push(o.id);const msgs=[]; if(o.lifeBoss&&o.lifeBoss.t){const b=o.lifeBoss,mx=Math.max(50,Math.min(3000,Math.round(+b.hp||300)));S.lb={id:String(b.id||o.id),t:String(b.t).slice(0,80),why:String(b.why||'').slice(0,160),rx:String(b.rx||'').slice(0,300),date:/^\d{4}-\d\d-\d\d$/.test(b.date||'')?b.date:'',mx,hp:mx,at:today()};addLog('Босс из жизни: '+S.lb.t);msgs.push('Новый босс из жизни: '+S.lb.t+' · дела по теме бьют ×2')} if(o.lifeBossDone&&S.lb&&!S.lb.done&&(o.lifeBossDone===true||String(o.lifeBossDone)===S.lb.id)){const m=lbWin('чат');if(m)msgs.push(m)} 
+function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id)){planPart(o,true);wetRemote(o);return null}const msgs=[]; if(o.lifeBoss&&o.lifeBoss.t){const b=o.lifeBoss,mx=Math.max(50,Math.min(3000,Math.round(+b.hp||300)));S.lb={id:String(b.id||o.id),t:String(b.t).slice(0,80),why:String(b.why||'').slice(0,160),rx:String(b.rx||'').slice(0,300),date:/^\d{4}-\d\d-\d\d$/.test(b.date||'')?b.date:'',mx,hp:mx,at:today()};addLog('Босс из жизни: '+S.lb.t);msgs.push('Новый босс из жизни: '+S.lb.t+' · дела по теме бьют ×2')} if(o.lifeBossDone&&S.lb&&!S.lb.done&&(o.lifeBossDone===true||String(o.lifeBossDone)===S.lb.id)){const m=lbWin('чат');if(m)msgs.push(m)} 
  if(o.cleanSince){const t=new Date(o.cleanSince).getTime();if(t&&t<=Date.now())S.cleanSince=t}
  if(o.chain&&typeof o.chain==='object'){const c=o.chain,t=c.at?new Date(c.at).getTime():S.fellAt;if(t){const L=lapses().find(x=>Math.abs(x.at-t)<6*36e5),dd=c.dd!=null?+c.dd:L?L.dd:(t===S.fellAt&&S.bestMs?Math.floor(S.bestMs/DAY):0);const r=lapseRec(L?L.at:t,{dd,first:c.first||'',halt:Array.isArray(c.halt)?c.halt:[],trig:c.trig||(L&&L.trig)||'',lesson:c.lesson||(L&&L.lesson)||''});if(r.lesson&&r.first&&r.first!=='Другое')S.ifthen[r.first]=r.lesson;msgs.push('Цепочка срыва разобрана: '+(r.first||'звено')+' → правило в бою')}}
  if(o.relapse){const r=o.relapse,t=r.at?new Date(r.at).getTime():Date.now();if(t&&t<=Date.now()&&t>S.cleanSince){try{autoClean(dkey(new Date(t)))}catch(e){}const ms=t-S.cleanSince,dd=Math.floor(ms/DAY);S.bestMs=Math.max(S.bestMs||0,ms);S.best=Math.max(S.best||0,dd);S.cleanSince=t;S.fellAt=t;S.days[dkey(new Date(t))]='f';S.fell=true;healBoss(.1);if(r.lesson&&r.trig)S.ifthen[r.trig]=r.lesson;if(r.lesson&&r.first&&r.first!=='Другое')S.ifthen[r.first]=r.lesson;lapseRec(t,{dd,trig:r.trig||'',first:r.first||'',halt:Array.isArray(r.halt)?r.halt:[],lesson:r.lesson||'',src:'claude'},1);S.xp+=5;addLog('Срыв после '+dd+' '+plural(dd,'дня','дней','дней')+' · отмечен через Claude'+(r.lesson?' · урок: '+r.lesson:''));msgs.push('Срыв отмечен, отсчёт заново. Урок записан. +5 XP за честность')}}
@@ -4797,7 +4821,7 @@ function applyRemote0(o){S.applied=S.applied||[];if(!o||!o.id)return null;if(S.a
   let sum=0,gold0=S.gold;for(const g of o.grants){if(!g||!g.t)continue;const xp=Math.max(5,Math.min(200,Number(g.xp)||25)),c=STATS[g.c]?g.c:catOf(g.t);
    const nt=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' '),ex=(pl.tasks||[]).find(x=>nt(x.t)===nt(g.t));if(ex&&ex.done)continue;const aw=award(xp,c,'',{t:g.t,day:d});sum+=aw.xp;if(RSC)RSC.push({t:String(g.t),x:aw.xp,g:aw.g,d:aw.d,lb:aw.lb||0});if(d===today())cwDone(g.t);
    if(ex){ex.done=true;ex.aw=aw;ex.lt=true}else pl.tasks.push({t:String(g.t).slice(0,140),time:g.time||'',xp,c,done:true,aw,lt:true,g:1});S.quests++;feed(10)}
-  try{localStorage.setItem(key,JSON.stringify(pl))}catch(e){}if(d===SEL)loadPlan(SEL);
+  if(!putPlan(d,pl))throw new Error('Не удалось сохранить выполненные квесты remote.json.');if(d===SEL)loadPlan(SEL);
   if(sum)msgs.push('+'+sum+' XP и +'+(S.gold-gold0)+' золота за '+o.grants.length+' '+plural(o.grants.length,'дело','дела','дел'))}
  if(o.love&&typeof o.love==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};let lx=0;const all=LOVE.flatMap(s=>s[2]);
   for(const[id,n]of Object.entries(o.love)){if(id==='rej'){for(let i=0;i<n;i++){S.love.rej=(S.love.rej||0)+1;lx+=award(15,'cha','',{dmg:15}).xp}continue}const t=all.find(x=>x[0]===id);if(!t)continue;
@@ -4815,16 +4839,29 @@ if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.
  if(o.wetUndo)msgs.push(wetRemote(o)||'Мокрый сон: отменять нечего');
  if(o.steps&&typeof o.steps==='object'){let x=0;const nn=[];const ms=n=>STEPG.filter(g=>n>=g[0]).reduce((t,g)=>t+g[1],0);for(const[d,v]of Object.entries(o.steps)){const n=Math.round(+v||0);if(!(n>0)||!/^\d{4}-\d\d-\d\d$/.test(d)||d>today())continue;nn.push(d.slice(8)+'.'+d.slice(5,7)+': '+n.toLocaleString('ru-RU'));if(d===today()){stepsSet(n,'Здоровье');hdSet(d).steps=Math.max(hdGet(d).steps||0,n);continue}const h=hdSet(d),old=h.steps||0;if(n<=old)continue;h.steps=n;const dx=ms(n)-ms(old);if(dx>0)x+=award(dx,'str','',{t:'Прогулка: '+n.toLocaleString('ru-RU')+' шагов',day:d}).xp}if(nn.length)msgs.push('Шаги: '+nn.join(' · ')+(x?' · +'+x+' XP':''))}
  if(typeof o.bedT==='string'&&/^\d\d:\d\d$/.test(o.bedT)){S.bedT=o.bedT;msgs.push('Отбой: '+o.bedT)}
- if(o.note){addLog(o.note);msgs.unshift(o.note)}return msgs.join('. ')}
+ if(o.note){addLog(o.note);msgs.unshift(o.note)}S.applied.push(o.id);return msgs.join('. ')}
+function remoteUpdateValid(o){return !!o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.id==='string'&&o.id===o.id.trim()&&o.id.length>0&&o.id.length<=160}
+function applyRemote(o,fx){if(!remoteUpdateValid(o))throw new Error('Некорректное обновление в remote.json: нужен уникальный текстовый id.');
+ S.applied=S.applied||[];if(S.applied.includes(o.id)){const m=applyRemoteUnsafe(o);if(fx&&(o.kegel||o.kgFull)){const ms=[];rKg(o,ms);return ms.join('. ')||null}return m}
+ const before=dumpO(),x0=+S.xp||0,g0=+S.gold||0,t0=+S.goldTotal||0;if(!snapKeep('remote.json · '+o.id))throw new Error('Не удалось создать снимок отката; обновление remote.json не применено.');
+ try{const msg=applyRemoteUnsafe(o);
+  {const dx=(+S.xp||0)-x0,dg=(+S.gold||0)-g0,dt=(+S.goldTotal||0)-t0;if(dx||dg||dt){S.rAw=S.rAw||{};S.rAw[o.id]={x:dx,g:dg,t:dt};const ks=Object.keys(S.rAw);if(ks.length>300)ks.slice(0,ks.length-300).forEach(k=>delete S.rAw[k])}}
+  if(!save())throw new Error('Не удалось сохранить применённое обновление.');
+  return msg||'Удалённое обновление применено'}catch(e){clearTimeout(syT);syT=0;let rolled=false;try{restoreO(before);loadPlan(SEL);rolled=true}catch(x){}
+  throw new Error('Обновление remote.json не сохранено ('+e.message+').' +(rolled?' Исходные данные восстановлены.':' Снимок исходных данных оставлен для отката.'))}}
 /* remote.json: при запуске и при каждом возврате в приложение (iPhone держит PWA в памяти часами) */
-let RMT=0;async function pullRemote(){if(Date.now()-RMT<60000)return;RMT=Date.now();try{const r=await fetch('./remote.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const o=await r.json();
- const list=Array.isArray(o.updates)?o.updates:[o];const out=[],n0=(S.applied||[]).length,fx=!S.rfx1;RSC=[];let chs=0;
- for(const u of list){let m=null;const k0=RSC.length;try{m=applyRemote(u,fx)}catch(e){console.error(e)}if(m)out.push(m);
+let RMT=0;async function pullRemote(){if(Date.now()-RMT<60000)return;RMT=Date.now();let out=[];RSC=[];let chs=0;const errs=[];try{const r=await fetch('./remote.json?t='+Date.now(),{cache:'no-store'});if(!r.ok){console.error('remote.json request failed:',r.status);RSC=null;return}const o=await r.json();if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('Некорректный формат remote.json.');
+ const list=Array.isArray(o.updates)?o.updates:[o],ids=new Set(),fx=!S.rfx1;
+ for(const u of list){if(!remoteUpdateValid(u)){errs.push('обновление без корректного id');continue}if(ids.has(u.id)){errs.push('Повторяющийся id в remote.json: '+u.id);continue}ids.add(u.id);
+  // новое поле, которого этот код не знает: не отмечать, дождаться новой версии страницы
+  if(!(S.applied||[]).includes(u.id)&&Object.keys(u).some(k=>!RK.has(k)))continue;
+  const k0=RSC.length;let m=null;try{m=applyRemote(u,fx)}catch(e){console.error(e);errs.push(e.message);continue}if(m)out.push(m);
   // свиток: за обновление с делами — шанс сундука как за ручную отметку, не больше одного
   const it=RSC.slice(k0);if(it.length&&Math.random()<(it.some(x=>x.x>=40)?.3:.2))chs++}
+ if(fx){S.rfx1=1;save()}
  const SC=RSC;RSC=null;
- if(fx)S.rfx1=1;if(out.length||fx||(S.applied||[]).length!==n0)save();
- if(out.length){render();if(SC.length)sheetQ(()=>scrollSheet(SC,out,chs));else lootSheet('Награда от Claude',null,out.join('. '))}}catch(e){RSC=null}}
+ if(out.length){render();if(SC.length)sheetQ(()=>scrollSheet(SC,out,chs));else lootSheet('Награда от Claude',null,out.join('. '))}
+ if(errs.length)toast('Обновление remote.json не применено: '+errs[0])}catch(e){RSC=null;if(out.length)render();console.error('remote.json was not applied:',e);if(!(e instanceof TypeError))toast('Обновление remote.json не применено: '+e.message)}}
 (async()=>{await syPull();await pullRemote()})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullRemote()});
 if(BROKEN)setTimeout(()=>lootSheet('Сохранение не прочиталось',null,'Старая запись отложена, ничего не стёрто. Если включена синхронизация — прогресс вернётся из облака сам. Иначе: Настройки → «Найти старые данные на телефоне» или «Из файла».'),600);

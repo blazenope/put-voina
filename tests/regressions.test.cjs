@@ -1,0 +1,244 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+
+function functionSource(name) {
+  const start = html.indexOf(`function ${name}(`);
+  assert.notEqual(start, -1, `missing function ${name}`);
+  const open = html.indexOf('{', start);
+  let depth = 0;
+  let quote = '';
+  let escaped = false;
+  for (let i = open; i < html.length; i++) {
+    const c = html[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (c === '\\') escaped = true;
+      else if (c === quote) quote = '';
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') {
+      quote = c;
+      continue;
+    }
+    if (c === '{') depth++;
+    if (c === '}' && --depth === 0) return html.slice(start, i + 1);
+  }
+  throw new Error(`unterminated function ${name}`);
+}
+
+test('mergeO combines both-device gains and preserves best values and list entries', () => {
+  const block = html.slice(html.indexOf('const MDELTA='), html.indexOf('/* снимок «как было»'));
+  const context = {
+    same: (a, b) => JSON.stringify(a) === JSON.stringify(b),
+    stab: value => JSON.stringify(value, (key, item) =>
+      item && typeof item === 'object' && !Array.isArray(item)
+        ? Object.keys(item).sort().reduce((out, k) => (out[k] = item[k], out), {})
+        : item),
+    Date,
+  };
+  vm.runInNewContext(`${block};globalThis.merge=mergeO`, context);
+  const base = {s: {ts: 10, xp: 100, gold: 100, quests: 10, best: 5, inv: [{id: 'base'}]}, plans: {}};
+  const local = {s: {ts: 11, xp: 120, gold: 110, quests: 12, best: 6, inv: [{id: 'base'}, {id: 'local'}]}, plans: {}};
+  const remote = {s: {ts: 12, xp: 115, gold: 130, quests: 13, best: 7, inv: [{id: 'base'}, {id: 'remote'}]}, plans: {}};
+
+  const merged = context.merge(base, local, remote);
+  assert.equal(merged.s.xp, 135);
+  assert.equal(merged.s.gold, 140);
+  assert.equal(merged.s.quests, 15);
+  assert.equal(merged.s.best, 7);
+  assert.deepEqual(Array.from(merged.s.inv, item => item.id).sort(), ['base', 'local', 'remote']);
+});
+
+test('plan writes report quota failures and quest completion snapshots before mutation', () => {
+  const putPlan = functionSource('putPlan');
+  let message = '';
+  const storageContext = {
+    KEY: 'putvoina_v1',
+    planKey: day => `putvoina_v1_plan_${day}`,
+    localStorage: {setItem() { throw new Error('quota'); }},
+    toast: text => { message = text; },
+  };
+  vm.runInNewContext(`${putPlan};globalThis.put=putPlan`, storageContext);
+  assert.equal(storageContext.put('2026-01-01', {tasks: []}), false);
+  assert.match(message, /Не удалось сохранить план/);
+
+  const toggle = functionSource('togglePlan');
+  assert.ok(toggle.indexOf("snapKeep('отметки квеста')") < toggle.indexOf('p.done=!p.done'));
+  assert.match(toggle, /!putPlan\(SEL,P\)\|\|!save\(\)/);
+});
+
+test('remote update IDs are validated and recorded only after processing', () => {
+  const valid = functionSource('remoteUpdateValid');
+  const remote = functionSource('applyRemote');
+  let state = {applied: [], xp: 0};
+  let snapshots = 0;
+  let saves = 0;
+  let saveOk = false;
+  const context = {
+    S: state,
+    SEL: '2026-01-01',
+    syT: 0,
+    clearTimeout() {},
+    dumpO: () => ({s: JSON.parse(JSON.stringify(state)), plans: {}}),
+    snapKeep: () => (snapshots++, true),
+    applyRemoteUnsafe: update => {
+      if (state.applied.includes(update.id)) return null;
+      state.applied.push(update.id);
+      state.xp += 5;
+      return '';
+    },
+    save: () => (saves++, saveOk),
+    restoreO: old => { state = old.s; context.S = state; },
+    loadPlan() {},
+  };
+  vm.runInNewContext(`${valid};${remote};globalThis.validate=remoteUpdateValid;globalThis.apply=applyRemote`, context);
+  assert.equal(context.validate({id: 'unique-1'}), true);
+  assert.equal(context.validate({id: ''}), false);
+  assert.equal(context.validate({id: ' padded '}), false);
+  assert.equal(context.validate({id: 42}), false);
+  assert.throws(() => context.apply({id: 'unique-1'}), /не сохранено/);
+  assert.deepEqual(state, {applied: [], xp: 0});
+  saveOk = true;
+  assert.equal(context.apply({id: 'unique-1'}), 'Удалённое обновление применено');
+  assert.equal(context.apply({id: 'unique-1'}), null);
+  assert.equal(state.xp, 5);
+  assert.equal(snapshots, 2);
+  assert.equal(saves, 2);
+  assert.match(html, /S\.applied\.push\(o\.id\);return msgs\.join/);
+  assert.match(html, /ids\.has\(u\.id\).*Повторяющийся id/s);
+});
+
+test('quest reward preview uses the same calculation as award', () => {
+  const source = functionSource('rewardCalc');
+  const context = {
+    Math,
+    S: {camp: {ch: 0}, ds: {}},
+    today: () => '2026-01-01',
+    bonus: () => ({xp: 0.1, gold: 0.2, dmg: 0.1}),
+    actStreak: () => 2,
+    weakOf: () => 'str',
+    NB: 10,
+    skOf: () => 'body',
+    artMods: () => ({x: 0.25, g: 0.1, d: 0.2}),
+    dayMods: () => ({m: 0.85, L: []}),
+    dmgOf: () => 60,
+    goldOf: xp => Math.max(1, Math.round(xp * 0.5)),
+  };
+  vm.runInNewContext(`${source};globalThis.calculate=rewardCalc`, context);
+  const result = context.calculate(40, 'str', '', {t: 'training', manual: 1}, {str: 6});
+  assert.equal(result.ax, 46);
+  assert.equal(result.ag, 14);
+  assert.equal(result.ad, 156);
+  assert.match(functionSource('taskEl'), /rewardCalc\(x\.xp,x\.c,'',\{t:x\.t,manual:1\}\)/);
+});
+
+test('service worker serves the cached response when the network is unavailable', async () => {
+  const start = sw.indexOf('async function fresh(');
+  const end = sw.indexOf('\n// страница:', start);
+  assert.notEqual(start, -1);
+  const cached = {source: 'cache'};
+  const context = {
+    VER: 'pv-test',
+    caches: {open: async () => ({match: async () => cached})},
+    fetch: async () => { throw new Error('offline'); },
+    AbortController: class { constructor() { this.signal = {}; } },
+    setTimeout: () => 1,
+    clearTimeout: () => {},
+    Response: {error: () => ({error: true})},
+  };
+  vm.runInNewContext(`${sw.slice(start, end)};globalThis.load=fresh`, context);
+  assert.equal(await context.load('./index.html', {}), cached);
+});
+
+test('remote data IDs are unique and the app tabs/cache version stay aligned', () => {
+  const remote = JSON.parse(fs.readFileSync(path.join(root, 'remote.json'), 'utf8'));
+  const ids = remote.updates.map(update => update.id);
+  assert.equal(ids.length, new Set(ids).size);
+  assert.ok(ids.every(id => typeof id === 'string' && id.trim() === id && id.length > 0));
+  const build = html.match(/<meta name="pv-build" content="([^"]+)">/)[1];
+  const version = sw.match(/const VER='([^']+)'/)[1];
+  assert.ok(build);
+  assert.match(version, /^pv-v\d+$/);
+  for (const id of ['s-day', 's-path', 's-drg', 's-hero', 's-shop']) assert.ok(html.includes(`id="${id}"`));
+  assert.match(html, /const TABS=\[\['day','Сегодня'\],\['path','Путь'\],\['drg','Дракон'\],\['hero','Герой'\],\['shop','Лавка'\]\]/);
+  assert.match(html, /const SEGS=\{drg:\[\['drg','Дракон'\],\['love','Сердце'\],\['sx','Постель'\],\['book','Книга'\]\],hero:\[\['me','Герой'\],\['boss','Босс'\],\['ach','Слава'\],\['log','Летопись'\]\]\}/);
+});
+
+test('daily reward is saved with its chest before the reveal animation', () => {
+  const claim = functionSource('dlyClaim');
+  assert.ok(claim.indexOf("chGive(ch,'награда дня')") < claim.indexOf('if(!save())'));
+  assert.ok(claim.indexOf('if(!save())') < claim.indexOf("setTimeout(()=>{if(cards.length||g)chReveal"));
+  assert.match(claim, /restoreO\(before\)/);
+});
+
+test('partial replacement writes restore the previous save and plans', () => {
+  const storage = new Map([
+    ['putvoina_v1', JSON.stringify({xp: 10})],
+    ['putvoina_v1_plan_old', JSON.stringify({tasks: [{t: 'old'}]})],
+  ]);
+  let failMainWrite = true;
+  const localStorage = {
+    get length() { return storage.size; },
+    key(i) { return Array.from(storage.keys())[i] ?? null; },
+    getItem(key) { return storage.has(key) ? storage.get(key) : null; },
+    removeItem(key) { storage.delete(key); },
+    setItem(key, value) {
+      if (key === 'putvoina_v1' && failMainWrite) {
+        failMainWrite = false;
+        throw new Error('quota');
+      }
+      storage.set(key, String(value));
+    },
+  };
+  const context = {
+    KEY: 'putvoina_v1',
+    S: {xp: 10},
+    localStorage,
+    hydrate: value => JSON.parse(JSON.stringify(value)),
+    normO: value => ({s: value.s, plans: value.plans || {}}),
+    dumpO: () => {
+      const plans = {};
+      for (const [key, value] of storage) {
+        if (key.startsWith('putvoina_v1_plan_')) plans[key] = JSON.parse(value);
+      }
+      return {s: JSON.parse(storage.get('putvoina_v1')), plans};
+    },
+  };
+  vm.runInNewContext(
+    `${functionSource('writeO')};${functionSource('restoreO')};globalThis.restore=restoreO`,
+    context,
+  );
+  assert.throws(() => context.restore({
+    s: {xp: 999},
+    plans: {'putvoina_v1_plan_new': {tasks: [{t: 'new'}]}},
+  }), /quota/);
+  assert.deepEqual(JSON.parse(storage.get('putvoina_v1')), {xp: 10});
+  assert.deepEqual(JSON.parse(storage.get('putvoina_v1_plan_old')), {tasks: [{t: 'old'}]});
+  assert.equal(storage.has('putvoina_v1_plan_new'), false);
+});
+
+test('backup parsing accepts only plan keys and both imports use rollback-safe replacement', () => {
+  const normalize = functionSource('normO');
+  const context = {
+    KEY: 'putvoina_v1',
+    hydrate: value => value,
+  };
+  vm.runInNewContext(`${normalize};globalThis.normalize=normO`, context);
+  const parsed = context.normalize({
+    s: {xp: 10},
+    plans: {
+      putvoina_v1_plan_2026_01_01: JSON.stringify({tasks: []}),
+      putvoina_v1_sync: JSON.stringify({tok: 'must-not-be-written'}),
+    },
+  });
+  assert.deepEqual(Object.keys(parsed.plans), ['putvoina_v1_plan_2026_01_01']);
+  assert.match(html, /applyO\(o,'вставки кода'\)/);
+  assert.match(html, /applyO\(o,'загрузки файла'\)/);
+});
