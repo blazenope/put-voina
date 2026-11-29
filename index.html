@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="359058ff2a">
+<meta name="pv-build" content="b5f385a032">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1435,6 +1435,7 @@ body{background:radial-gradient(110% 50% at 100% 0%,rgba(80,110,255,.16),transpa
 .sheet{background:#121930}
 .toast{background:#1b2442}
 #night{background:#080b16}
+#swb{position:fixed;left:-14px;top:50%;width:44px;height:44px;border-radius:50%;background:var(--panel2,#18203a);color:var(--ink,#fff);display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;padding-left:10px;box-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;transform:translate(0,-50%);pointer-events:none;z-index:9999;transition:opacity .15s}
 </style>
 </head>
 <body>
@@ -4392,7 +4393,7 @@ function uiSave(){}
 let UIHID=0;
 function uiReset(){if(!$('sheet').classList.contains('hide')||$('chfx')||!$('fight').classList.contains('hide')||!$('storm').classList.contains('hide'))return;
  const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
- if(CUR!=='day')go('day',1);UIS={seg:{},y:{}};Object.keys(SEGS).forEach(segRender);scrollTo(0,0)}
+ if(CUR!=='day')go('day',1);NAVH=[];UIS={seg:{},y:{}};Object.keys(SEGS).forEach(segRender);scrollTo(0,0)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){UIHID=Date.now();return}if(UIHID&&Date.now()-UIHID>1e4)uiReset();UIHID=0});
 let CUR='';
 const segOf=t=>{const L=SEGS[t];return L?(L.some(x=>x[0]===UIS.seg[t])?UIS.seg[t]:L[0][0]):''};
@@ -4404,7 +4405,8 @@ $('nav').innerHTML=TABS.map(([k,n])=>'<button data-s="'+k+'"><svg class="ic" vie
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const bd=b.dataset.s==='shop'&&CUR!=='shop'&&b.classList.contains('bd');go(b.dataset.s);
  // красная цифра на Лавке — сразу к сундукам и подношению
  if(bd)setTimeout(()=>{const el=$('chSlots');if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})},80)});
-function go(s,quiet){if(!$('s-'+s))s='day';if(!quiet){SFX.tap();buzz()}if(s==='set'&&CUR!=='set')UIS.back=CUR;
+let NAVH=[],NAVB=false;const navPush=()=>{if(NAVB||!CUR)return;const e={s:CUR,g:segOf(CUR)},l=NAVH[NAVH.length-1];if(!l||l.s!==e.s||l.g!==e.g)NAVH.push(e);if(NAVH.length>30)NAVH.shift()};
+function go(s,quiet){if(!$('s-'+s))s='day';if(!quiet){SFX.tap();buzz()}if(s==='set'&&CUR!=='set')UIS.back=CUR;if(s!==CUR)navPush();
  if(s===CUR&&s!=='set'){scrollTo({top:0,behavior:'smooth'});return}
  keepY();CUR=s;document.querySelectorAll('main.screen').forEach(m=>m.classList.toggle('hide',m.id!=='s-'+s));
  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s));document.body.classList.toggle('noNav',s==='set');
@@ -4413,11 +4415,22 @@ function segRender(t){const el=$(t+'Tabs');if(!el)return;const cur=segOf(t);
  el.innerHTML=SEGS[t].map(([k,n])=>'<button class="'+(k===cur?'on':'')+'" data-k="'+k+'">'+n+'</button>').join('');
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>setSeg(t,b.dataset.k));
  document.querySelectorAll('#s-'+t+' [data-seg]').forEach(p=>p.classList.toggle('hide',p.dataset.seg!==cur))}
-function setSeg(t,k){if(segOf(t)===k)return;if(CUR===t)keepY();UIS.seg[t]=k;uiSave();SFX.tap();segRender(t);if(CUR===t)restoreY()}
+function setSeg(t,k){if(segOf(t)===k)return;if(CUR===t)navPush();if(CUR===t)keepY();UIS.seg[t]=k;uiSave();SFX.tap();segRender(t);if(CUR===t)restoreY()}
 function drgSeg(k){if(CUR!=='drg')go('drg');setSeg('drg',k)}
 function heroSeg(k,el){if(CUR!=='hero')go('hero');setSeg('hero',k);if(el)setTimeout(()=>{const x=$(el);if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 addEventListener('scroll',()=>{const n=document.querySelector('.nav');if(!n)return;const y=scrollY;n.classList.toggle('mini',y>(window._ly||0)+6&&y>140);window._ly=y},{passive:true});
-$('hudSet').onclick=()=>go('set');$('setBack').onclick=()=>go(UIS.back||'day');$('hudMe').onclick=()=>heroSeg('me');$('hudGold').onclick=()=>go('shop');
+/* назад: смахивание от левого края вправо (как в iOS) — закрыть окно, иначе прошлый экран/раздел, иначе «Сегодня» */
+function navBack(){if(!$('sheet').classList.contains('hide')){closeSheet();return true}
+ const e=NAVH.pop();NAVB=true;try{if(e){if(e.s!==CUR)go(e.s,1);if(SEGS[e.s]&&segOf(e.s)!==e.g)setSeg(e.s,e.g)}else if(CUR!=='day')go('day',1);else return false}finally{NAVB=false}buzz();return true}
+{let x0=null,y0=0,dx=0,on=false;const ar=document.createElement('div');ar.id='swb';ar.textContent='‹';document.body.appendChild(ar);
+ const busyUI=()=>$('chfx')||!$('fight').classList.contains('hide')||!$('storm').classList.contains('hide')||!$('night').classList.contains('hide');
+ document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=null;if(e.touches.length>1||t.clientX>34||busyUI())return;if(e.target.closest('input[type=range],textarea'))return;x0=t.clientX;y0=t.clientY;dx=0;on=false},{passive:true});
+ document.addEventListener('touchmove',e=>{if(x0==null)return;const t=e.touches[0];dx=t.clientX-x0;const dy=Math.abs(t.clientY-y0);
+  if(!on){if(dy>14&&dy>dx){x0=null;return}if(dx>12)on=true}
+  if(on){ar.style.opacity=Math.min(1,dx/90);ar.style.transform='translate('+Math.min(60,dx/2)+'px,-50%) scale('+(dx>80?1.15:1)+')';ar.style.top=y0+'px'}},{passive:true});
+ const end=()=>{if(x0!=null&&on&&dx>80)navBack();x0=null;on=false;ar.style.opacity=0;ar.style.transform='translate(0,-50%)'};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',()=>{dx=0;end()},{passive:true})}
+$('hudSet').onclick=()=>go('set');$('setBack').onclick=()=>{if(!navBack())go(UIS.back||'day')};$('hudMe').onclick=()=>heroSeg('me');$('hudGold').onclick=()=>go('shop');
 
 /* ===== общий рендер: «Сегодня» и шапка всегда, остальные вкладки — когда открыты ===== */
 const SCRR={path:renderPath,drg:renderDrgTab,hero:renderHeroTab,shop:renderShopTab,set:renderSet};let DIRTY=new Set(Object.keys(SCRR));
