@@ -1874,7 +1874,7 @@ async function syRead(){const g=await gh(GH+'/'+SY.gist),f=g.files&&g.files[GF];
  if(f.truncated)c=await (await fetch(f.raw_url,{cache:'no-store'})).text();return JSON.parse(c)}
 const syWrite=o=>gh(GH+'/'+SY.gist,{method:'PATCH',body:JSON.stringify({files:{[GF]:{content:JSON.stringify(packO(o))}}})});
 /* merge: counters add up both devices' gains, lists are united, the rest — newer device wins */
-const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|xpd\.[\d-]+)$/,MMAX=/^(ts|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n)$/;
+const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|xpd\.[\d-]+)$/,MMAX=/^(ts|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n|dly\.(n|best|tot))$/;
 const idOf=x=>x&&typeof x==='object'?(x.id!=null?'i'+x.id:typeof x.t==='string'&&x.d==null?'t'+x.t:'j'+stab(x)):'p'+stab(x);
 function mg(b,m,t,p,mn){if(same(m,t))return m;if(b!==undefined&&same(m,b))return t;if(b!==undefined&&same(t,b))return m;
  if(typeof m==='number'&&typeof t==='number'){if(MDELTA.test(p))return Math.max(0,typeof b==='number'?Math.round((t+m-b)*100)/100:Math.max(m,t));if(MMAX.test(p))return Math.max(m,t);return mn?m:t}
@@ -3195,7 +3195,14 @@ function chReveal(t,name,g,cards,it){CHBUSY=true;const d=document.createElement(
    с каждой неделей серии золото ×1.25…×2 и редкость карт выше; 7-й день — эпик, 28-й — сундук дракона + легенда.
    Пропустил день — серию спасает заморозка (1 за каждую полную неделю, максимум 2). S.dly={d,n,best,sh,tot} */
 const DLY=[['gold',60,'Золото','金'],['art',3,'3 карты артефактов','宝'],['weapon',1,'Карта оружия','刀'],['chest',1,'Лаковая шкатулка','漆'],['armor',1,'Карта брони','鎧'],['mix',2,'Золото + 2 карты','札'],['epic',1,'Сундук + эпик','龍']];
-function dlyS(){S.dly=S.dly||{d:'',n:0,best:0,sh:0,tot:0};return S.dly}
+function dlyS(){S.dly=S.dly||{d:'',n:0,best:0,sh:0,tot:0};if(S.dlyFx!==1)dlyFix();return S.dly}
+/* 29.11.2026: награда дня появилась 28.11 и начала серию с 1. Один раз пересчитываем серию по истории дней,
+   когда ты был в игре (дела, XP, шаги, сон, настроение); одиночные пропуски (до 2) закрывает заморозка */
+function dlyHist(){const on={},add=o=>{for(const k of Object.keys(o||{}))if(/^\d{4}-\d\d-\d\d$/.test(k))on[k]=1};
+ add(S.act);add(S.rest);add(S.ds);add(S.hd);add(S.mood);add(S.nt);for(const[k,v]of Object.entries(S.xpd||{}))if(v>0)on[k]=1;return on}
+function dlyFix(){S.dlyFx=1;const D=S.dly,t=today(),on=dlyHist();let k=D.d===t?t:shift(t,-1),n=0,frz=2,miss=0;
+ for(let i=0;i<400;i++){if(on[k]||(k===D.d)){n++;miss=0}else{if(miss||!frz||!on[shift(k,-1)])break;frz--;miss=1}k=shift(k,-1)}
+ if(n>(D.n||0)){if(D.d===t||D.d===shift(t,-1))D.n=n;else{D.n=n;D.d=shift(t,-1)}D.best=Math.max(D.best||0,D.n);addLog('Награда дня: серия пересчитана по истории — '+D.n+' '+plural(D.n,'день','дня','дней'))}}
 /* серия, если забрать сегодня: продолжится, спасётся заморозкой или начнётся заново */
 function dlyNext(){const D=dlyS(),t=today();if(D.d===t)return{n:D.n,keep:1};if(D.d===shift(t,-1))return{n:D.n+1,keep:1};
  if(D.n&&D.d===shift(t,-2)&&D.sh>0)return{n:D.n+1,keep:1,frz:1};return{n:1,keep:0,lost:D.n}}
