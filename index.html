@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-147">
+<meta name="pv-build" content="expedition-148">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1492,7 +1492,16 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 #zEnd{position:absolute;left:16px;right:16px;bottom:16px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px;text-align:center}
 #zEnd p{margin:6px 0 12px;font-size:14px}
 #zHint{padding:10px 16px 0;text-align:center;font-size:14px;color:var(--ink3);min-height:20px}#zHint.w{color:#d99a92}
-.sosrow{grid-template-columns:1fr 1fr 1fr!important}
+/* Бонсай */
+#bon{display:flex;flex-direction:column;overflow:hidden;padding:calc(10px + var(--st)) 0 calc(10px + var(--sb));z-index:65}
+#bon.hide{display:none}
+#bX{min-height:36px;padding:0 12px}
+#bBox{position:relative;flex:1;margin:0 10px;border-radius:14px;overflow:hidden}
+#bCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#bEnd{position:absolute;left:16px;right:16px;top:16px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px;text-align:center}
+#bEnd p{margin:6px 0 12px;font-size:14px}
+#bHint{padding:10px 16px 0;text-align:center;font-size:14px;color:var(--ink3);min-height:20px}#bHint.w{color:#d99a92}
+.sosrow{grid-template-columns:1fr 1fr!important}
 </style>
 </head>
 <body>
@@ -1547,7 +1556,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
     <button class="linkbtn hide" id="carryBtn"></button>
   </section>
 
-  <div class="sosrow" id="sosRow"><button class="btn" id="sosBtn">Тянет</button><button class="btn" id="stormBtn">Шторм эмоций</button><button class="btn" id="zenBtn">Сад камней</button></div>
+  <div class="sosrow" id="sosRow"><button class="btn" id="sosBtn">Тянет</button><button class="btn" id="stormBtn">Шторм эмоций</button><button class="btn" id="zenBtn">Сад камней</button><button class="btn" id="bonBtn">Бонсай</button></div>
 
   <div id="ciCard"></div>
   <section class="pnl eve hide" id="eveCard"></section>
@@ -1710,6 +1719,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 
 <!-- ================= FIGHT ================= -->
 <div class="ovl hide" id="zen"><div class="zen-h"><b>庭 Сад камней</b><span class="mut" id="zP"></span><button class="btn" id="zX" aria-label="Закрыть">✕</button></div><div id="zBox"><canvas id="zCv"></canvas><div id="zEnd" class="hide"></div></div><div id="zHint"></div></div>
+<div class="ovl hide zenov" id="bon"><div class="zen-h"><b>盆 Бонсай</b><span class="mut" id="bP"></span><button class="btn" id="bX" aria-label="Закрыть">✕</button></div><div id="bBox" class="zbox"><canvas id="bCv"></canvas><div id="bEnd" class="zend hide"></div></div><div id="bHint" class="zhint"></div></div>
 <div class="ovl hide" id="fight"><div class="ovl-in">
   <div class="fight-h"><b>Бой с тягой</b><span class="mut" id="fEl"></span></div>
 
@@ -3131,11 +3141,9 @@ $('fFinish').onclick=()=>{logUrge(true);closeFight();S.wins++;cheer(25);feed(10)
  addLog('Волна тяги пройдена: '+fFrom+' → '+fTo+(fTrig?' · '+fTrig.toLowerCase():''));award(60+bon,'wil','тень побеждена',{dmg:60+bon});chGive(Math.min(4,(fFrom>=8?2:1)+(artEqL().includes('tama')?1:0)),'победа над тягой');save();render();
  setTimeout(()=>lootSheet('Волна пройдена!',null,(dropped>0?'Тяга упала с '+fFrom+' до '+fTo+'. Ты сильнее волны. ':'Ты выстоял, даже когда было тяжело. ')+stats+(bon?' Бонус за мастерство: +'+bon+' XP.':'')),400)};
 $('fLose').onclick=()=>{logUrge(false);const t=fTrig;closeFight();relapseFlow('',t)};
-$('fCancel1').onclick=closeFight;$('fCancel2').onclick=closeFight;$('sosBtn').onclick=zenPick;$('stormBtn').onclick=stormSheet;
+$('fCancel1').onclick=closeFight;$('fCancel2').onclick=closeFight;$('sosBtn').onclick=bonPick;$('stormBtn').onclick=stormSheet;
 /* ===== Сад камней 庭 — мини-игра против тяги: медленно обводить камни граблями ===== */
 let Z=null;
-function zenPick(){SFX.open();sheet('<h3>Тянет</h3><p class="mut" style="font-size:13px">Выбери, как переждать волну.</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn gold" id="zpG">庭 Сад камней</button><button class="btn" id="zpS">波 Сёрфинг тяги</button></div>');
- $('zpG').onclick=()=>{closeSheet();setTimeout(()=>zenOpen(true),220)};$('zpS').onclick=()=>{closeSheet();setTimeout(openFight,220)}}
 function zenOpen(urge){SFX.open();Z={urge:!!urge,g:0,done:0,br:0,brG:0,t0:Date.now(),st:null,pt:[],dirty:1,raf:0,snd:0,end:0};
  $('zen').classList.remove('hide');document.body.style.overflow='hidden';$('zEnd').classList.add('hide');
  requestAnimationFrame(()=>{zenSize();zenGarden();zenLoop()})}
@@ -3209,6 +3217,92 @@ function zenFinish(){if(!Z)return;const z=Z,n=z.done;zenClose();if(!n){save();re
 {const c=$('zCv');c.addEventListener('pointerdown',zenDown);c.addEventListener('pointermove',zenMove);c.addEventListener('pointerup',zenUp);c.addEventListener('pointercancel',zenUp);
  $('zX').onclick=()=>{if(Z&&Z.done)zenFinish();else zenClose()};$('zenBtn').onclick=()=>zenOpen(false);
  addEventListener('resize',()=>{if(Z&&!Z.done&&!Z.S.some(s=>s.rg.some(r=>r.b.some(v=>v)))){zenSize();zenGarden()}})}
+/* ===== Бонсай 盆 — подрезать ветки по силуэту; растёт по дню за сессию (S.bon.dd) ===== */
+let BN=null;
+const BPADS=[[.93,0,0,50,24,0],[.6,1,60,54,22,0],[.45,-1,66,58,24,2],[.74,-1,50,46,20,5],[.82,1,44,42,18,8],[.32,1,74,56,22,12],[.55,-1,92,40,17,16],[.68,1,88,38,16,20],[.24,-1,80,46,18,25]];
+const brnd=i=>{const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+const bEase=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),2);
+function bonDays(){return Object.keys((S.bon&&S.bon.dd)||{}).length}
+function bonTree(G){const f=bEase(G/30),h=70+190*f,bx=180,by=430,tw=5+15*f;
+ const tp=u=>{const xo=[0,16,-12,9,-3],i=Math.min(3,Math.floor(u*4)),l=u*4-i,a=xo[i],b=xo[i+1],s=.45+.75*f;return{x:bx+(a+(b-a)*(3*l*l-2*l*l*l))*s,y:by-u*h,w:tw*(1-u*.78)}};
+ const pads=[];BPADS.forEach((p,i)=>{if(G<p[5])return;const k=.42+.58*bEase((G-p[5])/16),q=tp(p[0]),dx=p[1]*p[2]*(.55+.45*f)*k;
+  pads.push({i,root:q,x:q.x+dx,y:q.y-6*k-(p[1]?4:0),rx:p[3]*k,ry:p[4]*k,side:p[1]})});
+ return{G,f,h,tp,pads,bx,by,tw}}
+function bonIn(T,x,y,m){m=m||0;return T.pads.some(p=>{const a=p.rx*1.2+9+m,b=p.ry*1.25+9+m;return((x-p.x)/a)**2+((y-p.y)/b)**2<=1})}
+function bonShoots(T,round){const out=[],n=Math.min(12,5+Math.floor(T.G/4)+round);let tries=0;
+ while(out.length<n&&tries++<400){const p=T.pads[Math.floor(Math.random()*T.pads.length)];let a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.5;if(p.side)a+=p.side*.35;
+  const x0=p.x+Math.cos(a)*p.rx*.8,y0=p.y+Math.sin(a)*p.ry*.8;if(y0>p.y+p.ry*.3)continue;
+  const L=26+Math.random()*24,bend=(Math.random()-.5)*.9,pts=[];for(let j=0;j<=6;j++){const u=j/6,aa=a+bend*u*u;pts.push({x:x0+Math.cos(aa)*L*u+Math.cos(a)*0,y:y0+Math.sin(aa)*L*u})}
+  const tip=pts[6];if(bonIn(T,tip.x,tip.y,4))continue;if(tip.x<8||tip.x>352||tip.y<8)continue;
+  if(out.some(o=>Math.hypot(o.pts[6].x-tip.x,o.pts[6].y-tip.y)<16))continue;out.push(bonTw(pts,0))}
+ const nb=T.pads.length>2?3:2;for(let k=0,t=0;k<nb&&t<200;t++){const p=T.pads[Math.floor(Math.random()*T.pads.length)],a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.2;
+  const x0=p.x+Math.cos(a)*p.rx*.75,y0=p.y+Math.sin(a)*p.ry*.75,pts=[];for(let j=0;j<=6;j++){const u=j/6;pts.push({x:x0+Math.cos(a)*11*u,y:y0+Math.sin(a)*11*u})}
+  if(!bonIn(T,pts[6].x,pts[6].y,-6))continue;if(out.some(o=>Math.hypot(o.pts[6].x-pts[6].x,o.pts[6].y-pts[6].y)<14))continue;out.push(bonTw(pts,1));k++}
+ return out}
+function bonTw(pts,bud){const c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));return{pts,c,L:c[c.length-1],e:1,bud,done:0,leaf:1}}
+function bonAt(w,t){const s=t*w.L;let i=1;while(i<w.c.length-1&&w.c[i]<s)i++;const a=w.pts[i-1],b=w.pts[i],l=(s-w.c[i-1])/((w.c[i]-w.c[i-1])||1);return{x:a.x+(b.x-a.x)*l,y:a.y+(b.y-a.y)*l}}
+function bonExit(w){for(let k=0;k<=60;k++){const t=k/60,q=bonAt(w,t);if(!bonIn(BN.T,q.x,q.y))return t}return 2}
+function bonPick(urge){SFX.open();sheet('<h3>Тянет</h3><p class="mut" style="font-size:13px">Выбери, как переждать волну.</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn gold" id="zpG">庭 Сад камней</button><button class="btn" id="zpB">盆 Бонсай</button><button class="btn" id="zpS">波 Сёрфинг тяги</button></div>');
+ $('zpG').onclick=()=>{closeSheet();setTimeout(()=>zenOpen(true),220)};$('zpB').onclick=()=>{closeSheet();setTimeout(()=>bonOpen(true),220)};$('zpS').onclick=()=>{closeSheet();setTimeout(openFight,220)}}
+function bonOpen(urge){SFX.open();const G=bonDays();BN={urge:!!urge,r:0,done:0,ok:0,bad:0,okT:0,badT:0,t0:Date.now(),G,Gd:G,T:bonTree(G),fall:[],dirty:1,raf:0,end:0,last:null};
+ $('bon').classList.remove('hide');document.body.style.overflow='hidden';$('bEnd').classList.add('hide');
+ requestAnimationFrame(()=>{bonSize();bonRound();bonLoop()})}
+function bonClose(){if(!BN)return;cancelAnimationFrame(BN.raf);BN=null;$('bon').classList.add('hide');document.body.style.overflow=''}
+function bonSize(){const c=$('bCv'),b=$('bBox').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);BN.W=b.width;BN.H=b.height;BN.d=d;c.width=b.width*d;c.height=b.height*d;
+ const T=bonTree(BN.G),top=Math.min(...T.pads.map(p=>p.y-p.ry*1.25-9))-56,l=Math.min(...T.pads.map(p=>p.x-p.rx*1.2-9))-50,r=Math.max(...T.pads.map(p=>p.x+p.rx*1.2+9))+50,cx=180,hw=Math.max(100,cx-l,r-cx),bot=478;
+ BN.s=Math.min(2.4,b.width/(2*hw),b.height/(bot-top));BN.ox=b.width/2-cx*BN.s;BN.oy=b.height-bot*BN.s;BN.dirty=1}
+function bonRound(){BN.tw=bonShoots(BN.T,BN.r);BN.ok=0;BN.bad=0;BN.dirty=1;bonProg();bonHint()}
+function bonProg(){if(!BN)return;const n=BN.tw.filter(w=>!w.bud).length,d=BN.tw.filter(w=>!w.bud&&w.done).length,G=BN.Gd;$('bP').textContent=(G<.5?'росток':'день '+Math.round(G)+(G>=30?' · зрелое':' из 30'))+' · ветки '+d+'/'+n}
+let bHT=0;function bonHint(t,hold){if(!BN)return;const h=$('bHint');if(t){h.textContent=t;h.classList.toggle('w',!!hold);clearTimeout(bHT);if(hold)bHT=setTimeout(()=>{h.classList.remove('w');bonHint()},1900)}else if(!h.classList.contains('w'))h.textContent='Срезай всё, что за пунктиром. Режь у самой линии — коснись или проведи по ветке.'}
+function bonFol(x,p,seed,G){const n=12+Math.round(p.rx/6);
+ for(let L=0;L<3;L++){x.fillStyle=['#24452a','#33603a','#4f8048'][L];for(let j=0;j<n;j++){const a=brnd(seed+j)*Math.PI*2,r=Math.sqrt(brnd(seed+j+50)),cx=p.x+Math.cos(a)*p.rx*.78*r,cy=p.y+Math.sin(a)*p.ry*.7*r-L*2.2,rr=(5+brnd(seed+j+99)*6)*(.6+p.rx/80)*(1-L*.22);
+  if(L===2&&Math.sin(a)>.2)continue;x.beginPath();x.arc(cx,cy,rr,0,7);x.fill()}}}
+function bonDraw(){const c=$('bCv'),x=c.getContext('2d'),W=BN.W,H=BN.H;x.setTransform(BN.d,0,0,BN.d,0,0);
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1c2440');g.addColorStop(.7,'#2c3150');g.addColorStop(1,'#3a3550');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,214,170,.12)';x.beginPath();x.arc(W*.78,H*.2,Math.min(W,H)*.16,0,7);x.fill();
+ x.setTransform(BN.d*BN.s,0,0,BN.d*BN.s,BN.d*BN.ox,BN.d*BN.oy);const T=BN.T;
+ for(const p of T.pads){x.beginPath();x.ellipse(p.x,p.y,p.rx*1.2+9,p.ry*1.25+9,0,0,7);x.setLineDash([3,6]);x.strokeStyle='rgba(230,220,200,.35)';x.lineWidth=1;x.stroke();x.setLineDash([])}
+ // ствол
+ x.lineCap='round';for(let k=0;k<24;k++){const a=T.tp(k/24),b=T.tp((k+1)/24);x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.strokeStyle='#4e3b2e';x.lineWidth=a.w;x.stroke()}x.beginPath();for(let k=0;k<=24;k++){const a=T.tp(k/24);k?x.lineTo(a.x-a.w*.22,a.y):x.moveTo(a.x-a.w*.22,a.y)}x.strokeStyle='rgba(190,150,110,.28)';x.lineWidth=T.tw*.22;x.stroke();
+ for(const p of T.pads){x.beginPath();x.moveTo(p.root.x,p.root.y);x.quadraticCurveTo((p.root.x+p.x)/2,p.root.y+4,p.x,p.y+p.ry*.3);x.strokeStyle='#4e3b2e';x.lineWidth=Math.max(1.5,p.root.w*.45);x.stroke()}
+ for(const w of BN.tw){if(w.done&&!w.stub)continue;x.beginPath();let k=0;for(;k<=20;k++){const q=bonAt(w,k/20*w.e);k?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y)}x.strokeStyle=w.bud?'#6b5640':'#5b4535';x.lineWidth=w.bud?1.6:2.2;x.stroke();
+  if(w.leaf&&!w.done){const q=bonAt(w,w.e);x.fillStyle=w.bud?'#a6cf72':'#5e8f4a';for(let j=0;j<(w.bud?2:5);j++){x.beginPath();x.arc(q.x+(brnd(j+w.L)-.5)*8,q.y+(brnd(j*3+w.L)-.5)*7,w.bud?2.6:3.6,0,7);x.fill()}}}
+ for(const p of T.pads)bonFol(x,p,p.i*31,T.G);
+ // горшок
+ const px=T.bx;x.fillStyle='#2a1f22';x.beginPath();x.moveTo(px-86,430);x.lineTo(px+86,430);x.lineTo(px+74,462);x.lineTo(px-74,462);x.closePath();x.fill();x.fillStyle='#6b3a34';x.fillRect(px-92,424,184,9);x.fillStyle='#3e5a33';x.beginPath();x.ellipse(px,425,80,5,0,Math.PI,0);x.fill();
+ x.fillStyle='#2a1f22';x.fillRect(px-70,462,14,8);x.fillRect(px+56,462,14,8);
+ const now=Date.now();BN.fall=BN.fall.filter(f=>now-f.t<1300);for(const f of BN.fall){const a=(now-f.t)/1300;x.save();x.globalAlpha=1-a;x.translate(f.x+f.vx*a*30,f.y+a*a*140);x.rotate(f.r*a);x.beginPath();f.p.forEach((q,i)=>i?x.lineTo(q.x-f.x,q.y-f.y):x.moveTo(q.x-f.x,q.y-f.y));x.strokeStyle='#5b4535';x.lineWidth=2;x.stroke();
+  if(f.leaf){const q=f.p[f.p.length-1];x.fillStyle='#5e8f4a';x.beginPath();x.arc(q.x-f.x,q.y-f.y,4,0,7);x.fill()}x.restore()}
+ if(BN.grow){const a=Math.min(1,(now-BN.grow.t)/1800);BN.Gd=BN.grow.a+(BN.grow.b-BN.grow.a)*bEase(a);BN.T=bonTree(BN.Gd);if(a>=1){BN.grow=null;BN.T=bonTree(BN.Gd=Math.round(BN.Gd))}bonProg()}
+ BN.dirty=BN.fall.length>0||!!BN.grow}
+function bonLoop(){if(!BN)return;if(BN.dirty)bonDraw();BN.raf=requestAnimationFrame(bonLoop)}
+function bonXY(e){const b=$('bCv').getBoundingClientRect();return{x:(e.clientX-b.left-BN.ox)/BN.s,y:(e.clientY-b.top-BN.oy)/BN.s}}
+function bonSeg(p1,p2,a,b){const d=(p2.x-p1.x)*(b.y-a.y)-(p2.y-p1.y)*(b.x-a.x);if(Math.abs(d)<1e-9)return-1;const t=((a.x-p1.x)*(b.y-a.y)-(a.y-p1.y)*(b.x-a.x))/d,u=((a.x-p1.x)*(p2.y-p1.y)-(a.y-p1.y)*(p2.x-p1.x))/d;return t>=0&&t<=1&&u>=0&&u<=1?u:-1}
+function bonCutAt(w,tc){if(tc<=.02)tc=.02;const T=BN.T,te=bonExit(w),q0=bonAt(w,tc),piece=[];for(let k=0;k<=12;k++)piece.push(bonAt(w,tc+(w.e-tc)*k/12));
+ BN.fall.push({p:piece,x:q0.x,y:q0.y,vx:(Math.random()-.5)*2,r:(Math.random()-.5)*3,t:Date.now(),leaf:w.leaf});w.leaf=0;
+ nz(0,.05,'highpass',3200,1.2,.08,.1);wood(2600,0,.05);buzz();BN.dirty=1;
+ if(w.bud){w.done=1;BN.bad++;BN.badT++;return bonHint('Это была почка внутри силуэта — её оставляют.',1)}
+ if(tc>=te){const left=(tc-te)*w.L;if(left<=6){w.done=1;BN.ok++;BN.okT++;bonHint(left<=3?'Чисто.':'Хорошо.',1)}else{w.e=tc;bonHint('Ещё торчит за линией — срежь ближе.',1)}}
+ else{const deep=(te-tc)*w.L;w.done=1;if(deep<=6){BN.ok++;BN.okT++;bonHint('Хорошо.',1)}else{w.stub=0;BN.bad++;BN.badT++;bonHint('Слишком глубоко — осталась проплешина.',1)}}
+ bonProg();if(BN.tw.every(w=>w.bud||w.done))setTimeout(bonWin,500)}
+function bonDown(e){if(!BN||BN.end||BN.grow)return;e.preventDefault();$('bCv').setPointerCapture&&$('bCv').setPointerCapture(e.pointerId);const q=bonXY(e);BN.last=q;BN.mv=0;BN.st=q}
+function bonMove(e){if(!BN||!BN.last)return;e.preventDefault();const q=bonXY(e),a=BN.last;BN.mv+=Math.hypot(q.x-a.x,q.y-a.y);
+ for(const w of BN.tw){if(w.done)continue;for(let k=0;k<20;k++){const t1=k/20*w.e,t2=(k+1)/20*w.e,u=bonSeg(bonAt(w,t1),bonAt(w,t2),a,q);if(u>=0){bonCutAt(w,t1+(t2-t1)*u);break}}}BN.last=q}
+function bonUp(e){if(!BN||!BN.last)return;const q=BN.last;BN.last=null;if(BN.mv>6)return;let best=null,bd=12;
+ for(const w of BN.tw){if(w.done)continue;for(let k=0;k<=40;k++){const t=k/40*w.e,p=bonAt(w,t),d=Math.hypot(p.x-q.x,p.y-q.y);if(d<bd){bd=d;best=[w,t]}}}if(best)bonCutAt(best[0],best[1])}
+function bonWin(){if(!BN||BN.end)return;BN.end=1;BN.done++;const d=today();S.bon=S.bon||{dd:{}};S.bon.dd=S.bon.dd||{};const grew=!S.bon.dd[d];
+ if(grew){S.bon.dd[d]=1;BN.grow={a:BN.G,b:BN.G+1,t:Date.now()};BN.G++;BN.grewNow=1;BN.dirty=1}S.bon.n=(S.bon.n||0)+1;SFX.win();save();
+ const e=$('bEnd'),more=BN.urge?BN.done<3:true,G=BN.G;
+ e.innerHTML='<b>'+(grew?'Бонсай подрос · день '+G+(G>=30?'':' из 30'):'Ветки подрезаны')+'</b><p class="mut">Чистых срезов: '+BN.ok+(BN.bad?' · ошибок: '+BN.bad:'')+'.'+(grew?'':' Сегодня он уже подрос, завтра — ещё день.')+'</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+(more?'<button class="btn" id="bMore">Ещё ветки</button>':'')+'<button class="btn gold" id="bDone">'+(BN.urge?'Волна прошла':'Закончить')+'</button></div>';
+ setTimeout(()=>{if(!BN)return;e.classList.remove('hide');if($('bMore'))$('bMore').onclick=()=>{e.classList.add('hide');BN.end=0;BN.r++;bonRound()};$('bDone').onclick=bonFinish},grew?1900:300)}
+function bonFinish(){if(!BN)return;const z=BN,n=z.done;bonClose();if(!n){save();return}
+ if(z.urge){fTrig='';logUrge(true);S.wins=(S.wins||0)+1;cheer(25);feed(10);const x=40+10*(n-1)+(z.badT===0?15:0);
+  addLog('Тяга переждана у бонсая: '+n+' '+(n>1?'подрезки':'подрезка'));award(x,'wil','тень побеждена',{dmg:x});chGive(1,'победа над тягой');save();render();
+  setTimeout(()=>lootSheet('Волна прошла',null,'Ты спокойно подрезал бонсай. +'+x+' XP'),400)}
+ else{cheer(10);if(z.grewNow)award(15,'wil','',{t:'Бонсай'});save();render();toast(z.grewNow?'盆 Бонсай подрос · +15 XP':'盆 Бонсай · тишина')}}
+{const c=$('bCv');c.addEventListener('pointerdown',bonDown);c.addEventListener('pointermove',bonMove);c.addEventListener('pointerup',bonUp);c.addEventListener('pointercancel',()=>{if(BN)BN.last=null});
+ $('bX').onclick=()=>{if(BN&&BN.done)bonFinish();else bonClose()};$('bonBtn').onclick=()=>bonOpen(false);
+ addEventListener('resize',()=>{if(BN){bonSize()}})}
 $('weekBtn').onclick=()=>{const days=[];for(let i=6;i>=0;i--)days.push(shift(today(),-i));let q=0,qa=0,best=[];
  days.forEach(d=>{try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v){const ts=v.tasks||v;q+=ts.filter(x=>x&&x.done).length;qa+=ts.length;if(v.best)best.push([d,v.best])}}catch(e){}});
  const clean=days.filter(d=>S.days[d]==='c').length,fall=days.filter(d=>S.days[d]==='f').length,ms=days.map(d=>S.mood[d]&&S.mood[d].m).filter(Boolean),sl=days.map(d=>S.mood[d]&&S.mood[d].s).filter(Boolean);
