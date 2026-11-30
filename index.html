@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-148">
+<meta name="pv-build" content="expedition-149">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1482,16 +1482,6 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .exp-result{border:1px solid var(--hair);border-radius:12px;padding:10px 12px;background:var(--panel2)}
 .exp-result b{display:block;font:700 15px var(--disp);margin-bottom:3px}
 .exp-result span{font-size:12px;color:var(--ink3)}
-/* Сад камней */
-#zen{display:flex;flex-direction:column;overflow:hidden;padding:calc(10px + var(--st)) 0 calc(10px + var(--sb));z-index:65}
-#zen.hide{display:none}
-.zen-h{display:flex;align-items:center;gap:10px;padding:0 16px 10px}.zen-h b{font-size:17px}.zen-h .mut{flex:1;font-size:13px}
-#zX{min-height:36px;padding:0 12px}
-#zBox{position:relative;flex:1;margin:0 10px;border-radius:14px;overflow:hidden}
-#zCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#zEnd{position:absolute;left:16px;right:16px;bottom:16px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px;text-align:center}
-#zEnd p{margin:6px 0 12px;font-size:14px}
-#zHint{padding:10px 16px 0;text-align:center;font-size:14px;color:var(--ink3);min-height:20px}#zHint.w{color:#d99a92}
 /* Бонсай */
 #bon{display:flex;flex-direction:column;overflow:hidden;padding:calc(10px + var(--st)) 0 calc(10px + var(--sb));z-index:65}
 #bon.hide{display:none}
@@ -1501,7 +1491,8 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 #bEnd{position:absolute;left:16px;right:16px;top:16px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px;text-align:center}
 #bEnd p{margin:6px 0 12px;font-size:14px}
 #bHint{padding:10px 16px 0;text-align:center;font-size:14px;color:var(--ink3);min-height:20px}#bHint.w{color:#d99a92}
-.sosrow{grid-template-columns:1fr 1fr!important}
+.sosrow{grid-template-columns:1fr 1fr 1fr!important}
+.zen-h{display:flex;align-items:center;gap:10px;padding:0 16px 10px}.zen-h b{font-size:17px}.zen-h .mut{flex:1;font-size:13px}
 </style>
 </head>
 <body>
@@ -1556,7 +1547,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
     <button class="linkbtn hide" id="carryBtn"></button>
   </section>
 
-  <div class="sosrow" id="sosRow"><button class="btn" id="sosBtn">Тянет</button><button class="btn" id="stormBtn">Шторм эмоций</button><button class="btn" id="zenBtn">Сад камней</button><button class="btn" id="bonBtn">Бонсай</button></div>
+  <div class="sosrow" id="sosRow"><button class="btn" id="sosBtn">Тянет</button><button class="btn" id="stormBtn">Шторм эмоций</button><button class="btn" id="bonBtn">Бонсай</button></div>
 
   <div id="ciCard"></div>
   <section class="pnl eve hide" id="eveCard"></section>
@@ -1718,7 +1709,6 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 <nav class="nav"><div class="nav-in" id="nav"></div></nav>
 
 <!-- ================= FIGHT ================= -->
-<div class="ovl hide" id="zen"><div class="zen-h"><b>庭 Сад камней</b><span class="mut" id="zP"></span><button class="btn" id="zX" aria-label="Закрыть">✕</button></div><div id="zBox"><canvas id="zCv"></canvas><div id="zEnd" class="hide"></div></div><div id="zHint"></div></div>
 <div class="ovl hide zenov" id="bon"><div class="zen-h"><b>盆 Бонсай</b><span class="mut" id="bP"></span><button class="btn" id="bX" aria-label="Закрыть">✕</button></div><div id="bBox" class="zbox"><canvas id="bCv"></canvas><div id="bEnd" class="zend hide"></div></div><div id="bHint" class="zhint"></div></div>
 <div class="ovl hide" id="fight"><div class="ovl-in">
   <div class="fight-h"><b>Бой с тягой</b><span class="mut" id="fEl"></span></div>
@@ -3142,81 +3132,6 @@ $('fFinish').onclick=()=>{logUrge(true);closeFight();S.wins++;cheer(25);feed(10)
  setTimeout(()=>lootSheet('Волна пройдена!',null,(dropped>0?'Тяга упала с '+fFrom+' до '+fTo+'. Ты сильнее волны. ':'Ты выстоял, даже когда было тяжело. ')+stats+(bon?' Бонус за мастерство: +'+bon+' XP.':'')),400)};
 $('fLose').onclick=()=>{logUrge(false);const t=fTrig;closeFight();relapseFlow('',t)};
 $('fCancel1').onclick=closeFight;$('fCancel2').onclick=closeFight;$('sosBtn').onclick=bonPick;$('stormBtn').onclick=stormSheet;
-/* ===== Сад камней 庭 — мини-игра против тяги: медленно обводить камни граблями ===== */
-let Z=null;
-function zenOpen(urge){SFX.open();Z={urge:!!urge,g:0,done:0,br:0,brG:0,t0:Date.now(),st:null,pt:[],dirty:1,raf:0,snd:0,end:0};
- $('zen').classList.remove('hide');document.body.style.overflow='hidden';$('zEnd').classList.add('hide');
- requestAnimationFrame(()=>{zenSize();zenGarden();zenLoop()})}
-function zenClose(){if(!Z)return;cancelAnimationFrame(Z.raf);Z=null;$('zen').classList.add('hide');document.body.style.overflow=''}
-function zenSize(){const c=$('zCv'),b=$('zBox').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);Z.W=b.width;Z.H=b.height;Z.d=d;c.width=b.width*d;c.height=b.height*d;Z.k=Math.max(.8,Math.min(1.25,Math.min(b.width,b.height)/390))}
-function zenGarden(){const W=Z.W,H=Z.H,k=Z.k,sp=24*k,m=8;let best=null;
- for(let nR=3;nR>=2&&!best;nR--)for(let n=3;n>=2&&!best;n--)for(let tr=0;tr<400;tr++){const L=[];let ok=true;
-  for(let i=0;i<n&&ok;i++){const r=(22+Math.random()*16)*k,o=r+18*k+(nR-1)*sp+6*k;let p=null;
-   for(let t=0;t<60&&!p;t++){const x=o+m+Math.random()*(W-2*o-2*m),y=o+m+Math.random()*(H-2*o-2*m);if(W-2*o-2*m<0||H-2*o-2*m<0)break;if(L.every(s=>Math.hypot(s.x-x,s.y-y)>s.o+o+10*k))p={x,y,r,o}}
-   p?L.push(p):ok=false}
-  if(ok){best=L.map(s=>({x:s.x,y:s.y,r:s.r,o:s.o,sh:Array.from({length:16},(_,j)=>1+.09*Math.sin(j*1.7+Math.random()*2)+(Math.random()-.5)*.06),moss:Math.random()<.5,rg:Array.from({length:nR},(_,j)=>({R:s.r+18*k+j*sp,b:new Uint8Array(48),ok:0}))}));break}}
- Z.S=best||[];Z.pt=[];Z.br=0;Z.base=zenBase();Z.dirty=1;zenProg();zenHint()}
-function zenBase(){const W=Z.W,H=Z.H,d=Z.d,c=document.createElement('canvas');c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.scale(d,d);
- const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#cfc2a3');g.addColorStop(1,'#bfb091');x.fillStyle=g;x.fillRect(0,0,W,H);
- for(let i=0,n=W*H/14;i<n;i++){x.fillStyle=Math.random()<.5?'rgba(255,250,235,.22)':'rgba(90,70,40,.13)';x.fillRect(Math.random()*W,Math.random()*H,1,1)}
- const sp=9*Z.k,clear=(px,py)=>Z.S.some(s=>Math.hypot(px-s.x,py-s.y)<s.o+4*Z.k);
- for(let y=sp/2;y<H;y+=sp){let on=false;x.beginPath();for(let px=0;px<=W;px+=3){const py=y+Math.sin(px/90+y/40)*1.2;if(clear(px,py)){on=false;continue}on?x.lineTo(px,py):x.moveTo(px,py);on=true}
-  x.strokeStyle='rgba(110,88,55,.22)';x.lineWidth=1.4;x.stroke();x.save();x.translate(0,1.1);x.strokeStyle='rgba(255,250,232,.28)';x.lineWidth=.9;x.stroke();x.restore()}
- const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(40,30,15,.28)');x.fillStyle=v;x.fillRect(0,0,W,H);
- return c}
-function zenTines(){const k=Z.k;return[-8,-4,0,4,8].map(v=>v*k)}
-function zenGroove(x,path,warm){const sh=warm?'rgba(150,70,40,.5)':'rgba(95,72,40,.42)';x.lineCap='round';x.lineJoin='round';
- for(const o of zenTines()){x.beginPath();path(o,0);x.strokeStyle=sh;x.lineWidth=2.2*Z.k;x.stroke();x.beginPath();path(o,1.3);x.strokeStyle='rgba(255,250,232,.55)';x.lineWidth=1.1*Z.k;x.stroke()}}
-function zenStone(x,s){const n=s.sh.length,pt=j=>{const a=j/n*Math.PI*2;return[s.x+Math.cos(a)*s.r*s.sh[j%n],s.y+Math.sin(a)*s.r*s.sh[j%n]*.9]};
- const sp=()=>{x.beginPath();for(let j=0;j<=n;j++){const[a,b]=pt(j);j?x.lineTo(a,b):x.moveTo(a,b)}x.closePath()};
- x.save();x.translate(4*Z.k,6*Z.k);sp();x.fillStyle='rgba(40,30,15,.3)';x.filter='blur(4px)';x.fill();x.restore();x.filter='none';
- sp();const g=x.createRadialGradient(s.x-s.r*.35,s.y-s.r*.45,s.r*.1,s.x,s.y,s.r*1.15);g.addColorStop(0,'#8b8a86');g.addColorStop(.55,'#55544f');g.addColorStop(1,'#2e2d2b');x.fillStyle=g;x.fill();
- if(s.moss){x.save();sp();x.clip();x.beginPath();x.ellipse(s.x+s.r*.25,s.y+s.r*.55,s.r*.75,s.r*.35,.3,0,7);x.fillStyle='rgba(98,122,66,.55)';x.fill();x.restore()}}
-function zenDraw(){const c=$('zCv'),x=c.getContext('2d');x.setTransform(Z.d,0,0,Z.d,0,0);x.drawImage(Z.base,0,0,Z.W,Z.H);
- for(const s of Z.S)for(const r of s.rg){if(!r.ok){x.beginPath();x.arc(s.x,s.y,r.R,0,7);x.setLineDash([3,7]);x.strokeStyle='rgba(90,68,38,.28)';x.lineWidth=1;x.stroke();x.setLineDash([])}
-  const runs=[];if(r.ok)runs.push([0,48]);else{let a=-1;for(let i=0;i<=48;i++){if(i<48&&r.b[i]){if(a<0)a=i}else if(a>=0){runs.push([a,i]);a=-1}}}
-  for(const[a,b]of runs)zenGroove(x,(o,dy)=>x.arc(s.x,s.y+dy,r.R+o,a/48*Math.PI*2-.02,b/48*Math.PI*2+.02))}
- const st=Z.st;if(st&&st.p.length>1){const s=st.s;zenGroove(x,(o,dy)=>{st.p.forEach((q,i)=>{const dx=q.x-s.x,dy2=q.y-s.y,l=Math.hypot(dx,dy2)||1,px=q.x+dx/l*o,py=q.y+dy2/l*o+dy;i?x.lineTo(px,py):x.moveTo(px,py)})},st.warm>.75)}
- for(const s of Z.S)zenStone(x,s);
- const now=Date.now();Z.pt=Z.pt.filter(p=>now-p.t<900);for(const p of Z.pt){const a=(now-p.t)/900;x.fillStyle='rgba(120,95,58,'+(1-a).toFixed(2)+')';x.fillRect(p.x+p.vx*a*30,p.y+p.vy*a*30+a*a*26,1.8,1.8)}
- Z.dirty=Z.pt.length>0}
-function zenLoop(){if(!Z)return;if(Z.dirty)zenDraw();Z.raf=requestAnimationFrame(zenLoop)}
-function zenXY(e){const b=$('zCv').getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top,t:performance.now()}}
-function zenDown(e){if(!Z||Z.end)return;const q=zenXY(e);let bs=null,bd=13*Z.k;
- for(const s of Z.S)for(const r of s.rg){if(r.ok)continue;const d=Math.abs(Math.hypot(q.x-s.x,q.y-s.y)-r.R);if(d<bd){bd=d;bs={s,r}}}
- if(!bs){zenHint('Начни на пунктирном круге вокруг камня.');return}
- e.preventDefault();$('zCv').setPointerCapture&&$('zCv').setPointerCapture(e.pointerId);Z.st={s:bs.s,r:bs.r,p:[q],b:new Set(),t0:q.t,warm:0};zenBin(q);Z.dirty=1}
-function zenBin(q){const st=Z.st,a=Math.atan2(q.y-st.s.y,q.x-st.s.x);st.b.add(Math.floor(((a+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*48)%48)}
-const ZVMAX=150,ZTOL=12;
-function zenMove(e){const st=Z&&Z.st;if(!st)return;e.preventDefault();const q=zenXY(e),last=st.p[st.p.length-1];if(Math.hypot(q.x-last.x,q.y-last.y)<1.5)return;
- const R=st.r.R,dev=Math.abs(Math.hypot(q.x-st.s.x,q.y-st.s.y)-R),tol=ZTOL*Z.k;
- const a=Math.atan2(last.y-st.s.y,last.x-st.s.x),b=Math.atan2(q.y-st.s.y,q.x-st.s.x);let da=b-a;da=(da+Math.PI*3)%(Math.PI*2)-Math.PI;
- const n=Math.max(1,Math.ceil(Math.abs(da)/(Math.PI*2/96)));for(let i=1;i<=n;i++){const aa=a+da*i/n;zenBin({x:st.s.x+Math.cos(aa)*R,y:st.s.y+Math.sin(aa)*R})}
- st.p.push(q);let j=st.p.length-1;while(j>0&&q.t-st.p[j-1].t<160)j--;let len=0;for(let i=j+1;i<st.p.length;i++)len+=Math.hypot(st.p[i].x-st.p[i-1].x,st.p[i].y-st.p[i-1].y);
- const dt=q.t-st.p[j].t,v=dt>40?len/dt*1000/Z.k:0;st.warm=Math.max(v/ZVMAX,dev/tol);
- if(q.t-st.t0>150&&v>ZVMAX)return zenCrumble('Спешка — песок осыпался. Медленнее.');
- if(dev>tol)return zenCrumble('Рука дрогнула — линия осыпалась. Ровнее.');
- zenHint(st.warm>.75?(v/ZVMAX>dev/tol?'Тише…':'Ровнее…'):'');
- const now=Date.now();if(now-Z.snd>110){Z.snd=now;nz(0,.12,'bandpass',700+Math.random()*300,.7,.025,.15)}Z.dirty=1}
-function zenCrumble(msg){const st=Z.st;Z.st=null;Z.br++;Z.brG++;const t=Date.now();st.p.forEach((q,i)=>{if(i%2)return;for(const o of zenTines())if(Math.random()<.6)Z.pt.push({x:q.x+o*.7,y:q.y,vx:Math.random()-.5,vy:Math.random()*.6,t})});
- buzz();nz(0,.35,'lowpass',500,.6,.06,.2);zenHint(msg,1);Z.dirty=1}
-function zenUp(){const st=Z&&Z.st;if(!st)return;Z.st=null;st.b.forEach(i=>st.r.b[i]=1);const c=st.r.b.reduce((a,v)=>a+v,0);
- if(c>=46&&!st.r.ok){st.r.ok=1;bell(880+st.s.rg.indexOf(st.r)*220,0,.07);buzz();if(st.s.rg.every(r=>r.ok))setTimeout(()=>bell(1320,0,.05),180)}
- Z.dirty=1;zenProg();if(Z.S.every(s=>s.rg.every(r=>r.ok)))setTimeout(zenWin,500)}
-function zenProg(){if(!Z)return;let a=0,n=0;Z.S.forEach(s=>s.rg.forEach(r=>{n++;a+=r.ok}));$('zP').textContent='сад '+(Z.g+1)+(Z.urge?' из 3':'')+' · круги '+a+'/'+n}
-let zHT=0;function zenHint(t,hold){if(!Z)return;const h=$('zHint');if(t){h.textContent=t;h.classList.toggle('w',!!hold);clearTimeout(zHT);if(hold)zHT=setTimeout(()=>{h.classList.remove('w');zenHint()},1800)}else if(!h.classList.contains('w'))h.textContent='Веди пальцем по пунктиру вокруг камня. Медленно и ровно.'}
-function zenWin(){if(!Z||Z.end)return;Z.done++;Z.end=1;S.zenG=(S.zenG||0)+1;SFX.win();const min=Math.round((Date.now()-Z.t0)/6e4);
- const e=$('zEnd'),more=Z.urge?Z.done<3:true,clean=Z.brG===0;
- e.innerHTML='<b>Сад '+Z.done+' готов</b><p class="mut">'+(clean?'Ни одна линия не осыпалась.':'Осыпалось линий: '+Z.brG+'.')+' '+(min?min+' мин в саду.':'')+'</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+(more?'<button class="btn" id="zMore">Ещё сад</button>':'')+'<button class="btn gold" id="zDone">'+(Z.urge?'Волна прошла':'Закончить')+'</button></div>';
- e.classList.remove('hide');if($('zMore'))$('zMore').onclick=()=>{e.classList.add('hide');Z.end=0;Z.g++;Z.brG=0;zenGarden()};$('zDone').onclick=zenFinish}
-function zenFinish(){if(!Z)return;const z=Z,n=z.done;zenClose();if(!n){save();return}
- if(z.urge){fTrig='';logUrge(true);S.wins=(S.wins||0)+1;cheer(25);feed(10);const x=40+15*(n-1)+(z.brG===0&&z.br===0?15:0);
-  addLog('Тяга переждана в саду камней: '+n+' '+(n>1?'сада':'сад'));award(x,'wil','тень побеждена',{dmg:x});chGive(1,'победа над тягой');save();render();
-  setTimeout(()=>lootSheet('Волна прошла',null,'Ты медленно обвёл '+n+' '+(n>1?'сада':'сад')+'. Спешка проиграла. +'+x+' XP'),400)}
- else{const d=today();if(!S.zen||S.zen.d!==d)S.zen={d,n:0};const g=Math.max(0,Math.min(n,2-S.zen.n));S.zen.n+=g;cheer(10);if(g)award(12*g,'wil','',{t:'Сад камней'});save();render();toast(g?'庭 Сад камней · +'+12*g+' XP':'庭 Сад камней · тишина')}}
-{const c=$('zCv');c.addEventListener('pointerdown',zenDown);c.addEventListener('pointermove',zenMove);c.addEventListener('pointerup',zenUp);c.addEventListener('pointercancel',zenUp);
- $('zX').onclick=()=>{if(Z&&Z.done)zenFinish();else zenClose()};$('zenBtn').onclick=()=>zenOpen(false);
- addEventListener('resize',()=>{if(Z&&!Z.done&&!Z.S.some(s=>s.rg.some(r=>r.b.some(v=>v)))){zenSize();zenGarden()}})}
 /* ===== Бонсай 盆 — подрезать ветки по силуэту; растёт по дню за сессию (S.bon.dd) ===== */
 let BN=null;
 const BPADS=[[.93,0,0,50,24,0],[.6,1,60,54,22,0],[.45,-1,66,58,24,2],[.74,-1,50,46,20,5],[.82,1,44,42,18,8],[.32,1,74,56,22,12],[.55,-1,92,40,17,16],[.68,1,88,38,16,20],[.24,-1,80,46,18,25]];
@@ -3242,8 +3157,8 @@ function bonShoots(T,round){const out=[],n=Math.min(12,5+Math.floor(T.G/4)+round
 function bonTw(pts,bud){const c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));return{pts,c,L:c[c.length-1],e:1,bud,done:0,leaf:1}}
 function bonAt(w,t){const s=t*w.L;let i=1;while(i<w.c.length-1&&w.c[i]<s)i++;const a=w.pts[i-1],b=w.pts[i],l=(s-w.c[i-1])/((w.c[i]-w.c[i-1])||1);return{x:a.x+(b.x-a.x)*l,y:a.y+(b.y-a.y)*l}}
 function bonExit(w){for(let k=0;k<=60;k++){const t=k/60,q=bonAt(w,t);if(!bonIn(BN.T,q.x,q.y))return t}return 2}
-function bonPick(urge){SFX.open();sheet('<h3>Тянет</h3><p class="mut" style="font-size:13px">Выбери, как переждать волну.</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn gold" id="zpG">庭 Сад камней</button><button class="btn" id="zpB">盆 Бонсай</button><button class="btn" id="zpS">波 Сёрфинг тяги</button></div>');
- $('zpG').onclick=()=>{closeSheet();setTimeout(()=>zenOpen(true),220)};$('zpB').onclick=()=>{closeSheet();setTimeout(()=>bonOpen(true),220)};$('zpS').onclick=()=>{closeSheet();setTimeout(openFight,220)}}
+function bonPick(urge){SFX.open();sheet('<h3>Тянет</h3><p class="mut" style="font-size:13px">Выбери, как переждать волну.</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn gold" id="zpB">盆 Бонсай</button><button class="btn" id="zpS">波 Сёрфинг тяги</button></div>');
+ $('zpB').onclick=()=>{closeSheet();setTimeout(()=>bonOpen(true),220)};$('zpS').onclick=()=>{closeSheet();setTimeout(openFight,220)}}
 function bonOpen(urge){SFX.open();const G=bonDays();BN={urge:!!urge,r:0,done:0,ok:0,bad:0,okT:0,badT:0,t0:Date.now(),G,Gd:G,T:bonTree(G),fall:[],dirty:1,raf:0,end:0,last:null};
  $('bon').classList.remove('hide');document.body.style.overflow='hidden';$('bEnd').classList.add('hide');
  requestAnimationFrame(()=>{bonSize();bonRound();bonLoop()})}
