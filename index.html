@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-159">
+<meta name="pv-build" content="expedition-160">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1512,6 +1512,16 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .exr em{font-style:normal;color:var(--ink3);font-size:12px}.exr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exr.me{background:color-mix(in srgb,var(--a1) 22%,var(--panel2));border:1px solid var(--a1);font-weight:600}
 #recov{padding:12px 14px}.rcv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.rcv b{font-size:15px}.rcv span{font-size:13px;opacity:.8}
 .rcvb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.rcvb i{height:5px;border-radius:3px;background:rgba(255,255,255,.12)}.rcvb i.on{background:var(--gold)}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btile{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:14px;background:var(--panel2);border:1px solid var(--edge);min-width:0}
+.btile i{font-style:normal;font-size:28px;line-height:1.1}.btile b{font:600 15px/1.25 var(--disp)}.btile span{font-size:12px;line-height:1.35;color:var(--ink3);flex:1}
+.btile span s{opacity:.7}.btile span em{font-style:normal;color:var(--ok)}.btile .btn{margin-top:8px;width:100%;padding:8px 0}
+.btile.sale{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}.btile.on{border-color:var(--a1)}
+#s-shop .lbl{margin:12px 0 8px}#s-shop .lbl:first-child{margin-top:0}
+.chips.hscr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips.hscr .chp{flex:none}
+.dly span{font-size:11px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#catShop,#scenes{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+.dly span{white-space:normal;font-size:10.5px;line-height:1.15;overflow:visible;text-overflow:clip;word-break:normal}
 </style>
 </head>
 <body>
@@ -1682,18 +1692,29 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 <main class="screen hide" id="s-shop">
   <div class="scrh shophd"><h1>Лавка <span lang="ja">店</span></h1><span class="coins big" id="shopGold"></span></div>
   <div class="rwrate" id="rwRate"></div>
+  <div class="segm" id="shopTabs"></div>
+  <div data-seg="loot">
   <section class="pnl dlyp"><div class="ttl"><h2>Награда дня <span lang="ja">日</span></h2><span class="c" id="dlyCnt"></span></div><div id="dlyBox"></div></section>
+  <section class="pnl"><div class="ttl"><h2>Сундуки</h2><span class="c" id="chCnt"></span></div><div class="chslots" id="chSlots"></div><div id="chMore"></div><div id="chFree"></div></section>
+  <section class="pnl"><div class="ttl"><h2>Алтарь карт</h2><span class="c" id="altCnt"></span></div><div id="altar"></div></section>
+  </div>
+  <div data-seg="rw">
   <section class="pnl">
     <div class="ttl"><h2>Мои награды</h2></div>
     <div id="rewards"></div>
     <div class="add"><input type="text" id="rwName" placeholder="Своя награда" aria-label="Название награды"><input type="text" id="rwCost" inputmode="numeric" placeholder="Цена" class="cost" aria-label="Цена"><button class="btn gold" id="rwAdd" aria-label="Добавить">+</button></div>
-    <div class="chips" id="rwTpl"></div>
+    <div class="lbl">Быстро добавить</div><div class="chips hscr" id="rwTpl"></div>
   </section>
-  <section class="pnl"><div class="ttl"><h2>Сундуки</h2><span class="c" id="chCnt"></span></div><div class="chslots" id="chSlots"></div><div id="chMore"></div><div id="chFree"></div></section>
-  <section class="pnl"><div class="ttl"><h2>Алтарь карт</h2><span class="c" id="altCnt"></span></div><div id="altar"></div></section>
-  <section class="pnl"><div class="ttl"><h2>Расходники</h2></div><div id="shop"></div></section>
-  <section class="pnl"><div class="ttl"><h2>Товары недели</h2><span class="c">до понедельника</span></div><div id="offers"></div></section>
-  <section class="pnl"><div class="ttl"><h2>Для котика</h2></div><div id="catShop"></div><div class="lbl">Сцена</div><div id="scenes"></div></section>
+  </div>
+  <div data-seg="buy">
+  <section class="pnl"><div class="ttl"><h2>Скидки недели</h2><span class="c">−30% · до понедельника</span></div><div class="bgrid" id="saleBox"></div></section>
+  <section class="pnl"><div id="buyBox"></div></section>
+  </div>
+  <div data-seg="cat">
+  <section class="pnl"><div class="ttl"><h2>Котику</h2></div><div class="bgrid" id="catFood"></div>
+    <div class="lbl">Аксессуары</div><div class="bgrid" id="catShop"></div>
+    <div class="lbl">Сцена</div><div class="bgrid" id="scenes"></div></section>
+  </div>
 </main>
 
 <!-- ================= НАСТРОЙКИ ================= -->
@@ -2435,14 +2456,6 @@ function checkGoals(){gained=false;const W=wk();
  if(gained)save()}
 
 function todayPlan(){if(SEL===today())return P;try{const v=JSON.parse(localStorage.getItem(planKey(today()))||'null');return v&&!Array.isArray(v)?v:{tasks:Array.isArray(v)?v:[]}}catch(e){return{tasks:[]}}}
-const OFFERS=[
- ['Печать ярости','×2 урон по боссу на 12 часов','scroll','#ff8a80',160,()=>buff('buffDmg',12,'печать ярости')],
- ['Цепи для босса','Босс не восстанавливается 7 дней','bomb','#c2a37a',400,()=>{S.noRegen=Date.now()+7*864e5;addLog('Цепи для босса')}],
- ['Лаковая шкатулка','Сундук в свободный слот','chest','#b8281e',300,()=>chGive(1,'лавка'),()=>chFree()?'':'Нет свободного слота для сундука'],
- ['Золотой сундук','Сундук в свободный слот','chest','#e2c48e',1200,()=>chGive(3,'лавка'),()=>chFree()?'':'Нет свободного слота для сундука'],
- ['Ларец легенды','Сундук дракона: легендарная карта внутри','chest','#ffd67a',2500,()=>chGive(4,'лавка'),()=>chFree()?'':'Нет свободного слота для сундука'],
- ['Малый свиток удачи','×2 золото на 12 часов','scroll','#f0b541',140,()=>buff('buffGold',12,'малый свиток удачи')]];
-const offersWeek=()=>seedPick(weekStart()+'o',3,OFFERS.length);
 /* old achievements replaced by the hall of glory (checkAch below) */
 
 /* ================= RENDER ================= */
@@ -2494,15 +2507,32 @@ let PETC='';
 function markPast(v){S.days[SEL]=v;if(v==='c'){addLog('Чистый день: '+parseD(SEL).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}));award(20,'wil','чистый день',{dmg:40})}else addLog('Срыв отмечен: '+parseD(SEL).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}));save();render()}
 const HOUR=36e5;
 const buff=(k,hours,name)=>{S[k]=Math.max(Date.now(),S[k]||0)+hours*HOUR;addLog('Активирован: '+name)};
-const SHOP=[
- ['Корм','+50 сытости котику','potion','#e8964a',30,()=>{feed(50);addLog('Котик поел')}],
- ['Мышка-игрушка','+40 настроения котику','potion','#e66fb0',30,()=>{cheer(40);addLog('Котик наигрался')}],
- ['Пир для кота','Сытость и настроение на максимум','potion','#ffd67a',90,()=>{feed(100);cheer(100);addLog('Пир для кота')}],
- ['Свиток ярости','×2 урон по боссу на 24 часа','scroll','#e0483e',350,()=>buff('buffDmg',24,'свиток ярости')],
- ['Свиток удачи','×2 золото на 24 часа','scroll','#f0b541',320,()=>buff('buffGold',24,'свиток удачи')],
- ['Кошачья мята','Котик в восторге: настроение 100 и два часа игр','potion','#7fb069',60,()=>{cheer(100);S.pet.nip=Date.now()+2*36e5;addLog('Кошачья мята для котика')}],
- ['День отдыха','Серия активности не прервётся, босс сегодня не восстановится','scroll','#7fa7c9',200,()=>{S.rest=S.rest||{};S.rest[today()]=1;addLog('День отдыха')},()=>(S.rest||{})[today()]?'Сегодня уже день отдыха':''],
- ['Щит серии','Сам спасёт серию активности, если пропустишь один день','armor','#c9a46a',350,()=>{S.shield=(S.shield||0)+1;addLog('Куплен щит серии')}]];
+/* Лавка 2.0: один список товаров по группам; каждую неделю 3 случайных — со скидкой 30% (раз на товар) */
+const BUY=[['fury','Бусты','🔥','Свиток ярости','×2 урон по боссу · 24 ч',350,()=>buff('buffDmg',24,'свиток ярости')],
+ ['fury12','Бусты','📜','Печать ярости','×2 урон по боссу · 12 ч',200,()=>buff('buffDmg',12,'печать ярости')],
+ ['luck','Бусты','🍀','Свиток удачи','×2 золото · 24 ч',320,()=>buff('buffGold',24,'свиток удачи')],
+ ['luck12','Бусты','🪙','Малый свиток удачи','×2 золото · 12 ч',170,()=>buff('buffGold',12,'малый свиток удачи')],
+ ['rest','Серия','🛌','День отдыха','серия не прервётся, босс сегодня не лечится',200,()=>{S.rest=S.rest||{};S.rest[today()]=1;addLog('День отдыха')},()=>(S.rest||{})[today()]?'Сегодня уже день отдыха':''],
+ ['shield','Серия','🛡️','Щит серии','спасёт серию при одном пропуске',350,()=>{S.shield=(S.shield||0)+1;addLog('Куплен щит серии')}],
+ ['chains','Босс','⛓️','Цепи для босса','босс не восстанавливается 7 дней',400,()=>{S.noRegen=Math.max(Date.now(),S.noRegen||0)+7*864e5;addLog('Цепи для босса')}],
+ ['ch1','Сундуки','🎁','Лаковая шкатулка','сундук в свободный слот',300,()=>chGive(1,'лавка')],
+ ['ch3','Сундуки','💰','Золотой сундук','сундук в свободный слот',1200,()=>chGive(3,'лавка')],
+ ['ch4','Сундуки','🐉','Ларец легенды','легендарная карта внутри',2500,()=>chGive(4,'лавка')]];
+const CATB=[['food','🍙','Корм','+50 сытости',30,()=>{feed(50);addLog('Котик поел')}],['mouse','🐭','Мышка','+40 настроения',30,()=>{cheer(40);addLog('Котик наигрался')}],
+ ['nip','🌿','Кошачья мята','настроение 100 и 2 ч игр',60,()=>{cheer(100);S.pet.nip=Date.now()+2*36e5;addLog('Кошачья мята для котика')}],['feast','🍣','Пир','сытость и настроение на максимум',90,()=>{feed(100);cheer(100);addLog('Пир для кота')}]];
+const ACCI={bow:'🎀',bell:'🔔',temari:'🧶',zabuton:'🟥',scarf:'🧣',furin:'🎐',cape:'👘',crown:'⛑️'},SCNI={fuji:'🗻',bamboo:'🎋',snow:'⛩️',munich:'⛪'};
+const saleWeek=()=>seedPick(weekStart()+'s',3,BUY.length),salePr=p=>Math.round(p*.7/10)*10;
+const bTile=(ic,n,d,btn,cls)=>'<div class="btile'+(cls?' '+cls:'')+'"><i>'+ic+'</i><b>'+n+'</b><span>'+d+'</span>'+btn+'</div>';
+const bBtn=(p,attr,lbl)=>'<button class="btn '+(S.gold>=p?'gold':'')+'" '+attr+(S.gold<p?' disabled':'')+'>'+(lbl||p)+'</button>';
+function buyDo(it,price,after){if(S.gold<price)return;if(it[7]){const e=it[7]();if(e)return toast(e)}if(/^ch/.test(it[0])&&!chFree())return toast('Нет свободного слота для сундука');S.gold-=price;SFX.coin();it[6]();if(after)after();save();render();toast(it[3]+': готово')}
+function renderBuy(){const W=wk();W.sale=W.sale||[];const act={fury:left('buffDmg'),fury12:left('buffDmg'),luck:left('buffGold'),luck12:left('buffGold')};
+ $('saleBox').innerHTML=saleWeek().map(i=>{const it=BUY[i],got=W.sale.includes(it[0]),p=salePr(it[5]);return bTile(it[2],it[3],it[4]+(got?'':' · <s>'+it[5]+'</s>'),got?'<button class="btn" disabled>Куплено</button>':bBtn(p,'data-sl="'+i+'"'),'sale')}).join('');
+ const G=[...new Set(BUY.map(x=>x[1]))];
+ $('buyBox').innerHTML=G.map(g=>'<div class="lbl">'+g+'</div><div class="bgrid">'+BUY.map((it,i)=>it[1]!==g?'':bTile(it[2],it[3],it[4]+(act[it[0]]?' · <em>идёт ещё '+act[it[0]]+'</em>':it[0]==='shield'&&S.shield?' · <em>есть '+S.shield+'</em>':''),bBtn(it[5],'data-b="'+i+'"'))).join('')+'</div>').join('');
+ $('saleBox').querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{const it=BUY[+b.dataset.sl],W=wk();W.sale=W.sale||[];if(W.sale.includes(it[0]))return;buyDo(it,salePr(it[5]),()=>W.sale.push(it[0]))});
+ $('buyBox').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const it=BUY[+b.dataset.b];buyDo(it,it[5])});
+ $('catFood').innerHTML=CATB.map((c,i)=>bTile(c[1],c[2],c[3],bBtn(c[4],'data-cf="'+i+'"'))).join('');
+ $('catFood').querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{const c=CATB[+b.dataset.cf];if(S.gold<c[4])return;S.gold-=c[4];SFX.coin();c[5]();save();render();toast(c[2]+': мурр')})}
 function left(k){const t=(S[k]||0)-Date.now();return t>0?Math.ceil(t/HOUR)+' ч':''}
 let calOff=0;
 function renderMood(){const days=[];for(let i=13;i>=0;i--)days.push(shift(today(),-i));
@@ -2513,8 +2543,7 @@ function renderMood(){const days=[];for(let i=13;i>=0;i--)days.push(shift(today(
 const goalRow=(t,v,n)=>{v=Math.min(v,n);return '<div class="goal'+(v>=n?' ok':'')+'"><div class="gt"><span>'+(v>=n?'✓ ':'')+esc(t)+'</span><b>'+v+'/'+n+'</b></div><div class="gauge g-xp"><i style="width:'+(v/n*100)+'%"></i></div></div>'};
 function renderCatShop(){const A=S.pet.acc=S.pet.acc||{owned:[],on:[]};
  $('catShop').innerHTML=CAT_ACC.map(([k,n,c])=>{const own=A.owned.includes(k),wear=A.on.includes(k);
-  return '<div class="shopit">'+icon('star',own?'#e7b84a':'#8a8172',4)+'<div class="nm"><b>'+n+'</b><span>'+(own?(wear?'надето':'в шкафу'):'для котика')+'</span></div>'
-   +(own?'<button class="btn" data-w="'+k+'">'+(wear?'Снять':'Надеть')+'</button>':'<button class="btn gold" data-c="'+k+'"'+(S.gold<c?' disabled':'')+'>'+c+'</button>')+'</div>'}).join('');
+  return bTile(ACCI[k]||'✨',n,own?(wear?'надето':'в шкафу'):'для котика',own?'<button class="btn" data-w="'+k+'">'+(wear?'Снять':'Надеть')+'</button>':bBtn(c,'data-c="'+k+'"'),wear?'on':'')}).join('');
  $('catShop').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const it=CAT_ACC.find(x=>x[0]===b.dataset.c);if(S.gold<it[2])return;S.gold-=it[2];A.owned.push(it[0]);A.on.push(it[0]);cheer(25);SFX.coin();addLog('Котику куплено: '+it[1]);save();render();toast('Котик доволен: '+it[1].toLowerCase())});
  $('catShop').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const k=b.dataset.w;A.on=A.on.includes(k)?A.on.filter(x=>x!==k):A.on.concat(k);SFX.tap();save();render()})}
 const dtKey=d=>d.dataset.k||((d.parentElement&&d.parentElement.closest('[id]'))||{}).id+'|'+((d.querySelector('summary')||{}).textContent||'').slice(0,40);
@@ -3527,7 +3556,7 @@ function dlyClaim(){const before=dumpO(),D=dlyS(),t=today();if(D.d===t)return;co
  setTimeout(()=>{if(cards.length||g)chReveal(ch>=0?ch:Math.min(3,day>=5?2:day>=2?1:0),'Награда дня · '+n+' '+plural(n,'день','дня','дней'),g,cards,null)},300)}
 function dlyRow(){const D=dlyS(),x=dlyNext(),done=D.d===today(),n=done?D.n:x.n,base=Math.floor((n-1)/7)*7,wk=dlyWeek(n);
  return '<div class="dlyr">'+DLY.map((R,i)=>{const dn=base+i+1,st=dn<n||(dn===n&&done)?'got':dn===n?'now':'',big=i===6;
-  return '<div class="dly '+st+(big?' big':'')+'"><small>'+dn+'</small><i lang="ja">'+(i===6&&dn%28===0?'伝':R[3])+'</i><span>'+esc(i===0?Math.round(60*dlyMul(dn))+' з':i===6&&dn%28===0?'Легенда':R[2])+'</span></div>'}).join('')+'</div>'
+  return '<div class="dly '+st+(big?' big':'')+'"><small>'+dn+'</small><i lang="ja">'+(i===6&&dn%28===0?'伝':R[3])+'</i><span>'+esc(i===0?Math.round(60*dlyMul(dn))+' з':i===6&&dn%28===0?'Легенда':['','3 карты','Меч','Ларец','Броня','З + 2','Сундук'][i])+'</span></div>'}).join('')+'</div>'
   +'<div class="dlym"><span>🔥 серия <b>'+(done?D.n:D.n&&x.keep?D.n:0)+'</b></span><span>неделя '+wk+' · золото ×'+dlyMul(n)+'</span><span>❄ '+(D.sh||0)+'/2</span><span>рекорд '+(D.best||0)+'</span></div>'}
 function dlySheet(){const D=dlyS(),x=dlyNext(),done=D.d===today();
  sheet('<h3>Награда дня</h3><p class="mut sm" style="margin:0 0 12px">'+(done?'Сегодня забрано. Возвращайся завтра — серия '+(D.n+1)+'.':x.frz?'Вчера пропуск — серию спасёт заморозка ❄.':x.lost?'Серия '+x.lost+' прервалась. Начинаем заново.':'Заходи каждый день: награды растут, на 7-й день — сундук и эпическая карта.')+'</p>'+dlyRow()
@@ -3709,7 +3738,7 @@ function bonus(){const n=Date.now();return{xp:S.buffXp>n?1:0,dmg:S.buffDmg>n?1:0
 
 /* ===== shop tabs, scenes, reward templates ===== */
 const SCN=[['fuji','Фудзи и тории',0],['bamboo','Бамбуковая роща',400],['snow','Зимний храм',600],['munich','Мюнхен: Фрауэнкирхе',900]];
-function renderScenes(){S.scn=S.scn||['fuji'];const on=S.scnOn||'fuji';$('scenes').innerHTML=SCN.map(([k,n,c])=>{const own=S.scn.includes(k)||!c;return '<div class="shopit">'+icon('star',own?'#e2c48e':'#8a8172',4)+'<div class="nm"><b>'+n+'</b><span>'+(on===k?'на сцене':own?'куплено':'фон сцены')+'</span></div>'+(on===k?'':own?'<button class="btn" data-sn="'+k+'">Выбрать</button>':'<button class="btn gold" data-sb="'+k+'"'+(S.gold<c?' disabled':'')+'>'+c+'</button>')+'</div>'}).join('');
+function renderScenes(){S.scn=S.scn||['fuji'];const on=S.scnOn||'fuji';$('scenes').innerHTML=SCN.map(([k,n,c])=>{const own=S.scn.includes(k)||!c;return bTile(SCNI[k]||'🏞️',n,on===k?'на сцене':own?'куплено':'фон сцены',on===k?'<button class="btn" disabled>Выбрано</button>':own?'<button class="btn" data-sn="'+k+'">Выбрать</button>':bBtn(c,'data-sb="'+k+'"'),on===k?'on':'')}).join('');
  $('scenes').querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{S.scnOn=b.dataset.sn;SFX.tap();save();render()});
  $('scenes').querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{const s=SCN.find(x=>x[0]===b.dataset.sb);if(S.gold<s[2])return;S.gold-=s[2];S.scn.push(s[0]);S.scnOn=s[0];addLog('Куплен облик сцены: '+s[1]);SFX.coin();save();render();toast('Новая сцена: '+s[1])})}
 const RWT0=[['Кофе вне дома',120],['Вечер игры',150],['Вкусный ужин',250],['Кино',300],['Барбер',400],['Новая вещь',800]];
@@ -4764,7 +4793,7 @@ const NAVI={day:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2
  drg:'<path d="M12 21.5c3.9 0 6.5-2.7 6.5-6.4 0-4.6-4.3-6.6-4.6-11.6-2.6 1.6-4 4.2-4 6.6-1.1-.7-1.8-1.9-2-3.3-1.7 1.8-2.9 4.4-2.9 7.6 0 4.1 2.8 7.1 7 7.1z"/>',
  hero:'<path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 12.2l2.1 2.1 4.1-4.3"/>',
  shop:'<path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/>'};
-const SEGS={drg:[['drg','Дракон'],['size','Размер'],['sx','Постель'],['book','Книга']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']]};
+const SEGS={drg:[['drg','Дракон'],['size','Размер'],['sx','Постель'],['book','Книга']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']],shop:[['loot','Сундуки'],['rw','Награды'],['buy','Товары'],['cat','Котик']]};
 /* 29.11: вкладки и прокрутка помнятся только пока приложение открыто. Вышел из приложения (дольше 10 с) или открыл заново — «Сегодня» сверху. */
 const UIK=KEY+'_ui';let UIS={seg:{},y:{}};try{localStorage.removeItem(UIK)}catch(e){}
 function uiSave(){}
@@ -5100,11 +5129,7 @@ function renderShopTab(){$('shopGold').innerHTML=coin(2.6)+S.gold;
   $('rbNo').onclick=closeSheet;$('rbYes').onclick=()=>{$('sheet').classList.add('hide');buy()}});
  $('rewards').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.rewards.splice(b.dataset.del,1);save();render()});
  renderRwTpl();renderChests();renderAltar();
- const act={'Свиток ярости':left('buffDmg'),'Свиток удачи':left('buffGold')};
- $('shop').innerHTML=SHOP.map((s,i)=>'<div class="shopit">'+icon(s[2],s[3],3.6)+'<div class="nm"><b>'+s[0]+'</b><span>'+s[1]+(act[s[0]]?' · <em>активен ещё '+act[s[0]]+'</em>':'')+'</span></div><button class="btn gold" data-i="'+i+'"'+(S.gold<s[4]?' disabled':'')+'>'+s[4]+'</button></div>').join('');
- $('shop').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const s=SHOP[b.dataset.i];if(S.gold<s[4])return;if(s[6]){const e=s[6]();if(e)return toast(e)}S.gold-=s[4];SFX.coin();s[5]();save();render();toast(s[0]+': готово')});
- {const W=wk();$('offers').innerHTML=offersWeek().map(i=>{const o=OFFERS[i],got=W.bought.includes(i);return '<div class="shopit'+(got?' got':'')+'">'+icon(o[2],o[3],3.6)+'<div class="nm"><b>'+o[0]+'</b><span>'+o[1]+(got?' · куплено':'')+'</span></div>'+(got?'':'<button class="btn gold" data-o="'+i+'"'+(S.gold<o[4]?' disabled':'')+'>'+o[4]+'</button>')+'</div>'}).join('');
-  $('offers').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o,o=OFFERS[i],W=wk();if(S.gold<o[4]||W.bought.includes(i))return;if(o[6]){const e=o[6]();if(e)return toast(e)}S.gold-=o[4];W.bought.push(i);SFX.coin();o[5]();save();render();toast(o[0]+': готово')})}
+ segRender('shop');renderBuy();
  renderCatShop();renderScenes()}
 function renderChests(){if(!$('chSlots'))return;chFill();renderDly();const C=chS(),now=Date.now();
  $('chSlots').innerHTML=['s0','s1','s2','s3'].map(k=>{const c=C.sl[k];if(!c)return '<div class="chsl empty"><span>пусто</span></div>';const T=CHT[c.t];
