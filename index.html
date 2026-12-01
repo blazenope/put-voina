@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-160">
+<meta name="pv-build" content="expedition-161">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2686,7 +2686,7 @@ function relapseChain(L){const R={halt:L.halt||[],first:L.first||''};sheet('<h3>
  $('cH').querySelectorAll('.chp').forEach(c=>c.onclick=()=>{const t=c.dataset.t;R.halt=R.halt.includes(t)?R.halt.filter(x=>x!==t):[...R.halt,t];c.classList.toggle('on')});
  $('cF').querySelectorAll('.chp').forEach(c=>c.onclick=()=>{R.first=R.first===c.dataset.t?'':c.dataset.t;$('cF').querySelectorAll('.chp').forEach(x=>x.classList.toggle('on',x.dataset.t===R.first));if(!$('cL').value&&FIRSTFIX[R.first])$('cL').value=FIRSTFIX[R.first]});
  $('cN').onclick=closeSheet;$('cY').onclick=()=>{const l=$('cL').value.trim().slice(0,120),nw=!L.first&&R.first;lapseRec(S.fellAt||Date.now(),{halt:R.halt,first:R.first,lesson:l});if(l&&R.first&&R.first!=='Другое')S.ifthen[R.first]=l;if(nw)S.xp+=10;save();closeSheet();render();toast('Цепочка записана'+(nw?' · +10 XP':''))}}
-function autoClean(lim){if(!S.cleanSince)return;let k=shift(dkey(new Date(S.cleanSince)),1),n=0;const t=lim||(new Date().getHours()<5?shift(today(),-1):today());while(k<t){if(!S.days[k]){S.days[k]='c';n++}k=shift(k,1)}
+function autoClean(lim){if(!S.cleanSince)return;let k=shift(dkey(new Date(S.cleanSince)),1),n=0;const t=lim||today();while(k<t){if(!S.days[k]){S.days[k]='c';n++}k=shift(k,1)}
  if(n){addLog('Засчитано без срыва: '+n+' '+plural(n,'день','дня','дней'));award(20*n,'wil',n+' '+plural(n,'чистый день','чистых дня','чистых дней')+' засчитано',{dmg:20*n});save()}}
 function recovTick(){if(!S.fellAt||S.cleanSince!==S.fellAt)return;S.recA=S.recA||{};const h=(Date.now()-S.fellAt)/36e5,k=String(S.fellAt);if(h>=96&&!S.recA[k])return;
  if(h>=24&&S.recA[k]!==24&&S.recA[k]!==72){S.recA[k]=24;award(25,'wil','сутки без второго раза',{t:'Сутки после срыва без второго раза',dmg:25});toast('Сутки без второго раза · +25 XP')}
