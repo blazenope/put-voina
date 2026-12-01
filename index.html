@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-183">
+<meta name="pv-build" content="expedition-184">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2939,7 +2939,7 @@ function huOut(id){const c=huS().c.find(x=>x.id===id);if(!c)return;c.out=1;c.las
 function huSheet(id){const c=huS().c.find(x=>x.id===id);if(!c)return;const i=HST.findIndex(x=>x[0]===c.stg),m=HMV[c.stg];
  sheet('<h3>'+HST[i][2]+' '+esc(c.n)+'</h3><div class="hus">'+HST.map((s,j)=>'<i class="'+(j<=i?'on':'')+'" title="'+s[1]+'">'+s[2]+'</i>').join('')+'</div>'
   +'<p class="mut" style="font-size:13px;margin:8px 0">'+(c.src?esc(c.src)+' · ':'')+'стадия: '+HST[i][1]+(c.out?' · отказ':'')+'</p>'+(c.note?'<p style="font-size:13px">'+esc(c.note)+'</p>':'')
-  +(!c.out?'<p class="hutip">→ '+HTIP[c.stg]+'</p><button class="btn gold" id="huMv" style="width:100%">'+m[0]+' · +'+m[2]+' XP</button>':'')
+  +(!c.out?'<button class="btn gold" id="huMv" style="width:100%">'+m[0]+' · +'+m[2]+' XP</button>':'')
   +'<div class="row2" style="margin-top:8px">'+(c.out?'<button class="btn" id="huBack">Вернуть в работу</button>':'<button class="btn" id="huNo">Отказ / слилась</button>')+'<button class="btn" id="huDel">Удалить</button></div><button class="linkbtn" id="huX" style="display:block;margin:10px auto 0">Закрыть</button>');
  if($('huMv'))$('huMv').onclick=()=>huMove(id);if($('huNo'))$('huNo').onclick=()=>huOut(id);if($('huBack'))$('huBack').onclick=()=>{c.out=0;save();render();huSheet(id)};
  $('huDel').onclick=()=>{if(!confirm('Удалить «'+c.n+'» из охоты?'))return;huS().c=huS().c.filter(x=>x.id!==id);save();closeSheet();render()};$('huX').onclick=closeSheet}
@@ -2954,7 +2954,7 @@ function renderHunt(){const el=$('huBox');if(!el)return;const H=huS(),bc=huBC(),
  {const R=sxP().filter(p=>p.st==='on').map(p=>[p,sxPSt(p.n)]).filter(x=>x[1].nights>0).sort((a,b)=>(a[1].last||'')<(b[1].last||'')?-1:1);
   if(R.length)h+='<div class="lbl">В обороте · '+R.length+'</div><div class="hul">'+R.map(([p,t])=>{const ag=t.last?dDiff(t.last,today()):0,cold=ag>=14;return '<div class="hur'+(cold?' cold':'')+'"><i>'+(cold?'🧊':'🔥')+'</i><div data-gw="'+esc(p.n)+'"><b>'+esc(p.n)+'</b><small>'+t.nights+' '+plural(t.nights,'ночь','ночи','ночей')+(t.rate?' · '+t.rate.toFixed(1)+'★':'')+' · '+sxAgo(t.last)+'</small></div><button class="btn sm'+(cold?' gold':'')+'" data-ag="'+esc(p.n)+'">Позвать</button></div>'}).join('')+'</div>'}
  h+='<div class="lbl">Быстро отметить</div><div class="bgrid">'+HQ.map(q=>'<button class="hqb" data-q="'+q[0]+'"><i>'+q[1]+'</i><b>'+q[2]+'</b><small>+'+q[3]+' XP</small></button>').join('')+'</div>';
- if(F.tries)h+='<div class="lbl">Твоя статистика</div><div class="hubc"><div><b>'+F.tries+'</b><small>попыток</small></div><div><b>'+F.dates+'</b><small>свиданий</small></div><div><b>'+F.rej+'</b><small>отказов</small></div></div>'+(F.dates?'<p class="mut" style="font-size:12.5px;margin:6px 0 0">1 свидание ≈ '+Math.max(1,Math.round(F.tries/F.dates))+' попыток. Каждый отказ приближает следующее «да».</p>':'');
+ if(F.tries)h+='<div class="lbl">Твоя статистика</div><div class="hubc"><div><b>'+F.tries+'</b><small>попыток</small></div><div><b>'+F.dates+'</b><small>свиданий</small></div><div><b>'+F.rej+'</b><small>отказов</small></div></div>'+(F.dates?'<p class="mut" style="font-size:12.5px;margin:6px 0 0">1 свидание ≈ '+Math.max(1,Math.round(F.tries/F.dates))+' попыток. </p>':'');
  const done=H.c.filter(c=>c.out||c.stg==='sex');if(done.length)h+='<details class="hint"><summary>Архив · '+done.length+'</summary>'+done.map(c=>'<button class="hur off" data-h="'+c.id+'"><i>'+(c.out?'✖':'🔥')+'</i><div><b>'+esc(c.n)+'</b><small>'+(c.out?'отказ':'было')+'</small></div></button>').join('')+'</details>';
  h+='<button class="linkbtn" id="huBc0" style="display:block;margin:10px auto 0">Было до приложения: '+(+H.bc0||0)+' ✎</button>';
  el.innerHTML=h;$('huAdd').onclick=huAdd;el.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>sxGirlSheet(b.dataset.gw));el.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{buzz();huAct('again',30,1);save();render();toast('Позвал '+b.dataset.ag+' · +30 XP')});el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>huSheet(b.dataset.h));
@@ -4175,7 +4175,7 @@ const KGS={sq:()=>{bell(659,0,.07);tone(330,.9,'sine',.07,0,495,.3)},tick:()=>wo
 function kgSfx(k){if(S.kgSnd===0||document.hidden)return;const o=S.sound;S.sound=true;try{KGS[k]()}catch(e){}S.sound=o}
 function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H,R,NS,NF]=L,n=kgToday(),nx=KGL[kgLv()+1];let iv=null,mode=null;
  sheet('<h3>締 Кегель · подход '+(n+1)+(n<3?' / 3':' · бонус')+'<button class="linkbtn" id="kgSnd" style="float:right;font-size:18px">'+(S.kgSnd===0?'🔈':'🔊')+'</button></h3><div class="kgdots">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'
-  +'<p class="mut" style="font-size:13px;line-height:1.5;margin-top:8px"><b style="color:var(--ink)">'+nm+'</b>: '+NS+' медленных сжатий по '+H+' с (отдых '+R+' с) + '+NF+' быстрых. '+(n<3?'Положение сейчас — <b style="color:var(--ink)">'+KGPOS[n]+'</b>.':'Норма 3/3 выполнена — это бонусный подход: '+(n<6?'+4 XP (до 6 в день). ':'уже без XP. ')+'Больше 5–6 подходов в день не нужно: мышца тазового дна тоже устаёт, и перегруз даёт зажим, а не силу.')+(nx?' До уровня «'+nx[1]+'»: '+(nx[0]-S.kgFull)+' дн. 3/3.':'')+'</p>'
+  +'<p class="mut" style="font-size:13px;line-height:1.5;margin-top:8px"><b style="color:var(--ink)">'+nm+'</b> · '+NS+' × '+H+' с, отдых '+R+' с · '+NF+' быстрых'+(n<3?' · '+KGPOS[n]:' · бонус '+(n<6?'+4 XP':'без XP'))+(nx?' · до «'+nx[1]+'»: '+(nx[0]-S.kgFull)+' дн.':'')+'</p>'
   +'<div id="kgBody"><div class="row2"><button class="btn gold" id="kgTm">С таймером</button><button class="btn" id="kgHd">Сам, кнопкой</button></div>'
   +'<button class="btn" id="kgSelf" style="width:100%;margin-top:8px">✓ Сделал сам, без приложения</button>'
   +'</div>'
@@ -4692,7 +4692,7 @@ function pairSheet(){const b=S.body||{};if(!b.len||!b.h)return toast('Введи
  $('prGo').onclick=()=>{buzz();blindDate()};$('prX').onclick=closeSheet;if($('prAge'))$('prAge').onclick=sizeForm}
 const cm=v=>String(v).replace('.',',');
 function blindDate(){const b=S.body||{},w=mucWoman(),f=pairFit(b,w),S2=S.prD===today()?0:1;
- const say=f.score>=85?'Мэтч 🔥 Всё сходится — зови её на второе свидание.':f.score>=70?'Хорошая пара. Дальше решает смелость.':b.h<w.h&&!w.any?'Она выше тебя — для неё это важно. Не её типаж, следующая.':f.big?'Ей ты крупноват: медленно, много прелюдии и смазки — и будет 🔥.':f.small?'Ей нравится крупнее — компенсируй руками, языком и темпом.':f.chem<.5?'Искры мало. Бывает — не она.':'Средне. Не она — следующая.';
+ const say=f.score>=85?'Мэтч.':f.score>=70?'Хорошая пара.':b.h<w.h&&!w.any?'Она выше тебя — для неё минус.':f.big?'Для неё крупноват.':f.small?'Ей нравится крупнее.':f.chem<.5?'Искры мало.':'Средне.';
  if(S2){S.prD=today();award(10,'cha','',{t:'Свидание вслепую',dmg:10});save()}
  sheet('<h3>💘 Свидание вслепую</h3><div class="rp"><span>'+w.c[0]+'</span><div><b>'+esc(w.name)+', '+w.age+'</b><small>'+w.c[1]+' · '+w.h+' см · ищет '+(w.lt?'отношения':'приключение')+'</small></div></div>'
   +'<div class="prw"><div><small>её идеал роста</small><b>'+(w.any?'не важно':'~'+w.hi+' см')+'</b><span>ты '+b.h+' см'+(b.h<w.h?' · ниже её':'')+'</span></div><div><small>её вкус</small><b>'+cm(w.pl)+' × '+cm(w.pg)+'</b><span>ты '+cm(b.len)+' × '+cm(b.gir||PL.g)+'</span></div></div>'
@@ -4713,11 +4713,7 @@ function exGame(){const b=S.body||{},c=mucC(),age=(()=>{let a;do{a=19+Math.floor
  const rkL=ex.filter(x=>more(x,'len',TL,b.len)).length+1,rkG=ex.filter(x=>more(x,'gir',TG,mg)).length+1,rkV=ex.filter(x=>more(x,'v',TV,mv)).length+1,topL=rkL===1,topG=rkG===1,topV=rkV===1;
  const pBig=n?Math.round(Math.pow(ncdf((b.len+TL-PL.m)/PL.sl),n)*100):100;
  S.exN=(S.exN||0)+1;if(n&&topV)S.exTop=(S.exTop||0)+1;save();
- const say=n===0?'Ты у неё первый — сравнивать не с кем. Медленно, много прелюдии и спрашивай, как ей.'
-  :topV&&topL&&topG?'Самый большой из всех её мужчин — и по длине, и по обхвату. Начни медленно, со смазкой, глубину пусть ведёт она.'
-  :topV?'Самый большой у неё в целом. '+(topL?'По обхвату кто-то был толще.':topG?'По длине кто-то был длиннее.':'Кто-то был длиннее, кто-то толще — но целиком ты крупнее всех.')
-  :rkV<=Math.ceil((n+1)/2)?'Выше середины её списка. Дальше решают руки, язык и темп, а не сантиметры.'
-  :'Ниже середины её списка. Женщины в опросах ставят размер ниже прелюдии, внимания и того, кончила ли она. Это решаемо.';
+ const say=n===0?'Ты у неё первый.':topV&&topL&&topG?'Больше всех — по длине, обхвату и объёму.':topV?'Больше всех по объёму'+(topL?', по обхвату кто-то толще.':topG?', по длине кто-то длиннее.':'.'):'#'+rkV+' по объёму.';
  const shown=L.slice(0,12),rest=L.length-shown.length,meIn=shown.some(x=>x.me),f=v=>String(v).replace('.',',');
  const row=(x,i)=>'<div class="exr'+(x.me?' me':'')+'"><em>'+(i+1)+'</em><span>'+x.c[0]+' '+esc(x.name)+(x.me?'':', '+x.age)+'</span><b>'+f(x.len)+' × '+f(x.gir)+'<small> · '+x.v+' см³</small></b></div>';
  sheet('<h3>💋 Её бывшие</h3><div class="rp"><span>'+c[0]+'</span><div><b>'+esc(her)+', '+age+'</b><small>'+c[1]+' · до тебя: '+(n===0?'никого':n+' '+plural(n,'мужчина','мужчины','мужчин'))+'</small></div></div>'
