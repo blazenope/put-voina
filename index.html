@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-177">
+<meta name="pv-build" content="expedition-178">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -4674,7 +4674,7 @@ function pairSheet(){const b=S.body||{};if(!b.len||!b.h)return toast('Введи
  sheet('<h3>💘 Идеальная пара</h3><p class="mut" style="font-size:12.5px;margin:0 0 10px">1000 случайных женщин Мюнхена 19–34 и ты: '+b.h+' см'+(b.w?' · '+b.w+' кг':'')+' · '+cm(b.len)+' × '+cm(b.gir||PL.g)+'</p>'
   +bar('рост — в её зоне',hz,'var(--mp)')+bar('размер — в её вкусе',sz,'var(--pink)')+bar('и то и другое',both,'var(--ok)')+bar('для неё слишком большой',big,'var(--gold)')+bar('для неё маловат',small,'var(--ink3)')
   +'<div class="cv w" style="margin-top:10px"><b>'+top+'%</b><small>женщин — совместимость 75+ с тобой. В Мюнхене это ≈ '+Math.round(top/100*190000).toLocaleString('ru-RU')+' девушек 19–34.</small></div>'
-  +'<button class="btn gold" id="prGo" style="width:100%">💘 Свидание вслепую</button><p class="mut" style="font-size:11px;margin-top:8px">Предпочтения — Prause 2015 (на одну ночь 16,3×12,7, для отношений 16,0×12,2), рост — «мужчина выше на 5–15 см». В жизни химия, смелость и как ты с ней обращаешься весят больше цифр.</p><button class="linkbtn" id="prX" style="display:block;margin:6px auto 0">Закрыть</button>');
+  +'<button class="btn gold" id="prGo" style="width:100%">💘 Свидание вслепую</button><p class="mut" style="font-size:11px;margin-top:8px">Честно: реальные здесь только средние вкусы по размеру — Prause 2015, 75 женщин выбирали 3D-модели (на одну ночь 16,3×12,7, для отношений 16,0×12,2). Разброс вкусов, рост «выше на ~10 см», формула совместимости и химия — оценки для игры. Это игра, не прогноз: в жизни решают химия, смелость и как ты с ней обращаешься.</p><button class="linkbtn" id="prX" style="display:block;margin:6px auto 0">Закрыть</button>');
  $('prGo').onclick=()=>{buzz();blindDate()};$('prX').onclick=closeSheet}
 const cm=v=>String(v).replace('.',',');
 function blindDate(){const b=S.body||{},w=mucWoman(),f=pairFit(b,w),S2=S.prD===today()?0:1;
