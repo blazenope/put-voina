@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-162">
+<meta name="pv-build" content="expedition-163">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2310,6 +2310,7 @@ const coin=s=>'<svg class="art" viewBox="0 0 24 24" width="'+(8*(s||2.5))+'" hei
 /* ================= ECONOMY ================= */
 /* per-day counters: contracts, weekly goals, boss pacing */
 function ds(d){S.ds=S.ds||{};d=d||today();return S.ds[d]||(S.ds[d]={str:0,int:0,cha:0,wil:0,n:0,am:0,big:0,crit:0,dmg:0})}
+const isMorn=()=>{const h=new Date().getHours();return h>=5&&h<12};
 const dmgOf=xp=>Math.round(xp*(1+Math.min(xp,150)/150));   // hard deeds hit harder
 const goldOf=xp=>Math.max(1,Math.round(xp*.5));               // золото = половина XP (мелкие отметки больше не дают золота больше, чем опыта)
 function rewardCalc(xp,cat,why,opt,D){opt=opt||{};D=D||((S.ds||{})[today()]||{});const b=bonus();
@@ -2322,7 +2323,7 @@ function rewardCalc(xp,cat,why,opt,D){opt=opt||{};D=D||((S.ds||{})[today()]||{})
 function award(xp,cat,why,opt){opt=opt||{};const AD=opt.day&&/^\d{4}-\d\d-\d\d$/.test(opt.day)&&opt.day<today()?opt.day:today();
  const D=ds(AD),{ax,ag,ad,crit,skk,md}=rewardCalc(xp,cat,why,opt,D);
  if(md.m!==1)why=(why?why+' · ':'')+md.L.filter(x=>x[1].startsWith('Ночь')||x[1].startsWith('Истощ')||x[1].startsWith('Высп')).map(x=>x[1].split(':')[0].toLowerCase()+(md.m<1?' ':' ')+x[1].split(':')[1].trim()).join(', ');
- const auto=/^(Прогулка|Кегель):/.test(opt.t||'');if(!auto)D[cat]++;D.n++;const amF=AD===today()&&new Date().getHours()<12;if(amF){D.am++;if(D.am<=3)setTimeout(()=>{toast('🏮 Огонь утра '+D.am+'/3 · +'+D.am*10+'% золота до вечера');try{renderScene()}catch(e){}},1500)}if(xp>=40)D.big++;if(crit)D.crit++;D.dmg+=ad;
+ const auto=/^(Прогулка|Кегель):/.test(opt.t||'');if(!auto)D[cat]++;D.n++;const amF=AD===today()&&isMorn();if(amF){D.am++;if(D.am<=3)setTimeout(()=>{toast('🏮 Огонь утра '+D.am+'/3 · +'+D.am*10+'% золота до вечера');try{renderScene()}catch(e){}},1500)}if(xp>=40)D.big++;if(crit)D.crit++;D.dmg+=ad;
  if(!S.act)S.act={};S.act[AD]=1;
  expGain(cat,xp,AD);
  const before=lvlInfo(S.xp).l;S.xp+=ax;S.xpd=S.xpd||{};S.xpd[AD]=(S.xpd[AD]||0)+ax;S.gold+=ag;S.goldTotal+=ag;S.st[cat]=(S.st[cat]||0)+ax;skAdd(skk,ax);if(opt.manual){const h2=new Date().getHours();if(h2>=4&&h2<7)S.early7=1;if(!opt.noLoot){chSpeed(30);if(Math.random()<(opt.rit?.08:xp>=40?.3:.2)+artE('chest')){const r=Math.random();chGive(r<.7?0:r<.93?1:2,'с квеста')}}}
@@ -3712,8 +3713,8 @@ const eqAll=()=>artEqL().concat([gearEq('weapon'),gearEq('armor')].filter(Boolea
 function artE(type){let v=0;for(const id of eqAll()){const d=IDEF(id),s=istate(id);if(d&&s)for(const[p,t]of d.fx)if(t===type)v+=p*s.l/100}{const st=setOn();for(const[p,t]of (st?st[3]:[]).concat(pathFx()))if(t===type)v+=p/100}return v}
 const fxTxt=(p,t,txt)=>t==='chest'?'+'+p+'% к шансу сундука с квеста':t==='regen'?'босс восстанавливается на '+p+'% медленнее':t==='heal'?'срыв лечит босса на '+p+'% меньше':'+'+p+'% '+txt;
 const artDesc=(id,l)=>{const d=IDEF(id);return d.fx.map(([p,t,txt])=>fxTxt(p*l,t,txt)).join(' · ')+(d.uni?' · '+d.uni.toLowerCase():'')};
-function artMods(sk,xp,opt,why,cat){return{x:artE('x')+(xp>=40?artE('x40'):0)+(['body','de','job','art','disc'].includes(sk)?artE(sk):0)+(sk==='soc'||cat==='cha'?artE('soc'):0)+(!(opt.day&&opt.day<today())&&new Date().getHours()<12?artE('xam'):0)+(ART_PATH.test(why||'')?artE('path'):0)+(ART_DRG.test(opt.t||'')?artE('drg'):0)+(cat==='cha'?artE('cha'):0)+(SXQ.includes(opt.sxk)?artE('sxq'):0)+(SXHB.includes(opt.sxk)?artE('sxh'):0),
- g:artE('g')+(xp>=40?artE('g40'):0),d:artE('d')+(xp>=40?artE('d40'):0)+(new Date().getHours()<12?artE('dam'):0)+(cat===weakOf(S.camp.ch)?artE('dcrit'):0)}}
+function artMods(sk,xp,opt,why,cat){return{x:artE('x')+(xp>=40?artE('x40'):0)+(['body','de','job','art','disc'].includes(sk)?artE(sk):0)+(sk==='soc'||cat==='cha'?artE('soc'):0)+(!(opt.day&&opt.day<today())&&isMorn()?artE('xam'):0)+(ART_PATH.test(why||'')?artE('path'):0)+(ART_DRG.test(opt.t||'')?artE('drg'):0)+(cat==='cha'?artE('cha'):0)+(SXQ.includes(opt.sxk)?artE('sxq'):0)+(SXHB.includes(opt.sxk)?artE('sxh'):0),
+ g:artE('g')+(xp>=40?artE('g40'):0),d:artE('d')+(xp>=40?artE('d40'):0)+(isMorn()?artE('dam'):0)+(cat===weakOf(S.camp.ch)?artE('dcrit'):0)}}
 const regenCut=()=>1-Math.min(.6,artE('regen')),healCut=()=>1-Math.min(.8,artE('heal'));
 const rkName=i=>RANKS[i][1];
 function rankUnlocks(i){const L=[];if(artCapFor(i)>artCapFor(i-1))L.push('предметы до уровня '+artCapFor(i));
