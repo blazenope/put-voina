@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-167">
+<meta name="pv-build" content="expedition-168">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1530,6 +1530,11 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .fcl{display:flex;flex-direction:column;gap:8px;margin-top:10px}.fcr{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--edge)}
 .fcr i{font-style:normal;font-size:22px;line-height:1.2;text-align:center}.fcr small{font-size:12px;color:var(--ink3);display:block}.fcr b{font:600 16px/1.3 var(--disp)}.fcr b em{font-style:normal;color:var(--ink3);margin:0 2px}
 .fcr span{display:block;font-size:12px;line-height:1.4;color:var(--ink2);margin-top:2px}.fcr.up{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}.fcr.dn{border-color:color-mix(in srgb,var(--hp) 40%,transparent)}.fcr .btn{margin-top:6px}
+.hubc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hubc>div{background:var(--panel2);border:1px solid var(--edge);border-radius:12px;padding:10px;text-align:center}.hubc b{font:700 24px var(--disp);display:block}.hubc b em{font-style:normal;font-size:14px;color:var(--ink3)}.hubc small{font-size:11.5px;color:var(--ink3)}
+.hul{display:flex;flex-direction:column;gap:6px}.hur{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge);width:100%;margin-top:6px}
+.hur i{font-style:normal;font-size:22px}.hur b{font:600 15px var(--disp);display:block}.hur small{font-size:12px;color:var(--ink3)}.hur span{font-size:12px;color:var(--a1);white-space:nowrap}.hur.off{opacity:.6;grid-template-columns:32px 1fr}
+.hus{display:flex;justify-content:space-between;gap:4px;margin:6px 0}.hus i{font-style:normal;font-size:20px;opacity:.25;filter:grayscale(1)}.hus i.on{opacity:1;filter:none}.hutip{font-size:13.5px;color:var(--ink2);margin:6px 0 10px}
+.hqb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge);text-align:left}.hqb i{font-style:normal;font-size:22px}.hqb b{font:600 14px/1.25 var(--disp)}.hqb small{font-size:12px;color:var(--ok)}
 </style>
 </head>
 <body>
@@ -1639,6 +1644,9 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
       <div id="loveList"></div>
     </section>
     <section class="pnl" id="wfSec"><div class="ttl"><h2>Вайфу <span lang="ja">恋</span></h2></div><div id="waifu"></div></section>
+  </div>
+  <div data-seg="hunt">
+    <section class="pnl"><div class="ttl"><h2>🎯 Охота</h2><span class="c" id="huCnt"></span></div><div id="huBox"></div></section>
   </div>
   <div data-seg="size">
     <section class="pnl"><div class="ttl"><h2>📏 Размер</h2></div><div id="szBox"></div></section>
@@ -2874,6 +2882,46 @@ function sxPSt(n){const E=sxE().filter(e=>(e.who||'').toLowerCase()===n.toLowerC
 const sxAgo=d=>{if(!d)return'';const n=Math.max(0,Math.round((parseD(today())-parseD(d))/864e5));return n===0?'сегодня':n===1?'вчера':n+' '+plural(n,'день','дня','дней')+' назад'};
 function sxNames(){const L=sxP().map(p=>[p.n,sxPSt(p.n).last||'',p.st]);[...new Set(sxE().map(x=>x.who).filter(Boolean))].forEach(n=>{if(!sxPGet(n))L.push([n,sxPSt(n).last||'','on'])});
  return L.sort((a,b)=>(a[2]==='on'?0:1)-(b[2]==='on'?0:1)||(a[1]<b[1]?1:-1)).map(x=>x[0])}
+/* ===== 🎯 Охота (02.12.2026): воронка новых девушек, body count, смелость недели. Имена — только на телефоне (S.hu) ===== */
+const HST=[['new','Контакт','👀'],['chat','Переписка','💬'],['ask','Позвал','📩'],['date','Свидание','🍷'],['kiss','Поцелуй','💋'],['sex','Было','🔥']];
+/* шаг вперёд: [со стадии, кнопка, на стадию, XP, смелость?] */
+const HMV={new:['Написал первым','chat',20,1],chat:['Позвал встретиться','ask',35,1],ask:['Встретились','date',50,0],date:['Поцеловались','kiss',40,1],kiss:['Было 🔥','sex',100,0],sex:['Позвал снова','sex',30,1]};
+const HTIP={new:'Напиши первым — про неё, а не «привет»',chat:'Позови на конкретное: день + место',ask:'Накануне подтверди время',date:'Касание и смелость — по её реакции',kiss:'Позови к себе или на второе свидание',sex:'Понравилось обоим — позови снова'};
+/* быстрые шаги без карточки: [ключ, значок, название, XP] */
+const HQ=[['appr','🚶','Подошёл к незнакомой',25],['num','📱','Взял номер / инсту',30],['msg','💬','Написал первым',20],['ask','📩','Позвал на свидание',35],['rej','🧊','Отказ / игнор',15],['date','🍷','Было свидание',50]];
+const huS=()=>{S.hu=S.hu||{};const H=S.hu;H.c=H.c||[];H.log=H.log||[];return H};
+const huWk=()=>{const w=weekStart();return huS().log.filter(x=>x.d>=w&&x.b).length};
+function huBC(){const set=new Set();sxE().forEach(e=>{if(e.who&&sxBedE(e))set.add(e.who.trim().toLowerCase())});huS().c.forEach(c=>{if(c.stg==='sex')set.add(c.n.trim().toLowerCase())});return set.size+(+huS().bc0||0)}
+function huFunnel(){const L=huS().log,n=k=>L.filter(x=>x.k===k).length;return{tries:n('msg')+n('ask')+n('appr')+n('rej')+n('num'),asks:n('ask'),dates:n('date'),nights:n('sex'),rej:n('rej')}}
+function huAct(k,xp,bold,id){const H=huS();H.log.unshift({k,d:today(),at:Date.now(),b:bold?1:0,id:id||''});H.log=H.log.slice(0,400);const before=huWk();award(xp,'cha','',{t:'Охота: '+((HQ.find(x=>x[0]===k)||[])[2]||{kiss:'поцелуй',sex:'было 🔥',again:'позвал снова'}[k]||k),dmg:xp});
+ if(bold&&before<3&&huWk()>=3&&H.wkC!==weekStart()){H.wkC=weekStart();chGive(1,'смелость недели');setTimeout(()=>toast('🎁 Смелость недели 3/3 — шкатулка'),1200)}}
+function huMove(id){const c=huS().c.find(x=>x.id===id);if(!c)return;const m=HMV[c.stg];if(!m)return;const k={chat:'msg',ask:'ask',date:'date',kiss:'kiss',sex:'sex'}[m[1]];
+ const was=huBC();c.stg=m[1];c.last=today();huAct(c.stg==='sex'&&m[0].startsWith('Позвал')?'again':k,m[2],m[3],id);
+ if(m[1]==='sex'&&!m[0].startsWith('Позвал')){sxPEnsure(c.n);const now=huBC();if(now>was)setTimeout(()=>lootSheet('🔥 Body count: '+now,null,c.n+' — в «Постели». Запиши ночь там, если хочешь подробности.'),600)}save();render();huSheet(id)}
+function huOut(id){const c=huS().c.find(x=>x.id===id);if(!c)return;c.out=1;c.last=today();huAct('rej',15,1,id);save();closeSheet();render();toast('Отказ — это попытка. +15 XP')}
+function huSheet(id){const c=huS().c.find(x=>x.id===id);if(!c)return;const i=HST.findIndex(x=>x[0]===c.stg),m=HMV[c.stg];
+ sheet('<h3>'+HST[i][2]+' '+esc(c.n)+'</h3><div class="hus">'+HST.map((s,j)=>'<i class="'+(j<=i?'on':'')+'" title="'+s[1]+'">'+s[2]+'</i>').join('')+'</div>'
+  +'<p class="mut" style="font-size:13px;margin:8px 0">'+(c.src?esc(c.src)+' · ':'')+'стадия: '+HST[i][1]+(c.out?' · отказ':'')+'</p>'+(c.note?'<p style="font-size:13px">'+esc(c.note)+'</p>':'')
+  +(!c.out?'<p class="hutip">→ '+HTIP[c.stg]+'</p><button class="btn gold" id="huMv" style="width:100%">'+m[0]+' · +'+m[2]+' XP</button>':'')
+  +'<div class="row2" style="margin-top:8px">'+(c.out?'<button class="btn" id="huBack">Вернуть в работу</button>':'<button class="btn" id="huNo">Отказ / слилась</button>')+'<button class="btn" id="huDel">Удалить</button></div><button class="linkbtn" id="huX" style="display:block;margin:10px auto 0">Закрыть</button>');
+ if($('huMv'))$('huMv').onclick=()=>huMove(id);if($('huNo'))$('huNo').onclick=()=>huOut(id);if($('huBack'))$('huBack').onclick=()=>{c.out=0;save();render();huSheet(id)};
+ $('huDel').onclick=()=>{if(!confirm('Удалить «'+c.n+'» из охоты?'))return;huS().c=huS().c.filter(x=>x.id!==id);save();closeSheet();render()};$('huX').onclick=closeSheet}
+function huAdd(){sheet('<h3>🎯 Новая кандидатка</h3><p class="mut" style="font-size:12.5px">Только на телефоне.</p><input type="text" id="huN" maxlength="24" placeholder="Имя или кто она" class="sfin"><input type="text" id="huSrc" maxlength="40" placeholder="Где познакомились (Hinge, бар, соседка…)" class="sfin" style="margin-top:8px"><div class="lbl">Стадия сейчас</div><div class="chips" id="huSt">'+HST.slice(0,5).map((s,j)=>'<button class="chp'+(j?'':' on')+'" data-s="'+s[0]+'">'+s[2]+' '+s[1]+'</button>').join('')+'</div><button class="btn gold" id="huOk" style="width:100%;margin-top:12px">Добавить</button>');
+ let st='new';$('huSt').querySelectorAll('.chp').forEach(b=>b.onclick=()=>{st=b.dataset.s;$('huSt').querySelectorAll('.chp').forEach(x=>x.classList.toggle('on',x===b))});
+ $('huOk').onclick=()=>{const n=$('huN').value.trim();if(!n)return toast('Впиши имя');const id=Date.now().toString(36)+'h';huS().c.push({id,n:n.slice(0,24),src:$('huSrc').value.trim().slice(0,40),stg:st,at:today(),last:today()});if(st==='new')huAct('num',30,1,id);save();closeSheet();render();toast('В охоте: '+n)}}
+function renderHunt(){const el=$('huBox');if(!el)return;const H=huS(),bc=huBC(),A=H.c.filter(c=>!c.out&&c.stg!=='sex'),W=huWk(),F=huFunnel(),MS=[1,3,5,10,15,20,30,50],nx=MS.find(x=>x>bc);
+ let h='<div class="hubc"><div><b>'+bc+'</b><small>body count</small></div><div><b>'+A.length+'<em>/3</em></b><small>в работе</small></div><div><b>'+W+'<em>/3</em></b><small>смелость недели</small></div></div>'
+  +(nx?'<div class="gauge g-gold" style="margin:8px 0 2px"><i style="width:'+Math.round(bc/nx*100)+'%"></i></div><p class="mut" style="font-size:12px;margin:0">до '+nx+': ещё '+(nx-bc)+(A.length<3?' · добавь кандидаток до 3 — больше шансов':'')+'</p>':'');
+ h+='<div class="lbl">Воронка</div>'+(A.length?'<div class="hul">'+A.sort((a,b)=>HST.findIndex(x=>x[0]===b.stg)-HST.findIndex(x=>x[0]===a.stg)).map(c=>{const i=HST.findIndex(x=>x[0]===c.stg);return '<button class="hur" data-h="'+c.id+'"><i>'+HST[i][2]+'</i><div><b>'+esc(c.n)+'</b><small>'+HST[i][1]+(c.src?' · '+esc(c.src):'')+'</small></div><span>'+HMV[c.stg][0]+' →</span></button>'}).join('')+'</div>':'<p class="mut" style="font-size:13px">Пока пусто. Добавь первую кандидатку.</p>')
+  +'<button class="btn gold" id="huAdd" style="width:100%;margin-top:8px">+ Кандидатка</button>';
+ h+='<div class="lbl">Быстро отметить</div><div class="bgrid">'+HQ.map(q=>'<button class="hqb" data-q="'+q[0]+'"><i>'+q[1]+'</i><b>'+q[2]+'</b><small>+'+q[3]+' XP</small></button>').join('')+'</div>';
+ if(F.tries)h+='<div class="lbl">Твоя статистика</div><div class="hubc"><div><b>'+F.tries+'</b><small>попыток</small></div><div><b>'+F.dates+'</b><small>свиданий</small></div><div><b>'+F.rej+'</b><small>отказов</small></div></div>'+(F.dates?'<p class="mut" style="font-size:12.5px;margin:6px 0 0">1 свидание ≈ '+Math.max(1,Math.round(F.tries/F.dates))+' попыток. Каждый отказ приближает следующее «да».</p>':'');
+ const done=H.c.filter(c=>c.out||c.stg==='sex');if(done.length)h+='<details class="hint"><summary>Архив · '+done.length+'</summary>'+done.map(c=>'<button class="hur off" data-h="'+c.id+'"><i>'+(c.out?'✖':'🔥')+'</i><div><b>'+esc(c.n)+'</b><small>'+(c.out?'отказ':'было')+'</small></div></button>').join('')+'</details>';
+ h+='<button class="linkbtn" id="huBc0" style="display:block;margin:10px auto 0">Было до приложения: '+(+H.bc0||0)+' ✎</button>';
+ el.innerHTML=h;$('huAdd').onclick=huAdd;el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>huSheet(b.dataset.h));
+ el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=HQ.find(x=>x[0]===b.dataset.q);buzz();huAct(q[0],q[3],q[0]!=='date');save();render();toast(q[1]+' '+q[2]+' · +'+q[3]+' XP')});
+ $('huBc0').onclick=()=>{const v=parseInt(prompt('Сколько девушек было до приложения?',H.bc0||0),10);if(v>=0&&v<1000){H.bc0=v;save();render()}};
+ const c=$('huCnt');if(c)c.textContent='body count '+bc}
 function renderSxGirls(){const el=$('sxGirls');if(!el)return;const pD=S.sx.pDel||[];sxE().forEach(e=>{if(e.who&&!sxPGet(e.who)&&!pD.includes(e.who.toLowerCase()))sxPEnsure(e.who)});const L=sxNames().map(n=>[sxPGet(n),sxPSt(n)]).filter(x=>x[0]);
  el.innerHTML='<div class="lbl">Девушки <span class="mut">(только на телефоне)</span></div><div class="sxgl">'+L.map(([p,t])=>'<button class="sxg'+(p.st==='on'?'':' off')+'" data-g="'+esc(p.n)+'"><b>'+esc(p.n)+'</b><small>'+(t.nights?t.nights+' '+plural(t.nights,'ночь','ночи','ночей'):'без ночей')+(t.rate?' · '+t.rate.toFixed(1)+'★':'')+'</small><small>'+(p.st==='on'?(t.last?sxAgo(t.last):'новая'):(SXST.find(x=>x[0]===p.st)||['',''])[1])+'</small></button>').join('')+'<button class="sxg add" id="sxGAdd"><b>+</b><small>девушка</small></button></div>';
  el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>sxGirlSheet(b.dataset.g));$('sxGAdd').onclick=()=>sxGirlForm(null)}
@@ -4064,7 +4112,7 @@ function renderDrg(){if(!$('drg'))return;const p=drgPow(),i=drgLv(),cur=DRL[i],n
  $('drgK').onclick=()=>{const A=DRSAY.concat(DRSAY2);let t;do{t=A[Math.floor(Math.random()*A.length)]}while(A.length>1&&t===$('drgSay').textContent);$('drgSay').textContent=t;const k=$('drgK');k.classList.remove('roar');void k.offsetWidth;k.classList.add('roar');buzz();S.drgPet=(S.drgPet||0)+1;save()};
  $('libBtn').onclick=libSheet;if($('txBtn'))$('txBtn').onclick=txSheet;$('wdBtn').onclick=e=>{e.stopPropagation();wetTap()};
  $('mwBtn').onclick=()=>{if((S.mwD||{})[today()])return;S.mwD=S.mwD||{};S.mwD[today()]=1;const ks=Object.keys(S.mwD).sort();while(ks.length>60)delete S.mwD[ks.shift()];S.mw=(S.mw||0)+1;award(5,'wil','',{t:'Утренний стояк отмечен'});save();render()};
- renderSx();renderKinks();renderDrgX();try{renderSize()}catch(e){}drgEvo(i)}
+ renderSx();renderKinks();renderDrgX();try{renderSize()}catch(e){}try{renderHunt()}catch(e){}drgEvo(i)}
 /* Кегель: 3 подхода в день, когда удобно (лёжа / сидя / стоя), прогрессия по полным дням 3/3 */
 const KGL=[[0,'Новичок',3,3,10,10],[7,'Ученик',5,5,10,10],[14,'Боец',6,6,10,15],[28,'Мастер',8,8,10,15],[42,'Железный хват',10,10,10,20]]; // [дней 3/3, имя, сжатие с, отдых с, медленных, быстрых]
 const KGPOS=['лёжа на спине, колени согнуты','сидя, спина прямая','стоя, ноги на ширине плеч'];
@@ -4885,7 +4933,7 @@ const NAVI={day:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2
  drg:'<path d="M12 21.5c3.9 0 6.5-2.7 6.5-6.4 0-4.6-4.3-6.6-4.6-11.6-2.6 1.6-4 4.2-4 6.6-1.1-.7-1.8-1.9-2-3.3-1.7 1.8-2.9 4.4-2.9 7.6 0 4.1 2.8 7.1 7 7.1z"/>',
  hero:'<path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 12.2l2.1 2.1 4.1-4.3"/>',
  shop:'<path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/>'};
-const SEGS={drg:[['drg','Дракон'],['size','Размер'],['sx','Постель'],['book','Книга']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']],shop:[['loot','Сундуки'],['rw','Награды'],['buy','Товары'],['cat','Котик']]};
+const SEGS={drg:[['drg','Дракон'],['hunt','Охота'],['size','Размер'],['sx','Постель'],['book','Книга']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']],shop:[['loot','Сундуки'],['rw','Награды'],['buy','Товары'],['cat','Котик']]};
 /* 29.11: вкладки и прокрутка помнятся только пока приложение открыто. Вышел из приложения (дольше 10 с) или открыл заново — «Сегодня» сверху. */
 const UIK=KEY+'_ui';let UIS={seg:{},y:{}};try{localStorage.removeItem(UIK)}catch(e){}
 function uiSave(){}
@@ -5305,7 +5353,7 @@ function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:
  return msg}
 /* поля remote.json, которые понимает этот код. Обновление с незнакомым полем не отмечается применённым:
    оно дождётся новой версии страницы (раньше старая страница из кэша «съедала» новые поля — kegel, kgFull, wetUndo). */
-const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone']);
+const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt']);
 /* Кегель из чата: идемпотентно (по уже записанным подходам и максимуму kgFull) — можно безопасно повторить */
 function rKg(o,msgs){if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
  if(was<3&&nn>=3){const y=shift(kd,-1);S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
@@ -5334,6 +5382,7 @@ function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id
  if(o.body&&typeof o.body==='object'){S.body=S.body||{};['len','gir','fl','fg','h','w'].forEach(k=>{const v=+o.body[k];if(v>0)S.body[k]=Math.round(v*10)/10});msgs.push('Параметры обновлены')}
  if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}rKg(o,msgs);
 if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.focus.t),why:String(o.focus.why||'')}}if(o.oath==='show')setTimeout(()=>oathSheet(true),900);
+ if(o.hunt&&typeof o.hunt==='object'){let x=0;for(const[k,n]of Object.entries(o.hunt)){const q=HQ.find(z=>z[0]===k);if(!q)continue;for(let i=0;i<Math.min(10,+n||0);i++){huAct(k,q[3],k!=='date');x+=q[3]}}if(x)msgs.push('Охота: +'+x+' XP')}
  if(o.sx&&typeof o.sx==='object'){let x=0;for(const[k,n]of Object.entries(o.sx)){for(let i=0;i<Math.min(10,+n||0);i++)x+=sxDo(k,o.date)}if(x)msgs.push('Было с ней: +'+x+' XP')}
  if(o.wetUndo)msgs.push(wetRemote(o)||'Мокрый сон: отменять нечего');
  if(o.steps&&typeof o.steps==='object'){let x=0;const nn=[];const ms=n=>STEPG.filter(g=>n>=g[0]).reduce((t,g)=>t+g[1],0);for(const[d,v]of Object.entries(o.steps)){const n=Math.round(+v||0);if(!(n>0)||!/^\d{4}-\d\d-\d\d$/.test(d)||d>today())continue;nn.push(d.slice(8)+'.'+d.slice(5,7)+': '+n.toLocaleString('ru-RU'));if(d===today()){stepsSet(n,'Здоровье');hdSet(d).steps=Math.max(hdGet(d).steps||0,n);continue}const h=hdSet(d),old=h.steps||0;if(n<=old)continue;h.steps=n;const dx=ms(n)-ms(old);if(dx>0)x+=award(dx,'str','',{t:'Прогулка: '+n.toLocaleString('ru-RU')+' шагов',day:d}).xp}if(nn.length)msgs.push('Шаги: '+nn.join(' · ')+(x?' · +'+x+' XP':''))}
