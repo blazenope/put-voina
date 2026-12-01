@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-171">
+<meta name="pv-build" content="expedition-172">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1542,6 +1542,8 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .sxrt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sxrt .sxch{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px}.sxrt .sxch i{font-style:normal;font-size:24px}.sxrt .sxch small{font-size:11px}
 .sxrq{display:flex;gap:6px;margin:6px 0}.sxrq button{flex:1;font-size:20px;padding:4px 0;border-radius:10px;background:var(--panel3);border:1px solid var(--edge);opacity:.55}.sxrq button.on{opacity:1;border-color:var(--a1);background:color-mix(in srgb,var(--a1) 18%,var(--panel3))}
 .sxwho{align-items:center;margin-bottom:8px}.sxwho span{font-size:12.5px;color:var(--ink3);margin-right:2px}
+.sxd em.hd{left:50%;right:auto;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff;opacity:.85}.hdl{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:middle}
+.rtl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;vertical-align:middle}.rtl i:last-of-type{margin-right:6px}
 </style>
 </head>
 <body>
@@ -2863,12 +2865,12 @@ function renderSxCal(){const el=$('sxCal');if(!el)return;const s=sxS(),t=today()
  const mk=y+'-'+pad(m+1),mn=ks.filter(k=>k.startsWith(mk)).length,l30=ks.filter(k=>dDiff(k,t)<30).length;
  let cells='';for(let i=0;i<off;i++)cells+='<i></i>';
  for(let d=1;d<=dim;d++){const k=mk+'-'+pad(d),bed=!!s.dd[k],any=bed||s.h.some(x=>x.d===k)||sxE().some(x=>x.d===k),en=sxE().filter(x=>x.d===k),her=en.some(x=>x.her)||s.h.some(x=>x.d===k&&x.k==='her');
-  const rt=sxRt(k),R=rt?SXR[rt-1]:null;cells+='<button class="sxd'+(bed?' bed':any?' any':'')+(R?' srt':'')+(k===t?' now':'')+(k>t?' fut':'')+'" data-d="'+k+'"'+(R?' style="--rc:'+R[3]+'"':'')+'>'+d+(R?'<em class="re">'+R[1]+'</em>':'')+(her?'<em>💦</em>':en.length&&!R?'<em>•</em>':'')+'</button>'}
+  const rt=sxRt(k),R=rt?SXR[rt-1]:null;cells+='<button class="sxd'+(bed?' bed':any?' any':'')+(R?' srt':'')+(k===t?' now':'')+(k>t?' fut':'')+'" data-d="'+k+'"'+(R?' style="--rc:'+R[3]+'"':'')+'>'+d+(her?'<em class="hd"></em>':'')+'</button>'}
  el.innerHTML='<div class="sxtop"><button class="sxring" id="sxNew"><b>'+(ago===null?'—':ago===0?'0':ago)+'</b><small>'+(ago===null?'ещё не было':ago===0?'сегодня было':plural(ago,'день','дня','дней')+' без')+'</small><span>+ записать</span></button>'
   +'<div class="sxsum"><div><b>'+mn+'</b><small>'+plural(mn,'ночь','ночи','ночей')+' в '+base.toLocaleDateString('ru-RU',{month:'long'}).replace(/ь$/,'е').replace(/й$/,'е').replace(/т$/,'те')+'</small></div><div><b>'+l30+'</b><small>за 30 дней</small></div><div><b>'+sxNights()+'</b><small>всего</small></div></div></div>'
   +'<div class="sxmh"><button class="linkbtn" id="sxPrev">‹</button><b>'+base.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})+'</b><button class="linkbtn" id="sxNext"'+(sxMo>=0?' disabled':'')+'>›</button></div>'
   +'<div class="sxcal"><u>Пн</u><u>Вт</u><u>Ср</u><u>Чт</u><u>Пт</u><u>Сб</u><u>Вс</u>'+cells+'</div>'
-  +'<div class="sxleg"><span><i class="bed"></i>ночь</span><span><i class="any"></i>поцелуи, ласки</span><span>💦 она кончила</span><span>😐🙂😊😍🤯 цвет — оценка</span><button class="linkbtn" id="sxSt">Статистика →</button></div>';
+  +'<div class="sxleg"><span><i class="bed"></i>ночь</span><span><i class="any"></i>поцелуи, ласки</span><span><i class="hdl"></i>она кончила</span><span class="rtl">'+SXR.map(x=>'<i style="background:'+x[3]+'"></i>').join('')+'оценка</span><button class="linkbtn" id="sxSt">Статистика →</button></div>';
  $('sxPrev').onclick=()=>{sxMo--;renderSxCal()};$('sxNext').onclick=()=>{if(sxMo<0){sxMo++;renderSxCal()}};$('sxNew').onclick=()=>sxForm(t);$('sxSt').onclick=sxStats;
  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(k>t)return;sxDaySheet(k)})}
 /* быстрые отметки дня → запись на девушку (без повторного XP); из чата — шифр имени nmH, имён в remote.json нет */
@@ -2908,7 +2910,8 @@ const HTIP={new:'Напиши первым — про неё, а не «прив
 const HQ=[['appr','🚶','Подошёл к незнакомой',25],['num','📱','Взял номер / инсту',30],['msg','💬','Написал первым',20],['ask','📩','Позвал на свидание',35],['rej','🧊','Отказ / игнор',15],['date','🍷','Было свидание',50]];
 const huS=()=>{S.hu=S.hu||{};const H=S.hu;H.c=H.c||[];H.log=H.log||[];return H};
 const huWk=()=>{const w=weekStart();return huS().log.filter(x=>x.d>=w&&x.b).length};
-function huBC(){const set=new Set();sxE().forEach(e=>{if(e.who&&sxBedE(e))set.add(e.who.trim().toLowerCase())});huS().c.forEach(c=>{if(c.stg==='sex')set.add(c.n.trim().toLowerCase())});return set.size+(+huS().bc0||0)}
+const BCA=['sex','bj','anal'];
+function huBC(){const set=new Set();sxE().forEach(e=>{if(e.who&&e.acts.some(k=>BCA.includes(k)))set.add(e.who.trim().toLowerCase())});huS().c.forEach(c=>{if(c.stg==='sex')set.add(c.n.trim().toLowerCase())});return set.size+(+huS().bc0||0)}
 function huFunnel(){const L=huS().log,n=k=>L.filter(x=>x.k===k).length;return{tries:n('msg')+n('ask')+n('appr')+n('rej')+n('num'),asks:n('ask'),dates:n('date'),nights:n('sex'),rej:n('rej')}}
 function huAct(k,xp,bold,id){const H=huS();H.log.unshift({k,d:today(),at:Date.now(),b:bold?1:0,id:id||''});H.log=H.log.slice(0,400);const before=huWk();award(xp,'cha','',{t:'Охота: '+((HQ.find(x=>x[0]===k)||[])[2]||{kiss:'поцелуй',sex:'было 🔥',again:'позвал снова'}[k]||k),dmg:xp});
  if(bold&&before<3&&huWk()>=3&&H.wkC!==weekStart()){H.wkC=weekStart();chGive(1,'смелость недели');setTimeout(()=>toast('🎁 Смелость недели 3/3 — шкатулка'),1200)}}
@@ -5397,7 +5400,7 @@ function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:
  return msg}
 /* поля remote.json, которые понимает этот код. Обновление с незнакомым полем не отмечается применённым:
    оно дождётся новой версии страницы (раньше старая страница из кэша «съедала» новые поля — kegel, kgFull, wetUndo). */
-const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt','sxWho']);
+const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt','sxWho','bc0']);
 /* Кегель из чата: идемпотентно (по уже записанным подходам и максимуму kgFull) — можно безопасно повторить */
 function rKg(o,msgs){if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
  if(was<3&&nn>=3){const y=shift(kd,-1);S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
@@ -5426,6 +5429,7 @@ function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id
  if(o.body&&typeof o.body==='object'){S.body=S.body||{};['len','gir','fl','fg','h','w'].forEach(k=>{const v=+o.body[k];if(v>0)S.body[k]=Math.round(v*10)/10});msgs.push('Параметры обновлены')}
  if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}rKg(o,msgs);
 if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.focus.t),why:String(o.focus.why||'')}}if(o.oath==='show')setTimeout(()=>oathSheet(true),900);
+ if(o.bc0>0){const H=huS();if((+H.bc0||0)<+o.bc0){H.bc0=Math.min(999,+o.bc0);msgs.push('Body count: было до приложения '+H.bc0)}}
  if(o.sxWho&&o.sxWho.d&&o.sxWho.h){const p=sxP().find(x=>nmH(x.n)===o.sxWho.h);if(!p)throw new Error('нет карточки девушки');if(sxClaim(o.sxWho.d,p.n))msgs.push('Записано на '+p.n)}
  if(o.hunt&&typeof o.hunt==='object'){let x=0;for(const[k,n]of Object.entries(o.hunt)){const q=HQ.find(z=>z[0]===k);if(!q)continue;for(let i=0;i<Math.min(10,+n||0);i++){huAct(k,q[3],k!=='date');x+=q[3]}}if(x)msgs.push('Охота: +'+x+' XP')}
  if(o.sx&&typeof o.sx==='object'){let x=0;for(const[k,n]of Object.entries(o.sx)){for(let i=0;i<Math.min(10,+n||0);i++)x+=sxDo(k,o.date)}if(x)msgs.push('Было с ней: +'+x+' XP')}
