@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-155">
+<meta name="pv-build" content="expedition-156">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1822,7 +1822,7 @@ const bossOf=ch=>{const c=CHAPTERS[ch%NB],mx=ch===S.camp.ch&&S.camp.mx?S.camp.mx
 
 const ACTIONS=['Встань и выйди из комнаты','20 отжиманий или приседаний','Умой лицо холодной водой','Выйди на улицу','Выпей стакан воды','Напиши кому-нибудь','Включи немецкий урок','Положи телефон в другую комнату','Сделай один квест из списка','Приберись на столе 3 минуты'];
 const HALT={'Голоден':'Поешь что-нибудь нормальное','Злюсь':'Выйди, пройдись быстрым шагом 5 минут','Одиноко':'Напиши или позвони кому-нибудь','Устал':'Ляг без телефона, телефон в другой комнате'};
-const TRIGS=['Скука','Стресс','Одиночество','Телефон в кровати','Не спится','Соцсети','Усталость','Другое'];
+const TRIGS=['Скука','Стресс','Одиночество','Телефон в кровати','Не спится','Соцсети','Усталость','Флирт с девушкой','Другое'],TFL='Флирт с девушкой';
 const BUFFS=[
  [1,'Первая искра','Ты выбрал себя. Мозг впервые получает перерыв от суперстимула, которого нет в природе: бесконечных новых тел и сцен. Тяга может быть сильной — это просто привычка требует своё.'],
  [2,'Ясная голова','Меньше тумана и разбитости, которые бывают после сессий. Освобождается пара часов в день: время, которое раньше уходило в экран.'],
@@ -3074,6 +3074,13 @@ function openFight(){SFX.open();fTrig='';fHalt='';fFrom=0;fTo=0;fDone=0;fShow(1)
  scale($('fFrom'),n=>{fFrom=n;$('fStart').disabled=false});chips($('fHalt'),Object.keys(HALT),v=>fHalt=v);chips($('fTrig'),TRIGS,v=>fTrig=v);
  $('fight').classList.remove('hide');document.body.style.overflow='hidden'}
 /* ===== Urge battle: tap, parry whispers, real-life strikes, slow breath ===== */
+/* тяга после флирта/переписки с девушкой: возбуждение — не срыв, заряд — для живой встречи */
+const WFLIRT=[['Она тебя завела — сбрось напряжение, а то не уснёшь.','Это заряд для встречи с ней, не для руки. Сохраню его для неё.','Да, иначе не успокоюсь.'],
+ ['Под переписку с ней можно и потрогать себя — это же не порно.','Писать ей — можно. Трогать себя под переписку — уже срыв по моему правилу. Руки на телефоне, не ниже.','Раз она пишет, это не считается.'],
+ ['Попроси фото и «просто посмотри».','Фото «чтобы завестись» — то же первое звено. Лучше позову её увидеться вживую.','Одно фото ничего не изменит.'],
+ ['Встречи всё равно не будет, так хоть так.','Встреча будет, если я её предложу. Пишу: «Давай увидимся на этой неделе?»','Да, так хоть что-то.'],
+ ['Разогрей себя в переписке посильнее.','Флирт — да, накручивать себя до упора — нет. Оставлю интригу до встречи.','Пусть будет погорячее.'],
+ ['Она хочет тебя — значит, можно.','Она хочет меня — живого, на встрече. Туда и несу эту энергию.','Значит, можно и самому.']];
 const WHISPERS=[['Один раз ничего не изменит.','Каждый раз кормит привычку. Этот тоже считается.','Да, один раз можно.'],
  ['Ты заслужил расслабиться.','Заслужил отдых, а не срыв. Выберу нормальный отдых.','Да, я сегодня много сделал.'],
  ['День всё равно испорчен.','Одна волна — не весь день. День ещё мой.','Ну раз так, уже без разницы.'],
@@ -3138,7 +3145,7 @@ const SURF=[
      if(p===0){r.style.transitionDuration='4s';r.classList.add('open');buzz()}if(p===4){r.style.transitionDuration='6s';r.classList.remove('open')}
      $('sfRT').textContent=p<4?'Вдох · '+(4-p):'Выдох · '+(10-p);$('sfRN').textContent='цикл '+(c+1)+' из 3';t++};step();fBr=setInterval(step,1000)}}},
  {k:'Шаг 4 · Шёпоты',t:'Тень уговаривает',d:'Тяга говорит голосом «логики». Прочитай спокойно и выбери правду — времени сколько угодно.',
-  run:b=>{const pool=[...WHISPERS].sort(()=>Math.random()-.5).slice(0,3);let k=0;
+  run:b=>{const sh=a=>[...a].sort(()=>Math.random()-.5),pool=fTrig===TFL?sh(WFLIRT).slice(0,3):sh(WHISPERS).slice(0,3);let k=0;
    const one=()=>{const w=pool[k],ok=Math.random()<.5;b.innerHTML='<div class="sfwh"><small>Тень шепчет · '+(k+1)+' из 3</small><p>«'+esc(w[0])+'»</p></div>'+(ok?[w[1],w[2]]:[w[2],w[1]]).map(t=>'<button class="sfo" data-t="'+(t===w[1]?1:0)+'">'+esc(t)+'</button>').join('');
     b.querySelectorAll('.sfo').forEach(x=>x.onclick=()=>{if(FB.lock)return;FB.lock=1;const good=x.dataset.t==='1';
      if(good){x.classList.add('on');FB.par++;S.parTot=(S.parTot||0)+1;sfDown(.07,false,'Правда сильнее шёпота');SFX.parry&&SFX.parry()}else{x.classList.add('bad');FB.miss++;FB.L=Math.min(100,FB.L+4);sfDraw();SFX.err&&SFX.err();b.insertAdjacentHTML('beforeend','<p class="sftr">Правда: '+esc(w[1])+'</p>')}
@@ -3152,7 +3159,7 @@ const SURF=[
    const upd=()=>$('sfGo').disabled=!(r.size||$('sfYN').value.trim());mchips($('sfY'),['Живая девушка','Энергия и сила','Самоуважение','Канал и видео','Немецкий и работа','Свобода от экрана','Нормальный сон'],r,upd);$('sfYN').oninput=upd;
    $('sfGo').onclick=()=>{if(FB.lock)return;FB.lock=1;S.why=S.why||{};r.forEach(x=>S.why[x]=(S.why[x]||0)+1);const n=$('sfYN').value.trim();if(n)S.whyNote=n;sfDown(.10,true,'Твоя причина сильнее волны');setTimeout(surfNext,700)}}},
  {k:'Шаг 7 · Не сейчас',t:'Не «никогда», а «не сейчас»',d:'Обещать себе вечность тяжело. Пообещай только ближайшие 15 минут. Потом решишь заново — и почти всегда волны уже не будет.',
-  run:b=>{const tips=[];if(fTrig&&S.ifthen&&S.ifthen[fTrig])tips.push('Твой план на «'+fTrig+'»: '+S.ifthen[fTrig]);if(fHalt&&HALT[fHalt])tips.push('Сейчас тебе нужно: '+HALT[fHalt].toLowerCase());
+  run:b=>{const tips=[];if(fTrig===TFL)tips.push('Ответь ей коротко и тепло — и позови встретиться: «Пойдём на этой неделе на кофе или прогулку?»','Не переписывайся из кровати: встань, включи свет. После ответа — телефон на 15 минут в другую комнату.','Остаток заряда — в 20 приседаний или прохладный душ. Возбуждение без действий — не срыв.');if(fTrig&&S.ifthen&&S.ifthen[fTrig])tips.push('Твой план на «'+fTrig+'»: '+S.ifthen[fTrig]);if(fHalt&&HALT[fHalt])tips.push('Сейчас тебе нужно: '+HALT[fHalt].toLowerCase());
    b.innerHTML=(tips.length?'<div class="sfob"><span>'+tips.map(esc).join('<br>')+'</span></div>':'')+'<button class="btn gold" id="sfGo" style="width:100%">Договорились: не сейчас</button>';
    $('sfGo').onclick=()=>{if(FB.lock)return;FB.lock=1;sfDown(.08,true,'15 минут — и ты свободен');setTimeout(surfEnd,700)}}}];
 function sfCol(L){return 'hsl('+Math.round(215+L*1.4)%360+' 46% 38%)'}
