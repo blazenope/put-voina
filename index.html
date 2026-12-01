@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-169">
+<meta name="pv-build" content="expedition-170">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2864,13 +2864,19 @@ function renderSxCal(){const el=$('sxCal');if(!el)return;const s=sxS(),t=today()
   +'<div class="sxleg"><span><i class="bed"></i>ночь</span><span><i class="any"></i>поцелуи, ласки</span><span>💦 она кончила</span><button class="linkbtn" id="sxSt">Статистика →</button></div>';
  $('sxPrev').onclick=()=>{sxMo--;renderSxCal()};$('sxNext').onclick=()=>{if(sxMo<0){sxMo++;renderSxCal()}};$('sxNew').onclick=()=>sxForm(t);$('sxSt').onclick=sxStats;
  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(k>t)return;sxDaySheet(k)})}
+/* быстрые отметки дня → запись на девушку (без повторного XP); из чата — шифр имени nmH, имён в remote.json нет */
+const nmH=n=>{let h=5381;for(const ch of String(n).trim().toLowerCase())h=(h*33+ch.charCodeAt(0))|0;return (h>>>0).toString(16)};
+function sxClaim(d,who){const s=sxS(),used=new Set(sxE().flatMap(e=>e.hid||[])),H=s.h.filter(x=>x.d===d&&!used.has(x.id));if(!H.length||!who)return false;
+ sxPEnsure(who);const ks=H.map(x=>x.k),acts=[...new Set(ks.filter(k=>k!=='her'&&k!=='safe'&&k!=='back'))];
+ sxE().push({id:Date.now().toString(36)+'c',d,tm:'',who:who.trim().slice(0,24),acts:acts.concat(ks.includes('her')?['her']:[],ks.includes('safe')?['safe']:[],ks.includes('back')?['back']:[]),hid:H.map(x=>x.id),safe:ks.includes('safe'),her:ks.includes('her'),me:false,dur:'',rate:0,mood:'',note:''});save();return true}
 function sxDaySheet(d){const en=sxE().filter(x=>x.d===d),qa=sxDayActs(d).filter(k=>!en.some(e=>(e.hid||[]).length&&e.acts.includes(k))),nm=k=>{const e=SX.find(x=>x[0]===k);return e?e[1]+' '+e[2]:k};
  sheet('<h3>'+parseD(d).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+'</h3>'
   +(en.length?en.map(e=>'<div class="sxent"><div class="sxeh"><b>'+(e.who?esc(e.who):'Она')+(e.tm?' · '+e.tm:'')+'</b><span>'+(e.rate?'★'.repeat(e.rate):'')+' '+(e.mood||'')+'</span></div><div class="sxea">'+e.acts.map(nm).join(' · ')+'</div><small>'+[e.safe?'🛡 с резинкой':'',e.her?'💦 она кончила':'',e.me?'ты кончил':'',e.dur?'⏱ '+(SXDUR.find(x=>x[0]===e.dur)||['',''])[1]+(e.dur==='90'?'':' мин'):''].filter(Boolean).join(' · ')+'</small>'+(e.note?'<p>'+esc(e.note)+'</p>':'')+(e.db?'<p>省 '+[e.db.ok.length?'вышло: '+e.db.ok.join(', ').toLowerCase():'',e.db.nx?'в следующий раз: '+e.db.nx.toLowerCase():'',e.db.hr||'',e.db.t?esc(e.db.t):''].filter(Boolean).join(' · ')+'</p>':'')+'<div class="sxeb"><button class="linkbtn" data-ed="'+e.id+'">✎ изменить</button>'+(sxBedE(e)||e.db?'<button class="linkbtn" data-db="'+e.id+'">'+(e.db?'разбор':'+ разбор')+'</button>':'')+(e.who&&sxPGet(e.who)?'<button class="linkbtn" data-gw="'+esc(e.who)+'">карточка</button>':'')+'<button class="linkbtn" data-del="'+e.id+'">удалить</button></div></div>').join(''):'')
-  +(qa.length?'<p class="mut" style="font-size:13px">Быстрые отметки: '+qa.map(nm).join(' · ')+'</p>':'')
+  +(qa.length?'<p class="mut" style="font-size:13px">Быстрые отметки: '+qa.map(nm).join(' · ')+'</p><div class="lbl">Это была</div><div class="chips" id="sxCl">'+sxNames().slice(0,8).map(n=>'<button class="chp" data-cl="'+esc(n)+'">'+esc(n)+'</button>').join('')+'<button class="chp" data-cl="">+ другая</button></div>':'')
   +(!en.length&&!qa.length?'<p class="mut">В этот день ничего не записано.</p>':'')
   +'<button class="btn gold" id="sxAdd" style="width:100%;margin-top:12px">+ Запись на этот день</button><button class="linkbtn" id="sxX" style="display:block;margin:10px auto 0">Закрыть</button>');
  $('sxAdd').onclick=()=>sxForm(d);$('sxX').onclick=closeSheet;
+ document.querySelectorAll('#sheetIn [data-cl]').forEach(b=>b.onclick=()=>{let n=b.dataset.cl;if(!n)n=(prompt('Как её зовут?')||'').trim();if(!n)return;if(sxClaim(d,n)){render();toast('Записано: '+n);sxDaySheet(d)}});
  document.querySelectorAll('#sheetIn [data-ed]').forEach(b=>b.onclick=()=>{const e=sxE().find(x=>x.id===b.dataset.ed);if(e)sxForm(e.d,e.id)});
  document.querySelectorAll('#sheetIn [data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Удалить запись? Опыт за неё вернётся.'))return;sxDel(b.dataset.del);sxDaySheet(d)});
  document.querySelectorAll('#sheetIn [data-db]').forEach(b=>b.onclick=()=>sxDebrief(b.dataset.db));document.querySelectorAll('#sheetIn [data-gw]').forEach(b=>b.onclick=()=>sxGirlSheet(b.dataset.gw))}
@@ -5383,7 +5389,7 @@ function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:
  return msg}
 /* поля remote.json, которые понимает этот код. Обновление с незнакомым полем не отмечается применённым:
    оно дождётся новой версии страницы (раньше старая страница из кэша «съедала» новые поля — kegel, kgFull, wetUndo). */
-const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt']);
+const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt','sxWho']);
 /* Кегель из чата: идемпотентно (по уже записанным подходам и максимуму kgFull) — можно безопасно повторить */
 function rKg(o,msgs){if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
  if(was<3&&nn>=3){const y=shift(kd,-1);S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
@@ -5412,6 +5418,7 @@ function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id
  if(o.body&&typeof o.body==='object'){S.body=S.body||{};['len','gir','fl','fg','h','w'].forEach(k=>{const v=+o.body[k];if(v>0)S.body[k]=Math.round(v*10)/10});msgs.push('Параметры обновлены')}
  if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}rKg(o,msgs);
 if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.focus.t),why:String(o.focus.why||'')}}if(o.oath==='show')setTimeout(()=>oathSheet(true),900);
+ if(o.sxWho&&o.sxWho.d&&o.sxWho.h){const p=sxP().find(x=>nmH(x.n)===o.sxWho.h);if(!p)throw new Error('нет карточки девушки');if(sxClaim(o.sxWho.d,p.n))msgs.push('Записано на '+p.n)}
  if(o.hunt&&typeof o.hunt==='object'){let x=0;for(const[k,n]of Object.entries(o.hunt)){const q=HQ.find(z=>z[0]===k);if(!q)continue;for(let i=0;i<Math.min(10,+n||0);i++){huAct(k,q[3],k!=='date');x+=q[3]}}if(x)msgs.push('Охота: +'+x+' XP')}
  if(o.sx&&typeof o.sx==='object'){let x=0;for(const[k,n]of Object.entries(o.sx)){for(let i=0;i<Math.min(10,+n||0);i++)x+=sxDo(k,o.date)}if(x)msgs.push('Было с ней: +'+x+' XP')}
  if(o.wetUndo)msgs.push(wetRemote(o)||'Мокрый сон: отменять нечего');
