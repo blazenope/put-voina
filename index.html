@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-149">
+<meta name="pv-build" content="expedition-150">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -3828,22 +3828,29 @@ function kgDone(){kgMig();const d=today(),n=(S.kgH[d]||0)+1;S.kgH[d]=n;S.kg=(S.k
   award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.');msg='День Кегеля закрыт · серия '+S.kgStr;
   const lv1=kgLv();if(lv1>lv0){msg='Новый уровень Кегеля: '+KGL[lv1][1]+' — сжатие '+KGL[lv1][2]+' с';addLog(msg)}}
  save();render();toast('締 '+msg)}
+/* звук Кегеля: своё «вкл/выкл» (S.kgSnd), играет даже при выключенном общем звуке */
+const KGS={sq:()=>{bell(659,0,.07);tone(330,.9,'sine',.07,0,495,.3)},tick:()=>wood(1500,0,.035),last:()=>wood(2100,0,.05),
+ ok:()=>bell(988,0,.07),rl:()=>{tone(495,.9,'sine',.06,0,262,.4);pluck(392,.05,.16,.4)},fs:()=>wood(1800,0,.09),fr:()=>wood(1100,0,.045),
+ short:()=>wood(620,0,.08),done:()=>{gong(110,0,.12);[392,523,659,784].forEach((f,i)=>pluck(f,.05+i*.08,.22,.4))}};
+function kgSfx(k){if(S.kgSnd===0)return;const o=S.sound;S.sound=true;try{KGS[k]()}catch(e){}S.sound=o}
 function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H,R,NS,NF]=L,n=kgToday(),nx=KGL[kgLv()+1];let iv=null,mode=null;
- sheet('<h3>締 Кегель · подход '+(n+1)+(n<3?' / 3':' · бонус')+'</h3><div class="kgdots">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'
+ sheet('<h3>締 Кегель · подход '+(n+1)+(n<3?' / 3':' · бонус')+'<button class="linkbtn" id="kgSnd" style="float:right;font-size:18px">'+(S.kgSnd===0?'🔈':'🔊')+'</button></h3><div class="kgdots">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'
   +'<p class="mut" style="font-size:13px;line-height:1.5;margin-top:8px"><b style="color:var(--ink)">'+nm+'</b>: '+NS+' медленных сжатий по '+H+' с (отдых '+R+' с) + '+NF+' быстрых. '+(n<3?'Положение сейчас — <b style="color:var(--ink)">'+KGPOS[n]+'</b>.':'Норма 3/3 выполнена — это бонусный подход: '+(n<6?'+4 XP (до 6 в день). ':'уже без XP. ')+'Больше 5–6 подходов в день не нужно: мышца тазового дна тоже устаёт, и перегруз даёт зажим, а не силу.')+(nx?' До уровня «'+nx[1]+'»: '+(nx[0]-S.kgFull)+' дн. 3/3.':'')+'</p>'
   +'<div id="kgBody"><div class="row2"><button class="btn gold" id="kgTm">С таймером</button><button class="btn" id="kgHd">Сам, кнопкой</button></div>'
   +'<button class="btn" id="kgSelf" style="width:100%;margin-top:8px">✓ Сделал сам, без приложения</button>'
   +'</div>'
   +'<button class="linkbtn" id="kgX" style="display:block;margin:10px auto 0">Закрыть</button>');
+ $('kgSnd').onclick=()=>{S.kgSnd=S.kgSnd===0?1:0;save();$('kgSnd').textContent=S.kgSnd?'🔊':'🔈';if(S.kgSnd)kgSfx('ok')};
  const stop=()=>{if(iv)clearInterval(iv);iv=null};$('kgX').onclick=()=>{stop();closeSheet()};
- $('kgSelf').onclick=()=>{$('kgBody').innerHTML='<div class="kgring"><b>Засчитано</b><small>подход '+(n+1)+(n<3?' / 3':' · бонус')+'</small></div>';kgDone();setTimeout(closeSheet,900)};
- const fin=()=>{stop();if(!$('kgBody'))return;$('kgBody').innerHTML='<div class="kgring"><b>Готово</b><small>подход засчитан</small></div>';kgDone();setTimeout(closeSheet,1100)};
+ $('kgSelf').onclick=()=>{$('kgBody').innerHTML='<div class="kgring"><b>Засчитано</b><small>подход '+(n+1)+(n<3?' / 3':' · бонус')+'</small></div>';kgSfx('ok');kgDone();setTimeout(closeSheet,900)};
+ const fin=()=>{stop();if(!$('kgBody'))return;$('kgBody').innerHTML='<div class="kgring"><b>Готово</b><small>подход засчитан</small></div>';kgSfx('done');kgDone();setTimeout(closeSheet,1100)};
  // режим с таймером
  $('kgTm').onclick=()=>{const ph=[];for(let i=0;i<NS;i++)ph.push(['sq',H,i],['rl',R,i]);for(let i=0;i<NF;i++)ph.push(['fs',1,i],['fr',1,i]);
   $('kgBody').innerHTML='<div class="kgring" id="kgR"><b id="kgT">Готов</b><small id="kgN"></small></div><div class="kgbar2"><i id="kgP"></i></div>';
   const tot=ph.reduce((a,x)=>a+x[1],0);let k=0,t=0,el=0;
   const step=()=>{if(!$('kgR')){stop();return}const[p,dur,i]=ph[k],sq=p==='sq'||p==='fs',r=$('kgR');
-   if(t===0){r.style.transitionDuration=(p[0]==='f'?.4:Math.min(dur,3))+'s';r.classList.toggle('sq',sq);if(sq)buzz()}
+   if(t===0){r.style.transitionDuration=(p[0]==='f'?.4:Math.min(dur,3))+'s';r.classList.toggle('sq',sq);if(sq)buzz();kgSfx(p)}
+   else if(p==='sq')kgSfx(dur-t<=3?'last':'tick')
    $('kgT').textContent=p==='sq'?'Сжать · '+(dur-t):p==='rl'?'Расслабить · '+(dur-t):p==='fs'?'Быстро сжать':'Отпустить';
    $('kgN').textContent=p[0]==='f'?'быстрые '+(i+1)+' / '+NF:'медленные '+(i+1)+' / '+NS;$('kgP').style.width=Math.round(el/tot*100)+'%';
    t++;el++;if(t>=dur){t=0;k++;if(k>=ph.length)fin()}};
@@ -3854,13 +3861,13 @@ function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H,R,NS,NF]=L,n=kgToday(),
   const b=$('kgH'),r=$('kgR');let tk=null;
   const prog=()=>$('kgP').style.width=Math.round((rep+fast)/(NS+NF)*100)+'%';
   const down=e=>{e.preventDefault();if(Date.now()<lock||t0)return;t0=Date.now();b.classList.add('act');r.style.transitionDuration=rep<NS?Math.min(H,3)+'s':'.3s';r.classList.add('sq');
-   if(rep<NS){let z=0;tk=setInterval(()=>{const s=(Date.now()-t0)/1000;$('kgT').textContent=s>=H?'Отпускай':'Сжато · '+Math.max(0,Math.ceil(H-s));if(s>=H&&!z){z=1;buzz()}},100)}};
+   if(rep<NS){kgSfx('sq');let z=0,ls=0;tk=setInterval(()=>{const s=(Date.now()-t0)/1000,c=Math.floor(s);if(c>ls&&c<H){ls=c;kgSfx(H-c<=3?'last':'tick')}$('kgT').textContent=s>=H?'Отпускай':'Сжато · '+Math.max(0,Math.ceil(H-s));if(s>=H&&!z){z=1;buzz();kgSfx('ok')}},100)}else kgSfx('fs')};
   const up=e=>{e.preventDefault();if(!t0)return;const s=(Date.now()-t0)/1000;t0=0;clearInterval(tk);b.classList.remove('act');r.classList.remove('sq');
-   if(rep<NS){if(s>=H-.3){rep++;lock=Date.now()+R*1000-300;b.disabled=true;let left=R;$('kgT').textContent='Расслабь · '+left;
-     const rl=setInterval(()=>{left--;if(!$('kgT')){clearInterval(rl);return}if(left>0)$('kgT').textContent='Расслабь · '+left;else{clearInterval(rl);b.disabled=false;$('kgT').textContent=rep<NS?'Зажми и сожми':'Быстрые: жми коротко';if(rep>=NS){b.textContent='Сжал-отпустил';$('kgS').textContent='короткое сильное сжатие на каждое нажатие'}buzz()}},1000)}
-    else{$('kgT').textContent='Чуть дольше';$('kgS').textContent='нужно '+H+' с, было '+s.toFixed(1)+' с'}
+   if(rep<NS){if(s>=H-.3){kgSfx('rl');rep++;lock=Date.now()+R*1000-300;b.disabled=true;let left=R;$('kgT').textContent='Расслабь · '+left;
+     const rl=setInterval(()=>{left--;if(!$('kgT')){clearInterval(rl);return}if(left>0)$('kgT').textContent='Расслабь · '+left;else{clearInterval(rl);b.disabled=false;kgSfx('ok');$('kgT').textContent=rep<NS?'Зажми и сожми':'Быстрые: жми коротко';if(rep>=NS){b.textContent='Сжал-отпустил';$('kgS').textContent='короткое сильное сжатие на каждое нажатие'}buzz()}},1000)}
+    else{kgSfx('short');$('kgT').textContent='Чуть дольше';$('kgS').textContent='нужно '+H+' с, было '+s.toFixed(1)+' с'}
     $('kgN').textContent='медленные '+rep+' / '+NS}
-   else{if(s<.15)return;fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;$('kgT').textContent=fast<NF?'Ещё':'Всё';if(fast>=NF){prog();fin();return}}
+   else{if(s<.15)return;kgSfx('fr');fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;$('kgT').textContent=fast<NF?'Ещё':'Всё';if(fast>=NF){prog();fin();return}}
    prog()};
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.oncontextmenu=e=>e.preventDefault()}}
 $('kgBar').onclick=kegelSheet;
