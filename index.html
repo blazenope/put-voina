@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-173">
+<meta name="pv-build" content="expedition-174">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -5433,7 +5433,7 @@ function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id
  if(o.loveSet&&typeof o.loveSet==='object'){S.love=S.love||{d:{},rej:0};S.love.d=S.love.d||{};for(const[k,n]of Object.entries(o.loveSet)){S.love.d[k]=Math.max(S.love.d[k]||0,+n||0);if(k==='date')S.love.dates=Math.max(S.love.dates||0,+n||0)}msgs.push('Линия Сердца: засчитан прошлый опыт')}rKg(o,msgs);
 if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.focus.t),why:String(o.focus.why||'')}}if(o.oath==='show')setTimeout(()=>oathSheet(true),900);
  if(o.bc0>0){const H=huS();if((+H.bc0||0)<+o.bc0){H.bc0=Math.min(999,+o.bc0);msgs.push('Body count: было до приложения '+H.bc0)}}
- if(o.sxWho&&o.sxWho.d&&o.sxWho.h){const p=sxP().find(x=>nmH(x.n)===o.sxWho.h);if(!p)throw new Error('нет карточки девушки');if(sxClaim(o.sxWho.d,p.n))msgs.push('Записано на '+p.n)}
+ if(o.sxWho&&o.sxWho.d&&(o.sxWho.h||o.sxWho.n)){const p=o.sxWho.n?sxPEnsure(String(o.sxWho.n)):sxP().find(x=>nmH(x.n)===o.sxWho.h);if(!p)throw new Error('нет карточки девушки');if(sxClaim(o.sxWho.d,p.n))msgs.push('Записано на '+p.n)}
  if(o.hunt&&typeof o.hunt==='object'){let x=0;for(const[k,n]of Object.entries(o.hunt)){const q=HQ.find(z=>z[0]===k);if(!q)continue;for(let i=0;i<Math.min(10,+n||0);i++){huAct(k,q[3],k!=='date');x+=q[3]}}if(x)msgs.push('Охота: +'+x+' XP')}
  if(o.sx&&typeof o.sx==='object'){let x=0;for(const[k,n]of Object.entries(o.sx)){for(let i=0;i<Math.min(10,+n||0);i++)x+=sxDo(k,o.date)}if(x)msgs.push('Было с ней: +'+x+' XP')}
  if(o.wetUndo)msgs.push(wetRemote(o)||'Мокрый сон: отменять нечего');
