@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-153">
+<meta name="pv-build" content="expedition-154">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1691,7 +1691,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
   <section class="pnl">
     <div class="ttl"><h2>Резервная копия</h2></div>
     <p class="mut" id="bakSt"></p>
-    <div class="row2"><button class="btn gold" id="bakFile">Сохранить файл</button><button class="btn" id="bakLoad">Из файла</button></div><button class="btn" id="scanLS" style="width:100%;margin-top:10px">🔎 Найти старые данные на телефоне</button><input type="file" id="bakIn" accept="application/json,.json" hidden>
+    <div class="row2"><button class="btn gold" id="bakFile">Сохранить файл</button><button class="btn" id="bakLoad">Из файла</button></div><button class="btn" id="vaultBtn" style="width:100%;margin-top:10px">🛡 Хранилище копий — вернуть потерянное</button><button class="btn" id="scanLS" style="width:100%;margin-top:10px">🔎 Найти старые данные на телефоне</button><input type="file" id="bakIn" accept="application/json,.json" hidden>
     <div class="row2"><button class="btn" id="expBtn">Копировать код</button><button class="btn" id="impBtn">Вставить код</button></div>
     <textarea id="saveBox" rows="3" class="hide" placeholder="Код сохранения"></textarea>
     <button class="btn gold hide" id="impGo">Загрузить</button>
@@ -1880,13 +1880,13 @@ function hydrate(o){const s=Object.assign(fresh(),o||{});const f=fresh();
  for(const k of ['days','trig','hours','hAw','votes','ifthen','mood'])if(!s[k]||typeof s[k]!=='object')s[k]={};
  return s}
 let S=fresh();
-let BROKEN=false;
+let BROKEN=false;const VEMPTY=(()=>{try{return !localStorage.getItem(KEY)}catch(e){return false}})();
 try{const r=localStorage.getItem(KEY);if(r){let o=null;try{o=JSON.parse(r)}catch(e){}
  if(o&&typeof o==='object'&&!Array.isArray(o))S=hydrate(o);
  else{BROKEN=true;try{if(!localStorage.getItem(KEY+'_bad'))localStorage.setItem(KEY+'_bad',r)}catch(e){}}}}catch(e){}
 /* страховочная копия раз в день: «Найти старые данные на телефоне» (scanLS) её видит */
 function prevKeep(){try{const p=JSON.parse(localStorage.getItem(KEY+'_prev')||'null');if(p&&p.d===today())return;if(!S.xp)return;localStorage.setItem(KEY+'_prev',JSON.stringify({d:today(),at:Date.now(),s:S}))}catch(e){}}
-function save(){const ts=S.ts;S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){S.ts=ts;toast('Не удалось сохранить данные: память телефона заполнена');return false}}syncLater();return true}
+function save(){vGuard();const ts=S.ts;S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){S.ts=ts;toast('Не удалось сохранить данные: память телефона заполнена');return false}}syncLater();return true}
 
 /* per-day plan */
 let SEL=today(), follow=true, P={tasks:[],note:'',best:''};
@@ -1941,18 +1941,60 @@ function mergeO(B,L,T){B=B||{s:{},plans:{}};const mn=(L.s.ts||0)>=(T.s.ts||0),s=
  s.ts=Date.now();return{s,plans:mg(B.plans||{},L.plans,T.plans,'plans',mn)}}
 /* снимок «как было» перед любой заменой данных (синхронизация, код, файл) — откат в Настройках */
 const UK=KEY+'_undo';
-function snapKeep(why){const v=JSON.stringify({at:Date.now(),why,o:packO(dumpO())});try{localStorage.setItem(UK,v);return true}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.setItem(UK,v);return true}catch(e2){return false}}}
+const VQUIET=/^(изменения плана|отметки квеста|итог дня)$/;
+function snapKeep(why){if(!VQUIET.test(why))vaultSnap('перед: '+why,'e');const v=JSON.stringify({at:Date.now(),why,o:packO(dumpO())});try{localStorage.setItem(UK,v);return true}catch(e){try{localStorage.removeItem(KEY+'_prev');localStorage.setItem(UK,v);return true}catch(e2){return false}}}
 function snapGet(){try{return JSON.parse(localStorage.getItem(UK)||'null')}catch(e){return null}}
 function snapUI(){const u=snapGet(),b=$('undoSync');if(!b)return;b.classList.toggle('hide',!u);if(u)b.textContent='↶ Вернуть как было до «'+u.why+'» ('+new Date(u.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')'}
 function writeO(o){const n=normO(o),pre=KEY+'_plan_',keep=new Set(Object.keys(n.plans||{}));
  for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith(pre)&&!keep.has(k))localStorage.removeItem(k)}
  for(const[k,v]of Object.entries(n.plans||{}))localStorage.setItem(k,JSON.stringify(v));
- localStorage.setItem(KEY,JSON.stringify(n.s));S=hydrate(n.s)}
+ localStorage.setItem(KEY,JSON.stringify(n.s));S=hydrate(n.s);try{VSUM=vSum(S)}catch(e){}}
 function restoreO(o){const old=dumpO();try{writeO(o)}catch(e){try{writeO(old)}catch(x){}throw e}}
+/* ===== Хранилище копий 🛡 (IndexedDB, отдельно от localStorage): 24 часовых, 45 дневных, 30 «перед заменой», 20 «страж» ===== */
+const VKEEP={h:24,d:45,e:30,g:20};let VDBP=null,VLAST=null;
+function vdb(){if(VDBP)return VDBP;VDBP=new Promise((res,rej)=>{try{const q=indexedDB.open('pv-vault',1);q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains('s'))db.createObjectStore('s',{keyPath:'id'})};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}});VDBP.catch(()=>{VDBP=null});return VDBP}
+function vReq(mode,fn){return vdb().then(db=>new Promise((res,rej)=>{const t=db.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
+const vAll=()=>vReq('readonly',st=>st.getAll()).then(a=>(a||[]).sort((x,y)=>y.at-x.at));
+const vHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))|0;return t.length+':'+h};
+/* kind: h — час, d — день, e — перед заменой данных, g — страж (прогресс резко уменьшился). o — {s,plans}; по умолчанию — текущие данные */
+let VQ=Promise.resolve(),VE={at:0,w:''};
+/* по очереди, чтобы лимиты копий не ломались; данные берутся сразу (до изменения) */
+function vaultSnap(why,kind,o){try{o=o||dumpO()}catch(e){return VQ}
+ if(kind==='e'){const w=String(why).split(' · ')[0],n=Date.now();if(w===VE.w&&n-VE.at<9e4){VE.at=n;return VQ}VE={at:n,w}}
+ const t=JSON.stringify(o);return VQ=VQ.then(()=>vaultPut(why,kind,o,t),()=>vaultPut(why,kind,o,t))}
+async function vaultPut(why,kind,o,t){try{if(!o.s||!(+o.s.xp>0))return false;const hs=vHash(t),now=Date.now();
+  const all=await vAll();if(kind!=='g'&&kind!=='e'&&all[0]&&all[0].hs===hs&&kind==='h')return false;
+  const rec={id:kind+now,kind,at:now,why,d:today(),hs,m:revSum(o),o:t};if(kind==='d'){rec.id='d'+today();const ex=all.find(x=>x.id===rec.id);if(ex&&ex.m.xp>rec.m.xp)return false}
+  await vReq('readwrite',st=>st.put(rec));VLAST=now;
+  const old=all.filter(x=>x.kind===kind&&x.id!==rec.id).slice(VKEEP[kind]-1);if(old.length)await vReq('readwrite',st=>{old.forEach(x=>st.delete(x.id));return null});
+  return true}catch(e){console.warn('vault',e);return false}}
+/* раз в день и раз в час (если что-то изменилось) */
+async function vaultTick(){if(BROKEN||!(+S.xp>0))return;try{const all=await vAll(),d=today();if(!all.some(x=>x.id==='d'+d))await vaultSnap('копия дня','d');
+  const h=all.find(x=>x.kind==='h');if(!h||Date.now()-h.at>=36e5)await vaultSnap('копия часа','h')}catch(e){}}
+/* страж: перед записью сравниваем с прошлым сохранением — если исчезли опыт/квесты/предметы/поля, прежняя версия уходит в хранилище */
+let VSUM=null;const vSum=s=>{const n=x=>x&&typeof x==='object'?Object.keys(x).length:0;return{xp:+s.xp||0,q:+s.quests||0,art:n(s.art),gear:n(s.gear),keys:n(s),days:n(s.days),ach:(s.ach||[]).length}};
+function vShrink(a,b){return b.xp<a.xp-150||b.q<a.q-3||b.art<a.art||b.gear<a.gear||b.keys<a.keys*0.9||b.days<a.days-1||b.ach<a.ach}
+function vGuard(){try{const now=vSum(S);if(VSUM&&vShrink(VSUM,now)){const raw=localStorage.getItem(KEY);let prev=null;try{prev=JSON.parse(raw)}catch(e){}
+   if(prev&&+prev.xp>0){const o=dumpO();o.s=prev;vaultSnap('страж: прогресс уменьшился ('+VSUM.xp+'→'+now.xp+' XP, предметов '+(VSUM.art+VSUM.gear)+'→'+(now.art+now.gear)+')','g',o)}}
+  VSUM=now}catch(e){}}
+/* пустые данные при живом хранилище (Safari стёр память, сбой) — предложить вернуть */
+async function vaultRescue(){try{if(!VEMPTY&&+S.xp>0)return;const all=await vAll(),b=all.slice().sort((x,y)=>(y.m.xp+y.m.art*50+y.m.gear*50)-(x.m.xp+x.m.art*50+x.m.gear*50))[0];if(!b||b.m.xp<=(+S.xp||0))return;
+  const fn=()=>{sheet('<h3>🛡 Нашлась копия прогресса</h3><p>Память приложения была пустой, а в хранилище есть копия от <b>'+new Date(b.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'</b>: ур. '+b.m.l+' · '+b.m.xp+' XP · квестов '+b.m.q+'.</p><button class="btn gold" id="vrY" style="width:100%">Вернуть</button><button class="linkbtn" id="vrN" style="display:block;margin:10px auto 0">Все копии</button>');
+   $('vrY').onclick=()=>{try{applyO(mergeO(null,dumpO(),normO(JSON.parse(b.o))),'возврата из хранилища');closeSheet();syncLater();toast('Прогресс возвращён')}catch(e){toast(e.message)}};$('vrN').onclick=()=>{closeSheet();vaultSheet()}};LQ.unshift([fn]);if($('sheet').classList.contains('hide'))nextLoot()}catch(e){}}
+async function vaultSheet(){sheet('<h3>🛡 Хранилище копий</h3><p class="mut" id="vsSt">Читаю…</p><div id="vsL"></div>');
+ let all=[];try{all=await vAll()}catch(e){$('vsSt').textContent='Хранилище недоступно: '+e.message;return}
+ const cur=revSum(dumpO()),K={h:'час',d:'день',e:'перед заменой',g:'страж'},best=Math.max(0,...all.map(x=>x.m.xp+x.m.art*50+x.m.gear*50));
+ $('vsSt').innerHTML='Сейчас: ур. '+cur.l+' · '+cur.xp+' XP · квестов '+cur.q+' · предметов '+(cur.art+cur.gear)+'.<br>Копий: '+all.length+'. Делаются сами: каждый час, каждый день и перед любой заменой данных. «Объединить» вернёт потерянное и оставит новое.';
+ $('vsL').innerHTML=all.map((x,j)=>{const m=x.m,top=m.xp+m.art*50+m.gear*50===best,lost=m.xp>cur.xp||m.art>cur.art||m.gear>cur.gear||m.q>cur.q;
+  return '<div class="li" style="display:block;padding:10px 0'+(top?';border-left:3px solid var(--gold);padding-left:8px':'')+'"><b>'+new Date(x.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</b> · '+K[x.kind]+(lost?' · <span style="color:var(--gold)">тут было больше</span>':'')+'<br><span class="mut" style="font-size:13px">ур. '+m.l+' · '+m.xp+' XP · '+m.gold+' з · квестов '+m.q+' · артефактов '+m.art+' · оружие/броня '+m.gear+' · дней в плане '+m.pl+(x.kind==='e'||x.kind==='g'?'<br>'+esc(x.why):'')+'</span><div class="row2" style="margin-top:6px"><button class="btn sm gold" data-vm="'+j+'">Объединить</button><button class="btn sm" data-vr="'+j+'">Заменить</button></div></div>'}).join('')||'<p class="mut">Копий пока нет — первая появится через минуту.</p>';
+ const go=(x,mode)=>{const t=new Date(x.at).toLocaleString('ru-RU');if(!confirm(mode==='m'?'Объединить текущий прогресс с копией от '+t+'?':'Заменить текущий прогресс копией от '+t+'? Нынешний останется в хранилище и под кнопкой ↶.'))return;
+  try{const o=normO(JSON.parse(x.o)),L=dumpO();applyO(mode==='m'?mergeO(null,L,o):o,mode==='m'?'объединения с копией':'замены копией');closeSheet();
+   if(SY.tok&&SY.gist){syWrite(dumpO()).then(()=>{setBase(dumpO());SY.at=Date.now();sySave();syUI()}).catch(e=>syUI('Нет связи: '+e.message))}toast('Прогресс восстановлен')}catch(e){toast(e.message)}};
+ $('vsL').querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>go(all[+b.dataset.vm],'m'));$('vsL').querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>go(all[+b.dataset.vr],'r'))}
 function applyO(o,why){clearTimeout(syT);syT=0;BROKEN=false;if(!snapKeep(why||'синхронизации'))throw new Error('Не удалось создать снимок отката. Освободи место в памяти; прогресс не заменён.');
  const next=hydrate(o.s);try{localStorage.setItem(KEY,JSON.stringify(next));for(const[k,v]of Object.entries(o.plans||{}))localStorage.setItem(k,JSON.stringify(v))}catch(e){let rolled=false;try{restoreO(snapGet().o);rolled=true}catch(x){}
   throw new Error('Не удалось сохранить новый прогресс.'+(rolled?' Прежние данные восстановлены.':' Снимок прежних данных оставлен для отката.'))}
- S=next;
+ S=next;try{VSUM=vSum(S)}catch(e){}
  setBase(dumpO());loadPlan(SEL);render();snapUI()}
 const ck=o=>stab({s:Object.assign({},o.s,{ts:0}),plans:o.plans});
 async function syRun(){if(!SY.tok||!SY.gist)return;if(syBusy){syDirty=true;return}syBusy=true;clearTimeout(syT);syT=0;
@@ -1961,15 +2003,16 @@ async function syRun(){if(!SY.tok||!SY.gist)return;if(syBusy){syDirty=true;retur
   if(!raw||!raw.s){await syWrite(L);setBase(L)}
   else{const T=normO(raw),lc=ck(L),tc=ck(T);
    if(lc===tc)setBase(L);
-   else if(!B){if(!S.xp)applyO(T);else if(T.s.xp!==L.s.xp||T.s.gold!==L.s.gold){syAsk(L,T);return}else if((T.s.ts||0)>(L.s.ts||0))applyO(T);else{await syWrite(L);setBase(L)}}
+   else if(!B){if(!S.xp)applyO(T);else if(T.s.xp!==L.s.xp||T.s.gold!==L.s.gold){syAsk(L,T);return}else if((T.s.ts||0)>(L.s.ts||0)){if(poorer(T,L)){syAsk(L,T);return}applyO(T)}else{await syWrite(L);setBase(L)}}
    else{const bc=ck(B),mine=lc!==bc,theirs=tc!==bc;
     if(!mine){if(poorer(T,L)){syAsk(L,T);return}applyO(T)}else if(!theirs){await syWrite(L);setBase(L)}
-    else{const M=mergeO(B,L,T);await syWrite(M);applyO(M);toast('Прогресс объединён с другим устройством')}}}
+    else{const M=mergeO(B,L,T);if(poorer(M,L)){syAsk(L,T);return}await syWrite(M);applyO(M);toast('Прогресс объединён с другим устройством')}}}
   SY.at=Date.now();sySave();syUI()}catch(e){syUI('Ошибка: '+e.message)}
  finally{syBusy=false;if(syDirty){syDirty=false;setTimeout(syRun,500)}}}
 /* облако заметно «беднее» этого устройства (меньше опыта, пропали предметы/поля) — не брать молча */
 function poorer(T,L){const a=T.s||{},b=L.s||{},n=o=>o&&typeof o==='object'?Object.keys(o).length:0;
- return (+a.xp||0)<(+b.xp||0)||(+a.quests||0)<(+b.quests||0)||n(a)<n(b)*0.85||n(a.art)<n(b.art)||n(a.gear)<n(b.gear)}
+ const dq=o=>Object.values(o.plans||{}).reduce((z,p)=>z+((p&&(p.tasks||p))||[]).filter(x=>x&&x.done).length,0);
+ return (+a.xp||0)<(+b.xp||0)||(+a.quests||0)<(+b.quests||0)||n(a)<n(b)*0.85||n(a.art)<n(b.art)||n(a.gear)<n(b.gear)||n(a.days)<n(b.days)||(a.ach||[]).length<(b.ach||[]).length||dq(T)<dq(L)}
 function syAsk(L,T){const lv=o=>'ур. '+lvlInfo(o.s.xp).l+' · '+o.s.gold+' золота · '+o.s.quests+' квестов';
  sheet('<h3>Два разных прогресса</h3><p>На этом устройстве: <b>'+lv(L)+'</b><br>В облаке: <b>'+lv(T)+'</b></p><p class="mut" style="font-size:14px">«Объединить» возьмёт лучшее из обоих: больший опыт и золото, все квесты, дни и записи.</p>'
   +'<button class="btn gold" id="saM" style="width:100%">Объединить</button><div class="row2" style="margin-top:10px"><button class="btn" id="saT">Взять из облака</button><button class="btn" id="saL">Оставить это</button></div>');
@@ -4589,7 +4632,13 @@ function scanLS(){const cur=revSum(dumpO()),found=[];
  sheet('<h3>Данные на телефоне</h3><div class="li" style="display:block;padding:10px 0">'+row('Сейчас',cur)+'</div>'+(found.length?found.map((x,j)=>'<div class="li" style="display:block;padding:10px 0">'+row(x.k,x.m)+'<div class="row2" style="margin-top:6px"><button class="btn sm gold" data-sm="'+j+'">Объединить</button><button class="btn sm" data-sr="'+j+'">Заменить</button></div></div>').join(''):'<p class="mut">Других сохранений в памяти нет.</p>'));
  const go=(x,mode)=>{if(!confirm(mode==='m'?'Объединить текущий прогресс с «'+x.k+'»?':'Заменить текущий прогресс на «'+x.k+'»? Нынешний можно вернуть кнопкой ↶.'))return;try{const L=dumpO();applyO(mode==='m'?mergeO(null,L,x.o):x.o,mode==='m'?'объединения со старыми данными':'замены старыми данными');closeSheet();syncLater();toast('Готово')}catch(e){toast(e.message)}};
  $('sheetIn').querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>go(found[+b.dataset.sm],'m'));$('sheetIn').querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>go(found[+b.dataset.sr],'r'))}
-$('scanLS').onclick=scanLS;
+$('scanLS').onclick=scanLS;$('vaultBtn').onclick=vaultSheet;
+/* запуск хранилища: защита от авто-очистки браузера, копии раз в час/день, спасение пустых данных */
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+VSUM=vSum(S);setTimeout(async()=>{await vaultRescue();if(!VEMPTY)vaultTick()},4000);setInterval(()=>{if(!document.hidden)vaultTick()},6e5);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)vaultTick()});
+/* две вкладки на ПК: если другая вкладка записала более свежий прогресс — берём его, а не затираем */
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=JSON.parse(e.newValue);if(o&&+o.ts>+(S.ts||0)){S=hydrate(o);VSUM=vSum(S);loadPlan(SEL);render()}}catch(x){}});
 $('undoSync').onclick=()=>{const u=snapGet();if(!u||!u.o)return;if(!confirm('Вернуть прогресс, каким он был '+new Date(u.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'? Нынешний тоже сохранится — можно откатить обратно.'))return;
  const o=normO(u.o);if(!snapKeep('отката'))return toast('Не удалось сохранить текущий прогресс для обратного отката. Освободи место в памяти.');
  o.s.ts=Date.now();try{restoreO(o)}catch(e){return toast('Не удалось вернуть прогресс. Снимок прежних данных оставлен для отката.')}

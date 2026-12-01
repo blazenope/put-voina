@@ -251,3 +251,31 @@ test('backup parsing accepts only plan keys and both imports use rollback-safe r
   assert.match(html, /applyO\(o,'вставки кода'\)/);
   assert.match(html, /applyO\(o,'загрузки файла'\)/);
 });
+
+test('sync treats a cloud copy with fewer done quests, days or achievements as poorer', () => {
+  const context = {};
+  vm.runInNewContext(`${functionSource('poorer')};globalThis.poorer=poorer`, context);
+  const plan = done => ({putvoina_v1_plan_2026_12_01: {tasks: Array.from({length: done}, (_, i) => ({t: 'q' + i, done: true}))}});
+  const L = {s: {xp: 100, quests: 5, days: {a: 'c', b: 'c'}, ach: ['x']}, plans: plan(3)};
+  assert.equal(context.poorer({s: {...L.s}, plans: plan(3)}, L), false);
+  assert.equal(context.poorer({s: {...L.s}, plans: plan(2)}, L), true);
+  assert.equal(context.poorer({s: {...L.s, days: {a: 'c'}}, plans: plan(3)}, L), true);
+  assert.equal(context.poorer({s: {...L.s, ach: []}, plans: plan(3)}, L), true);
+});
+
+test('save guard snapshots the previous version when progress shrinks', () => {
+  assert.match(html, /function save\(\)\{vGuard\(\);/);
+  const context = {};
+  vm.runInNewContext(`${functionSource('vShrink')};globalThis.vShrink=vShrink`, context);
+  const a = {xp: 5000, q: 100, art: 3, gear: 2, keys: 100, days: 30, ach: 20};
+  assert.equal(context.vShrink(a, {...a, xp: 4900}), false, 'unchecking one quest is not a loss');
+  assert.equal(context.vShrink(a, {...a, art: 2}), true);
+  assert.equal(context.vShrink(a, {...a, xp: 100}), true);
+  assert.equal(context.vShrink(a, {...a, keys: 80}), true);
+});
+
+test('automatic sync never applies a merge or newer cloud copy that is poorer than this device', () => {
+  const src = functionSource('syRun');
+  assert.match(src, /const M=mergeO\(B,L,T\);if\(poorer\(M,L\)\)\{syAsk\(L,T\);return\}/);
+  assert.match(src, /\(T\.s\.ts\|\|0\)>\(L\.s\.ts\|\|0\)\)\{if\(poorer\(T,L\)\)\{syAsk\(L,T\);return\}applyO\(T\)\}/);
+});
