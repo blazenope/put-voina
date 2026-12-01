@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-154">
+<meta name="pv-build" content="expedition-155">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2043,7 +2043,7 @@ const SKILLS={
  de:['Немецкий','語','#8aa6d8',/немец|deutsch|язык|\bb1\b|\bb2\b|anki|слов|goethe|telc|grammatik|грамматик/i,1,8,['B1 · старт','B1 · уверенно','B1+','B1+ · беглость','Готов к B2','B2','B2+','Путь к C1','C1','Мастер языка']],
  art:['Монтаж','映','#a98fd0',/монтаж|видео|shorts|ролик|канал|youtube|tiktok|тикток|обложк|сценари|съём|съем|dolphin|рилс|reels/i,3,5,['Зритель','Любитель','Монтажёр','Автор','Режиссёр','Мастер кадра','Студия','Продюсер','Звезда','Легенда экрана']],
  job:['Карьера','職','#d9a441',/заявк|bewerb|резюме|lebenslauf|jobcenter|джобцентр|ausbild|\beq\b|работ|termin|термин|собесед|интервью|ваканс|портал|фирм|документ|widerspruch|familienkasse|antrag|антраг|landratsamt|агентур|zab|sowon/i,2,6,['Ищущий','Соискатель','Настойчивый','Профи заявок','Охотник','Кандидат','Принят','Специалист','Профи','Мастер дела']],
- body:['Тело','体','#d9705e',/спорт|трен|зал|бег|пробеж|прогул|отжим|присед|подтяг|плаван|растяж|вело|шаг|фитнес|йог|движен/i,2,12,['Новичок','Разминка','Втянулся','Крепкий','Атлет','Воин','Железный','Мастер тела','Самурай тела','Легенда']],
+ body:['Тело','体','#d9705e',/спорт|трен|зал|бег|пробеж|прогул|отжим|присед|подтяг|плаван|растяж|вело|шаг|фитнес|йог|движен|физио|лфк|бассейн/i,2,12,['Новичок','Разминка','Втянулся','Крепкий','Атлет','Воин','Железный','Мастер тела','Самурай тела','Легенда']],
  soc:['Общение','縁','#d98fa2',/позвон|друг|мам|пап|встреч|свидан|знаком|девуш|(^|[^а-яё])брат|сестр|созвон|общ|hinge|tinder|bumble|тандем|stammtisch|small talk/i,3,6,['Тихий','Открытый','Общительный','Обаятельный','Душа компании','Магнит','Лидер','Дипломат','Мастер слова','Легенда']],
  disc:['Дисциплина','律','#b5a88c',null,1,10,['Хаос','Порядок','Режим','Стальной режим','Аскет','Монах','Страж','Мастер воли','Несгибаемый','Бессмертная воля']]};
 const SKO=['de','art','job','body','soc'];
@@ -2262,7 +2262,7 @@ function award(xp,cat,why,opt){opt=opt||{};const AD=opt.day&&/^\d{4}-\d\d-\d\d$/
  const auto=/^(Прогулка|Кегель):/.test(opt.t||'');if(!auto)D[cat]++;D.n++;const amF=AD===today()&&new Date().getHours()<12;if(amF){D.am++;if(D.am<=3)setTimeout(()=>{toast('🏮 Огонь утра '+D.am+'/3 · +'+D.am*10+'% золота до вечера');try{renderScene()}catch(e){}},1500)}if(xp>=40)D.big++;if(crit)D.crit++;D.dmg+=ad;
  if(!S.act)S.act={};S.act[AD]=1;
  expGain(cat,xp,AD);
- const before=lvlInfo(S.xp).l;S.xp+=ax;S.xpd=S.xpd||{};S.xpd[AD]=(S.xpd[AD]||0)+ax;S.gold+=ag;S.goldTotal+=ag;S.st[cat]=(S.st[cat]||0)+ax;skAdd(skk,ax);if(opt.manual){const h2=new Date().getHours();if(h2>=4&&h2<7)S.early7=1;if(!opt.noLoot){chSpeed(30);if(Math.random()<(opt.rit?.08:xp>=40?.3:.2)*(1+artE('chest'))){const r=Math.random();chGive(r<.7?0:r<.93?1:2,'с квеста')}}}
+ const before=lvlInfo(S.xp).l;S.xp+=ax;S.xpd=S.xpd||{};S.xpd[AD]=(S.xpd[AD]||0)+ax;S.gold+=ag;S.goldTotal+=ag;S.st[cat]=(S.st[cat]||0)+ax;skAdd(skk,ax);if(opt.manual){const h2=new Date().getHours();if(h2>=4&&h2<7)S.early7=1;if(!opt.noLoot){chSpeed(30);if(Math.random()<(opt.rit?.08:xp>=40?.3:.2)+artE('chest')){const r=Math.random();chGive(r<.7?0:r<.93?1:2,'с квеста')}}}
  const lv=lvlInfo(S.xp).l;SFX.hit();buzz();if(ag>0)setTimeout(()=>coinFly(Math.ceil(ag/8)),80);setTimeout(()=>catReact('joy'),250);
  if(lv>before){SFX.level();const r0=rankOf(before)[1],r1=rankOf(lv)[1];lvlFx(lv,rankOf(lv)[2][0]);addLog('Уровень '+lv+(r0!==r1?' · ранг '+r1:''));setTimeout(()=>lootSheet('Новый уровень!',null,'Уровень '+lv+(r0!==r1?'. Новый ранг: '+r1:'')+'. Ты становишься тем, кем решил стать.'),2700)}
  else{toast('+'+ax+' XP · +'+ag+' золота'+(why?' · '+why:''))}
@@ -3498,14 +3498,35 @@ setInterval(()=>{if(!document.hidden&&!$('s-shop').classList.contains('hide'))re
    Предмет находится картой из сундука или на алтаре и растёт картами + золотом до ур. 7 (потолок = ранг + 2).
    Оружие (1 слот) бьёт босса, броня (1 слот) держит его восстановление и даёт золото, артефакты (3–4 слота) — опыт.
    Состояние: S.art / S.artEq — артефакты, S.gear / S.gEq{weapon,armor} — оружие и броня. */
-const ART=[['kaeru','Презерватив-оберег','護',0,'золота за всё',2,'g'],['daruma','Утренний стояк','勃',0,'опыта за дела на 40+ XP',3,'x40'],['geta','Гантеля Казановы','鉄',0,'опыта за дела на Тело',4,'body'],['fude','Словарь грязного немецкого','語',0,'опыта за немецкий',4,'de'],
- ['kitsune','Маска соблазнителя','仮',1,'опыта за общение',5,'soc'],['inro','Резюме жиголо','履',1,'опыта за карьеру',5,'job'],['chochin','Красный фонарь','灯',1,'опыта за Кегель и тренировки дракона',6,'drg'],['tessen','Веер стыдливой гейши','扇',1,'урона по боссу',6,'d'],
- ['oni','Ледяной душ','冷',2,'опыта за путь без срыва (чистые дни, победы над тягой, шторм)',7,'path'],['musashi','Камасутра Мусаси','性',2,'опыта за Харизму (Линия Сердца, близость)',6,'cha'],['maneki','Кот-сводник','招',2,'к шансу сундука с квестов',10,'chest',[[1,'g','золота за всё']]],
- ['yata','Зеркало «Я секси»','鏡',3,'опыта за всё',3,'x',[[2,'g','золота за всё'],[3,'d','урона по боссу']]],['tama','Яйца дракона','玉',3,'опыта за всё',2,'x',[[5,'path','опыта за путь без срыва'],[4,'drg','опыта за Кегель и дракона']]],
- ['ribbon','Шёлковая лента','絹',1,'опыта за «она кончила» и «позвала снова»',8,'sxh'],['scroll','Свиток согласия','諾',2,'опыта за разговор, вопрос, прелюдию и aftercare',10,'sxq',[[5,'sxh','опыта за «она кончила» и «позвала снова»']]]];
+/* Артефакты 2.0 (01.12.2026): у каждого навыка жизни свой обычный/редкий артефакт, эпики — два эффекта, легенды — три + особое.
+   [id, название, знак, редкость, эффект, % за уровень, тип, доп. эффекты]. chochin→hanko, ribbon→juzu (artFold) */
+const ART=[
+ ['kaeru','Презерватив-оберег','護',0,'золота за всё',3,'g'],
+ ['daruma','Утренний стояк','勃',0,'опыта за дела до 12:00',5,'xam'],
+ ['geta','Гантеля Казановы','鉄',0,'опыта за спорт, шаги и физио',5,'body'],
+ ['fude','Словарь грязного немецкого','語',0,'опыта за немецкий',6,'de'],
+ ['lamp','Кольцевая лампа','映',0,'опыта за видео и монтаж',6,'art'],
+ ['kitsune','Маска соблазнителя','仮',1,'опыта за общение и Харизму',7,'soc'],
+ ['inro','Резюме жиголо','履',1,'опыта за работу, Jobcenter и документы',6,'job'],
+ ['hanko','Печать «Erledigt»','判',1,'опыта за дела на 40+ XP',5,'x40'],
+ ['tessen','Веер стыдливой гейши','扇',1,'урона по боссу',7,'d'],
+ ['juzu','Чётки монаха','珠',1,'опыта за быт, режим и чистые дни',6,'disc'],
+ ['oni','Ледяной душ','冷',2,'опыта за путь без срыва',6,'path',[[4,'regen','']]],
+ ['musashi','Книга пяти колец','輪',2,'опыта за всё',2,'x',[[4,'d','урона по боссу']]],
+ ['maneki','Кот-сводник','招',2,'к шансу сундука с квеста',3,'chest',[[2,'g','золота за всё']]],
+ ['scroll','Свиток согласия','諾',2,'опыта за разговор, вопрос, прелюдию и aftercare',10,'sxq',[[6,'sxh','опыта за «она кончила» и «позвала снова»'],[3,'cha','опыта за Харизму']]],
+ ['yata','Зеркало «Я секси»','鏡',3,'опыта за всё',3,'x',[[2,'g','золота за всё'],[3,'d','урона по боссу']]],
+ ['tama','Яйца дракона','玉',3,'опыта за всё',3,'x',[[4,'path','опыта за путь без срыва'],[3,'regen','']]]];
+/* убранные артефакты переходят в новые той же редкости: уровень и карты сохраняются */
+const AFOLD={chochin:'hanko',ribbon:'juzu'};
+function artFold(){const A=S.art;if(!A)return;S.artFx=S.artFx||{};let ch=0;
+ for(const[o,n]of Object.entries(AFOLD)){if(!A[o])continue;const a=A[o];if(A[n]){A[n].l=Math.max(A[n].l,a.l);if(!S.artFx[o])A[n].c+=a.c}else A[n]={l:a.l,c:a.c};
+  if(!S.artFx[o])addLog('Арсенал 2.0: «'+(o==='chochin'?'Красный фонарь':'Шёлковая лента')+'» стал «'+IDEF(n).n+'» (ур. '+A[n].l+')');S.artFx[o]=1;delete A[o];
+  S.artEq=(S.artEq||[]).map(x=>x===o?n:x).filter((x,i,L)=>L.indexOf(x)===i);ch=1}
+ if(ch){const L=artEqL(),sc=id=>A[id].l*10+IDEF(id).r;Object.keys(A).filter(id=>IDEF(id)&&!L.includes(id)).sort((a,b)=>sc(b)-sc(a)).forEach(id=>{if(L.length<artSlots())L.push(id)});S.artEq=L;save()}}
 const AUNI={tama:'Победа над тягой приносит сундук на ступень лучше'};
 const ANEEDR=[[0,2,4,10,20,50,100],[0,2,4,8,16,35,70],[0,2,3,6,12,24,45],[0,1,2,4,7,12,20]],aR=id=>(IDEF(id)||{r:0}).r,aNeed=(id,l)=>ANEEDR[aR(id)][l],
- AGOLDB=[0,50,120,300,700,1500,3000],AGM=[1,1.3,1.6,2],aGold=(id,l)=>Math.round((AGOLDB[l]||0)*AGM[aR(id)]/10)*10,AMAX=7,ARC=['#a8b0bf','#86aaff','#c39bff','#ffc36b'],ARN=['Обычный','Редкий','Эпический','Легендарный'],AFUN={kaeru:'Защищает кошелёк так же надёжно, как кое-что другое.',daruma:'Встаёт каждое утро без напоминаний. Учись у него дисциплине.',geta:'Девушки любят руки. Руки любят железо.',fude:'«Schatz», «Mäuschen» и ещё 400 слов, которых нет в учебнике B1. Пригодится на свидании в Мюнхене.',kitsune:'Надеваешь — и small talk сам льётся. Снимаешь — ты всё тот же, но уже уверенней.',inro:'Опыт работы: обаяние, пунктуальность, выносливость.',chochin:'Загорается, когда ты качаешь дракона. Квартал красных фонарей тут ни при чём. Почти.',tessen:'Прикрывает лицо гейши, когда ты бьёшь босса особенно жёстко.',oni:'Лучшее оружие против тяги, проверенное поколениями монахов и студентов.',musashi:'Мусаси писал о стратегии. Эту главу — про девушек — он почему-то не опубликовал.',maneki:'Машет лапкой, и сундуки сами идут к тебе в руки.',yata:'Смотришь в него и говоришь: «А я ничего». И это правда.',ribbon:'Мягкая, красная, вызывает доверие. Чем ей лучше, тем тебе больше.',scroll:'Древний договор двух сторон: «да» — вслух, «нет» — без обид. Самый сексуальный свиток в Японии.',tama:'Легендарные. Тяжёлые. Полные энергии, которую ты больше не сливаешь на экран.'};
+ AGOLDB=[0,50,120,300,700,1500,3000],AGM=[1,1.3,1.6,2],aGold=(id,l)=>Math.round((AGOLDB[l]||0)*AGM[aR(id)]/10)*10,AMAX=7,ARC=['#a8b0bf','#86aaff','#c39bff','#ffc36b'],ARN=['Обычный','Редкий','Эпический','Легендарный'],AFUN={kaeru:'Защищает кошелёк так же надёжно, как кое-что другое.',daruma:'Встаёт каждое утро без напоминаний. Учись у него дисциплине.',geta:'Девушки любят руки. Руки любят железо.',fude:'«Schatz», «Mäuschen» и ещё 400 слов, которых нет в учебнике B1. Пригодится на свидании в Мюнхене.',kitsune:'Надеваешь — и small talk сам льётся. Снимаешь — ты всё тот же, но уже уверенней.',inro:'Опыт работы: обаяние, пунктуальность, выносливость.',lamp:'В её свете даже монтаж в час ночи выглядит как контент. Девушки из рилсов знают этот секрет.',hanko:'Немецкая бюрократия уважает только печать. Теперь она на твоей стороне: большое дело — большая награда.',juzu:'108 бусин: таблетка, посуда, отбой вовремя. Монах не ждёт мотивации — он перебирает чётки.',tessen:'Прикрывает лицо гейши, когда ты бьёшь босса особенно жёстко.',oni:'Лучшее оружие против тяги, проверенное поколениями монахов и студентов.',musashi:'Мусаси выиграл 61 дуэль, потому что делал всё понемногу каждый день. Глава про девушек не вошла — зато про дисциплину вошла целиком.',maneki:'Машет лапкой, и сундуки сами идут к тебе в руки.',yata:'Смотришь в него и говоришь: «А я ничего». И это правда.',scroll:'Древний договор двух сторон: «да» — вслух, «нет» — без обид. Самый сексуальный свиток в Японии.',tama:'Легендарные. Тяжёлые. Полные энергии, которую ты больше не сливаешь на экран.'};
 const artCapFor=i=>Math.min(AMAX,i+2),artCap=()=>artCapFor(rankIdx()),artSlotsFor=i=>i>=5?4:3,artSlots=()=>artSlotsFor(rankIdx());
 const rkFirst=f=>RANKS.findIndex((r,i)=>f(i));
 const ACARD=[30,60,150,400],AFATE=200,ALEG_RK=3,altarLim=i=>6+2*i;
@@ -3529,7 +3550,7 @@ const GEAR=[
  ['fundo','Фундоси удачи','褌',0,'armor','',8,'regen'],
  ['kimono','Кимоно додзё','胴',1,'armor','золота за дела на 40+ XP',8,'g40'],
  ['mino','Плащ Ночного дозора','蓑',1,'armor','',10,'heal'],
- ['kote','Наручи Кегеля','甲',2,'armor','опыта за Кегель и дракона',5,'drg',[[6,'regen','']]],
+ ['kote','Наручи стального тела','甲',2,'armor','опыта за спорт, шаги и физио',5,'body',[[6,'regen','']]],
  ['yoroi','Доспех асигару','鎧',2,'armor','золота за всё',4,'g',[[3,'d','урона по боссу']]],
  ['oyoroi','О-ёрой Неприступного','城',3,'armor','',8,'heal',[[6,'regen',''],[3,'g','золота за всё']]],
  ['kitsuneh','Хаори Кицунэ-ловеласа','狐',3,'armor','опыта за Харизму',6,'cha',[[4,'g','золота за всё'],[2,'x','опыта за всё']]]];
@@ -3539,7 +3560,7 @@ const GFUN={bokken:'Деревянный, как твоя мотивация в 
  muramasa:'Проклятый клинок: кто им владеет, принимает холодный душ без нытья.',kusanagi:'Меч богов. Говорят, им вырезали первое «Привет, как дела?» в Hinge.',
  haori:'Простая накидка путника. Карман для монет — главное украшение.',fundo:'Набедренная повязка с вышитым драконом. Босс смотрит и теряет волю к жизни.',
  kimono:'Пояс затянут, плечи расправлены. Большие дела оплачиваются щедрее.',mino:'Соломенный плащ ночных стражей. Срыв проходит сквозь него, почти не задев.',
- kote:'Наручи с иероглифом «сжать». Кегель — это тоже боевое искусство.',yoroi:'Броня простого солдата: держит удар и кошелёк.',
+ kote:'Наручи с иероглифом «держать». Приседаешь, ходишь, терпишь физио — и босс не успевает отъесться.',yoroi:'Броня простого солдата: держит удар и кошелёк.',
  oyoroi:'Великий доспех. Даже в самый тёмный вечер босс не сможет отъесться на твоих слабостях.',kitsuneh:'Девять хвостов обаяния. Девушки улыбаются, монеты звенят.'};
 const SLN={art:'Артефакт',weapon:'Оружие',armor:'Броня'},SLK={art:'宝',weapon:'刀',armor:'鎧'};
 /* единое описание предмета */
@@ -3550,9 +3571,9 @@ const istate=id=>{const d=IDEF(id);return d?(d.slot==='art'?(S.art||{}):(S.gear|
 const gearEq=k=>{const id=(S.gEq||{})[k];return id&&(S.gear||{})[id]?id:null};
 const eqAll=()=>artEqL().concat([gearEq('weapon'),gearEq('armor')].filter(Boolean));
 function artE(type){let v=0;for(const id of eqAll()){const d=IDEF(id),s=istate(id);if(d&&s)for(const[p,t]of d.fx)if(t===type)v+=p*s.l/100}return v}
-const fxTxt=(p,t,txt)=>t==='regen'?'босс восстанавливается на '+p+'% медленнее':t==='heal'?'срыв лечит босса на '+p+'% меньше':'+'+p+'% '+txt;
+const fxTxt=(p,t,txt)=>t==='chest'?'+'+p+'% к шансу сундука с квеста':t==='regen'?'босс восстанавливается на '+p+'% медленнее':t==='heal'?'срыв лечит босса на '+p+'% меньше':'+'+p+'% '+txt;
 const artDesc=(id,l)=>{const d=IDEF(id);return d.fx.map(([p,t,txt])=>fxTxt(p*l,t,txt)).join(' · ')+(d.uni?' · '+d.uni.toLowerCase():'')};
-function artMods(sk,xp,opt,why,cat){return{x:artE('x')+(xp>=40?artE('x40'):0)+(['body','de','soc','job'].includes(sk)?artE(sk):0)+(ART_PATH.test(why||'')?artE('path'):0)+(ART_DRG.test(opt.t||'')?artE('drg'):0)+(cat==='cha'?artE('cha'):0)+(SXQ.includes(opt.sxk)?artE('sxq'):0)+(SXHB.includes(opt.sxk)?artE('sxh'):0),
+function artMods(sk,xp,opt,why,cat){return{x:artE('x')+(xp>=40?artE('x40'):0)+(['body','de','job','art','disc'].includes(sk)?artE(sk):0)+(sk==='soc'||cat==='cha'?artE('soc'):0)+(!(opt.day&&opt.day<today())&&new Date().getHours()<12?artE('xam'):0)+(ART_PATH.test(why||'')?artE('path'):0)+(ART_DRG.test(opt.t||'')?artE('drg'):0)+(cat==='cha'?artE('cha'):0)+(SXQ.includes(opt.sxk)?artE('sxq'):0)+(SXHB.includes(opt.sxk)?artE('sxh'):0),
  g:artE('g')+(xp>=40?artE('g40'):0),d:artE('d')+(xp>=40?artE('d40'):0)+(new Date().getHours()<12?artE('dam'):0)+(cat===weakOf(S.camp.ch)?artE('dcrit'):0)}}
 const regenCut=()=>1-Math.min(.6,artE('regen')),healCut=()=>1-Math.min(.8,artE('heal'));
 const rkName=i=>RANKS[i][1];
@@ -4727,7 +4748,7 @@ $('hudSet').onclick=()=>go('set');$('setBack').onclick=()=>{if(!navBack())go(UIS
 const SCRR={path:renderPath,drg:renderDrgTab,hero:renderHeroTab,shop:renderShopTab,set:renderSet};let DIRTY=new Set(Object.keys(SCRR));
 function renderScr(k){const f=SCRR[k];if(!f)return;DIRTY.delete(k);try{f()}catch(e){console.error(e)}}
 function render(){const op=new Set([...document.querySelectorAll('details[open]')].map(dtKey));try{render0()}finally{document.querySelectorAll('details:not([open])').forEach(d=>{if(op.has(dtKey(d)))d.open=true})}}
-let RT=0;function render0(){RT=Date.now();if(!BROKEN)try{prevKeep()}catch(e){}try{goldStamp();ecoMig();gearMig()}catch(e){console.error(e)}try{recovTick()}catch(e){}try{autoClean()}catch(e){}
+let RT=0;function render0(){RT=Date.now();if(!BROKEN)try{prevKeep()}catch(e){}try{goldStamp();ecoMig();gearMig();artFold()}catch(e){console.error(e)}try{recovTick()}catch(e){}try{autoClean()}catch(e){}
  ensureDay();checkGoals();checkAch();checkRank();try{cmCheck()}catch(e){}
  renderHUD();try{renderDay();checkPerfect()}catch(e){console.error(e)}try{renderSteps();renderKgBar();renderCmBar();renderRail()}catch(e){console.error(e)}try{navBadge()}catch(e){}
  DIRTY=new Set(Object.keys(SCRR));if(SCRR[CUR])renderScr(CUR)}
