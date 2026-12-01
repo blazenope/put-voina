@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-185">
+<meta name="pv-build" content="expedition-186">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1546,7 +1546,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .rtl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;vertical-align:middle}.rtl i:last-of-type{margin-right:6px}
 .hur.cold{border-color:color-mix(in srgb,var(--mp) 45%,transparent)}.hur>div[data-gw]{cursor:pointer;min-width:0}.hur .btn.sm{padding:7px 12px}
 .szl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge)}.szl b{font:600 15px var(--disp)}.szl small{font-size:11.5px;color:var(--ink3)}.szl i{font-style:normal;color:var(--ink3)}.szl em{font-style:normal;margin-left:auto;color:var(--ink3)}
-.szq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.szq button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge);font-size:20px}.szq small{font-size:11px;color:var(--ink2)}.szq button:disabled{opacity:.4}
+.szq{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.szq button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge);font-size:20px}.szq small{font-size:11px;color:var(--ink2)}.szq button:disabled{opacity:.4}
 .pchm{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;position:static}.pchm span{position:static;font-size:12px;padding:4px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--edge);color:var(--ink2)}
 .prf{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge)}.prf small{font-size:12px;color:var(--ink3)}.prf div{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:12.5px;color:var(--ink2)}
 .exr b small{font-weight:400;color:var(--ink3);font-size:11.5px}
@@ -4613,8 +4613,8 @@ function renderSize(){const el=$('szBox');if(!el)return;const b=S.body||{},c=v=>
   h+='<button class="szl" id="szEd">'+P.join('<i>·</i>')+'<em>✎</em></button>'}
  else h+='<button class="szl" id="szEd"><small>Ввести рост, вес и размер — для батлов</small><em>✎</em></button>';
  if(lapses().some(x=>x.first==='Фото/замеры себя'))h+='<p class="mut" style="font-size:12px;margin:6px 0 0">Замеры были первым звеном срыва — меряй днём, не чаще раза в месяц.</p>';
- const on=b.len&&b.h;h+='<div class="szq"><button id="szBat"'+(on?'':' disabled')+'>⚔️<small>Батл</small></button><button id="szEx"'+(b.len?'':' disabled')+'>💋<small>Её бывшие</small></button><button id="szPr"'+(on?'':' disabled')+'>💘<small>Пара</small></button><button id="szFc">🔮<small>Прогноз</small></button></div>';
- el.innerHTML=h;$('szEd').onclick=sizeForm;$('szBat').onclick=()=>{buzz();manBattle()};$('szEx').onclick=()=>{buzz();exGame()};$('szFc').onclick=()=>{buzz();fcSheet()};$('szPr').onclick=()=>{buzz();pairSheet()}}
+ const on=b.len&&b.h;h+='<div class="szq"><button id="szBat"'+(on?'':' disabled')+'>⚔️<small>Батл</small></button><button id="szEx"'+(b.len?'':' disabled')+'>💋<small>Её бывшие</small></button><button id="szFc">🔮<small>Прогноз</small></button></div>';
+ el.innerHTML=h;$('szEd').onclick=sizeForm;$('szBat').onclick=()=>{buzz();manBattle()};$('szEx').onclick=()=>{buzz();exGame()};$('szFc').onclick=()=>{buzz();fcSheet()}}
 function sizeForm(){const b=S.body||{},lk=sizeLock(),f=(k,l,ph,dis)=>'<label class="mef"><span>'+l+'</span><input type="text" inputmode="decimal" id="sz_'+k+'" value="'+(b[k]||'')+'" placeholder="'+ph+'"'+(dis?' disabled':'')+'></label>';
  sheet('<h3>📏 Мои размеры</h3><p class="mut" style="font-size:12.5px">Только на этом телефоне. Член — в эрекции: длина сверху от лобка (прижми линейку к кости), обхват — по середине ствола.'+(lk?' Длину и обхват можно поменять через '+lk+' '+plural(lk,'день','дня','дней')+'.':'')+'</p>'
   +'<div class="megrid">'+f('len','Длина, см','14',lk)+f('gir','Обхват, см','12',lk)+f('h','Рост, см','180')+f('w','Вес, кг','75')+f('age','Возраст','25')+'</div><button class="btn gold" id="szOk" style="width:100%;margin-top:12px">Сохранить</button>');
@@ -4664,43 +4664,7 @@ function fcSheet(n){if(n)FCN=n;const N=FCN,D=fcData(),li=lvlInfo(S.xp),l2=lvlInf
  if($('fcW'))$('fcW').onclick=()=>{const v=parseFloat(String(prompt('Вес сегодня, кг',(S.body||{}).w||'')||'').replace(',','.'));if(!(v>=35&&v<=250))return;S.body=Object.assign({},S.body||{},{w:Math.round(v*10)/10});S.wH=S.wH||{};S.wH[today()]=S.body.w;save();fcSheet()}}
 /* 💘 Идеальная пара (02.12.2026): для каких женщин Мюнхена ты идеально подходишь. Рост женщин — по стране (≈ мужской − 13,5, ±6,5);
    хотят мужчину выше на ≈ +10 см (±5); предпочтения по размеру — Prause 2015: на раз 16,3×12,7, для отношений 16,0×12,2 (разброс у каждой своя) */
-function mucWoman(){const c=mucC();let age;do{age=19+Math.floor(Math.random()*16)}while(Math.random()>(age>=22&&age<=30?1:.6));
- const h=Math.round(c[3]-13.5+gRnd()*6.5),lt=Math.random()<.5,pl=clp(half((lt?16:16.3)+gRnd()*1.6),12,21),pg=clp(half((lt?12.2:12.7)+gRnd()*1.2),10,16);
- const any=Math.random()<.12,hi=Math.round(h*clp(1.09+gRnd()*.03,1.02,1.16));
- const sp=Math.random(),spark=(sp+Math.random())/2;/* искра: колокол 0–1 */
- return{c,age,h,name:rnd(c[6].split(' ')),lt,pl,pg,hi,any,spark}}
-/* язык общения: родной (рус/укр) — 1; немецкий — твой уровень; остальные — английский */
-const pairLang=c=>['Украина','Россия'].includes(c[1])?[1,'родной язык']:['Германия','Австрия'].includes(c[1])?[(S.flags||{}).b2?.8:.6,'немецкий '+((S.flags||{}).b2?'B2':'B1')]:[.65,'английский'];
-/* твоя форма из приложения: Харизма, дни без срыва, спорт за неделю, сон */
-function pairForm(){const cha=Math.min(1,statLvl((S.st||{}).cha||0)/10),cl=Math.min(1,cleanDays()/30),sp=Math.min(1,Array.from({length:7},(_,i)=>shift(today(),-i)).filter(d=>{try{return cardioOn(d)}catch(e){return false}}).length/4);
- const sl=Array.from({length:7},(_,i)=>((S.mood||{})[shift(today(),-i)]||{}).s).filter(x=>x>0),sa=sl.length?sl.reduce((a,b)=>a+b,0)/sl.length:0,ss=!sa?.5:sa>=7&&sa<=9?1:sa<6?.3:.7;
- return{v:(cha+cl+sp+ss)/4,cha,cl,sp,ss}}
-function pairFit(b,w,F){F=F||pairForm();const m=b.h,me=+b.age||25;
- const hs=m<w.h?(w.any?.8:.15):w.any?1:Math.exp(-(((m-w.hi)/(m<w.hi?6:22))**2)/2);
- const dl=b.len-w.pl,dg=(b.gir||PL.g)-w.pg,big=dl>3||dg>2.2,small=dl<-3||dg<-2.2,ss=Math.max(0,1-(Math.abs(dl)/4+Math.abs(dg)/3)/2);
- const L=pairLang(w.c),ag=Math.exp(-(((me-w.age-2)/4.5)**2)/2),chem=w.spark*.4+L[0]*.2+ag*.15+F.v*.25;
- return{hs,ss,big,small,chem,lang:L,ag,form:F.v,score:Math.round((hs*.3+ss*.3+chem*.4)*100)}}
-function pairSheet(){const b=S.body||{};if(!b.len||!b.h)return toast('Введи рост и размер в «Размере»');const Fm=pairForm();
- const W=Array.from({length:1000},mucWoman),F=W.map(w=>pairFit(b,w,Fm)),pc=f=>Math.round(F.filter(f).length/10);
- const hz=pc(f=>f.hs>=.6),sz=pc(f=>f.ss>=.6),cz=pc(f=>f.chem>=.6),big=pc(f=>f.big),small=pc(f=>f.small),top=pc(f=>f.score>=70);
- const bar=(lab,v,col)=>'<div class="prb"><span>'+lab+'</span><u><i style="width:'+v+'%;background:'+col+'"></i></u><b>'+v+'%</b></div>';
- sheet('<h3>💘 Идеальная пара</h3><p class="mut" style="font-size:12.5px;margin:0 0 10px">1000 случайных женщин Мюнхена 19–34 и ты: '+b.h+' см · '+(b.age||'~25')+' лет · '+cm(b.len)+' × '+cm(b.gir||PL.g)+'</p>'
-  +bar('рост — в её вкусе',hz,'var(--mp)')+bar('размер — в её вкусе',sz,'var(--pink)')+bar('химия возможна',cz,'var(--gold)')+bar('для неё слишком большой',big,'var(--ink3)')+bar('для неё маловат',small,'var(--ink3)')
-  +'<div class="cv w" style="margin-top:10px"><b>'+top+'%</b><small>женщин — совместимость 70+ с тобой. В Мюнхене это ≈ '+Math.round(top/100*190000).toLocaleString('ru-RU')+' девушек 19–34.</small></div>'
-  +'<div class="prf"><small>Твоя форма для химии · '+Math.round(Fm.v*100)+'%</small><div><span>Харизма '+Math.round(Fm.cha*100)+'%</span><span>без срыва '+Math.round(Fm.cl*100)+'%</span><span>спорт '+Math.round(Fm.sp*100)+'%</span><span>сон '+Math.round(Fm.ss*100)+'%</span></div></div>'
-  +'<button class="btn gold" id="prGo" style="width:100%">💘 Свидание вслепую</button>'+(b.age?'':'<button class="linkbtn" id="prAge" style="display:block;margin:8px auto 0">Указать возраст — химия точнее</button>')+'<button class="linkbtn" id="prX" style="display:block;margin:6px auto 0">Закрыть</button>');
- $('prGo').onclick=()=>{buzz();blindDate()};$('prX').onclick=closeSheet;if($('prAge'))$('prAge').onclick=sizeForm}
 const cm=v=>String(v).replace('.',',');
-function blindDate(){const b=S.body||{},w=mucWoman(),f=pairFit(b,w),S2=S.prD===today()?0:1;
- const say=f.score>=85?'Мэтч.':f.score>=70?'Хорошая пара.':b.h<w.h&&!w.any?'Она выше тебя — для неё минус.':f.big?'Для неё крупноват.':f.small?'Ей нравится крупнее.':f.chem<.5?'Искры мало.':'Средне.';
- if(S2){S.prD=today();award(10,'cha','',{t:'Свидание вслепую',dmg:10});save()}
- sheet('<h3>💘 Свидание вслепую</h3><div class="rp"><span>'+w.c[0]+'</span><div><b>'+esc(w.name)+', '+w.age+'</b><small>'+w.c[1]+' · '+w.h+' см · ищет '+(w.lt?'отношения':'приключение')+'</small></div></div>'
-  +'<div class="prw"><div><small>её идеал роста</small><b>'+(w.any?'не важно':'~'+w.hi+' см')+'</b><span>ты '+b.h+' см'+(b.h<w.h?' · ниже её':'')+'</span></div><div><small>её вкус</small><b>'+cm(w.pl)+' × '+cm(w.pg)+'</b><span>ты '+cm(b.len)+' × '+cm(b.gir||PL.g)+'</span></div></div>'
-  +'<div class="prs"><div><u><i style="width:'+Math.round(f.hs*100)+'%;background:var(--mp)"></i></u><small>рост</small></div><div><u><i style="width:'+Math.round(f.ss*100)+'%;background:var(--pink)"></i></u><small>размер</small></div><div><u><i style="width:'+Math.round(f.chem*100)+'%;background:var(--gold)"></i></u><small>химия</small></div></div>'
-  +'<div class="pchm"><span>✨ искра '+Math.round(w.spark*100)+'%</span><span>💬 '+f.lang[1]+'</span><span>🎂 возраст '+Math.round(f.ag*100)+'%</span><span>💪 твоя форма '+Math.round(f.form*100)+'%</span></div>'
-  +'<div class="cv '+(f.score>=70?'w':f.score>=50?'d':'l')+'"><b>'+f.score+'%</b><small>'+say+'</small></div>'
-  +'<div class="row2"><button class="btn gold" id="bdN">💘 Следующая</button><button class="btn" id="bdB">← Мой рынок</button></div>');
- $('bdN').onclick=()=>{buzz();blindDate()};$('bdB').onclick=pairSheet}
 function nbin(mean,k){if(mean<=0)return 0;const g=(a)=>{/* гамма Marsaglia–Tsang */if(a<1)return g(a+1)*Math.pow(Math.random(),1/a);const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=gRnd();v=1+c*x}while(v<=0);v=v*v*v;const u=Math.random();if(u<1-.0331*x**4||Math.log(u)<.5*x*x+d*(1-v+Math.log(v)))return d*v}};
  const lam=g(k)*mean/k;let n=0,p=Math.exp(-lam),s=p;const u=Math.random();while(u>s&&n<400){n++;p*=lam/n;s+=p}return n}
 const pVol=(l,g)=>Math.round(l*(g||PL.g)**2/(4*Math.PI)),PV=pVol(PL.m,PL.g);
