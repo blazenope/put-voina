@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-170">
+<meta name="pv-build" content="expedition-171">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1538,6 +1538,10 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .prb{display:grid;grid-template-columns:1fr 90px 40px;gap:8px;align-items:center;padding:6px 0;font-size:13px}.prb u,.prs u{display:block;height:8px;border-radius:4px;background:var(--panel3);overflow:hidden;text-decoration:none}.prb i,.prs i{display:block;height:100%;border-radius:4px}.prb b{text-align:right;font:600 14px var(--disp)}
 .prw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.prw>div{background:var(--panel2);border:1px solid var(--edge);border-radius:12px;padding:10px}.prw small{font-size:11.5px;color:var(--ink3);display:block}.prw b{font:700 18px var(--disp);display:block}.prw span{font-size:12px;color:var(--ink2)}
 .prs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}.prs small{font-size:11.5px;color:var(--ink3)}
+.sxd.srt{background:var(--rc);color:#140c10}.sxd em.re{bottom:auto;top:-6px;right:-4px;left:auto;font-size:13px}
+.sxrt{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sxrt .sxch{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px}.sxrt .sxch i{font-style:normal;font-size:24px}.sxrt .sxch small{font-size:11px}
+.sxrq{display:flex;gap:6px;margin:6px 0}.sxrq button{flex:1;font-size:20px;padding:4px 0;border-radius:10px;background:var(--panel3);border:1px solid var(--edge);opacity:.55}.sxrq button.on{opacity:1;border-color:var(--a1);background:color-mix(in srgb,var(--a1) 18%,var(--panel3))}
+.sxwho{align-items:center;margin-bottom:8px}.sxwho span{font-size:12.5px;color:var(--ink3);margin-right:2px}
 </style>
 </head>
 <body>
@@ -1655,7 +1659,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
     <section class="pnl"><div class="ttl"><h2>📏 Размер</h2></div><div id="szBox"></div></section>
   </div>
   <div data-seg="sx">
-    <section class="pnl" id="sxSec"><div class="ttl"><h2>Было с ней <span lang="ja">艶</span></h2><span class="c" id="sxCnt"></span></div><div id="sxCal"></div><div id="sxGirls"></div><p class="mut" id="sxStat"></p><div class="lbl">Быстро отметить</div><div class="engrid" id="sxGrid"></div><div id="sxUndo"></div></section>
+    <section class="pnl" id="sxSec"><div class="ttl"><h2>Было с ней <span lang="ja">艶</span></h2><span class="c" id="sxCnt"></span></div><div id="sxCal"></div><div id="sxGirls"></div><p class="mut" id="sxStat"></p><div class="lbl">Быстро отметить</div><div class="chips sxwho" id="sxWho"></div><div class="engrid" id="sxGrid"></div><div id="sxUndo"></div></section>
   </div>
   <div data-seg="book">
     <section class="pnl"><div class="ttl"><h2>Книга дракона 18+</h2><span class="c" id="kinkCnt"></span></div><div id="kinks"></div></section>
@@ -2843,11 +2847,14 @@ function renderSx(){const g=$('sxGrid');if(!g)return;try{renderSxCal()}catch(x){
  $('sxCnt').textContent=nn?nn+' '+plural(nn,'ночь','ночи','ночей'):'жду первую ночь';
  $('sxStat').innerHTML=lt?'секс '+sxN('sex')+' · минет '+sxN('bj')+' · она кончила '+sxN('her'):'Живая девушка — не срыв. Было что-то — жми: Харизма, удар по боссу и сила дракона. Первый раз — бонус.';
  g.innerHTML=SX.map(e=>{const n=sxN(e[0]),td=s.h.some(x=>x.k===e[0]&&x.d===today());return '<button class="encard sxc'+(td?' on':'')+'" data-sx="'+e[0]+'"><span>'+e[1]+'</span><b>'+e[2]+'</b><small>'+e[3]+'</small><em>'+(n?'×'+n+' · +'+e[4]+' XP':'+'+(e[4]+e[5])+' XP впервые')+'</em></button>'}).join('');
- g.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{try{SFX.check()}catch(x){}const r=b.getBoundingClientRect();try{burst(r.left+r.width/2,r.top+r.height/2,10)}catch(x){}sxDo(b.dataset.sx);save();render()});
+ const cw=$('sxWho');if(cw){const N=sxNames().slice(0,8);cw.innerHTML='<span>С кем:</span>'+N.map(n=>'<button class="chp'+(s.cur===n?' on':'')+'" data-cw="'+esc(n)+'">'+esc(n)+'</button>').join('')+'<button class="chp'+(s.cur?'':' on')+'" data-cw="">не важно</button><button class="chp" data-cw="+">+ новая</button>';
+  cw.querySelectorAll('[data-cw]').forEach(b=>b.onclick=()=>{let n=b.dataset.cw;if(n==='+'){n=(prompt('Как её зовут?')||'').trim();if(!n)return;sxPEnsure(n)}s.cur=n||'';SFX.tap();save();render()})}
+ g.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{try{SFX.check()}catch(x){}const r=b.getBoundingClientRect();try{burst(r.left+r.width/2,r.top+r.height/2,10)}catch(x){}sxDo(b.dataset.sx);if(s.cur){const d=today(),h=s.h[0],e=sxE().find(x=>x.d===d&&(x.who||'').toLowerCase()===s.cur.toLowerCase());if(e){e.hid=(e.hid||[]).concat(h.id);if(!e.acts.includes(h.k))e.acts.push(h.k);if(h.k==='her')e.her=true;if(h.k==='safe')e.safe=true}else sxClaim(d,s.cur)}save();render()});
  const h=s.h[0],u=$('sxUndo');if(h&&Date.now()-h.at<36e5){const e=SX.find(x=>x[0]===h.k);u.innerHTML='<button class="linkbtn" id="sxUn" style="margin-top:10px">↶ Отменить «'+esc(e?e[2]:h.k)+'»</button>';$('sxUn').onclick=sxUndo}else u.innerHTML=''}
 
 /* ===== трекер постели (как приложения цикла): календарь, подробные записи, статистика ===== */
 let sxMo=0;
+const SXR=[[1,'😐','так себе','#5d6178'],[2,'🙂','норм','#8a6a9a'],[3,'😊','хорошо','#c0557a'],[4,'😍','огонь','#e0484f'],[5,'🤯','лучшая','#f0b541']],sxRt=d=>Math.max(0,...sxE().filter(x=>x.d===d).map(x=>+x.rate||0));
 const SXDUR=[['15','до 15 мин'],['30','15–30'],['60','30–60'],['90','час+']],SXMOOD=['😍','🙂','😐','😕'];
 const sxE=()=>sxS().e=sxS().e||[];
 function sxDayActs(d){const s=sxS();return s.h.filter(x=>x.d===d).map(x=>x.k)}
@@ -2856,12 +2863,12 @@ function renderSxCal(){const el=$('sxCal');if(!el)return;const s=sxS(),t=today()
  const mk=y+'-'+pad(m+1),mn=ks.filter(k=>k.startsWith(mk)).length,l30=ks.filter(k=>dDiff(k,t)<30).length;
  let cells='';for(let i=0;i<off;i++)cells+='<i></i>';
  for(let d=1;d<=dim;d++){const k=mk+'-'+pad(d),bed=!!s.dd[k],any=bed||s.h.some(x=>x.d===k)||sxE().some(x=>x.d===k),en=sxE().filter(x=>x.d===k),her=en.some(x=>x.her)||s.h.some(x=>x.d===k&&x.k==='her');
-  cells+='<button class="sxd'+(bed?' bed':any?' any':'')+(k===t?' now':'')+(k>t?' fut':'')+'" data-d="'+k+'">'+d+(her?'<em>💦</em>':en.length?'<em>•</em>':'')+'</button>'}
+  const rt=sxRt(k),R=rt?SXR[rt-1]:null;cells+='<button class="sxd'+(bed?' bed':any?' any':'')+(R?' srt':'')+(k===t?' now':'')+(k>t?' fut':'')+'" data-d="'+k+'"'+(R?' style="--rc:'+R[3]+'"':'')+'>'+d+(R?'<em class="re">'+R[1]+'</em>':'')+(her?'<em>💦</em>':en.length&&!R?'<em>•</em>':'')+'</button>'}
  el.innerHTML='<div class="sxtop"><button class="sxring" id="sxNew"><b>'+(ago===null?'—':ago===0?'0':ago)+'</b><small>'+(ago===null?'ещё не было':ago===0?'сегодня было':plural(ago,'день','дня','дней')+' без')+'</small><span>+ записать</span></button>'
   +'<div class="sxsum"><div><b>'+mn+'</b><small>'+plural(mn,'ночь','ночи','ночей')+' в '+base.toLocaleDateString('ru-RU',{month:'long'}).replace(/ь$/,'е').replace(/й$/,'е').replace(/т$/,'те')+'</small></div><div><b>'+l30+'</b><small>за 30 дней</small></div><div><b>'+sxNights()+'</b><small>всего</small></div></div></div>'
   +'<div class="sxmh"><button class="linkbtn" id="sxPrev">‹</button><b>'+base.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})+'</b><button class="linkbtn" id="sxNext"'+(sxMo>=0?' disabled':'')+'>›</button></div>'
   +'<div class="sxcal"><u>Пн</u><u>Вт</u><u>Ср</u><u>Чт</u><u>Пт</u><u>Сб</u><u>Вс</u>'+cells+'</div>'
-  +'<div class="sxleg"><span><i class="bed"></i>ночь</span><span><i class="any"></i>поцелуи, ласки</span><span>💦 она кончила</span><button class="linkbtn" id="sxSt">Статистика →</button></div>';
+  +'<div class="sxleg"><span><i class="bed"></i>ночь</span><span><i class="any"></i>поцелуи, ласки</span><span>💦 она кончила</span><span>😐🙂😊😍🤯 цвет — оценка</span><button class="linkbtn" id="sxSt">Статистика →</button></div>';
  $('sxPrev').onclick=()=>{sxMo--;renderSxCal()};$('sxNext').onclick=()=>{if(sxMo<0){sxMo++;renderSxCal()}};$('sxNew').onclick=()=>sxForm(t);$('sxSt').onclick=sxStats;
  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(k>t)return;sxDaySheet(k)})}
 /* быстрые отметки дня → запись на девушку (без повторного XP); из чата — шифр имени nmH, имён в remote.json нет */
@@ -2871,11 +2878,12 @@ function sxClaim(d,who){const s=sxS(),used=new Set(sxE().flatMap(e=>e.hid||[])),
  sxE().push({id:Date.now().toString(36)+'c',d,tm:'',who:who.trim().slice(0,24),acts:acts.concat(ks.includes('her')?['her']:[],ks.includes('safe')?['safe']:[],ks.includes('back')?['back']:[]),hid:H.map(x=>x.id),safe:ks.includes('safe'),her:ks.includes('her'),me:false,dur:'',rate:0,mood:'',note:''});save();return true}
 function sxDaySheet(d){const en=sxE().filter(x=>x.d===d),qa=sxDayActs(d).filter(k=>!en.some(e=>(e.hid||[]).length&&e.acts.includes(k))),nm=k=>{const e=SX.find(x=>x[0]===k);return e?e[1]+' '+e[2]:k};
  sheet('<h3>'+parseD(d).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+'</h3>'
-  +(en.length?en.map(e=>'<div class="sxent"><div class="sxeh"><b>'+(e.who?esc(e.who):'Она')+(e.tm?' · '+e.tm:'')+'</b><span>'+(e.rate?'★'.repeat(e.rate):'')+' '+(e.mood||'')+'</span></div><div class="sxea">'+e.acts.map(nm).join(' · ')+'</div><small>'+[e.safe?'🛡 с резинкой':'',e.her?'💦 она кончила':'',e.me?'ты кончил':'',e.dur?'⏱ '+(SXDUR.find(x=>x[0]===e.dur)||['',''])[1]+(e.dur==='90'?'':' мин'):''].filter(Boolean).join(' · ')+'</small>'+(e.note?'<p>'+esc(e.note)+'</p>':'')+(e.db?'<p>省 '+[e.db.ok.length?'вышло: '+e.db.ok.join(', ').toLowerCase():'',e.db.nx?'в следующий раз: '+e.db.nx.toLowerCase():'',e.db.hr||'',e.db.t?esc(e.db.t):''].filter(Boolean).join(' · ')+'</p>':'')+'<div class="sxeb"><button class="linkbtn" data-ed="'+e.id+'">✎ изменить</button>'+(sxBedE(e)||e.db?'<button class="linkbtn" data-db="'+e.id+'">'+(e.db?'разбор':'+ разбор')+'</button>':'')+(e.who&&sxPGet(e.who)?'<button class="linkbtn" data-gw="'+esc(e.who)+'">карточка</button>':'')+'<button class="linkbtn" data-del="'+e.id+'">удалить</button></div></div>').join(''):'')
+  +(en.length?en.map(e=>'<div class="sxent"><div class="sxeh"><b>'+(e.who?esc(e.who):'Она')+(e.tm?' · '+e.tm:'')+'</b><span>'+(e.rate?SXR[e.rate-1][1]+' '+SXR[e.rate-1][2]:'')+'</span></div><div class="sxrq">'+SXR.map(x=>'<button class="'+(+e.rate===x[0]?'on':'')+'" data-rt="'+e.id+':'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="sxea">'+e.acts.map(nm).join(' · ')+'</div><small>'+[e.safe?'🛡 с резинкой':'',e.her?'💦 она кончила':'',e.me?'ты кончил':'',e.dur?'⏱ '+(SXDUR.find(x=>x[0]===e.dur)||['',''])[1]+(e.dur==='90'?'':' мин'):''].filter(Boolean).join(' · ')+'</small>'+(e.note?'<p>'+esc(e.note)+'</p>':'')+(e.db?'<p>省 '+[e.db.ok.length?'вышло: '+e.db.ok.join(', ').toLowerCase():'',e.db.nx?'в следующий раз: '+e.db.nx.toLowerCase():'',e.db.hr||'',e.db.t?esc(e.db.t):''].filter(Boolean).join(' · ')+'</p>':'')+'<div class="sxeb"><button class="linkbtn" data-ed="'+e.id+'">✎ изменить</button>'+(sxBedE(e)||e.db?'<button class="linkbtn" data-db="'+e.id+'">'+(e.db?'разбор':'+ разбор')+'</button>':'')+(e.who&&sxPGet(e.who)?'<button class="linkbtn" data-gw="'+esc(e.who)+'">карточка</button>':'')+'<button class="linkbtn" data-del="'+e.id+'">удалить</button></div></div>').join(''):'')
   +(qa.length?'<p class="mut" style="font-size:13px">Быстрые отметки: '+qa.map(nm).join(' · ')+'</p><div class="lbl">Это была</div><div class="chips" id="sxCl">'+sxNames().slice(0,8).map(n=>'<button class="chp" data-cl="'+esc(n)+'">'+esc(n)+'</button>').join('')+'<button class="chp" data-cl="">+ другая</button></div>':'')
   +(!en.length&&!qa.length?'<p class="mut">В этот день ничего не записано.</p>':'')
   +'<button class="btn gold" id="sxAdd" style="width:100%;margin-top:12px">+ Запись на этот день</button><button class="linkbtn" id="sxX" style="display:block;margin:10px auto 0">Закрыть</button>');
  $('sxAdd').onclick=()=>sxForm(d);$('sxX').onclick=closeSheet;
+ document.querySelectorAll('#sheetIn [data-rt]').forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.rt.split(':'),e=sxE().find(x=>x.id===id);if(!e)return;e.rate=+e.rate===+n?0:+n;SFX.tap();save();render();sxDaySheet(d)});
  document.querySelectorAll('#sheetIn [data-cl]').forEach(b=>b.onclick=()=>{let n=b.dataset.cl;if(!n)n=(prompt('Как её зовут?')||'').trim();if(!n)return;if(sxClaim(d,n)){render();toast('Записано: '+n);sxDaySheet(d)}});
  document.querySelectorAll('#sheetIn [data-ed]').forEach(b=>b.onclick=()=>{const e=sxE().find(x=>x.id===b.dataset.ed);if(e)sxForm(e.d,e.id)});
  document.querySelectorAll('#sheetIn [data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Удалить запись? Опыт за неё вернётся.'))return;sxDel(b.dataset.del);sxDaySheet(d)});
@@ -2972,7 +2980,7 @@ function sxForm(d,eid,pw){const ed=eid?sxE().find(x=>x.id===eid):null;const name
   +'<div class="lbl">Что было</div><div class="sxchs">'+SX.filter(e=>!['safe','her','back'].includes(e[0])).map(e=>chip('a',e[0],e[1]+' '+e[2])).join('')+'</div>'
   +'<div class="lbl">Детали</div><div class="sxchs">'+chip('f','safe','🛡 С резинкой')+chip('f','her','💦 Она кончила')+chip('f','me','Ты кончил')+chip('f','back','📩 Позвала снова')+'</div>'
   +'<div class="lbl">Сколько длилось</div><div class="sxchs">'+SXDUR.map(x=>chip('u',x[0],x[1])).join('')+'</div>'
-  +'<div class="lbl">Как было</div><div class="sxchs">'+[1,2,3,4,5].map(n=>chip('r',n,'★'.repeat(n))).join('')+'</div><div class="sxchs">'+SXMOOD.map(x=>chip('m',x,x)).join('')+'</div>'
+  +'<div class="lbl">Оценка ночи</div><div class="sxrt">'+SXR.map(x=>chip('r',x[0],'<i>'+x[1]+'</i><small>'+x[2]+'</small>')).join('')+'</div>'
   +'<div class="lbl">Заметка</div><textarea id="sxN" class="inp" rows="2" maxlength="300" placeholder="что понравилось, что попробовать в следующий раз"></textarea>'
   +'<button class="btn gold" id="sxOk" style="width:100%;margin-top:14px">'+(ed?'Сохранить изменения':'Сохранить')+'</button>'+(ed?'<p class="mut" style="font-size:12px;text-align:center;margin-top:8px">Опыт пересчитается: убранное вернётся, добавленное начислится</p>':'')+'<button class="linkbtn" id="sxX" style="display:block;margin:10px auto 0">Отмена</button>');
  const R=$('sheetIn'),one=(a,v)=>R.querySelectorAll('[data-'+a+']').forEach(b=>b.classList.toggle('on',b.dataset[a]===String(v)));
