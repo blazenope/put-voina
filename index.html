@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-152">
+<meta name="pv-build" content="expedition-153">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -319,7 +319,7 @@ details.hint summary::before{content:"▸ "}details.hint[open] summary::before{c
 .hph .linkbtn{font-size:12px}
 .hpm{display:flex;flex-wrap:wrap;gap:6px}
 .hpm:empty{display:none}.hpm:empty+.btn.wide{margin-top:0}
-.hpc{display:inline-flex;align-items:baseline;gap:5px;padding:8px 11px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge)}
+.hpc.slp{cursor:pointer}.hpc{display:inline-flex;align-items:baseline;gap:5px;padding:8px 11px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge)}
 .hpc i{font-style:normal;font-size:13px}
 .hpc b{font:900 17px var(--disp);color:var(--ink)}
 .hpc small{font:700 10.5px var(--body);color:var(--ink3)}
@@ -3766,10 +3766,15 @@ function renderSteps(){const c=$('hpM');if(!c)return;const d=today(),h=hdGet(d),
  const sl=h.sleep||((S.mood[d]||{}).s)||null;
  const chip=(ic,v,l,cl)=>'<span class="hpc'+(cl?' '+cl:'')+'"><i>'+ic+'</i><b>'+v+'</b><small>'+l+'</small></span>';
  let H=chip('👟',st?st.toLocaleString('ru-RU'):'—',st?(nx?'до '+nx[0]/1000+'к: +'+nx[1]+' XP':'все награды'):'шаги',st>=10000?'g':'')
-  +chip('😴',sl?fmtH(sl):'—','сон',sl?(sl>=7&&sl<=9?'g':sl<6?'b':''):'');
+  +chip('😴',sl?fmtH(sl):'—',sl?'сон ✎':'сон · отметить',(sl?(sl>=7&&sl<=9?'g':sl<6?'b':''):'')+' slp');
  if(h.kcal)H+=chip('🔥',h.kcal,'ккал');if(h.ex)H+=chip('⏱',h.ex,'мин');if(h.rhr)H+=chip('❤️',h.rhr,'пульс');
  c.innerHTML=H;c.classList.toggle('hide',!st&&!sl&&!h.kcal&&!h.ex&&!h.rhr);$('hpAt').textContent=h.at?'синхр. '+hm(h.at):''}
-$('hpSync').onclick=()=>{buzz();hpSync()};$('hpAt').onclick=()=>stepsGuide();
+$('hpSync').onclick=()=>{buzz();hpSync()};$('hpM').addEventListener('click',e=>{if(e.target.closest('.slp'))sleepSheet()});
+/* сон за прошлую ночь — в любое время дня (тап по «😴 сон» в карточке «Тело») */
+function sleepSheet(){const d=today(),cur=(S.mood[d]||{}).s||0,V=[4,5,5.5,6,6.5,7,7.5,8,8.5,9,10,11];
+ sheet('<h3>😴 Сколько спал прошлой ночью</h3><p class="mut" style="margin:0 0 10px;font-size:13px">7–9 ч — +10% опыта за дела сегодня, меньше 6 — −15%.</p><div class="scale" id="slpS" style="flex-wrap:wrap">'+V.map(v=>'<button data-v="'+v+'"'+(cur==v?' class="on"':'')+'>'+String(v).replace('.',',')+'</button>').join('')+'</div><button class="linkbtn" id="slpX" style="display:block;margin:12px auto 0">Закрыть</button>');
+ $('slpX').onclick=closeSheet;
+ $('slpS').querySelectorAll('button').forEach(b=>b.onclick=()=>{const first=!(S.mood[d]||{}).s;S.mood[d]=Object.assign({},S.mood[d],{s:+b.dataset.v});if(first)award(5,'wil','отметка сна',{dmg:5});SFX.tap();save();closeSheet();render();toast('Сон: '+fmtH(+b.dataset.v))})}$('hpAt').onclick=()=>stepsGuide();
 function stepsGuide(){const P='<p style="font-size:14px;line-height:1.5;margin:4px 0 10px">';
  sheet('<h3>⟳ Шаги с iPhone</h3><p class="mut" style="font-size:13.5px;line-height:1.45;margin-top:0">Сайт не видит «Здоровье». Мостик — маленькая команда в приложении <b>Команды</b> (Shortcuts): она копирует число шагов, а ты здесь жмёшь ⟳. Настраивается один раз, всего 3 действия. Сон приложение считает само по «Ложусь спать».</p>'
  +'<div class="lbl">1. Собери команду</div><ol class="hpg">'
