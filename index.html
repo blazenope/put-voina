@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-180">
+<meta name="pv-build" content="expedition-181">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -4601,7 +4601,7 @@ function mucC(){let r=Math.random()*MUCW;for(const c of MUC){r-=c[2];if(r<=0)ret
 function mucMan(age,c){c=c||mucC();if(!age){do{age=18+Math.floor(Math.random()*48)}while(Math.random()>(age<45?1:.75))}
  const zh=gRnd(),h=Math.round(c[3]+zh*7-(age>45?(age-45)*.1:0)),bmi=clp(c[4]-1.5+Math.min(Math.max(age-18,0),37)*.08+gRnd()*3.8,17,42),w=Math.round(bmi*(h/100)**2);
  const zl=.12*zh+.993*gRnd(),zg=.55*zl+.835*gRnd();
- return{c,age,h,w,bmi,name:rnd(c[5].split(' ')),len:clp(half(PL.m+zl*PL.sl),7.5,21),gir:clp(half(PL.g+zg*PL.sg),8,16)}}
+ return{c,age,h,w,bmi,name:rnd(c[5].split(' ')),len:clp(Math.round((PL.m+zl*PL.sl)*10)/10,7.5,21),gir:clp(Math.round((PL.g+zg*PL.sg)*10)/10,8,16)}}
 /* доля мужчин Мюнхена ниже меня по росту / легче — один раз Монте-Карло */
 let HPOP=null;const hPop=()=>HPOP||(HPOP=Array.from({length:6000},()=>mucMan()));
 const pctH=h=>Math.round(hPop().filter(q=>q.h<h).length/hPop().length*100);
@@ -4625,8 +4625,8 @@ function manBattle(){const b=S.body||{},p=mucMan();let me=0,th=0;const rows=[];
  const sg=(d,t)=>Math.abs(d)<=t?0:Math.sign(d);
  add('Рост',1,b.h,p.h,v=>v+' см',sg(b.h-p.h,1));
  if(b.w){const mb=b.w/(b.h/100)**2;add('Вес · форма',1,b.w,p.w,v=>v+' кг',sg(Math.abs(p.bmi-23.5)-Math.abs(mb-23.5),.6))}
- add('Длина',2,b.len,p.len,v=>String(v).replace('.',',')+' см',sg(b.len-p.len,.25));
- if(b.gir)add('Обхват',2,b.gir,p.gir,v=>String(v).replace('.',',')+' см',sg(b.gir-p.gir,.25));
+ add('Длина',2,b.len,p.len,v=>String(v).replace('.',',')+' см',sg(b.len-p.len,.3));
+ if(b.gir)add('Обхват',2,b.gir,p.gir,v=>String(v).replace('.',',')+' см',sg(b.gir-p.gir,.3));
  S.rndN=(S.rndN||0)+1;if(me>th)S.rndW=(S.rndW||0)+1;save();
  const verdict='<div class="cv '+(me>th?'w':me<th?'l':'d')+'"><b>'+(me>th?'🏆 ПОБЕДА':me<th?'ПОРАЖЕНИЕ':'НИЧЬЯ')+'</b><span>'+me+' : '+th+'</span><small>'+(me>th?esc(p.name)+' молча застёгивает ширинку.':me<th?esc(p.name)+' сегодня крупнее. Бывает: таких ~'+Math.max(1,100-pctL(b.len))+'% по длине.':'Равные.')+'</small></div>';
  sheet('<h3>⚔️ Батл с мужиком</h3><div class="rp"><span>'+p.c[0]+'</span><div><b>'+esc(p.name)+', '+p.age+'</b><small>случайный мужчина Мюнхена · '+p.c[1]+'</small></div></div>'
@@ -4706,9 +4706,9 @@ function exGame(){const b=S.body||{},c=mucC(),age=(()=>{let a;do{a=19+Math.floor
  const her=rnd(c[6].split(' ')),p0=age<21?.15:age<25?.07:.03,mean=Math.max(.5,.55*(age-16)-1);
  const n=Math.random()<p0?0:1+nbin(mean,1.2);
  const ex=Array.from({length:Math.min(n,60)},()=>{const a=clp(Math.round(age+1.5+gRnd()*4),16,60);return mucMan(a,Math.random()<.7?c:null)});
- const L=ex.concat([{me:1,name:'Ты',len:b.len,gir:b.gir||0,c:['🫵','']}]).sort((x,y)=>y.len-x.len||(y.gir-x.gir));
- const rkL=L.findIndex(x=>x.me)+1,rkG=ex.filter(x=>x.gir>(b.gir||0)).length+1,big=ex.length?ex.reduce((x,y)=>y.len>x.len?y:x):null,topL=!ex.some(x=>x.len>b.len),topG=b.gir&&!ex.some(x=>x.gir>b.gir);
- const pBig=n?Math.round(Math.pow(ncdf((b.len-PL.m)/PL.sl),n)*100):100;
+ const TL=.3,TG=.3,kL=x=>x.me?x.len+TL:x.len,L=ex.concat([{me:1,name:'Ты',len:b.len,gir:b.gir||0,c:['🫵','']}]).sort((x,y)=>kL(y)-kL(x)||(y.gir-x.gir));
+ const rkL=L.findIndex(x=>x.me)+1,rkG=ex.filter(x=>x.gir>(b.gir||0)+TG).length+1,big=ex.length?ex.reduce((x,y)=>y.len>x.len?y:x):null,topL=!ex.some(x=>x.len>b.len+TL),topG=b.gir&&!ex.some(x=>x.gir>b.gir+TG);
+ const pBig=n?Math.round(Math.pow(ncdf((b.len+TL-PL.m)/PL.sl),n)*100):100;
  S.exN=(S.exN||0)+1;if(n&&topL)S.exTop=(S.exTop||0)+1;save();
  const say=n===0?'Ты у неё первый — сравнивать не с кем. Медленно, много прелюдии и спрашивай, как ей.'
   :topL&&topG?'Самый большой из всех её мужчин. Она заметит — начни медленно, со смазкой, глубину пусть ведёт она.'
