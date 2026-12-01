@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-175">
+<meta name="pv-build" content="expedition-176">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1545,6 +1545,8 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .sxd em.hd{left:50%;right:auto;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff;opacity:.85}.hdl{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:middle}
 .rtl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;vertical-align:middle}.rtl i:last-of-type{margin-right:6px}
 .hur.cold{border-color:color-mix(in srgb,var(--mp) 45%,transparent)}.hur>div[data-gw]{cursor:pointer;min-width:0}.hur .btn.sm{padding:7px 12px}
+.szl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge)}.szl b{font:600 15px var(--disp)}.szl small{font-size:11.5px;color:var(--ink3)}.szl i{font-style:normal;color:var(--ink3)}.szl em{font-style:normal;margin-left:auto;color:var(--ink3)}
+.szq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.szq button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge);font-size:20px}.szq small{font-size:11px;color:var(--ink2)}.szq button:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -1643,6 +1645,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
     <section class="pnl"><div class="ttl"><h2>Сегодня</h2><span class="c" id="drgTd"></span></div><div id="drgToday"></div></section>
     <section class="pnl"><div class="ttl"><h2>Дракон</h2><span class="c" id="drgLvN"></span></div><div id="drg"></div></section>
     <section class="pnl"><div class="ttl"><h2>Тренировки</h2><span class="c" id="drgXc"></span></div><div id="drgX"></div></section>
+    <section class="pnl"><div class="ttl"><h2>📏 Размер</h2></div><div id="szBox"></div></section>
   </div>
   <div data-seg="love" hidden style="display:none!important"><!-- 29.11: Линия Сердца убрана по просьбе, код и данные S.love живы -->
     <section class="pnl love" id="loveSec">
@@ -1657,9 +1660,6 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
   </div>
   <div data-seg="hunt">
     <section class="pnl"><div class="ttl"><h2>🎯 Охота</h2><span class="c" id="huCnt"></span></div><div id="huBox"></div></section>
-  </div>
-  <div data-seg="size">
-    <section class="pnl"><div class="ttl"><h2>📏 Размер</h2></div><div id="szBox"></div></section>
   </div>
   <div data-seg="sx">
     <section class="pnl" id="sxSec"><div class="ttl"><h2>Было с ней <span lang="ja">艶</span></h2><span class="c" id="sxCnt"></span></div><div id="sxCal"></div><div id="sxGirls"></div><p class="mut" id="sxStat"></p><div class="lbl">Быстро отметить</div><div class="chips sxwho" id="sxWho"></div><div class="engrid" id="sxGrid"></div><div id="sxUndo"></div></section>
@@ -4592,18 +4592,12 @@ let HPOP=null;const hPop=()=>HPOP||(HPOP=Array.from({length:6000},()=>mucMan()))
 const pctH=h=>Math.round(hPop().filter(q=>q.h<h).length/hPop().length*100);
 const pctL=l=>Math.round(ncdf((l-PL.m)/PL.sl)*100),pctG=g=>Math.round(ncdf((g-PL.g)/PL.sg)*100);
 const sizeLock=()=>{const n=28-Math.floor((Date.now()-(S.bodyAt||0))/864e5);return S.body&&S.body.len&&n>0?n:0};
-function renderSize(){const el=$('szBox');if(!el)return;const b=S.body||{};let h='';
- if(b.len||b.h){const R=[];
-  if(b.len)R.push(['Длина',b.len+' см','длиннее, чем у '+pctL(b.len)+'% мужчин']);
-  if(b.gir)R.push(['Обхват',b.gir+' см','толще, чем у '+pctG(b.gir)+'%']);
-  if(b.h)R.push(['Рост',b.h+' см','выше '+pctH(b.h)+'% мужчин Мюнхена']);
-  if(b.w&&b.h){const bmi=b.w/(b.h/100)**2;R.push(['Вес',b.w+' кг','ИМТ '+bmi.toFixed(1)+(bmi<18.5?' · недобор':bmi<25?' · норма':bmi<30?' · лишний вес':' · ожирение')])}
-  if(b.gir)R.push(['Презерватив',condomW(b.gir),'по обхвату']);
-  h+='<div class="szr">'+R.map(x=>'<div><small>'+x[0]+'</small><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div>').join('')+'</div>'}
- else h+='<p class="mut" style="font-size:13px;margin:0 0 8px">Введи размеры — они хранятся только на телефоне и нужны для батлов.</p>';
- if(lapses().some(x=>x.first==='Фото/замеры себя'))h+='<div class="rule" style="margin:10px 0"><b>Замеры уже были первым звеном срыва</b><span>Меряй днём и не чаще раза в месяц. Возбуждён и один — не меряй, выходи из комнаты.</span></div>';
- h+='<div class="szb"><button class="btn gold" id="szBat"'+(b.len&&b.h?'':' disabled')+'>⚔️ Батл с мужиком</button><button class="btn gold" id="szEx"'+(b.len?'':' disabled')+'>💋 Её бывшие</button></div><button class="btn gold" id="szPr" style="width:100%;margin-top:8px"'+(b.len&&b.h?'':' disabled')+'>💘 Идеальная пара</button><button class="btn" id="szFc" style="width:100%;margin-top:8px">🔮 Прогноз моих показателей</button>'
-  +'<button class="linkbtn" id="szEd" style="display:block;margin:10px auto 0">'+(b.len||b.h?'✎ Изменить размеры':'Ввести размеры')+'</button>';
+function renderSize(){const el=$('szBox');if(!el)return;const b=S.body||{},c=v=>String(v).replace('.',',');let h='';
+ if(b.len||b.h){const P=[];if(b.len)P.push('<b>'+c(b.len)+(b.gir?' × '+c(b.gir):'')+'</b> <small>топ '+Math.max(1,100-pctL(b.len))+'%</small>');if(b.h)P.push('<b>'+b.h+' см</b> <small>выше '+pctH(b.h)+'%</small>');if(b.w)P.push('<b>'+b.w+' кг</b>'+(b.h?' <small>ИМТ '+(b.w/(b.h/100)**2).toFixed(1)+'</small>':''));
+  h+='<button class="szl" id="szEd">'+P.join('<i>·</i>')+'<em>✎</em></button>'}
+ else h+='<button class="szl" id="szEd"><small>Ввести рост, вес и размер — для батлов</small><em>✎</em></button>';
+ if(lapses().some(x=>x.first==='Фото/замеры себя'))h+='<p class="mut" style="font-size:12px;margin:6px 0 0">Замеры были первым звеном срыва — меряй днём, не чаще раза в месяц.</p>';
+ const on=b.len&&b.h;h+='<div class="szq"><button id="szBat"'+(on?'':' disabled')+'>⚔️<small>Батл</small></button><button id="szEx"'+(b.len?'':' disabled')+'>💋<small>Её бывшие</small></button><button id="szPr"'+(on?'':' disabled')+'>💘<small>Пара</small></button><button id="szFc">🔮<small>Прогноз</small></button></div>';
  el.innerHTML=h;$('szEd').onclick=sizeForm;$('szBat').onclick=()=>{buzz();manBattle()};$('szEx').onclick=()=>{buzz();exGame()};$('szFc').onclick=()=>{buzz();fcSheet()};$('szPr').onclick=()=>{buzz();pairSheet()}}
 function sizeForm(){const b=S.body||{},lk=sizeLock(),f=(k,l,ph,dis)=>'<label class="mef"><span>'+l+'</span><input type="text" inputmode="decimal" id="sz_'+k+'" value="'+(b[k]||'')+'" placeholder="'+ph+'"'+(dis?' disabled':'')+'></label>';
  sheet('<h3>📏 Мои размеры</h3><p class="mut" style="font-size:12.5px">Только на этом телефоне. Член — в эрекции: длина сверху от лобка (прижми линейку к кости), обхват — по середине ствола.'+(lk?' Длину и обхват можно поменять через '+lk+' '+plural(lk,'день','дня','дней')+'.':'')+'</p>'
@@ -4983,7 +4977,7 @@ const NAVI={day:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2
  drg:'<path d="M12 21.5c3.9 0 6.5-2.7 6.5-6.4 0-4.6-4.3-6.6-4.6-11.6-2.6 1.6-4 4.2-4 6.6-1.1-.7-1.8-1.9-2-3.3-1.7 1.8-2.9 4.4-2.9 7.6 0 4.1 2.8 7.1 7 7.1z"/>',
  hero:'<path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 12.2l2.1 2.1 4.1-4.3"/>',
  shop:'<path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/>'};
-const SEGS={drg:[['drg','Дракон'],['hunt','Охота'],['size','Размер'],['sx','Постель']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']],shop:[['loot','Сундуки'],['rw','Награды'],['buy','Товары'],['cat','Котик']]};
+const SEGS={drg:[['drg','Дракон'],['hunt','Охота'],['sx','Постель']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']],shop:[['loot','Сундуки'],['rw','Награды'],['buy','Товары'],['cat','Котик']]};
 /* 29.11: вкладки и прокрутка помнятся только пока приложение открыто. Вышел из приложения (дольше 10 с) или открыл заново — «Сегодня» сверху. */
 const UIK=KEY+'_ui';let UIS={seg:{},y:{}};try{localStorage.removeItem(UIK)}catch(e){}
 function uiSave(){}
