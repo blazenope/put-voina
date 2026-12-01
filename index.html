@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-166">
+<meta name="pv-build" content="expedition-167">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1527,6 +1527,9 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .sn2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.snc{background:var(--panel2);border:1px solid var(--edge);border-radius:14px;padding:10px;min-width:0}.snc.w{border-color:var(--ok)}.snc.l{opacity:.75}
 .snh{display:flex;flex-direction:column;gap:1px;margin-bottom:4px}.snh span{font-size:22px}.snh b{font:600 14.5px var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.snh small{font-size:11.5px;color:var(--ink3)}
 .snc .snr{grid-template-columns:auto 1fr;gap:2px 8px;padding:5px 0}.snc .snr small{grid-column:1/-1}.sng{font-size:12px;color:var(--ink2);margin-top:4px}
+.fcl{display:flex;flex-direction:column;gap:8px;margin-top:10px}.fcr{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--edge)}
+.fcr i{font-style:normal;font-size:22px;line-height:1.2;text-align:center}.fcr small{font-size:12px;color:var(--ink3);display:block}.fcr b{font:600 16px/1.3 var(--disp)}.fcr b em{font-style:normal;color:var(--ink3);margin:0 2px}
+.fcr span{display:block;font-size:12px;line-height:1.4;color:var(--ink2);margin-top:2px}.fcr.up{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}.fcr.dn{border-color:color-mix(in srgb,var(--hp) 40%,transparent)}.fcr .btn{margin-top:6px}
 </style>
 </head>
 <body>
@@ -1657,6 +1660,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
       <div class="hc"><div class="spr" id="heroSpr"></div>
         <div class="hci"><h3 id="heroRank"></h3><div class="mut" id="heroLvl"></div><div class="gauge g-xp"><i id="heroXp"></i></div><div class="mut sm" id="heroNext"></div></div></div>
       <div id="trial"></div>
+      <button class="btn" id="heroFc" style="width:100%;margin-top:10px">🔮 Прогноз: где я буду через месяц</button>
     </section>
     <section class="pnl"><div class="ttl"><h2>Снаряжение</h2><span class="c" id="eqSum"></span></div><div id="eqBox"></div></section>
     <section class="pnl"><div class="ttl"><h2>Характеристики</h2></div><div id="stats"></div></section>
@@ -4527,14 +4531,14 @@ function renderSize(){const el=$('szBox');if(!el)return;const b=S.body||{};let h
   h+='<div class="szr">'+R.map(x=>'<div><small>'+x[0]+'</small><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div>').join('')+'</div>'}
  else h+='<p class="mut" style="font-size:13px;margin:0 0 8px">Введи размеры — они хранятся только на телефоне и нужны для батлов.</p>';
  if(lapses().some(x=>x.first==='Фото/замеры себя'))h+='<div class="rule" style="margin:10px 0"><b>Замеры уже были первым звеном срыва</b><span>Меряй днём и не чаще раза в месяц. Возбуждён и один — не меряй, выходи из комнаты.</span></div>';
- h+='<div class="szb"><button class="btn gold" id="szBat"'+(b.len&&b.h?'':' disabled')+'>⚔️ Батл с мужиком</button><button class="btn gold" id="szEx"'+(b.len?'':' disabled')+'>💋 Её бывшие</button></div>'
+ h+='<div class="szb"><button class="btn gold" id="szBat"'+(b.len&&b.h?'':' disabled')+'>⚔️ Батл с мужиком</button><button class="btn gold" id="szEx"'+(b.len?'':' disabled')+'>💋 Её бывшие</button></div><button class="btn" id="szFc" style="width:100%;margin-top:8px">🔮 Прогноз моих показателей</button>'
   +'<button class="linkbtn" id="szEd" style="display:block;margin:10px auto 0">'+(b.len||b.h?'✎ Изменить размеры':'Ввести размеры')+'</button>';
- el.innerHTML=h;$('szEd').onclick=sizeForm;$('szBat').onclick=()=>{buzz();manBattle()};$('szEx').onclick=()=>{buzz();exGame()}}
+ el.innerHTML=h;$('szEd').onclick=sizeForm;$('szBat').onclick=()=>{buzz();manBattle()};$('szEx').onclick=()=>{buzz();exGame()};$('szFc').onclick=()=>{buzz();fcSheet()}}
 function sizeForm(){const b=S.body||{},lk=sizeLock(),f=(k,l,ph,dis)=>'<label class="mef"><span>'+l+'</span><input type="text" inputmode="decimal" id="sz_'+k+'" value="'+(b[k]||'')+'" placeholder="'+ph+'"'+(dis?' disabled':'')+'></label>';
  sheet('<h3>📏 Мои размеры</h3><p class="mut" style="font-size:12.5px">Только на этом телефоне. Член — в эрекции: длина сверху от лобка (прижми линейку к кости), обхват — по середине ствола.'+(lk?' Длину и обхват можно поменять через '+lk+' '+plural(lk,'день','дня','дней')+'.':'')+'</p>'
   +'<div class="megrid">'+f('len','Длина, см','14',lk)+f('gir','Обхват, см','12',lk)+f('h','Рост, см','180')+f('w','Вес, кг','75')+'</div><button class="btn gold" id="szOk" style="width:100%;margin-top:12px">Сохранить</button>');
  $('szOk').onclick=()=>{const g=(k,a,z)=>{const v=parseFloat(String($('sz_'+k).value).replace(',','.'));return v>=a&&v<=z?Math.round(v*10)/10:0};const o=Object.assign({},S.body||{});
-  if(!lk){const L=g('len',5,30),G=g('gir',5,25);if(L!==(o.len||0)||G!==(o.gir||0))S.bodyAt=Date.now();o.len=L;o.gir=G}o.h=g('h',140,230);o.w=g('w',35,250);S.body=o;save();closeSheet();renderSize();toast('Сохранено на телефоне')}}
+  if(!lk){const L=g('len',5,30),G=g('gir',5,25);if(L!==(o.len||0)||G!==(o.gir||0))S.bodyAt=Date.now();o.len=L;o.gir=G}o.h=g('h',140,230);o.w=g('w',35,250);if(o.w){S.wH=S.wH||{};S.wH[today()]=o.w}S.body=o;save();closeSheet();renderSize();toast('Сохранено на телефоне')}}
 /* ⚔️ Батл с мужиком: рост 1 очко, форма 1, длина 2, обхват 2 — член решает */
 function manBattle(){const b=S.body||{},p=mucMan();let me=0,th=0;const rows=[];
  const add=(lab,pts,a,v,fmt,s)=>{const r=s>0?'me':s<0?'th':'';if(s>0)me+=pts;if(s<0)th+=pts;rows.push('<div class="cr '+r+'"><span>'+lab+(pts>1?' ×'+pts:'')+'</span><b>'+fmt(a)+(s>0?' 🏆':'')+'</b><i>'+(s>0?'◀':s<0?'▶':'＝')+'</i><b>'+fmt(v)+(s<0?' 🏆':'')+'</b></div>')};
@@ -4551,6 +4555,32 @@ function manBattle(){const b=S.body||{},p=mucMan();let me=0,th=0;const rows=[];
   +'<div class="row2"><button class="btn gold" id="mbN">⚔️ Ещё один</button><button class="btn" id="mbX">Закрыть</button></div>');
  $('mbN').onclick=()=>{buzz();manBattle()};$('mbX').onclick=closeSheet}
 /* 💋 Её бывшие: случайная девушка, сколько у неё было до тебя, их размеры и твоё место */
+/* 🔮 Прогноз (02.12.2026): твои реальные данные за 14 дней → где ты будешь через 7/30/90 дней при нынешнем темпе */
+let FCN=30;
+function fcData(){const t=today(),last=n=>Array.from({length:n},(_,i)=>shift(t,-i-1)),L14=last(14);
+ const xpR=L14.reduce((a,d)=>a+((S.xpd||{})[d]||0),0)/14;
+ const st=L14.map(d=>((S.hd||{})[d]||{}).steps).filter(x=>x>0),stA=st.length?Math.round(st.reduce((a,b)=>a+b,0)/st.length):0;
+ const sl=L14.map(d=>((S.mood||{})[d]||{}).s||((S.hd||{})[d]||{}).sleep).filter(x=>x>0),slA=sl.length?sl.reduce((a,b)=>a+b,0)/sl.length:0;
+ const vid=L14.filter(d=>vidDone(d)).length/14;
+ const lp=lapses().filter(x=>x.at>Date.now()-60*864e5).length,lam=Math.max(lp,.5)/60;
+ const dmg=last(7).reduce((a,d)=>a+(((S.ds||{})[d]||{}).dmg||0),0)/7;
+ const wh=Object.entries(S.wH||{}).sort((a,b)=>a[0]<b[0]?-1:1);let wSl=null;if(wh.length>=2){const[d0,w0]=wh[0],[d1,w1]=wh[wh.length-1],dd=dDiff(d0,d1);if(dd>=7)wSl=(w1-w0)/dd}
+ return{xpR,stA,stN:st.length,slA,vid,lam,lp,dmg,wh,wSl,gR:goldRate()||DAYG}}
+function fcSheet(n){if(n)FCN=n;const N=FCN,D=fcData(),li=lvlInfo(S.xp),l2=lvlInfo(S.xp+D.xpR*N).l,cur=cleanDays(),best=bestDays(),pNo=Math.exp(-D.lam*N),need=Math.max(0,best+1-cur),pRec=Math.exp(-D.lam*need);
+ const R=[],row=(ic,lab,now,then,note,cls)=>R.push('<div class="fcr'+(cls?' '+cls:'')+'"><i>'+ic+'</i><div><small>'+lab+'</small><b>'+now+' <em>→</em> '+then+'</b>'+(note?'<span>'+note+'</span>':'')+'</div></div>');
+ row('⭐','Уровень','ур. '+li.l,'ур. '+l2,Math.round(D.xpR)+' XP в день'+(rankOf(l2)[1]!==rankOf(li.l)[1]?' · уровень ранга «'+esc(rankOf(l2)[1])+'»':''),l2>li.l?'up':'');
+ row('道','Без срыва',cur+' дн.',(cur+N)+' дн.','шанс дойти без срыва: '+Math.round(pNo*100)+'%'+(need>0&&need<=N?' · побить рекорд ('+best+'): '+Math.round(pRec*100)+'% — через '+need+' дн.':need===0?' · ты уже на рекорде':''),pNo>=.5?'up':'dn');
+ if(D.stN)row('👟','Шаги',D.stA.toLocaleString('ru-RU')+'/день',Math.round(D.stA*N*.75/1000).toLocaleString('ru-RU')+' км','за '+N+' дн. при таком темпе (шаг ≈ 75 см)');
+ if(D.slA)row('😴','Сон',fmtH(D.slA),D.slA>=7&&D.slA<=9?'+10% опыта':D.slA<6?'−15% опыта':'без бонуса',D.slA<7?'+'+fmtH(7-D.slA)+' сна — и бонус +10% к делам каждый день':'держишь норму',D.slA>=7?'up':'dn');
+ row('🎬','Видео',Math.round(D.vid*7*10)/10+' в неделю',Math.round(D.vid*N)+' видео','за '+N+' дн.'+(D.vid*7<5?' · до цели 5 в неделю не хватает '+(Math.round((5-D.vid*7)*10)/10):''),D.vid*7>=4?'up':'');
+ {const g=S.gold+D.gR*N,rw=(S.rewards||[]).filter(r=>r.cost>S.gold).sort((a,b)=>a.cost-b.cost)[0];row('💰','Золото',S.gold.toLocaleString('ru-RU'),Math.round(g).toLocaleString('ru-RU'),'≈ '+D.gR+' в день'+(rw?' · «'+esc(rw.t)+'» — через '+Math.ceil((rw.cost-S.gold)/D.gR)+' дн.':''))}
+ {const b=bossOf(S.camp.ch),dd=D.dmg>0?Math.ceil(S.camp.hp/D.dmg):0;row('👹',esc(b[0]),S.camp.hp+' HP',dd?(dd<=N?'побеждён':'ещё жив'):'—',dd?'через ~'+dd+' '+plural(dd,'день','дня','дней')+' при уроне '+Math.round(D.dmg)+'/день':'нет урона за неделю',dd&&dd<=N?'up':'')}
+ {const b=S.body||{};if(D.wSl!=null){const w2=Math.round((D.wh[D.wh.length-1][1]+D.wSl*N)*10)/10;row('⚖️','Вес',D.wh[D.wh.length-1][1]+' кг',w2+' кг',(D.wSl>=0?'+':'')+Math.round(D.wSl*70)/10+' кг в неделю'+(b.h?' · ИМТ '+(w2/(b.h/100)**2).toFixed(1):''))}
+  else R.push('<div class="fcr"><i>⚖️</i><div><small>Вес</small><span>'+(D.wh.length?'Нужна вторая отметка через неделю — тогда появится прогноз.':'Отмечай вес раз в неделю — появится прогноз.')+'</span><button class="btn sm" id="fcW">Вес сегодня</button></div></div>')}
+ sheet('<h3>🔮 Прогноз</h3><p class="mut" style="font-size:12.5px;margin:0 0 8px">По твоим данным за 14 дней: что будет, если идти тем же темпом.</p><div class="chips" id="fcN">'+[7,30,90].map(x=>'<button class="chp'+(x===N?' on':'')+'" data-n="'+x+'">'+x+' дн.</button>').join('')+'</div><div class="fcl">'+R.join('')+'</div>'
+  +'<p class="mut" style="font-size:11.5px;margin-top:8px">Срывы: '+D.lp+' за 60 дн. — отсюда шанс. Чем дольше держишь серию, тем лучше прогноз.</p><button class="linkbtn" id="fcX" style="display:block;margin:8px auto 0">Закрыть</button>');
+ $('fcN').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{SFX.tap();fcSheet(+b.dataset.n)});$('fcX').onclick=closeSheet;
+ if($('fcW'))$('fcW').onclick=()=>{const v=parseFloat(String(prompt('Вес сегодня, кг',(S.body||{}).w||'')||'').replace(',','.'));if(!(v>=35&&v<=250))return;S.body=Object.assign({},S.body||{},{w:Math.round(v*10)/10});S.wH=S.wH||{};S.wH[today()]=S.body.w;save();fcSheet()}}
 function nbin(mean,k){if(mean<=0)return 0;const g=(a)=>{/* гамма Marsaglia–Tsang */if(a<1)return g(a+1)*Math.pow(Math.random(),1/a);const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=gRnd();v=1+c*x}while(v<=0);v=v*v*v;const u=Math.random();if(u<1-.0331*x**4||Math.log(u)<.5*x*x+d*(1-v+Math.log(v)))return d*v}};
  const lam=g(k)*mean/k;let n=0,p=Math.exp(-lam),s=p;const u=Math.random();while(u>s&&n<400){n++;p*=lam/n;s+=p}return n}
 function exGame(){const b=S.body||{},c=mucC(),age=(()=>{let a;do{a=19+Math.floor(Math.random()*16)}while(Math.random()>(a>=22&&a<=30?1:.6));return a})();
@@ -4902,7 +4932,7 @@ function navBack(){if(!$('sheet').classList.contains('hide')){closeSheet();retur
   if(on){ar.style.opacity=Math.min(1,dx/90);ar.style.transform='translate('+Math.min(60,dx/2)+'px,-50%) scale('+(dx>80?1.15:1)+')';ar.style.top=y0+'px'}},{passive:true});
  const end=()=>{if(x0!=null&&on&&dx>80)navBack();x0=null;on=false;ar.style.opacity=0;ar.style.transform='translate(0,-50%)'};
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',()=>{dx=0;end()},{passive:true})}
-$('hudSet').onclick=()=>go('set');$('setBack').onclick=()=>{if(!navBack())go(UIS.back||'day')};$('hudMe').onclick=()=>heroSeg('me');$('hudGold').onclick=()=>go('shop');
+$('heroFc').onclick=()=>{buzz();fcSheet()};$('hudSet').onclick=()=>go('set');$('setBack').onclick=()=>{if(!navBack())go(UIS.back||'day')};$('hudMe').onclick=()=>heroSeg('me');$('hudGold').onclick=()=>go('shop');
 
 /* ===== общий рендер: «Сегодня» и шапка всегда, остальные вкладки — когда открыты ===== */
 const SCRR={path:renderPath,drg:renderDrgTab,hero:renderHeroTab,shop:renderShopTab,set:renderSet};let DIRTY=new Set(Object.keys(SCRR));
