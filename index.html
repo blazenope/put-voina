@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-181">
+<meta name="pv-build" content="expedition-182">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1549,6 +1549,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .szq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.szq button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge);font-size:20px}.szq small{font-size:11px;color:var(--ink2)}.szq button:disabled{opacity:.4}
 .pchm{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;position:static}.pchm span{position:static;font-size:12px;padding:4px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--edge);color:var(--ink2)}
 .prf{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge)}.prf small{font-size:12px;color:var(--ink3)}.prf div{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:12.5px;color:var(--ink2)}
+.exr b small{font-weight:400;color:var(--ink3);font-size:11.5px}
 </style>
 </head>
 <body>
@@ -4626,12 +4627,12 @@ function manBattle(){const b=S.body||{},p=mucMan();let me=0,th=0;const rows=[];
  add('Рост',1,b.h,p.h,v=>v+' см',sg(b.h-p.h,1));
  if(b.w){const mb=b.w/(b.h/100)**2;add('Вес · форма',1,b.w,p.w,v=>v+' кг',sg(Math.abs(p.bmi-23.5)-Math.abs(mb-23.5),.6))}
  add('Длина',2,b.len,p.len,v=>String(v).replace('.',',')+' см',sg(b.len-p.len,.3));
- if(b.gir)add('Обхват',2,b.gir,p.gir,v=>String(v).replace('.',',')+' см',sg(b.gir-p.gir,.3));
+ if(b.gir)add('Обхват',2,b.gir,p.gir,v=>String(v).replace('.',',')+' см',sg(b.gir-p.gir,.3));{const a=pVol(b.len,b.gir),z=pVol(p.len,p.gir);add('Объём',2,a,z,v=>v+' см³',sg(a-z,a*.04))}
  S.rndN=(S.rndN||0)+1;if(me>th)S.rndW=(S.rndW||0)+1;save();
  const verdict='<div class="cv '+(me>th?'w':me<th?'l':'d')+'"><b>'+(me>th?'🏆 ПОБЕДА':me<th?'ПОРАЖЕНИЕ':'НИЧЬЯ')+'</b><span>'+me+' : '+th+'</span><small>'+(me>th?esc(p.name)+' молча застёгивает ширинку.':me<th?esc(p.name)+' сегодня крупнее. Бывает: таких ~'+Math.max(1,100-pctL(b.len))+'% по длине.':'Равные.')+'</small></div>';
  sheet('<h3>⚔️ Батл с мужиком</h3><div class="rp"><span>'+p.c[0]+'</span><div><b>'+esc(p.name)+', '+p.age+'</b><small>случайный мужчина Мюнхена · '+p.c[1]+'</small></div></div>'
   +'<div class="crh"><span></span><b>Ты</b><i></i><b>'+esc(p.name)+'</b></div>'+rows.join('')+verdict
-  +'<p class="mut" style="font-size:11.5px;margin-top:8px">Соперник — по долям жителей Мюнхена, рост и вес — по стране и возрасту, член — замеры 15 521 мужчины (Veale 2015). Член весит 4 очка из 6.</p>'
+  +'<p class="mut" style="font-size:11.5px;margin-top:8px">Соперник — по долям жителей Мюнхена, рост и вес — по стране и возрасту, член — замеры 15 521 мужчины (Veale 2015). Член весит 6 очков из 8.</p>'
   +'<div class="row2"><button class="btn gold" id="mbN">⚔️ Ещё один</button><button class="btn" id="mbX">Закрыть</button></div>');
  $('mbN').onclick=()=>{buzz();manBattle()};$('mbX').onclick=closeSheet}
 /* 💋 Её бывшие: случайная девушка, сколько у неё было до тебя, их размеры и твоё место */
@@ -4702,27 +4703,28 @@ function blindDate(){const b=S.body||{},w=mucWoman(),f=pairFit(b,w),S2=S.prD===t
  $('bdN').onclick=()=>{buzz();blindDate()};$('bdB').onclick=pairSheet}
 function nbin(mean,k){if(mean<=0)return 0;const g=(a)=>{/* гамма Marsaglia–Tsang */if(a<1)return g(a+1)*Math.pow(Math.random(),1/a);const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=gRnd();v=1+c*x}while(v<=0);v=v*v*v;const u=Math.random();if(u<1-.0331*x**4||Math.log(u)<.5*x*x+d*(1-v+Math.log(v)))return d*v}};
  const lam=g(k)*mean/k;let n=0,p=Math.exp(-lam),s=p;const u=Math.random();while(u>s&&n<400){n++;p*=lam/n;s+=p}return n}
+const pVol=(l,g)=>Math.round(l*(g||PL.g)**2/(4*Math.PI)),PV=pVol(PL.m,PL.g);
 function exGame(){const b=S.body||{},c=mucC(),age=(()=>{let a;do{a=19+Math.floor(Math.random()*16)}while(Math.random()>(a>=22&&a<=30?1:.6));return a})();
  const her=rnd(c[6].split(' ')),p0=age<21?.15:age<25?.07:.03,mean=Math.max(.5,.55*(age-16)-1);
  const n=Math.random()<p0?0:1+nbin(mean,1.2);
- const ex=Array.from({length:Math.min(n,60)},()=>{const a=clp(Math.round(age+1.5+gRnd()*4),16,60);return mucMan(a,Math.random()<.7?c:null)});
- const TL=.3,TG=.3,kL=x=>x.me?x.len+TL:x.len,L=ex.concat([{me:1,name:'Ты',len:b.len,gir:b.gir||0,c:['🫵','']}]).sort((x,y)=>kL(y)-kL(x)||(y.gir-x.gir));
- const rkL=L.findIndex(x=>x.me)+1,rkG=ex.filter(x=>x.gir>(b.gir||0)+TG).length+1,big=ex.length?ex.reduce((x,y)=>y.len>x.len?y:x):null,topL=!ex.some(x=>x.len>b.len+TL),topG=b.gir&&!ex.some(x=>x.gir>b.gir+TG);
+ const ex=Array.from({length:Math.min(n,60)},()=>{const a=clp(Math.round(age+1.5+gRnd()*4),16,60),q=mucMan(a,Math.random()<.7?c:null);q.v=pVol(q.len,q.gir);return q});
+ const mg=b.gir||PL.g,mv=pVol(b.len,mg),TL=.3,TG=.3,TV=mv*.04,more=(x,k,t,m)=>x[k]>m+t;
+ const kV=x=>x.me?x.v+TV:x.v,L=ex.concat([{me:1,name:'Ты',len:b.len,gir:mg,v:mv,c:['🫵','']}]).sort((x,y)=>kV(y)-kV(x));
+ const rkL=ex.filter(x=>more(x,'len',TL,b.len)).length+1,rkG=ex.filter(x=>more(x,'gir',TG,mg)).length+1,rkV=ex.filter(x=>more(x,'v',TV,mv)).length+1,topL=rkL===1,topG=rkG===1,topV=rkV===1;
  const pBig=n?Math.round(Math.pow(ncdf((b.len+TL-PL.m)/PL.sl),n)*100):100;
- S.exN=(S.exN||0)+1;if(n&&topL)S.exTop=(S.exTop||0)+1;save();
+ S.exN=(S.exN||0)+1;if(n&&topV)S.exTop=(S.exTop||0)+1;save();
  const say=n===0?'Ты у неё первый — сравнивать не с кем. Медленно, много прелюдии и спрашивай, как ей.'
-  :topL&&topG?'Самый большой из всех её мужчин. Она заметит — начни медленно, со смазкой, глубину пусть ведёт она.'
-  :topL?'Самый длинный у неё. По обхвату кто-то был толще — а обхват она чувствует сильнее длины.'
-  :topG?'Самый толстый у неё — это ощущается сильнее длины. По длине кто-то был больше.'
-  :rkL<=Math.ceil((n+1)/2)?'Выше середины её списка. Дальше решают руки, язык и темп, а не сантиметры.'
+  :topV&&topL&&topG?'Самый большой из всех её мужчин — и по длине, и по обхвату. Начни медленно, со смазкой, глубину пусть ведёт она.'
+  :topV?'Самый большой у неё в целом. '+(topL?'По обхвату кто-то был толще.':topG?'По длине кто-то был длиннее.':'Кто-то был длиннее, кто-то толще — но целиком ты крупнее всех.')
+  :rkV<=Math.ceil((n+1)/2)?'Выше середины её списка. Дальше решают руки, язык и темп, а не сантиметры.'
   :'Ниже середины её списка. Женщины в опросах ставят размер ниже прелюдии, внимания и того, кончила ли она. Это решаемо.';
- const shown=L.slice(0,12),more=L.length-shown.length,meIn=shown.some(x=>x.me);
- const row=(x,i)=>'<div class="exr'+(x.me?' me':'')+'"><em>'+(i+1)+'</em><span>'+x.c[0]+' '+esc(x.name)+(x.me?'':', '+x.age)+'</span><b>'+String(x.len).replace('.',',')+' × '+String(x.gir||'?').replace('.',',')+'</b></div>';
+ const shown=L.slice(0,12),rest=L.length-shown.length,meIn=shown.some(x=>x.me),f=v=>String(v).replace('.',',');
+ const row=(x,i)=>'<div class="exr'+(x.me?' me':'')+'"><em>'+(i+1)+'</em><span>'+x.c[0]+' '+esc(x.name)+(x.me?'':', '+x.age)+'</span><b>'+f(x.len)+' × '+f(x.gir)+'<small> · '+x.v+' см³</small></b></div>';
  sheet('<h3>💋 Её бывшие</h3><div class="rp"><span>'+c[0]+'</span><div><b>'+esc(her)+', '+age+'</b><small>'+c[1]+' · до тебя: '+(n===0?'никого':n+' '+plural(n,'мужчина','мужчины','мужчин'))+'</small></div></div>'
-  +(n?'<div class="exs"><div><b>#'+rkL+'</b><small>из '+(n+1)+' по длине</small></div><div><b>#'+(b.gir?rkG:'—')+'</b><small>по обхвату</small></div><div><b>'+(big?big.len:'—')+'</b><small>самый длинный у неё, см</small></div></div>':'')
-  +'<div class="cv '+(n===0||topL?'w':rkL<=Math.ceil((n+1)/2)?'d':'l')+'"><b>'+(n===0?'ПЕРВЫЙ':topL?'🏆 САМЫЙ БОЛЬШОЙ':'#'+rkL+' ИЗ '+(n+1))+'</b><small>'+esc(say)+'</small></div>'
-  +(n?'<div class="exl">'+shown.map(row).join('')+(more?'<p class="mut" style="font-size:12px;margin:6px 0 0">… и ещё '+more+(meIn?'':' · ты — #'+rkL)+'</p>':'')+'</div>':'')
-  +'<p class="mut" style="font-size:11.5px;margin-top:8px">Шанс оказаться самым длинным у девушки с '+(n||'N')+' бывшими при твоих '+b.len+' см: '+(n?pBig+'%':'—')+'. Число партнёров — по опросам в Европе: к 25–30 годам чаще 3–8, у части 0–1, у части 15+; это её история, не оценка. Размеры — Veale 2015.</p>'
+  +(n?'<div class="exs"><div><b>#'+rkL+'</b><small>по длине</small></div><div><b>#'+rkG+'</b><small>по обхвату</small></div><div><b>#'+rkV+'</b><small>по объёму</small></div></div>':'')
+  +'<div class="cv '+(n===0||topV?'w':rkV<=Math.ceil((n+1)/2)?'d':'l')+'"><b>'+(n===0?'ПЕРВЫЙ':topV?'🏆 САМЫЙ БОЛЬШОЙ':'#'+rkV+' ИЗ '+(n+1))+'</b><small>'+esc(say)+'</small></div>'
+  +(n?'<div class="exl">'+shown.map(row).join('')+(rest?'<p class="mut" style="font-size:12px;margin:6px 0 0">… и ещё '+rest+(meIn?'':' · ты — #'+rkV)+'</p>':'')+'</div>':'')
+  +'<p class="mut" style="font-size:11.5px;margin-top:8px">Объём = длина × обхват² / 4π. У тебя '+mv+' см³, у среднего мужчины '+PV+' см³. Шанс быть самым длинным у девушки с '+(n||'N')+' бывшими: '+(n?pBig+'%':'—')+'.</p>'
   +'<div class="row2"><button class="btn gold" id="exN">💋 Другая девушка</button><button class="btn" id="exX">Закрыть</button></div>');
  $('exN').onclick=()=>{buzz();exGame()};$('exX').onclick=closeSheet}
 /* ===== 誓 Обязательства: залог, «когда — то», минимум, резерв, подпись-печать, цепочка ===== */
