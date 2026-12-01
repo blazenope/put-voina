@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-157">
+<meta name="pv-build" content="expedition-158">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1504,6 +1504,14 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .eqLook{display:flex;flex-direction:column;gap:5px;min-width:0}.eqLook small{font-size:12px;color:var(--ink3)}.eqLook b{font:600 17px/1.25 var(--disp)}
 .eqLook span{font-size:12.5px;line-height:1.4;color:var(--ink2)}.eqLook .ok{color:var(--ok)}.eqLook .pb{color:var(--mp)}
 .pbf{font-size:12.5px;color:var(--mp);margin:4px 0 2px}
+.szr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.szr>div{background:var(--panel2);border:1px solid var(--edge);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.szr small{font-size:12px;color:var(--ink3)}.szr b{font:600 18px/1.2 var(--disp)}.szr span{font-size:12px;color:var(--ink2);line-height:1.35}
+.szb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.exs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.exs>div{background:var(--panel2);border-radius:12px;padding:10px;text-align:center}.exs b{font:700 20px var(--disp);display:block}.exs small{font-size:11.5px;color:var(--ink3)}
+.exl{margin-top:10px;display:flex;flex-direction:column;gap:4px}.exr{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--panel2);font-size:13.5px}
+.exr em{font-style:normal;color:var(--ink3);font-size:12px}.exr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.exr.me{background:color-mix(in srgb,var(--a1) 22%,var(--panel2));border:1px solid var(--a1);font-weight:600}
+#recov{padding:12px 14px}.rcv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.rcv b{font-size:15px}.rcv span{font-size:13px;opacity:.8}
+.rcvb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.rcvb i{height:5px;border-radius:3px;background:rgba(255,255,255,.12)}.rcvb i.on{background:var(--gold)}
 </style>
 </head>
 <body>
@@ -1613,6 +1621,9 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
       <div id="loveList"></div>
     </section>
     <section class="pnl" id="wfSec"><div class="ttl"><h2>Вайфу <span lang="ja">恋</span></h2></div><div id="waifu"></div></section>
+  </div>
+  <div data-seg="size">
+    <section class="pnl"><div class="ttl"><h2>📏 Размер</h2></div><div id="szBox"></div></section>
   </div>
   <div data-seg="sx">
     <section class="pnl" id="sxSec"><div class="ttl"><h2>Было с ней <span lang="ja">艶</span></h2><span class="c" id="sxCnt"></span></div><div id="sxCal"></div><div id="sxGirls"></div><p class="mut" id="sxStat"></p><div class="lbl">Быстро отметить</div><div class="engrid" id="sxGrid"></div><div id="sxUndo"></div></section>
@@ -2455,31 +2466,30 @@ function renderWeek(){const sel=parseD(SEL),mon=new Date(sel);mon.setDate(sel.ge
  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const k=dkey(d),v=S.days[k];
   h+='<button class="db'+(k===SEL?' sel':'')+(k===today()?' today':'')+(v==='c'?' c':v==='f'?' f':'')+'" data-d="'+k+'"><small>'+WD[i]+'</small><b>'+d.getDate()+'</b><i></i></button>'}
  $('days').innerHTML=h;$('days').querySelectorAll('.db').forEach(b=>b.onclick=()=>selectDay(b.dataset.d))}
-const CAT18=['Ноябрь — месяц No Nut November. Ты участвуешь, даже если не записывался. Мяу.','Скуф — это не возраст, это когда сдался. Иди хоть отожмись.','Сигма не листает рилсы в 3 ночи. Сигма спит. Я сплю 16 часов в сутки — я гигасигма.','Альтушка с каре сама себя не найдёт. Сначала зал, потом Hinge.','Батя в здании? Тогда помой посуду. Батя моет посуду.','Дофамин не бесплатный. За ночной скролл ты платишь утренней апатией.','Не трать ману. Мана нужна на свидание.','У меня 9 жизней, у тебя одна. Не трать её на вкладку «инкогнито».','Твой браузер в режиме инкогнито грустит: думает, ты его разлюбил. Так держать.','Мурр. Я видела твою историю поиска. Шучу. Но ты задумался, да?','Чед бы сейчас пошёл в холодный душ. Будь как Чед.','Капибара спокойная, потому что не смотрит порно. Научный факт (нет).','Минус дрочка — плюс уверенность в глазах. Девушки это видят, отвечаю хвостом.','Рука-отпускница прислала открытку: «Тут классно, не зовите».','Пятница, вечер, ты один? Самое время для немецкого. Ладно, хотя бы для отжиманий.','Мурр. Твоя правая рука сегодня в отпуске. Пусть отдыхает, она заслужила.','Порно — это фастфуд. Ты сейчас на диете для настоящего ужина при свечах.','Если член встал утром — это не повод, это прогноз погоды. Иди в душ.','Я кот. Я лижу себе всё что хочу при всех. Ты — человек. Ты можешь лучше: найди девушку.','Синие яйца — миф. Синий экран — тоже. Просто закрой вкладку.','Каждая победа над тягой — +1 к харизме. Девушки это чуют. Я тоже чую, но мне всё равно.','Инкогнито не скрывает тебя от себя. Мяу.','Настоящая девушка не буферизуется и не просит подписку.','В Мюнхене 700 тысяч девушек. Ни одна не живёт у тебя в телефоне.','Мастурбация без порно — не срыв. Срыв — это когда ты три часа ищешь «тот самый ролик».','Сожми таз, как будто останавливаешь струю. 10 раз. Будущая девушка скажет спасибо.','Холодный душ: 30 секунд — и тяга сморщивается быстрее, чем ты думаешь.','Тяга бьёт сильнее всего, когда ты устал, одинок и лежишь с телефоном. Встань. Мяу.','Энергия, которую ты не слил, уходит в отжимания. Проверено котом.','Слушай, я видел, что у тебя на уме. Иди лучше учи немецкие комплименты.','«Du bist süß» — запомни. Пригодится больше, чем Akkusativ.','Ты не девственник по духу. Ты самурай на перезарядке.','Порно-актёры снимают по 40 дублей. У тебя будет один, но настоящий.','Лучшая прелюдия — это вопрос «тебе так нравится?». Запиши.','Голод — лучшая приправа. Ты сейчас очень вкусно голоден.'];
 /* котик-помощник: говорит по делу, по тапу — быстрые действия */
 let CATACT=null;
 function catTips(){const t=[],h=new Date().getHours(),wd=new Date().getDay(),d=today();
- try{{const c=cwPick();if(c&&!c.got&&h>=6)t.push(['Мяу! Просьба дня: «'+c.t+'». Сделаешь — принесу находку.',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})(c.t)])}
-  if(wkSumDue())t.push(['Итог недели готов: звёзды и сундук. Тапни меня.',()=>wkSumSheet()]);if(recovOn()){const L=lapses()[0]||{};t.push([(L.lesson?'Мяу. Помни своё правило: «'+L.lesson+'». ':'Мяу. После срыва 72 часа — зона риска. ')+'Потянет — тапни меня.',()=>openFight()])}
-  if(h>=23||h<5)t.push(['Пора спать. Телефон на зарядку подальше от кровати — ночью тяга сильнее всего.',()=>nightShow('ask')]);
-  {const b=bakAgo();if(h>=18&&h<23&&(b==null||b>=7))t.push(['Копия прогресса '+(b==null?'ещё ни разу не сохранялась':b+' '+plural(b,'день','дня','дней')+' назад')+'. Тапни — сохраню файл.',()=>backupFile()])}
-  const need=cmAct().filter(c=>cmDays(c).includes(d)&&!cmMark(c,d));if(need.length&&h>=17)t.push(['Слово «'+need[0].t+'» ждёт отметки. Тапни меня.',()=>{go('path');setTimeout(()=>{const x=$('cmSec');if(x)x.scrollIntoView({behavior:'smooth'})},250)}]);
-  if(!S.mood[d]&&h>=5&&h<13)t.push(['Как спал? Отметь сон — за 7–9 часов дам бонус к опыту.',()=>moodSheet()]);
+ try{{const c=cwPick();if(c&&!c.got&&h>=6)t.push(['🐾 «'+c.t+'»',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})(c.t)])}
+  if(wkSumDue())t.push(['Итог недели готов 🎁',()=>wkSumSheet()]);if(recovOn()){const L=lapses()[0]||{};t.push(['Потянет — тапни меня.',()=>openFight()])}
+  if(h>=23||h<5)t.push(['Пора спать 🌙',()=>nightShow('ask')]);
+  {const b=bakAgo();if(h>=18&&h<23&&(b==null||b>=7))t.push(['Сохрани копию 💾',()=>backupFile()])}
+  const need=cmAct().filter(c=>cmDays(c).includes(d)&&!cmMark(c,d));if(need.length&&h>=17)t.push(['Отметь слово дня ✍️',()=>{go('path');setTimeout(()=>{const x=$('cmSec');if(x)x.scrollIntoView({behavior:'smooth'})},250)}]);
+  if(!S.mood[d]&&h>=5&&h<13)t.push(['Как спал? 😴',()=>moodSheet()]);
   
-  if(wd>0&&wd<6&&h>=13&&!vidDone(d))t.push(['Видео на канал ещё не вышло. 25 минут монтажа — и я мурчу.',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>!w||((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})('Видео')]);
-  if((wd===5||wd===6)&&h>=20)t.push(['Вечер выходных — опасное время. Потянет — тапни меня, сразу пойдём в бой.',()=>openFight()]);
-  const T=allTasks().filter(x=>!x.done);if(T.length)t.push(['Осталось '+T.length+' '+plural(T.length,'квест','квеста','квестов')+'. Начни с «'+(nextPick?nextPick(T).t:T[0].t)+'».',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>!w||((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})((nextPick?nextPick(T).t:T[0].t))]);
+  if(wd>0&&wd<6&&h>=13&&!vidDone(d))t.push(['Видео ждёт 🎬',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>!w||((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})('Видео')]);
+  if((wd===5||wd===6)&&h>=20)t.push(['Я рядом. Потянет — тапни.',()=>openFight()]);
+  const T=allTasks().filter(x=>!x.done);if(T.length)t.push(['Начни с «'+(nextPick?nextPick(T).t:T[0].t)+'»',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>!w||((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})((nextPick?nextPick(T).t:T[0].t))]);
  }catch(e){}return t}
-function petLine(){{const T=catTips();if(T.length&&!catAsleep()){const x=T[Math.floor(Date.now()/45000)%T.length];CATACT=x[1];return x[0]}CATACT=null}if(!catAsleep()&&S.days[today()]!=='f'&&S.pet.fuel>=15&&Math.floor(Date.now()/48e4)%2===0)return CAT18[Math.floor(Date.now()/48e4/2)%CAT18.length];const p=S.pet,st=stageIdx(),T=allTasks(),left=T.filter(x=>!x.done).length,h=new Date().getHours(),nx=STAGES[st+1];
- if(catAsleep())return 'Мрр… я сплю. И тебе пора — сон тоже часть пути.';
- if(S.days[today()]==='f')return 'Мяу. Я рядом. Один раз — не два. Пойдём лучше пройдёмся.';
- if(p.fuel<15)return 'Мяу… я голодный. Сделай любой квест — так ты меня кормишь.';
- if(p.mood<30)return 'Мне грустно. Погладь меня, победи волну или отметь чистый день.';
- if(h>=21&&!S.days[today()])return 'Вечер. Отметь чистый день, и я подрасту.';
- if(T.length&&!left)return 'Все квесты сделаны! Мурр, я горжусь тобой.';
- if(left&&left<=2)return 'Ещё '+left+' '+plural(left,'квест','квеста','квестов')+', и день идеальный!';
- if(left)return 'Осталось '+left+' '+plural(left,'квест','квеста','квестов')+'. Каждый — вкусняшка для меня.';
- return nx?'До «'+nx[1]+'»: '+(nx[0]-totalClean())+' '+plural(nx[0]-totalClean(),'чистый день','чистых дня','чистых дней')+'.':'Я нэкомата — у меня два хвоста. Ты прошёл путь.'}
+function petLine(){{const T=catTips();if(T.length&&!catAsleep()){const x=T[Math.floor(Date.now()/45000)%T.length];CATACT=x[1];return x[0]}CATACT=null}const p=S.pet,st=stageIdx(),T=allTasks(),left=T.filter(x=>!x.done).length,h=new Date().getHours(),nx=STAGES[st+1];
+ if(catAsleep())return 'Мрр… сплю';
+ if(S.days[today()]==='f')return 'Мяу. Я рядом.';
+ if(p.fuel<15)return 'Голодный… сделай квест';
+ if(p.mood<30)return 'Погладь меня';
+ if(h>=21&&!S.days[today()])return 'Мурр';
+ if(T.length&&!left)return 'Всё сделано! Мурр';
+ if(left&&left<=2)return 'Ещё '+left+' — и день идеальный';
+ if(left)return 'Осталось '+left+' '+plural(left,'квест','квеста','квестов');
+ return nx?'До «'+nx[1]+'»: '+(nx[0]-totalClean())+' '+plural(nx[0]-totalClean(),'день','дня','дней'):'Мурр'}
 let PETC='';
 function markPast(v){S.days[SEL]=v;if(v==='c'){addLog('Чистый день: '+parseD(SEL).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}));award(20,'wil','чистый день',{dmg:40})}else addLog('Срыв отмечен: '+parseD(SEL).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}));save();render()}
 const HOUR=36e5;
@@ -2638,9 +2648,7 @@ function relapseFlow(src,presetTrig){const R={halt:[],first:'',trig:presetTrig||
 function recovBanner(isT){const el=$('recov');if(!el)return;const on=isT&&recovOn();el.classList.toggle('hide',!on);if(!on)return;
  const h=Math.floor((Date.now()-S.fellAt)/36e5),L=lapses().find(x=>x.at===S.fellAt)||lapses().find(x=>Math.abs(x.at-S.fellAt)<6*36e5)||{},rule=L.lesson||(L.first&&S.ifthen[L.first])||'';
  const ms=[[24,'Сутки без второго раза'],[48,'Двое суток'],[72,'Феникс поднялся']];
- el.innerHTML='<b>Протокол возврата · '+h+' ч из 72</b><div style="margin:6px 0;font-size:13px">'+ms.map(([n,t])=>(h>=n?'✓ ':'○ ')+t).join(' &nbsp; ')+'</div>'
-  +(rule?'<div style="font-size:13.5px">Твоё правило: <b>'+esc(rule)+'</b></div>':'<div style="font-size:13.5px">Разбери цепочку — правило появится здесь.</div>')
-  +'<div style="font-size:12.5px;opacity:.8;margin-top:4px">'+(h<24?'Главное сегодня — один раз, не два. Потянет — жми, сразу в бой.':'Самое опасное позади. Сон, движение, люди.')+'</div>';
+ el.innerHTML='<div class="rcv"><b>Протокол возврата</b><span>'+Math.min(h,72)+' / 72 ч</span></div><div class="rcvb">'+ms.map(([n])=>'<i class="'+(h>=n?'on':'')+'"></i>').join('')+'</div>';
  el.onclick=()=>L.first||L.lesson?openFight():relapseChain(L)}
 function relapseChain(L){const R={halt:L.halt||[],first:L.first||''};sheet('<h3>Разбор срыва</h3><p class="mut" style="font-size:13px">Срыв уже отмечен, отсчёт не трогаю. Просто найди первое звено.</p>'
  +'<div class="lbl">Состояние</div><div class="chips" id="cH">'+VULN.map(t=>'<button class="chp'+(R.halt.includes(t)?' on':'')+'" data-t="'+t+'">'+t+'</button>').join('')+'</div>'
@@ -3961,7 +3969,7 @@ function renderDrg(){if(!$('drg'))return;const p=drgPow(),i=drgLv(),cur=DRL[i],n
  $('drgK').onclick=()=>{const A=DRSAY.concat(DRSAY2);let t;do{t=A[Math.floor(Math.random()*A.length)]}while(A.length>1&&t===$('drgSay').textContent);$('drgSay').textContent=t;const k=$('drgK');k.classList.remove('roar');void k.offsetWidth;k.classList.add('roar');buzz();S.drgPet=(S.drgPet||0)+1;save()};
  $('libBtn').onclick=libSheet;if($('txBtn'))$('txBtn').onclick=txSheet;$('wdBtn').onclick=e=>{e.stopPropagation();wetTap()};
  $('mwBtn').onclick=()=>{if((S.mwD||{})[today()])return;S.mwD=S.mwD||{};S.mwD[today()]=1;const ks=Object.keys(S.mwD).sort();while(ks.length>60)delete S.mwD[ks.shift()];S.mw=(S.mw||0)+1;award(5,'wil','',{t:'Утренний стояк отмечен'});save();render()};
- renderSx();renderKinks();renderDrgX();try{renderMe()}catch(e){}drgEvo(i)}
+ renderSx();renderKinks();renderDrgX();try{renderSize()}catch(e){}drgEvo(i)}
 /* Кегель: 3 подхода в день, когда удобно (лёжа / сидя / стоя), прогрессия по полным дням 3/3 */
 const KGL=[[0,'Новичок',3,3,10,10],[7,'Ученик',5,5,10,10],[14,'Боец',6,6,10,15],[28,'Мастер',8,8,10,15],[42,'Железный хват',10,10,10,20]]; // [дней 3/3, имя, сжатие с, отдых с, медленных, быстрых]
 const KGPOS=['лёжа на спине, колени согнуты','сидя, спина прямая','стоя, ноги на ширине плеч'];
@@ -4196,10 +4204,6 @@ function libSpark(){const L=S.lib||{};return Array.from({length:14},(_,i)=>{cons
 const txDue=()=>!S.tx||(Date.now()-new Date(S.tx).getTime())>28*864e5;
 function txSheet(){sheet('<h3>Самопроверка яичек</h3><p class="mut" style="font-size:13px">Рак яичка чаще всего бывает в 15–35 лет и почти всегда излечим, если найти рано. 2 минуты раз в месяц.</p><div class="mut" style="font-size:13.5px;line-height:1.55;color:var(--ink2)">1. В тёплом душе, когда мошонка расслаблена.<br>2. Каждое яичко по очереди мягко покатай между большим и остальными пальцами.<br>3. Норма: гладкое, упругое, как варёное яйцо без скорлупы. Одно может быть чуть больше — это нормально.<br>4. Сзади сверху — придаток (мягкий «шнур»), это нормально.<br>5. Насторожить должны: твёрдый узелок, уплотнение, изменение размера, тяжесть, боль.</div><p class="mut" style="font-size:12.5px">Нашёл что-то необычное — не паникуй, но в ближайшие 2 недели к урологу. Чаще всего это безобидно.</p><button class="btn gold" id="txOk" style="width:100%">Проверил ✓</button>');
  $('txOk').onclick=()=>{S.tx=today();S.txN=(S.txN||0)+1;award(15,'wil','',{t:'Самопроверка яичек'});addLog('Самопроверка яичек');save();closeSheet();render()}}
-const CHK=[['t','Тестостерон (анализ крови утром, до 10:00)'],['vd','Витамин D'],['sti','Тест на ИППП'],['uro','Уролог: осмотр']];
-function chkSheet(){S.chk=S.chk||{};const fresh=k=>S.chk[k]&&(Date.now()-new Date(S.chk[k]).getTime())<365*864e5;
- sheet('<h3>🩺 Чек-ап на год</h3><p class="mut" style="font-size:13px">Раз в год — и ты знаешь своё тело, а не гадаешь. В Германии многое бесплатно через Hausarzt.</p>'+CHK.map(([k,t])=>'<label class="chki"><input type="checkbox" data-k="'+k+'"'+(fresh(k)?' checked':'')+'><span>'+t+(fresh(k)?' <small>· '+S.chk[k]+'</small>':'')+'</span></label>').join('')+'<button class="btn gold" id="ckOk" style="width:100%;margin-top:12px">Готово</button>');
- $('sheetIn').querySelectorAll('.chki input').forEach(c=>c.onchange=()=>{const k=c.dataset.k;if(c.checked&&!fresh(k)){S.chk[k]=today();award(20,'wil','',{t:'Чек-ап: '+CHK.find(x=>x[0]===k)[1]})}else if(!c.checked)delete S.chk[k];save()});$('ckOk').onclick=()=>{closeSheet();render()}}
 function dpDay(d){S.dpH=S.dpH||{};return S.dpH[d||today()]||[]}
 function cardioOn(d){if(dpDay(d).includes('cardio')||dpDay(d).includes('lift'))return true;try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(((v&&(v.tasks||v))||[]).some(x=>x&&x.done&&x.c==='str'))return true}catch(e){}if(S.stp&&S.stp.d===d&&S.stp.n>=10000)return true;if((hdGet(d).steps||0)>=10000)return true;return !!(S.enD&&S.enD.d===d&&S.enD.l.some(x=>x==='run'||x==='gym'))}
 function dpHas(id,d){d=d||today();if(id==='sleep'){const s=((S.mood||{})[d]||{}).s;if(s>=7&&s<=9)return true}return dpDay(d).includes(id)}
@@ -4382,119 +4386,105 @@ function drgEvo(i){if(S.drgSeen==null){S.drgSeen=i;return}if(i<=S.drgSeen)return
  setTimeout(()=>sheet('<div style="text-align:center"><p class="mut" style="margin:0">Дракон эволюционировал</p><div class="devo">'+drgSvg(i,'рвётся в бой')+'</div><h3 style="margin:4px 0">'+DRL[i][1]+'</h3><p class="mut" style="font-size:13.5px;line-height:1.5">'+esc(DRLD[i]||'')+'</p>'
   +'<p style="font-size:13px;color:var(--gold)">'+['','Сбросил кожу: из червячка — в змея.','Змей окреп и вытянулся.','Отрастил лапы.','Голова настоящего дракона!','Три головы! Змей Горыныч.','Истинный рю: летает в облаках.','Засиял золотой аурой.','Звёздная пыль в чешуе.','Солнце за спиной стало золотым.'][i]+'</p><button class="btn gold" id="evOk2" style="width:100%">Рррр</button></div>'),400);
  setTimeout(()=>{if($('evOk2'))$('evOk2').onclick=closeSheet},450);addLog('Дракон эволюционировал: '+DRL[i][1])}
-/* 🎲 Случайный человек Земли: сравнение со мной (данные приблизительные: рост NCD-RisC, ИМТ ВОЗ, шаги Althoff 2017, размеры Veale 2015) */
-// [флаг, страна, доля населения %, рост М, рост Ж, ИМТ, муж. имена, жен. имена]
-// Европа, СНГ и США: [флаг, страна, население млн, рост муж. см (NCD-RisC), -, ИМТ муж., имена, -, шаги в день (Althoff 2017, где нет — около 5300)]
-const WPOP=[
- ['🇷🇺','Россия',144,178,0,26.5,'Дмитрий Артём Илья Сергей Алексей','',5969],
- ['🇩🇪','Германия',84,180,0,27,'Лукас Леон Финн Йонас Максимилиан','',5205],
- ['🇬🇧','Британия',68,178,0,27.5,'Оливер Гарри Джек Джеймс Томас','',5444],
- ['🇫🇷','Франция',68,178,0,26,'Луи Габриэль Юго Артур Жюль','',5141],
- ['🇮🇹','Италия',59,177,0,26.5,'Марко Лоренцо Алессандро Франческо Маттео','',5296],
- ['🇪🇸','Испания',48,176,0,27,'Уго Мартин Пабло Алехандро Даниэль','',5936],
- ['🇺🇦','Украина',37,178,0,26,'Андрій Максим Богдан Олександр Дмитро','',6107],
- ['🇵🇱','Польша',37,179,0,27,'Якуб Кацпер Шимон Михал Ян','',5249],
- ['🇷🇴','Румыния',19,177,0,26.5,'Андрей Александру Михай Ионуц Габриэль','',5100],
- ['🇳🇱','Нидерланды',18,183,0,26,'Дан Сем Люк Тим Бас','',5600],
- ['🇧🇪','Бельгия',11.7,180,0,26.5,'Арно Люка Нуах Тибо Томас','',5300],
- ['🇨🇿','Чехия',10.9,181,0,27.5,'Якуб Ян Томаш Лукаш Матей','',5508],
- ['🇸🇪','Швеция',10.5,180,0,26.5,'Вильям Лиам Эрик Оскар Лукас','',5863],
- ['🇵🇹','Португалия',10.4,174,0,26.5,'Жуан Родригу Мартин Франсишку Тиагу','',5100],
- ['🇬🇷','Греция',10.4,178,0,27,'Георгиос Димитрис Никос Костас Яннис','',5200],
- ['🇭🇺','Венгрия',9.6,177,0,27.5,'Бенце Мате Левенте Адам Даниэль','',5100],
- ['🇦🇹','Австрия',9.1,179,0,26.5,'Пауль Якоб Максимилиан Феликс Тобиас','',5300],
- ['🇧🇾','Беларусь',9.2,179,0,26.5,'Артём Максим Никита Дмитрий Иван','',5800],
- ['🇨🇭','Швейцария',8.8,178,0,26,'Ной Лиам Лука Нико Ян','',5512],
- ['🇷🇸','Сербия',6.6,182,0,26.5,'Лука Стефан Никола Милош Марко','',5000],
- ['🇧🇬','Болгария',6.4,178,0,26.5,'Георги Александр Мартин Иван Николай','',5000],
- ['🇩🇰','Дания',5.9,181,0,26,'Вильям Оскар Карл Ной Альфред','',5500],
- ['🇫🇮','Финляндия',5.6,180,0,27,'Ээту Лео Онни Микаэль Юхо','',5600],
- ['🇳🇴','Норвегия',5.5,180,0,26.5,'Якоб Эмиль Фильип Ларс Магнус','',5700],
- ['🇮🇪','Ирландия',5.2,179,0,27.5,'Джек Ноа Финн Шон Киран','',5300],
- ['🇭🇷','Хорватия',3.9,180,0,27,'Лука Иван Давид Марко Петар','',5100],
- ['🇰🇿','Казахстан',20,173,0,26,'Алихан Нурсултан Ерлан Данияр Арман','',5800],
- ['🇺🇿','Узбекистан',36,172,0,25.5,'Азиз Шахзод Бобур Жасур Сардор','',5500],
- ['🇦🇿','Азербайджан',10,173,0,26.5,'Али Мурад Эльвин Турал Рашад','',5300],
- ['🇹🇯','Таджикистан',10,172,0,25,'Фирдавс Рустам Далер Сухроб Мехрон','',5500],
- ['🇰🇬','Кыргызстан',7,172,0,25.5,'Эмир Нурлан Бакыт Айбек Данияр','',5600],
- ['🇦🇲','Армения',3,175,0,26.5,'Арам Давид Нарек Тигран Арман','',5400],
- ['🇬🇪','Грузия',3.7,176,0,27,'Гиорги Лука Давити Ника Сандро','',5200],
- ['🇲🇩','Молдова',2.5,175,0,26,'Ион Андрей Михай Николай Влад','',5300],
- ['🇺🇸','США',335,177,0,29,'Джейк Тайлер Майкл Итан Брэндон','',4774]];
+/* ===== 📏 Размер: мои параметры, батл с мужиком, «Её бывшие» (01.12.2026) =====
+   Всё случайно, как в жизни: мужчины — взрослые жители Мюнхена по долям гражданства; рост по стране (NCD-RisC) и возрасту,
+   вес через ИМТ страны (+ с возрастом); член — замеры Veale 2015 (длина 13,12±1,66, обхват 11,66±1,10, связь длины и обхвата ≈0,55,
+   с ростом почти не связан) — одинаково для всех стран: честных данных о «национальных» различиях нет.
+   Партнёры женщин — сильно скошенное распределение: у многих 1–5, у части 0, у части 15+. Данные — только на телефоне (S.body). */
+const MUC=[['🇩🇪','Германия',70,180,27,'Лукас Леон Финн Йонас Максимилиан Феликс Тобиас Пауль Ян Михаэль Томас Штефан Кристиан Андреас','Лена Анна Лаура Софи Мари Юлия Лиза Сара Ханна Леони Катарина Йоханна Миа Клара'],
+ ['🇹🇷','Турция',3.5,176,27.5,'Мехмет Эмре Мустафа Юсуф Бурак Мурат Онур','Элиф Айше Зейнеп Мерве Бусе'],
+ ['🇭🇷','Хорватия',3,180,27,'Лука Иван Марко Петар Анте','Ана Марија Ивана Петра'],
+ ['🇺🇦','Украина',2.5,178,26,'Андрій Максим Богдан Олександр Дмитро','Оксана Анастасія Юлія Катерина'],
+ ['🇮🇹','Италия',2.5,177,26.5,'Марко Лоренцо Алессандро Франческо Маттео','Джулия Кьяра Франческа Мартина'],
+ ['🇷🇸','Сербия/Босния',2.5,182,26.5,'Стефан Никола Милош Марко Лука','Јелена Милица Невена Ана'],
+ ['🇬🇷','Греция',2,178,27,'Георгиос Димитрис Никос Костас Яннис','Мария Елени Катерина Деспина'],
+ ['🇦🇹','Австрия',2,179,26.5,'Якоб Максимилиан Феликс Флориан Лукас','Ханна Леа Анна Катрин'],
+ ['🇵🇱','Польша',2,179,27,'Якуб Кацпер Михал Пётр Томаш','Зузанна Юлия Ола Магда'],
+ ['🇷🇴','Румыния',2,177,26.5,'Андрей Александру Михай Ионуц','Иоана Андреа Мария Елена'],
+ ['🇷🇺','Россия',1.2,178,26.5,'Дмитрий Артём Илья Сергей Алексей','Анастасия Дарья Екатерина Полина Алина'],
+ ['🇧🇬','Болгария',1,178,26.5,'Георги Иван Николай Мартин','Десислава Мария Габриела'],
+ ['🇭🇺','Венгрия',.8,177,27.5,'Бенце Адам Даниэль Мате','Анна Ката Река'],
+ ['🇸🇾','Сирия',1,173,26,'Мохаммед Ахмад Омар Али Халид','Нур Лейла Сара Яра'],
+ ['🇮🇶','Ирак',.8,172,27,'Мустафа Хусейн Али Карим','Зайнаб Фатима Мариам'],
+ ['🇦🇫','Афганистан',.8,168,23.5,'Ахмад Мохаммад Фарид Навид','Мариам Захра Хадиджа'],
+ ['🇮🇳','Индия',1.2,166,22.5,'Арджун Рахул Вивек Адитья','Прия Ананья Дивья'],
+ ['🇪🇸','Испания/Франция',1.2,177,26.5,'Пабло Хуго Луи Габриэль','Лусия Камилла Хлоя Инес'],
+ ['🇺🇸','США/Британия',1,178,28,'Джейк Итан Оливер Джеймс','Эмили Хлоя Эмма Грейс']];
+const MUCW=MUC.reduce((a,c)=>a+c[2],0),PL={m:13.12,sl:1.66,g:11.66,sg:1.10};
 const gRnd=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
-function wHuman(){const tot=WPOP.reduce((a,c)=>a+c[2],0);let r=Math.random()*tot,c=WPOP[0];for(const x of WPOP){r-=x[2];if(r<=0){c=x;break}}
- const m=true;let age;do{age=18+Math.floor(Math.random()*63)}while(Math.random()>(age<40?1:age<55?.8:age<65?.55:.3));
- const zh=gRnd(),h=Math.round((m?c[3]:c[4])+zh*7),bmi=Math.max(16,c[5]+gRnd()*4),w=Math.round(bmi*(h/100)**2);
- const watch=Math.random()<(m?.6:.18),never=!watch&&Math.random()<(m?.35:.7);
- return pAdd(dAdd({c,m,age,h,w,name:rnd((m?c[6]:c[7]).split(' ')),steps:Math.max(600,Math.round(c[8]+gRnd()*2200)),sleep:Math.max(4,Math.min(10,Math.round((6.9+gRnd()*1.1)*2)/2)),
-  porn:watch?Math.floor(Math.random()*7):never?-1:7+Math.floor(Math.random()*120),kg:Math.random()<.05,job:Math.random()<(age<25?.55:age<65?.8:.15),rel:Math.random()<(age<25?.35:age<35?.6:.72),sport:(r=>r<.35?0:r<.55?1:r<.65?2:r<.8?3:r<.9?4:5+Math.floor(Math.random()*3))(Math.random()),de:['Германия','Австрия','Швейцария'].includes(c[1])?'родной':Math.random()<.08?rnd(['A1','A2','B1']):'нет',...(()=>{const zl=.25*zh+.968*gRnd(),zg=.55*zl+.835*gRnd(),cl=(v,a,b)=>Math.max(a,Math.min(b,v));return {len:cl(Math.round((13.12+zl*1.66)*2)/2,8,20),gir:cl(Math.round((11.66+zg*1.1)*2)/2,8,16)}})()}))}
-/* 🐉 Дракон соперника: твёрдость (EHS, по возрасту), желание 1–10, утренние стояки за 7 дней */
-function dAdd(q){const a=q.age,r=Math.random(),e=a<40?[.5,.88,.98]:a<60?[.35,.75,.95]:[.2,.55,.85];q.ehs=r<e[0]?4:r<e[1]?3:r<e[2]?2:1;q.lib=Math.max(1,Math.min(10,Math.round(6.3-(a-30)*.04+gRnd()*1.8)));q.mw7=Math.max(0,Math.min(7,Math.round((a<30?5:a<45?4:a<60?3:2)+gRnd()*1.5)));return q}
-/* ⚔️ Сильный соперник: в каждом раунде — лучший из 2 случайных мужчин */
-/* Размер в покое (Veale 2015: длина 9,16±1,57, обхват 9,31±0,90), связан с размером в эрекции */
-function pAdd(q){const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),zl=(q.len-13.12)/1.66,zg=(q.gir-11.66)/1.1;q.fl=cl(Math.round((9.16+1.57*(.5*zl+.866*gRnd()))*2)/2,5,15);q.fg=cl(Math.round((9.31+.9*(.5*zg+.866*gRnd()))*2)/2,6,13);return q}
-function wBoss(){const a=Array.from({length:2},wHuman),p={...a[0]},best=(f)=>a.reduce((x,y)=>f(y)>f(x)?y:x);
- p.h=best(q=>q.h).h;const bm=best(q=>-Math.abs(q.w/(q.h/100)**2-22)),bmi=bm.w/(bm.h/100)**2;p.w=Math.round(bmi*(p.h/100)**2);
- p.steps=best(q=>q.steps).steps;p.sleep=best(q=>-Math.abs(q.sleep-8)).sleep;p.porn=a.some(q=>q.porn<0)?-1:best(q=>q.porn).porn;
- p.kg=a.some(q=>q.kg);p.sport=best(q=>q.sport).sport;p.job=a.some(q=>q.job);p.rel=a.some(q=>q.rel);const DL={'нет':0,A1:1,A2:2,B1:3,B2:4,C1:5,'родной':6};p.de=best(q=>DL[q.de]).de;p.len=best(q=>q.len).len;p.gir=best(q=>q.gir).gir;p.ehs=best(q=>q.ehs).ehs;p.lib=best(q=>q.lib).lib;p.mw7=best(q=>q.mw7).mw7;p.fl=best(q=>q.fl).fl;p.fg=best(q=>q.fg).fg;p.name='Сборная двоих';return p}
-function rndSheet(hard,drg,pen){hard=hard===true;drg=drg===true;pen=pen===true;const b=S.body||{},p=hard?wBoss():wHuman(),st=(S.stp&&S.stp.d===today())?S.stp.n:0,sl=((S.mood||{})[today()]||{}).s||((S.mood||{})[shift(today(),-1)]||{}).s||0,cd=cleanDays(),kgOn=(S.kgFull||0)>0;
- let me=0,they=0;const rows=[];const add=(lab,a,bv,fmt,better)=>{let r='',ic='＝';if(better!=null){if(better>0){me++;r='me';ic='◀'}else if(better<0){they++;r='th';ic='▶'}}rows.push('<div class="cr '+r+'"><span>'+lab+'</span><b>'+fmt(a)+(r==='me'?' 🏆':'')+'</b><i>'+ic+'</i><b>'+fmt(bv)+(r==='th'?' 🏆':'')+'</b></div>')};
- const myS=Array.from({length:7},(_,i)=>shift(today(),-i)).filter(x=>{try{return cardioOn(x)}catch(e){return false}}).length,myJob=!!(S.flags||{}).job,myRel=!!((S.love||{}).d||{}).intim,DEL={'нет':0,A1:1,A2:2,B1:3,B2:4,C1:5,'родной':6},myDe=(S.flags||{}).b2?'B2':'B1';
- if(pen){const lb=[0,1,2,3].map(i=>(S.lib||{})[shift(today(),-i)]).find(x=>x&&(x.e||x.l))||{},mw7=Array.from({length:7},(_,i)=>shift(today(),-i)).filter(x=>(S.mwD||{})[x]).length;
-  if(b.len)add('Длина в эрекции',b.len,p.len,v=>v+' см',Math.sign(b.len-p.len));
-  if(b.gir)add('Обхват в эрекции',b.gir,p.gir,v=>v+' см',Math.sign(b.gir-p.gir));
-  if(b.fl)add('Длина в покое',b.fl,p.fl,v=>v+' см',Math.sign(b.fl-p.fl));
-  if(b.fg)add('Обхват в покое',b.fg,p.fg,v=>v+' см',Math.sign(b.fg-p.fg));
-  if(b.len&&b.gir)add('Дракон в эрекции',b.len+' × '+b.gir,p.len+' × '+p.gir,v=>v,Math.sign(b.len*b.gir-p.len*p.gir));
-  if(b.fl&&b.fg)add('Дракон в покое',b.fl+' × '+b.fg,p.fl+' × '+p.fg,v=>v,Math.sign(b.fl*b.fg-p.fl*p.fg));
-  if(lb.e)add('Твёрдость (EHS)',lb.e,p.ehs,v=>v+'/4',Math.sign(lb.e-p.ehs));
-  add('Утренний стояк за 7 дн.',mw7,p.mw7,v=>v+'/7',Math.sign(mw7-p.mw7))}else if(drg){const lb=[0,1,2,3].map(i=>(S.lib||{})[shift(today(),-i)]).find(x=>x&&(x.e||x.l))||{},mw7=Array.from({length:7},(_,i)=>shift(today(),-i)).filter(x=>(S.mwD||{})[x]).length;
-  if(b.len)add('Длина',b.len,p.len,v=>v+' см',Math.sign(b.len-p.len));
-  if(b.gir)add('Обхват',b.gir,p.gir,v=>v+' см',Math.sign(b.gir-p.gir));
-  if(lb.e)add('Твёрдость (EHS)',lb.e,p.ehs,v=>v+'/4',Math.sign(lb.e-p.ehs));
-  if(lb.l)add('Желание',lb.l,p.lib,v=>v+'/10',Math.sign(lb.l-p.lib));
-  add('Утренний стояк за 7 дн.',mw7,p.mw7,v=>v+'/7',Math.sign(mw7-p.mw7));
-  add('Кегель',kgOn?'тренирует':'нет',p.kg?'тренирует':'нет',v=>v,kgOn===p.kg?0:kgOn?1:-1);
-  add('Дней без порно',cd,p.porn,v=>v<0?'не смотрит':v+' дн.',p.porn<0?-1:Math.sign(cd-p.porn));
-  add('Спорт за неделю (тестостерон)',myS,p.sport,v=>v+' дн.',Math.sign(myS-p.sport));
-  if(sl)add('Сон (тестостерон)',sl,p.sleep,v=>v+' ч',Math.sign(Math.abs(p.sleep-8)-Math.abs(sl-8)))}else{
- if(b.h)add('Рост',b.h,p.h,v=>v+' см',Math.sign(b.h-p.h));
- if(b.w&&b.h)add('Форма (вес к росту)',b.w,p.w,v=>v+' кг',Math.sign(Math.abs(p.w/(p.h/100)**2-23)-Math.abs(b.w/(b.h/100)**2-23)));
- if(st)add('Шаги сегодня',st,p.steps,v=>v.toLocaleString('ru-RU'),Math.sign(st-p.steps));
- if(sl)add('Сон',sl,p.sleep,v=>v+' ч',Math.sign(Math.abs(p.sleep-8)-Math.abs(sl-8)));
- add('Спорт за неделю',myS,p.sport,v=>v+' дн.',Math.sign(myS-p.sport));
- add('Дней без порно',cd,p.porn,v=>v<0?'не смотрит':v+' дн.',p.porn<0?-1:Math.sign(cd-p.porn));
- add('Работа',myJob?'есть':'ищу',p.job?'есть':'нет',v=>v,(myJob?1:0)-(p.job?1:0));
- add('Отношения',myRel?'есть':'один',p.rel?'есть':'один',v=>v,(myRel?1:0)-(p.rel?1:0));
- add('Немецкий',myDe,p.de,v=>v,Math.sign(DEL[myDe]-DEL[p.de]));
- if(b.len&&b.gir)add('Дракон',b.len+' × '+b.gir,p.len+' × '+p.gir,v=>v,Math.sign((b.len*b.gir)-(p.len*p.gir)))}
- let pct='';if(b.h&&!drg&&!pen){let n=0,k=0;for(let i=0;i<3000;i++){const q=wHuman();if(q.h<b.h)k++;n++}pct='<p class="mut" style="font-size:12.5px;margin:10px 0 0">Ты выше ~'+Math.round(k/n*100)+'% взрослых мужчин Европы, СНГ и США.</p>'}
- const verdict='<div class="cv '+(me>they?'w':me<they?'l':'d')+'"><b>'+(me>they?'🏆 ПОБЕДА':me<they?'ПОРАЖЕНИЕ':'НИЧЬЯ')+'</b><span>'+me+' : '+they+'</span><small>'+(me>they?'Ты сильнее, '+esc(p.name)+' уходит пить чай.':me<they?esc(p.name)+' сегодня сильнее. Дракон запомнил его лицо.':'Достойный соперник.')+'</small></div>';
- sheet((pen?'<h3>🍆 Батл по членам'+(hard?' · сильный соперник':'')+'</h3>':'')+(drg?'<h3>🐉 Батл драконов'+(hard?' · сильный соперник':'')+'</h3>':'')+(hard?(drg||pen?'':'<h3>⚔️ Ты против сильного соперника</h3>')+'<div class="rp"><span>⚔️</span><div><b>Сборная из 2 мужчин</b><small>в каждом раунде — лучший из двоих</small></div></div>':(drg||pen?'':'<h3>🎲 Ты против случайного мужчины Европы, СНГ и США</h3>')+'<div class="rp"><span>'+p.c[0]+'</span><div><b>'+esc(p.name)+', '+p.age+'</b><small>'+p.c[1]+'</small></div></div>')
-  +'<div class="crh"><span></span><b>Ты</b><i></i><b>'+esc(p.name)+'</b></div>'+rows.join('')+verdict+pct
-  +(pen?'<p class="mut" style="font-size:11.5px;margin-top:8px">Только член. Размер соперника — по замерам Veale 2015: в эрекции длина 13,1±1,7 см и обхват 11,7±1,1 см, в покое длина 9,2±1,6 см и обхват 9,3±0,9 см; покой и эрекция связаны не жёстко (кто-то «вырастает» сильнее, кто-то нет). Покой зависит от температуры и тонуса, так что это самая шумная пара.</p>':'')+''+(drg?'<p class="mut" style="font-size:11.5px;margin-top:8px">Твёрдость и желание — из дневника либидо (последние 3 дня), утренний стояк — из утренних отметок. У соперника — по возрасту: с годами твёрдость и утренние эрекции снижаются. Сон и спорт поднимают тестостерон.</p>':'')+'<p class="mut" style="font-size:11.5px;margin-top:8px">Мужчина 18–80 лет из Европы, СНГ или США, страна — с учётом населения. Работа и отношения — по возрасту, спорт и немецкий — по опросам. Рост и вес — средние по его стране плюс разброс; размер — по замерам 15 тыс. мужчин (Veale 2015), слегка связан с ростом, округлён до 0,5 см, как при реальном замере.</p>'
-  +'<div class="row2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn gold" id="rpN">'+(pen?'🍆 Ещё раз':drg?'🐉 Ещё раз':hard?'⚔️ Ещё раз':'🎲 Ещё один')+'</button><button class="btn" id="rpH">'+(hard?'🎲 Обычный':'⚔️ Сильный')+'</button><button class="btn" id="rpX">Закрыть</button></div>');
- $('rpN').onclick=()=>{buzz();rndSheet(hard,drg,pen)};$('rpH').onclick=()=>{buzz();rndSheet(!hard,drg,pen)};$('rpX').onclick=closeSheet;S.rndN=(S.rndN||0)+1;if(me>they){S.rndW=(S.rndW||0)+1;if(hard)S.rndHW=(S.rndHW||0)+1;if(drg)S.rndDW=(S.rndDW||0)+1}save()}
-/* Мои параметры: хранятся только в localStorage телефона, в репозиторий не попадают */
+const clp=(v,a,b)=>Math.max(a,Math.min(b,v)),half=v=>Math.round(v*2)/2;
 function ncdf(z){const t=1/(1+.3275911*Math.abs(z)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z/2);return .5*(1+(z<0?-y:y))}
 function condomW(g){return g<11?'49–52 мм (узкие)':g<12.5?'52–54 мм (стандарт)':g<13.5?'54–56 мм (чуть шире стандарта)':g<14.5?'56–57 мм (Large)':'58–60 мм (XL)'}
-function renderMe(){const el=$('drgMe');if(!el)return;const b=S.body||{};
- const f=(k,l,ph)=>'<label class="mef"><span>'+l+'</span><input type="text" inputmode="decimal" id="me_'+k+'" value="'+(b[k]||'')+'" placeholder="'+ph+'"></label>';
- let out='';
- if(b.len||b.gir||b.fl||b.fg||b.h||b.w){const r=[];
-  if(b.len){const p=Math.round(ncdf((b.len-13.12)/1.66)*100);r.push(['Длина в эрекции',b.len+' см · топ '+Math.max(1,100-p)+'%','больше, чем у ~'+Math.min(99,p)+'% мужчин (среднее 13,1 см, метаанализ Veale 2015)'])}
-  if(b.gir){const p=Math.round(ncdf((b.gir-11.66)/1.10)*100);r.push(['Обхват в эрекции',b.gir+' см · топ '+Math.max(1,100-p)+'%','больше, чем у ~'+Math.min(99,p)+'% (среднее 11,7 см)']);r.push(['Размер презерватива',condomW(b.gir),'ориентир по обхвату: тесный рвётся и душит эрекцию, примерь 2–3 марки'])}
-  if(b.fl&&b.fg){const pl=Math.round(ncdf((b.fl-9.16)/1.57)*100),pg=Math.round(ncdf((b.fg-9.31)/.9)*100);r.push(['В покое',b.fl+' × '+b.fg+' см','длиннее, чем у ~'+Math.min(99,pl)+'% мужчин (среднее 9,2 см), обхват больше, чем у ~'+Math.min(99,pg)+'% (среднее 9,3 см). Покой зависит от температуры и тонуса, на эрекцию влияет слабо.'])}
-  if(b.h&&b.w){const bmi=b.w/((b.h/100)**2);r.push(['Рост / вес',b.h+' см · '+b.w+' кг','ИМТ '+bmi.toFixed(1)+(bmi<18.5?' — недобор: ешь больше белка и калорий':bmi<21?' — худощавый: в зале качай массу, +4–6 кг мышц сделают силуэт мощнее':bmi<25?' — норма':' — выше нормы: минус жир = плюс видимая длина')])}
-  out+='<div class="mer">'+r.map(x=>'<div><b>'+x[0]+'</b><em>'+esc(x[1])+'</em></div>').join('')+'</div><details class="hint"><summary>Что это значит</summary>'+r.map(x=>'<p class="mut" style="font-size:12.5px;margin:4px 0"><b style="color:var(--ink2)">'+x[0]+':</b> '+esc(x[2])+'</p>').join('');
-  if(b.len>=15.5||b.gir>=13)out+='<p class="mut" style="font-size:12.5px;line-height:1.5;margin:6px 0 0"><b style="color:var(--gold)">Дракон выше среднего — значит, бережность важнее силы.</b> Много смазки, входить медленно, когда она очень возбуждена. Позы, где она управляет глубиной (наездница, ложечки, на боку), и без резких глубоких ударов в начале: шейка матки чувствительная. Спроси «так нормально?» — и она будет тебя хотеть ещё. Хвастаться размером не надо: пусть она сама скажет.</p>';out+='</details>'}
- if(lapses().some(x=>x.first==='Фото/замеры себя'))out+='<div class="rule" style="margin:10px 0"><b>Осторожно: замеры уже были первым звеном срыва</b><span>Меряй не чаще раза в месяц, днём и не один в ванной. Цифры обновляй через Claude. Возбуждён и один — не меряй и не фоткай, сразу выходи из комнаты.</span></div>';
- el.innerHTML=out+(meLock()?'<p class="mut" style="font-size:12.5px;margin:10px 0 0">Следующий замер — через '+meLock()+' '+plural(meLock(),'день','дня','дней')+'. Раньше — только через Claude в чате.</p>':'<details class="hint"><summary>'+(b.len?'Новый замер (раз в 28 дней)':'Ввести параметры')+'</summary>')+(meLock()?'<div hidden>':'')+'<p class="mut" style="font-size:12px">Можно поменять здесь или написать Claude в чат.</p><div class="megrid">'+f('len','Длина, см','например 14')+f('gir','Обхват, см','например 12')+f('fl','Длина в покое, см','например 9')+f('fg','Обхват в покое, см','например 9')+f('h','Рост, см','например 178')+f('w','Вес, кг','например 75')+'</div><button class="btn gold" id="meOk" style="width:100%;margin-top:8px">Сохранить</button>'+(meLock()?'</div>':'</details>')+'<button class="btn" id="meChk" style="width:100%;margin-top:10px">🩺 Чек-ап на год · '+CHK.filter(([k])=>(S.chk||{})[k]&&(Date.now()-new Date(S.chk[k]).getTime())<365*864e5).length+'/'+CHK.length+'</button><button class="btn gold" id="meRnd" style="width:100%;margin-top:10px">🎲 Сравнить с мужчинами Земли</button>';$('meRnd').onclick=rndPick;$('meChk').onclick=chkSheet;
- $('meOk').onclick=()=>{const g=k=>{const v=parseFloat(String($('me_'+k).value).replace(',','.'));return v>0?Math.round(v*10)/10:0};S.body={len:g('len'),gir:g('gir'),fl:g('fl'),fg:g('fg'),h:g('h'),w:g('w')};S.bodyAt=Date.now();save();renderMe();toast('Сохранено на телефоне')}}
-const meLock=()=>{const n=28-Math.floor((Date.now()-(S.bodyAt||0))/864e5);return n>0?n:0};
-function rndPick(){const M=[['🎲','Случайный мужчина','Европа, СНГ, США',()=>rndSheet()],['⚔️','Сильный соперник','в каждом раунде лучший из 2',()=>rndSheet(true)],['🐉','Батл драконов','длина, обхват, либидо, Кегель, сон',()=>rndSheet(false,true)],['🍆','Батл по членам','в эрекции и в покое',()=>rndSheet(false,false,true)]];
- sheet('<h3>Сравнить</h3>'+M.map((x,i)=>'<button class="rpk" data-i="'+i+'"><span>'+x[0]+'</span><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></button>').join(''));
- $('sheetIn').querySelectorAll('.rpk').forEach(b=>b.onclick=()=>{closeSheet();setTimeout(M[+b.dataset.i][3],250)})}
+function mucC(){let r=Math.random()*MUCW;for(const c of MUC){r-=c[2];if(r<=0)return c}return MUC[0]}
+/* случайный мужчина Мюнхена; age — заданный возраст или взрослый 18–65 */
+function mucMan(age,c){c=c||mucC();if(!age){do{age=18+Math.floor(Math.random()*48)}while(Math.random()>(age<45?1:.75))}
+ const zh=gRnd(),h=Math.round(c[3]+zh*7-(age>45?(age-45)*.1:0)),bmi=clp(c[4]-1.5+Math.min(Math.max(age-18,0),37)*.08+gRnd()*3.8,17,42),w=Math.round(bmi*(h/100)**2);
+ const zl=.12*zh+.993*gRnd(),zg=.55*zl+.835*gRnd();
+ return{c,age,h,w,bmi,name:rnd(c[5].split(' ')),len:clp(half(PL.m+zl*PL.sl),7.5,21),gir:clp(half(PL.g+zg*PL.sg),8,16)}}
+/* доля мужчин Мюнхена ниже меня по росту / легче — один раз Монте-Карло */
+let HPOP=null;const hPop=()=>HPOP||(HPOP=Array.from({length:6000},()=>mucMan()));
+const pctH=h=>Math.round(hPop().filter(q=>q.h<h).length/hPop().length*100);
+const pctL=l=>Math.round(ncdf((l-PL.m)/PL.sl)*100),pctG=g=>Math.round(ncdf((g-PL.g)/PL.sg)*100);
+const sizeLock=()=>{const n=28-Math.floor((Date.now()-(S.bodyAt||0))/864e5);return S.body&&S.body.len&&n>0?n:0};
+function renderSize(){const el=$('szBox');if(!el)return;const b=S.body||{};let h='';
+ if(b.len||b.h){const R=[];
+  if(b.len)R.push(['Длина',b.len+' см','длиннее, чем у '+pctL(b.len)+'% мужчин']);
+  if(b.gir)R.push(['Обхват',b.gir+' см','толще, чем у '+pctG(b.gir)+'%']);
+  if(b.h)R.push(['Рост',b.h+' см','выше '+pctH(b.h)+'% мужчин Мюнхена']);
+  if(b.w&&b.h){const bmi=b.w/(b.h/100)**2;R.push(['Вес',b.w+' кг','ИМТ '+bmi.toFixed(1)+(bmi<18.5?' · недобор':bmi<25?' · норма':bmi<30?' · лишний вес':' · ожирение')])}
+  if(b.gir)R.push(['Презерватив',condomW(b.gir),'по обхвату']);
+  h+='<div class="szr">'+R.map(x=>'<div><small>'+x[0]+'</small><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div>').join('')+'</div>'}
+ else h+='<p class="mut" style="font-size:13px;margin:0 0 8px">Введи размеры — они хранятся только на телефоне и нужны для батлов.</p>';
+ if(lapses().some(x=>x.first==='Фото/замеры себя'))h+='<div class="rule" style="margin:10px 0"><b>Замеры уже были первым звеном срыва</b><span>Меряй днём и не чаще раза в месяц. Возбуждён и один — не меряй, выходи из комнаты.</span></div>';
+ h+='<div class="szb"><button class="btn gold" id="szBat"'+(b.len&&b.h?'':' disabled')+'>⚔️ Батл с мужиком</button><button class="btn gold" id="szEx"'+(b.len?'':' disabled')+'>💋 Её бывшие</button></div>'
+  +'<button class="linkbtn" id="szEd" style="display:block;margin:10px auto 0">'+(b.len||b.h?'✎ Изменить размеры':'Ввести размеры')+'</button>';
+ el.innerHTML=h;$('szEd').onclick=sizeForm;$('szBat').onclick=()=>{buzz();manBattle()};$('szEx').onclick=()=>{buzz();exGame()}}
+function sizeForm(){const b=S.body||{},lk=sizeLock(),f=(k,l,ph,dis)=>'<label class="mef"><span>'+l+'</span><input type="text" inputmode="decimal" id="sz_'+k+'" value="'+(b[k]||'')+'" placeholder="'+ph+'"'+(dis?' disabled':'')+'></label>';
+ sheet('<h3>📏 Мои размеры</h3><p class="mut" style="font-size:12.5px">Только на этом телефоне. Член — в эрекции: длина сверху от лобка (прижми линейку к кости), обхват — по середине ствола.'+(lk?' Длину и обхват можно поменять через '+lk+' '+plural(lk,'день','дня','дней')+'.':'')+'</p>'
+  +'<div class="megrid">'+f('len','Длина, см','14',lk)+f('gir','Обхват, см','12',lk)+f('h','Рост, см','180')+f('w','Вес, кг','75')+'</div><button class="btn gold" id="szOk" style="width:100%;margin-top:12px">Сохранить</button>');
+ $('szOk').onclick=()=>{const g=(k,a,z)=>{const v=parseFloat(String($('sz_'+k).value).replace(',','.'));return v>=a&&v<=z?Math.round(v*10)/10:0};const o=Object.assign({},S.body||{});
+  if(!lk){const L=g('len',5,30),G=g('gir',5,25);if(L!==(o.len||0)||G!==(o.gir||0))S.bodyAt=Date.now();o.len=L;o.gir=G}o.h=g('h',140,230);o.w=g('w',35,250);S.body=o;save();closeSheet();renderSize();toast('Сохранено на телефоне')}}
+/* ⚔️ Батл с мужиком: рост 1 очко, форма 1, длина 2, обхват 2 — член решает */
+function manBattle(){const b=S.body||{},p=mucMan();let me=0,th=0;const rows=[];
+ const add=(lab,pts,a,v,fmt,s)=>{const r=s>0?'me':s<0?'th':'';if(s>0)me+=pts;if(s<0)th+=pts;rows.push('<div class="cr '+r+'"><span>'+lab+(pts>1?' ×'+pts:'')+'</span><b>'+fmt(a)+(s>0?' 🏆':'')+'</b><i>'+(s>0?'◀':s<0?'▶':'＝')+'</i><b>'+fmt(v)+(s<0?' 🏆':'')+'</b></div>')};
+ const sg=(d,t)=>Math.abs(d)<=t?0:Math.sign(d);
+ add('Рост',1,b.h,p.h,v=>v+' см',sg(b.h-p.h,1));
+ if(b.w){const mb=b.w/(b.h/100)**2;add('Вес · форма',1,b.w,p.w,v=>v+' кг',sg(Math.abs(p.bmi-23.5)-Math.abs(mb-23.5),.6))}
+ add('Длина',2,b.len,p.len,v=>v+' см',sg(b.len-p.len,.25));
+ if(b.gir)add('Обхват',2,b.gir,p.gir,v=>v+' см',sg(b.gir-p.gir,.25));
+ S.rndN=(S.rndN||0)+1;if(me>th)S.rndW=(S.rndW||0)+1;save();
+ const verdict='<div class="cv '+(me>th?'w':me<th?'l':'d')+'"><b>'+(me>th?'🏆 ПОБЕДА':me<th?'ПОРАЖЕНИЕ':'НИЧЬЯ')+'</b><span>'+me+' : '+th+'</span><small>'+(me>th?esc(p.name)+' молча застёгивает ширинку.':me<th?esc(p.name)+' сегодня крупнее. Бывает: таких ~'+Math.max(1,100-pctL(b.len))+'% по длине.':'Равные.')+'</small></div>';
+ sheet('<h3>⚔️ Батл с мужиком</h3><div class="rp"><span>'+p.c[0]+'</span><div><b>'+esc(p.name)+', '+p.age+'</b><small>случайный мужчина Мюнхена · '+p.c[1]+'</small></div></div>'
+  +'<div class="crh"><span></span><b>Ты</b><i></i><b>'+esc(p.name)+'</b></div>'+rows.join('')+verdict
+  +'<p class="mut" style="font-size:11.5px;margin-top:8px">Соперник — по долям жителей Мюнхена, рост и вес — по стране и возрасту, член — замеры 15 521 мужчины (Veale 2015). Член весит 4 очка из 6.</p>'
+  +'<div class="row2"><button class="btn gold" id="mbN">⚔️ Ещё один</button><button class="btn" id="mbX">Закрыть</button></div>');
+ $('mbN').onclick=()=>{buzz();manBattle()};$('mbX').onclick=closeSheet}
+/* 💋 Её бывшие: случайная девушка, сколько у неё было до тебя, их размеры и твоё место */
+function nbin(mean,k){if(mean<=0)return 0;const g=(a)=>{/* гамма Marsaglia–Tsang */if(a<1)return g(a+1)*Math.pow(Math.random(),1/a);const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=gRnd();v=1+c*x}while(v<=0);v=v*v*v;const u=Math.random();if(u<1-.0331*x**4||Math.log(u)<.5*x*x+d*(1-v+Math.log(v)))return d*v}};
+ const lam=g(k)*mean/k;let n=0,p=Math.exp(-lam),s=p;const u=Math.random();while(u>s&&n<400){n++;p*=lam/n;s+=p}return n}
+function exGame(){const b=S.body||{},c=mucC(),age=(()=>{let a;do{a=19+Math.floor(Math.random()*16)}while(Math.random()>(a>=22&&a<=30?1:.6));return a})();
+ const her=rnd(c[6].split(' ')),p0=age<21?.15:age<25?.07:.03,mean=Math.max(.5,.55*(age-16)-1);
+ const n=Math.random()<p0?0:1+nbin(mean,1.2);
+ const ex=Array.from({length:Math.min(n,60)},()=>{const a=clp(Math.round(age+1.5+gRnd()*4),16,60);return mucMan(a,Math.random()<.7?c:null)});
+ const L=ex.concat([{me:1,name:'Ты',len:b.len,gir:b.gir||0,c:['🫵','']}]).sort((x,y)=>y.len-x.len||(y.gir-x.gir));
+ const rkL=L.findIndex(x=>x.me)+1,rkG=ex.filter(x=>x.gir>(b.gir||0)).length+1,big=ex.length?ex.reduce((x,y)=>y.len>x.len?y:x):null,topL=!ex.some(x=>x.len>b.len),topG=b.gir&&!ex.some(x=>x.gir>b.gir);
+ const pBig=n?Math.round(Math.pow(ncdf((b.len-PL.m)/PL.sl),n)*100):100;
+ S.exN=(S.exN||0)+1;if(n&&topL)S.exTop=(S.exTop||0)+1;save();
+ const say=n===0?'Ты у неё первый — сравнивать не с кем. Медленно, много прелюдии и спрашивай, как ей.'
+  :topL&&topG?'Самый большой из всех её мужчин. Она заметит — начни медленно, со смазкой, глубину пусть ведёт она.'
+  :topL?'Самый длинный у неё. По обхвату кто-то был толще — а обхват она чувствует сильнее длины.'
+  :topG?'Самый толстый у неё — это ощущается сильнее длины. По длине кто-то был больше.'
+  :rkL<=Math.ceil((n+1)/2)?'Выше середины её списка. Дальше решают руки, язык и темп, а не сантиметры.'
+  :'Ниже середины её списка. Женщины в опросах ставят размер ниже прелюдии, внимания и того, кончила ли она. Это решаемо.';
+ const shown=L.slice(0,12),more=L.length-shown.length,meIn=shown.some(x=>x.me);
+ const row=(x,i)=>'<div class="exr'+(x.me?' me':'')+'"><em>'+(i+1)+'</em><span>'+x.c[0]+' '+esc(x.name)+(x.me?'':', '+x.age)+'</span><b>'+x.len+' × '+(x.gir||'?')+'</b></div>';
+ sheet('<h3>💋 Её бывшие</h3><div class="rp"><span>'+c[0]+'</span><div><b>'+esc(her)+', '+age+'</b><small>'+c[1]+' · до тебя: '+(n===0?'никого':n+' '+plural(n,'мужчина','мужчины','мужчин'))+'</small></div></div>'
+  +(n?'<div class="exs"><div><b>#'+rkL+'</b><small>из '+(n+1)+' по длине</small></div><div><b>#'+(b.gir?rkG:'—')+'</b><small>по обхвату</small></div><div><b>'+(big?big.len:'—')+'</b><small>самый длинный у неё, см</small></div></div>':'')
+  +'<div class="cv '+(n===0||topL?'w':rkL<=Math.ceil((n+1)/2)?'d':'l')+'"><b>'+(n===0?'ПЕРВЫЙ':topL?'🏆 САМЫЙ БОЛЬШОЙ':'#'+rkL+' ИЗ '+(n+1))+'</b><small>'+esc(say)+'</small></div>'
+  +(n?'<div class="exl">'+shown.map(row).join('')+(more?'<p class="mut" style="font-size:12px;margin:6px 0 0">… и ещё '+more+(meIn?'':' · ты — #'+rkL)+'</p>':'')+'</div>':'')
+  +'<p class="mut" style="font-size:11.5px;margin-top:8px">Шанс оказаться самым длинным у девушки с '+(n||'N')+' бывшими при твоих '+b.len+' см: '+(n?pBig+'%':'—')+'. Число партнёров — по опросам в Европе: к 25–30 годам чаще 3–8, у части 0–1, у части 15+; это её история, не оценка. Размеры — Veale 2015.</p>'
+  +'<div class="row2"><button class="btn gold" id="exN">💋 Другая девушка</button><button class="btn" id="exX">Закрыть</button></div>');
+ $('exN').onclick=()=>{buzz();exGame()};$('exX').onclick=closeSheet}
 /* ===== 誓 Обязательства: залог, «когда — то», минимум, резерв, подпись-печать, цепочка ===== */
 // шаблон: [id, название, авто-проверка, идентичность, когда-то, минимум, режим дней, срок]
 const CMT=[['vid','Видео на канал каждый будний день','vid','Я — автор, который выпускает видео, а не ждёт вдохновения','Когда пообедал — сажусь монтировать','хотя бы смонтировать 1 минуту','wd',14],
@@ -4680,7 +4670,7 @@ function buffSheet(){const d=dayNum(),x=true;
   +'<button class="btn gold" id="bfOk" style="width:100%;margin-top:14px">Понял</button>');
  $('bfOk').onclick=closeSheet;$('sheetIn').querySelectorAll('.b18t button').forEach(b=>b.onclick=()=>{S.b18=b.dataset.x==='1';SFX.tap();save();buffSheet();$('sheetIn').scrollTop=0})}
 $('petArt').onclick=()=>{const a=$('petArt');a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop');hearts(catAsleep()?1:3,catAsleep()?'z':'♥');buzz();if(S.pet.petDay!==today()){S.pet.petDay=today();S.pet.pets=0}
- SFX.pet();if(S.pet.pets<5){S.pet.pets++;cheer(3);save()}$('petSay').textContent=catAsleep()?'…мрр… (сонно мурчит)':Math.random()<.45?rnd(CAT18):rnd(['Мурр!','Мяу! Мы справимся.','Мурр… я с тобой.','Ещё почеши!','Мяу, ты молодец, что зашёл.','*трётся о руку*']);$('pMood').style.width=S.pet.mood+'%'};
+ SFX.pet();if(S.pet.pets<5){S.pet.pets++;cheer(3);save()}$('petSay').textContent=catAsleep()?'…мрр… (сонно мурчит)':rnd(['Мурр!','Мяу!','Ещё почеши','*трётся о руку*','Мрр…','Мяу 💙']);$('pMood').style.width=S.pet.mood+'%'};
 $('petSay').onclick=()=>{if(CATACT)CATACT()};
 $('petName').onclick=()=>{const n=prompt('Как зовут котика?',S.pet.name||'');if(n===null)return;S.pet.name=n.trim().slice(0,20);save();render()};
 $('newTask').onkeydown=e=>{if(e.key==='Enter')addTask()};$('addBtn').onclick=addTask;
@@ -4774,7 +4764,7 @@ const NAVI={day:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2
  drg:'<path d="M12 21.5c3.9 0 6.5-2.7 6.5-6.4 0-4.6-4.3-6.6-4.6-11.6-2.6 1.6-4 4.2-4 6.6-1.1-.7-1.8-1.9-2-3.3-1.7 1.8-2.9 4.4-2.9 7.6 0 4.1 2.8 7.1 7 7.1z"/>',
  hero:'<path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 12.2l2.1 2.1 4.1-4.3"/>',
  shop:'<path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/>'};
-const SEGS={drg:[['drg','Дракон'],['sx','Постель'],['book','Книга']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']]};
+const SEGS={drg:[['drg','Дракон'],['size','Размер'],['sx','Постель'],['book','Книга']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']]};
 /* 29.11: вкладки и прокрутка помнятся только пока приложение открыто. Вышел из приложения (дольше 10 с) или открыл заново — «Сегодня» сверху. */
 const UIK=KEY+'_ui';let UIS={seg:{},y:{}};try{localStorage.removeItem(UIK)}catch(e){}
 function uiSave(){}
