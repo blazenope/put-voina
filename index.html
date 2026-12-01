@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-172">
+<meta name="pv-build" content="expedition-173">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1544,6 +1544,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .sxwho{align-items:center;margin-bottom:8px}.sxwho span{font-size:12.5px;color:var(--ink3);margin-right:2px}
 .sxd em.hd{left:50%;right:auto;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff;opacity:.85}.hdl{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:middle}
 .rtl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;vertical-align:middle}.rtl i:last-of-type{margin-right:6px}
+.hur.cold{border-color:color-mix(in srgb,var(--mp) 45%,transparent)}.hur>div[data-gw]{cursor:pointer;min-width:0}.hur .btn.sm{padding:7px 12px}
 </style>
 </head>
 <body>
@@ -2934,11 +2935,13 @@ function renderHunt(){const el=$('huBox');if(!el)return;const H=huS(),bc=huBC(),
   +(nx?'<div class="gauge g-gold" style="margin:8px 0 2px"><i style="width:'+Math.round(bc/nx*100)+'%"></i></div><p class="mut" style="font-size:12px;margin:0">до '+nx+': ещё '+(nx-bc)+(A.length<3?' · добавь кандидаток до 3 — больше шансов':'')+'</p>':'');
  h+='<div class="lbl">Воронка</div>'+(A.length?'<div class="hul">'+A.sort((a,b)=>HST.findIndex(x=>x[0]===b.stg)-HST.findIndex(x=>x[0]===a.stg)).map(c=>{const i=HST.findIndex(x=>x[0]===c.stg);return '<button class="hur" data-h="'+c.id+'"><i>'+HST[i][2]+'</i><div><b>'+esc(c.n)+'</b><small>'+HST[i][1]+(c.src?' · '+esc(c.src):'')+'</small></div><span>'+HMV[c.stg][0]+' →</span></button>'}).join('')+'</div>':'<p class="mut" style="font-size:13px">Пока пусто. Добавь первую кандидатку.</p>')
   +'<button class="btn gold" id="huAdd" style="width:100%;margin-top:8px">+ Кандидатка</button>';
+ {const R=sxP().filter(p=>p.st==='on').map(p=>[p,sxPSt(p.n)]).filter(x=>x[1].nights>0).sort((a,b)=>(a[1].last||'')<(b[1].last||'')?-1:1);
+  if(R.length)h+='<div class="lbl">В обороте · '+R.length+'</div><div class="hul">'+R.map(([p,t])=>{const ag=t.last?dDiff(t.last,today()):0,cold=ag>=14;return '<div class="hur'+(cold?' cold':'')+'"><i>'+(cold?'🧊':'🔥')+'</i><div data-gw="'+esc(p.n)+'"><b>'+esc(p.n)+'</b><small>'+t.nights+' '+plural(t.nights,'ночь','ночи','ночей')+(t.rate?' · '+t.rate.toFixed(1)+'★':'')+' · '+sxAgo(t.last)+'</small></div><button class="btn sm'+(cold?' gold':'')+'" data-ag="'+esc(p.n)+'">Позвать</button></div>'}).join('')+'</div>'}
  h+='<div class="lbl">Быстро отметить</div><div class="bgrid">'+HQ.map(q=>'<button class="hqb" data-q="'+q[0]+'"><i>'+q[1]+'</i><b>'+q[2]+'</b><small>+'+q[3]+' XP</small></button>').join('')+'</div>';
  if(F.tries)h+='<div class="lbl">Твоя статистика</div><div class="hubc"><div><b>'+F.tries+'</b><small>попыток</small></div><div><b>'+F.dates+'</b><small>свиданий</small></div><div><b>'+F.rej+'</b><small>отказов</small></div></div>'+(F.dates?'<p class="mut" style="font-size:12.5px;margin:6px 0 0">1 свидание ≈ '+Math.max(1,Math.round(F.tries/F.dates))+' попыток. Каждый отказ приближает следующее «да».</p>':'');
  const done=H.c.filter(c=>c.out||c.stg==='sex');if(done.length)h+='<details class="hint"><summary>Архив · '+done.length+'</summary>'+done.map(c=>'<button class="hur off" data-h="'+c.id+'"><i>'+(c.out?'✖':'🔥')+'</i><div><b>'+esc(c.n)+'</b><small>'+(c.out?'отказ':'было')+'</small></div></button>').join('')+'</details>';
  h+='<button class="linkbtn" id="huBc0" style="display:block;margin:10px auto 0">Было до приложения: '+(+H.bc0||0)+' ✎</button>';
- el.innerHTML=h;$('huAdd').onclick=huAdd;el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>huSheet(b.dataset.h));
+ el.innerHTML=h;$('huAdd').onclick=huAdd;el.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>sxGirlSheet(b.dataset.gw));el.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{buzz();huAct('again',30,1);save();render();toast('Позвал '+b.dataset.ag+' · +30 XP')});el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>huSheet(b.dataset.h));
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=HQ.find(x=>x[0]===b.dataset.q);buzz();huAct(q[0],q[3],q[0]!=='date');save();render();toast(q[1]+' '+q[2]+' · +'+q[3]+' XP')});
  $('huBc0').onclick=()=>{const v=parseInt(prompt('Сколько девушек было до приложения?',H.bc0||0),10);if(v>=0&&v<1000){H.bc0=v;save();render()}};
  const c=$('huCnt');if(c)c.textContent='body count '+bc}
