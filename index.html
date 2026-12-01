@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-156">
+<meta name="pv-build" content="expedition-157">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1495,6 +1495,15 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 #bHint{padding:10px 16px 0;text-align:center;font-size:14px;color:var(--ink3);min-height:20px}#bHint.w{color:#d99a92}
 .sosrow{grid-template-columns:1fr 1fr 1fr!important}
 .zen-h{display:flex;align-items:center;gap:10px;padding:0 16px 10px}.zen-h b{font-size:17px}.zen-h .mut{flex:1;font-size:13px}
+/* Арсенал: картинки оружия/брони, образ героя, бафы пути */
+.ak.gi{padding:3px}.ak.gi svg{width:100%;height:100%;display:block}
+.arti i.gi{padding:4px}.arti i.gi svg{width:100%;height:100%}
+.eqHero{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.eqStage{width:132px;height:132px;flex:none;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#1f2a4a,#10162a 70%);border:1px solid var(--edge);overflow:hidden}
+.eqStage svg{width:150px;height:150px;margin-top:6px}
+.eqLook{display:flex;flex-direction:column;gap:5px;min-width:0}.eqLook small{font-size:12px;color:var(--ink3)}.eqLook b{font:600 17px/1.25 var(--disp)}
+.eqLook span{font-size:12.5px;line-height:1.4;color:var(--ink2)}.eqLook .ok{color:var(--ok)}.eqLook .pb{color:var(--mp)}
+.pbf{font-size:12.5px;color:var(--mp);margin:4px 0 2px}
 </style>
 </head>
 <body>
@@ -1830,7 +1839,7 @@ const BUFFS=[
  [5,'Острота чувств','Прикосновения, взгляды, голос, запах девушки ощущаются ярче. Фантазии начинают тянуться к живым людям, а не к роликам.'],
  [7,'Звериный тонус','В небольшом исследовании уровень тестостерона на 7-й день воздержания был на пике (это кратковременный скачок). Многие чувствуют больше напора, уверенности и сексуальной энергии. Направь её в зал, флирт и дела.'],
  [10,'Магнетизм','Легче держать взгляд и заговорить первым. Желание настоящего секса ощутимо сильнее желания экрана: хочется трогать, а не смотреть.'],
- [14,'Затишье (дебафф)','У части людей наступает «флэтлайн»: либидо будто пропадает, член молчит, порно не тянет, но и девушки тоже. Это временная перестройка, а не поломка. Главная ловушка — «проверить себя» роликом. Не ведись: через пару недель желание вернётся сильнее.'],
+ [14,'Затишье','У части людей наступает «флэтлайн»: либидо будто пропадает, член молчит, порно не тянет, но и девушки тоже. Это временная перестройка, а не поломка. Главная ловушка — «проверить себя» роликом. Не ведись: через пару недель желание вернётся сильнее.'],
  [21,'Перепрошивка','Новые привычки закрепляются. Триггеры и фетиш-контент цепляют слабее: твои фантазии снова твои, а не подсунутые алгоритмом. Сами фетиши — нормальная часть тебя, уходит только компульсивность.'],
  [30,'Живая чувствительность','У тех, кто много сидел на порно, часто возвращается чувствительность: эрекция с партнёршей держится увереннее, оргазм ярче и полнее, меньше нужды в «жёстче и необычнее», чтобы завестись.'],
  [45,'Контроль','Ты решаешь, когда и как кончать. Многие замечают лучший контроль эякуляции и больше выносливости в постели.'],
@@ -2154,30 +2163,52 @@ let HAP=null,hapT=0;function buzz(){const n=Date.now();if(n-hapT<60)return;hapT=
 let _u=0;const uid=p=>p+(++_u);
 function px(){return ''}
 const RCOLV=['#a8b0bf','#86aaff','#c39bff','#ffc36b'];
-/* hero: ronin in a straw kasa hat; haori colour = armor rarity, katana fittings = weapon, omamori = amulet */
-function heroSVG(s){const ar=gearEq('armor'),wp=gearEq('weapon'),aR2=ar?IDEF(ar).r:-1,wR=wp?IDEF(wp).r:-1,am=artEqL().length?Math.max(...artEqL().map(id=>IDEF(id).r)):-1;
- const haori=aR2>=0?['#3b3a38','#2c3f5c','#4a2f5e','#5c1f1a'][aR2]:'#2a2826',haoriD=aR2>=0?['#262523','#1d2a3e','#311f3f','#3d1411'][aR2]:'#1b1a18',
-  fit=wR>=0?RCOLV[wR]:'#8a8172',om=am>=0?RCOLV[am]:null,eye=lvlInfo(S.xp).l>=8?'#d9473b':'#ebe4d6';
- return '<svg class="art" viewBox="0 0 64 64" width="'+(16*s)+'" height="'+(16*s)+'">'
-  +'<ellipse cx="32" cy="60.5" rx="19" ry="2.4" fill="#000" opacity=".4"/>'
-  +'<path d="M22 40 L19 59 L30 59 L32 44 L34 59 L45 59 L42 40Z" fill="#1a1917"/>'
-  +'<path d="M32 44 L32 59" stroke="#0d0c0b" stroke-width="1"/>'
-  +'<path d="M20 24 C17 30 15 44 13 56 L24 56 L26 40 L38 40 L40 56 L51 56 C49 44 47 30 44 24 C40 22 24 22 20 24Z" fill="'+haori+'"/>'
-  +'<path d="M20 24 C17 30 15 44 13 56 L17 56 C18 44 20 32 23 25Z M44 24 C47 30 49 44 51 56 L47 56 C46 44 44 32 41 25Z" fill="'+haoriD+'"/>'
-  +'<path d="M27 24 L32 34 L37 24Z" fill="#d8cfbd"/><path d="M28.5 24 L32 31 L35.5 24Z" fill="#1a1917"/>'
-  +'<rect x="23" y="37" width="18" height="4" fill="#8f2a21"/>'
-  +'<path d="M14 45 L50 34" stroke="#141312" stroke-width="3.2" stroke-linecap="round"/>'
-  +'<path d="M43 36.1 L54 32.7" stroke="'+fit+'" stroke-width="2.4" stroke-linecap="butt"/>'
-  +'<path d="M45.2 34.2 l1 3.4M47.6 33.5 l1 3.4M50 32.8 l1 3.4" stroke="#0d0c0b" stroke-width=".7"/>'
-  +'<rect x="40.4" y="34.4" width="2.4" height="4.6" transform="rotate(-17 41.6 36.7)" fill="'+fit+'"/>'
-  +(om?'<path d="M26 41 v3" stroke="#d8cfbd" stroke-width=".7"/><rect x="24.4" y="44" width="3.2" height="4.4" rx=".6" fill="'+om+'"/>':'')
-  +'<path d="M27 19 C27 24 29 26 32 26 C35 26 37 24 37 19Z" fill="#c9ab88"/>'
-  +'<path d="M27 17.5 h10 v3 h-10Z" fill="#0d0c0b" opacity=".85"/>'
+/* герой: ронин в шляпе каса; надетые оружие и броня видны на нём, этап пути — аура за спиной */
+function heroSVG(s){const ar=gearEq('armor'),wp=gearEq('weapon'),am=artEqL().length?Math.max(...artEqL().map(id=>IDEF(id).r)):-1,om=am>=0?RCOLV[am]:null,
+  eye=lvlInfo(S.xp).l>=8?'#d9473b':'#ebe4d6',ps=pathStage(),aura=ps>=90?'#ffd67a':ps>=30?'#c39bff':ps>=7?'#6fc3ff':null,set=setOn(),skin='#c9ab88',
+  BODY='M20 24 C17 30 15 44 13 56 L24 56 L26 40 L38 40 L40 56 L51 56 C49 44 47 30 44 24 C40 22 24 22 20 24Z',SH='M20 24 C17 30 15 44 13 56 L17 56 C18 44 20 32 23 25Z M44 24 C47 30 49 44 51 56 L47 56 C46 44 44 32 41 25Z';
+ const C={haori:['#5a5048','#463e37'],kimono:['#ece9e2','#c9c4b8'],kote:['#2c3f5c','#1d2a3e'],yoroi:['#2a2826','#1b1a18'],oyoroi:['#1b2236','#121828'],mino:['#2a2826','#1b1a18'],kitsuneh:['#f1ede4','#cfc8ba']}[ar]||['#2a2826','#1b1a18'];
+ let back='',body='',over='',front='',hat='';
+ if(aura)back+='<defs><radialGradient id="hAu"><stop offset=".45" stop-color="'+aura+'" stop-opacity=".55"/><stop offset="1" stop-color="'+aura+'" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="33" r="31" fill="url(#hAu)"/>';
+ if(set)back+='<circle cx="32" cy="33" r="29.5" fill="none" stroke="'+RCOLV[Math.max(IDEF(set[0]).r,IDEF(set[1]).r)]+'" stroke-width=".8" stroke-dasharray="2 2.6" opacity=".8"/>';
+ if(ar==='kitsuneh')back+='<path d="M44 50 Q60 46 58 30 Q55 42 45 44Z M45 54 Q63 56 61 40 Q57 50 46 50Z" fill="#e8893a"/><path d="M58 30 Q56 40 52 42 M61 40 Q58 48 54 50" stroke="#fff" stroke-width="1.2" fill="none"/>';
+ /* оружие за спиной / в руке */
+ const W={
+  yari:'<path d="M56 62 L56 9" stroke="#6b4a2c" stroke-width="1.8"/><path d="M54.4 9 L56 0.6 L57.6 9Z" fill="#dfe5ec"/><rect x="54.6" y="9" width="2.8" height="2.4" fill="#c9a44a"/><path d="M56 11.4 q-3 4 -1 7 q1.6 -3 1 -7Z" fill="#c22d22"/>',
+  naginata:'<path d="M56 62 L56 13" stroke="#3d2b1d" stroke-width="1.8"/><rect x="54.6" y="11" width="2.8" height="3" fill="#c9a44a"/><path d="M55 11.4 Q54 4 59 0.5 Q59.6 7 57 11.4Z" fill="#e3e9f0"/>',
+  kanabo:'<path d="M41 33 L46 26" stroke="#4a3322" stroke-width="2.2" stroke-linecap="round"/><path d="M44.6 27.4 L58 8 Q61.6 9.6 61 12 L47.6 29.6Z" fill="#3a3c44"/>'+[[48,25],[51,21],[54,17],[57,13],[50.5,26.5],[53.5,22.5],[56.5,18.5],[59.3,14.6]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r=".8" fill="#b9bec7"/>').join(''),
+  kusari:'',tonfa:'',bokken:'',muramasa:'',kusanagi:''}[wp]||'';
+ back+=W;
+ /* ноги */
+ body+=ar==='fundo'?'<path d="M22 40 L20 59 L29 59 L31 44 L33 44 L35 59 L44 59 L42 40Z" fill="'+skin+'"/><path d="M20 59h9M35 59h9" stroke="#3a2a1c" stroke-width="1.4"/>':'<path d="M22 40 L19 59 L30 59 L32 44 L34 59 L45 59 L42 40Z" fill="#1a1917"/><path d="M32 44 L32 59" stroke="#0d0c0b" stroke-width="1"/>';
+ /* тело */
+ if(ar==='fundo'){body+='<path d="'+BODY+'" fill="'+skin+'"/><path d="'+SH+'" fill="#b39472"/><path d="M28 28 Q32 30 36 28 M29 33 h6 M29 36.4 h6" stroke="#a5865f" stroke-width=".8" fill="none"/><path d="M23 38 Q32 42 41 38 L41 41.5 Q32 45 23 41.5Z" fill="#f4f1ea"/><path d="M29.6 42 L34.4 42 L34 52 L30 52Z" fill="#f4f1ea"/><circle cx="32" cy="47" r="1.6" fill="#c22d22"/>'}
+ else{body+='<path d="'+BODY+'" fill="'+C[0]+'"/><path d="'+SH+'" fill="'+C[1]+'"/><path d="M27 24 L32 34 L37 24Z" fill="'+(ar==='kimono'?'#c9c4b8':'#d8cfbd')+'"/><path d="M28.5 24 L32 31 L35.5 24Z" fill="#1a1917"/>'
+  +(ar==='kimono'?'<rect x="23" y="37" width="18" height="3.6" fill="#141416"/><path d="M32 40.6 l-2.4 6 M32 40.6 l2.4 6" stroke="#141416" stroke-width="2"/>':'<rect x="23" y="37" width="18" height="4" fill="'+(ar==='kitsuneh'?'#c22d22':'#8f2a21')+'"/>')}
+ if(ar==='kitsuneh')over+='<path d="M13 56 L24 56 M40 56 L51 56" stroke="#c22d22" stroke-width="2"/><path d="M27 24 L32 34 L37 24" stroke="#c22d22" stroke-width="1.4" fill="none"/>';
+ if(ar==='haori')over+='<circle cx="40" cy="45" r="2.2" fill="#c9a44a"/><circle cx="40" cy="45" r=".8" fill="#7a5a1e"/>';
+ if(ar==='yoroi')over+='<path d="M24 25 L40 25 L41.4 37 L22.6 37Z" fill="#7a2a22"/><path d="M23.6 29h16.8M23.2 33h17.6" stroke="#4d1712" stroke-width="1"/><path d="M24 25 L40 25" stroke="#9b3a2f" stroke-width="1.6"/>'+[0,1,2].map(i=>'<rect x="'+(23.4+i*5.9)+'" y="41" width="5.4" height="6.4" rx=".6" fill="#6a241d"/>').join('');
+ if(ar==='oyoroi')over+='<path d="M24 25 L40 25 L41.4 37 L22.6 37Z" fill="#1f2a44"/><path d="M23.6 29h16.8M23.2 33h17.6" stroke="#e08a3a" stroke-width=".9"/><path d="M24 25 L40 25" stroke="#d9b56a" stroke-width="1.4"/>'+[[15,23],[42,23]].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="7.4" height="11" rx="1" fill="#26324f"/><path d="M'+x+' '+(y+3.6)+'h7.4M'+x+' '+(y+7.2)+'h7.4" stroke="#e08a3a" stroke-width=".8"/><rect x="'+x+'" y="'+y+'" width="7.4" height="1.5" fill="#d9b56a"/>').join('')+[0,1,2].map(i=>'<rect x="'+(23.4+i*5.9)+'" y="41" width="5.4" height="7" rx=".6" fill="#26324f"/><path d="M'+(23.4+i*5.9)+' 44.4h5.4" stroke="#e08a3a" stroke-width=".7"/>').join('');
+ if(ar==='mino')over+='<path d="M19 23 Q32 17 45 23 L53 49 Q32 52 11 49Z" fill="#b99a5b"/>'+[14,18,22,26,30,34,38,42,46,50].map(x=>'<path d="M'+(x*.62+12)+' 25 L'+x+' 49.6" stroke="#8d7140" stroke-width=".7"/>').join('')+'<path d="M14 36 Q32 32 50 36 M12.6 43 Q32 39 51.4 43" stroke="#7a5f33" stroke-width=".9" fill="none"/>';
+ if(ar==='kote')over+=[[13,50],[44.6,50]].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="6.4" height="6.4" rx="1.4" fill="#4a4f58"/><path d="M'+x+' '+(y+2.2)+'h6.4M'+x+' '+(y+4.4)+'h6.4" stroke="#6d737d" stroke-width=".6"/>').join('');
+ /* оружие спереди */
+ const F={
+  bokken:'<path d="M14 45 L50 34" stroke="#c08f58" stroke-width="2.6" stroke-linecap="round"/><path d="M41 36.8 L54 32.8" stroke="#5a3a22" stroke-width="2.4"/><ellipse cx="41" cy="36.8" rx="1" ry="2.6" transform="rotate(-17 41 36.8)" fill="#2b2117"/>',
+  muramasa:'<path d="M14 45 L50 34" stroke="#d9473b" stroke-width="5" stroke-linecap="round" opacity=".35"/><path d="M14 45 L50 34" stroke="#141312" stroke-width="3.2" stroke-linecap="round"/><path d="M15.5 44.4 L40 37" stroke="#8f2a21" stroke-width=".8"/><path d="M43 36.1 L54 32.7" stroke="#cfe9f8" stroke-width="2.4"/><path d="M45.2 34.2 l1 3.4M47.6 33.5 l1 3.4M50 32.8 l1 3.4" stroke="#8f2a21" stroke-width=".8"/><rect x="40.4" y="34.4" width="2.4" height="4.6" transform="rotate(-17 41.6 36.7)" fill="#a02a20"/>',
+  kusanagi:'<path d="M14 45 L50 34" stroke="#ffe9a8" stroke-width="5.4" stroke-linecap="round" opacity=".35"/><path d="M14 45 L41 36.8" stroke="#f3d986" stroke-width="2.6" stroke-linecap="round"/><path d="M14.5 44.9 L41 36.8" stroke="#b88a2a" stroke-width=".6"/><path d="M43 36.1 L53 33" stroke="#6a3d1f" stroke-width="2.4"/><circle cx="54.4" cy="32.6" r="1.5" fill="none" stroke="#d9b56a" stroke-width=".9"/><rect x="40.4" y="34.2" width="2.4" height="5" transform="rotate(-17 41.6 36.7)" fill="#d9b56a"/>',
+  tonfa:[[16,44],[48,44]].map(([x,y])=>'<rect x="'+(x-1.2)+'" y="'+y+'" width="2.6" height="15" rx="1.2" fill="#3b2a1e"/><rect x="'+(x-3.6)+'" y="'+(y+3)+'" width="3.6" height="1.8" rx=".8" fill="#4d3626"/>').join(''),
+  kusari:'<path d="M48 58 L54 44" stroke="#6b4a2c" stroke-width="2.2" stroke-linecap="round"/><path d="M53.4 45.4 Q51 36 58 33 Q55.6 39 55.6 45.6Z" fill="#d3dae3"/><path d="M48 58 q-6 4 -12 2 q-5 -2 -8 1" stroke="#8d939c" stroke-width="1.1" stroke-dasharray="1.6 1" fill="none"/><circle cx="27" cy="61.4" r="1.6" fill="#5b6068"/>',
+  yari:'',naginata:'',kanabo:''}[wp];
+ front+=F!=null?F:'';
+ if(om)front+='<path d="M26 41 v3" stroke="#d8cfbd" stroke-width=".7"/><rect x="24.4" y="44" width="3.2" height="4.4" rx=".6" fill="'+om+'"/>';
+ /* голова и шляпа */
+ hat='<path d="M27 19 C27 24 29 26 32 26 C35 26 37 24 37 19Z" fill="'+skin+'"/><path d="M27 17.5 h10 v3 h-10Z" fill="#0d0c0b" opacity=".85"/>'
   +'<circle cx="29.6" cy="19.2" r=".9" fill="'+eye+'"/><circle cx="34.4" cy="19.2" r=".9" fill="'+eye+'"/>'
-  +'<path d="M8 17.5 L32 6 L56 17.5 Q32 21.5 8 17.5Z" fill="#b9975e"/>'
-  +'<path d="M8 17.5 Q32 21.5 56 17.5 Q32 23.5 8 17.5Z" fill="#7a6239"/>'
-  +'<path d="M32 6 L20 18.6M32 6 L26 19.4M32 6 L38 19.4M32 6 L44 18.6" stroke="#8f7445" stroke-width=".6"/>'
-  +'</svg>'}
+  +'<path d="M8 17.5 L32 6 L56 17.5 Q32 21.5 8 17.5Z" fill="'+(ar==='oyoroi'?'#2a2f3e':'#b9975e')+'"/><path d="M8 17.5 Q32 21.5 56 17.5 Q32 23.5 8 17.5Z" fill="'+(ar==='oyoroi'?'#151a26':'#7a6239')+'"/>'
+  +'<path d="M32 6 L20 18.6M32 6 L26 19.4M32 6 L38 19.4M32 6 L44 18.6" stroke="'+(ar==='oyoroi'?'#d9b56a':'#8f7445')+'" stroke-width=".6"/>'
+  +(ar==='oyoroi'?'<path d="M29 7.6 Q26 1 22 1.6 M35 7.6 Q38 1 42 1.6" stroke="#d9b56a" stroke-width="1.3" fill="none"/>':'')
+  +(ar==='kitsuneh'?'<path d="M44 15.4 L46.4 11 L48.6 14 L51 11.4 L52 16.6 Q48 20 44 15.4Z" fill="#fff" stroke="#c22d22" stroke-width=".6"/>':'');
+ return '<svg class="art" viewBox="0 0 64 64" width="'+(16*s)+'" height="'+(16*s)+'">'+back+'<ellipse cx="32" cy="60.5" rx="19" ry="2.4" fill="#000" opacity=".4"/>'+body+over+front+hat+'</svg>'}
 /* cat: grows with total clean days, wears bought accessories, sleeps at night */
 const CAT_ACC=[['bow','Шнурок мидзухики',120],['bell','Колокольчик судзу',150],['temari','Мячик тэмари',160],['zabuton','Подушка дзабутон',200],['scarf','Шарф-тэнугуи',220],['furin','Ветряной колокольчик фурин',260],['cape','Хаори для кота',500],['crown','Кабуто (шлем)',900]];
 const catAsleep=()=>{const h=new Date().getHours();return h>=1&&h<7};
@@ -2394,12 +2425,12 @@ function checkGoals(){gained=false;const W=wk();
 
 function todayPlan(){if(SEL===today())return P;try{const v=JSON.parse(localStorage.getItem(planKey(today()))||'null');return v&&!Array.isArray(v)?v:{tasks:Array.isArray(v)?v:[]}}catch(e){return{tasks:[]}}}
 const OFFERS=[
- ['Печать ярости','×2 урон по боссу на 6 часов','scroll','#ff8a80',250,()=>buff('buffDmg',6,'печать ярости')],
+ ['Печать ярости','×2 урон по боссу на 12 часов','scroll','#ff8a80',160,()=>buff('buffDmg',12,'печать ярости')],
  ['Цепи для босса','Босс не восстанавливается 7 дней','bomb','#c2a37a',400,()=>{S.noRegen=Date.now()+7*864e5;addLog('Цепи для босса')}],
  ['Лаковая шкатулка','Сундук в свободный слот','chest','#b8281e',300,()=>chGive(1,'лавка'),()=>chFree()?'':'Нет свободного слота для сундука'],
  ['Золотой сундук','Сундук в свободный слот','chest','#e2c48e',1200,()=>chGive(3,'лавка'),()=>chFree()?'':'Нет свободного слота для сундука'],
  ['Ларец легенды','Сундук дракона: легендарная карта внутри','chest','#ffd67a',2500,()=>chGive(4,'лавка'),()=>chFree()?'':'Нет свободного слота для сундука'],
- ['Малый свиток удачи','×2 золото на 12 часов','scroll','#f0b541',300,()=>buff('buffGold',12,'малый свиток удачи')]];
+ ['Малый свиток удачи','×2 золото на 12 часов','scroll','#f0b541',140,()=>buff('buffGold',12,'малый свиток удачи')]];
 const offersWeek=()=>seedPick(weekStart()+'o',3,OFFERS.length);
 /* old achievements replaced by the hall of glory (checkAch below) */
 
@@ -2458,7 +2489,7 @@ const SHOP=[
  ['Мышка-игрушка','+40 настроения котику','potion','#e66fb0',30,()=>{cheer(40);addLog('Котик наигрался')}],
  ['Пир для кота','Сытость и настроение на максимум','potion','#ffd67a',90,()=>{feed(100);cheer(100);addLog('Пир для кота')}],
  ['Свиток ярости','×2 урон по боссу на 24 часа','scroll','#e0483e',350,()=>buff('buffDmg',24,'свиток ярости')],
- ['Свиток удачи','×2 золото на 24 часа','scroll','#f0b541',600,()=>buff('buffGold',24,'свиток удачи')],
+ ['Свиток удачи','×2 золото на 24 часа','scroll','#f0b541',320,()=>buff('buffGold',24,'свиток удачи')],
  ['Кошачья мята','Котик в восторге: настроение 100 и два часа игр','potion','#7fb069',60,()=>{cheer(100);S.pet.nip=Date.now()+2*36e5;addLog('Кошачья мята для котика')}],
  ['День отдыха','Серия активности не прервётся, босс сегодня не восстановится','scroll','#7fa7c9',200,()=>{S.rest=S.rest||{};S.rest[today()]=1;addLog('День отдыха')},()=>(S.rest||{})[today()]?'Сегодня уже день отдыха':''],
  ['Щит серии','Сам спасёт серию активности, если пропустишь один день','armor','#c9a46a',350,()=>{S.shield=(S.shield||0)+1;addLog('Куплен щит серии')}]];
@@ -3439,7 +3470,7 @@ function chRoll(d,items,t,done){const W=ODDS[t],all=ITEMS().map(IDEF),win=items.
   const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,16+win.r*14);setTimeout(done,700)},dur+80)}
 function chReveal(t,name,g,cards,it){CHBUSY=true;const d=document.createElement('div');d.id='chfx';
  const items=(g?[{h:'<b class="cg">'+coin(3)+'+'+g+'</b>',n:g+' золота',r:0}]:[]).concat(cards.map(([id,k,nw])=>{const a=IDEF(id),s=istate(id)||{l:1,c:0},nd=s.l<AMAX?aNeed(id,s.l):0;
-  return {h:'<i class="ak r'+a.r+'" lang="ja">'+a.k+'</i>',n:a.n,s:SLN[a.slot]+' · ×'+k+(nw?' · НОВЫЙ!':''),p:nd?Math.min(100,s.c/nd*100):100,pt:nd?(s.c>=nd?'можно улучшить ↑':s.c+'/'+nd+' до ур. '+(s.l+1)):'макс. уровень',nw,r:a.r}})).sort((a,b)=>b.r-a.r);
+  return {h:gearIco(a.id),n:a.n,s:SLN[a.slot]+' · ×'+k+(nw?' · НОВЫЙ!':''),p:nd?Math.min(100,s.c/nd*100):100,pt:nd?(s.c>=nd?'можно улучшить ↑':s.c+'/'+nd+' до ур. '+(s.l+1)):'макс. уровень',nw,r:a.r}})).sort((a,b)=>b.r-a.r);
  d.innerHTML='<div class="rays" style="--rc:'+CHT[t][2]+'"></div><div class="chbox">'+chestSVG(t,190)+'</div><div class="chname">'+esc(name)+'</div><div class="tapo">нажми, чтобы открыть</div><div class="cstage"></div><div class="chrw"></div><div class="chpity"></div><button class="btn gold chok hide">Забрать всё</button>';
  document.body.appendChild(d);let opened=false;const box=d.querySelector('.chbox'),stage=d.querySelector('.cstage'),grid=d.querySelector('.chrw');
  const finish=()=>{const w=items[0],rl=d.querySelector('.roll');if(rl)rl.remove();stage.innerHTML='<div class="bigc r'+w.r+'" style="--rc:'+ARC[w.r]+'"><div class="bci">'+w.h+'</div><b>'+esc(w.n)+'</b><span>'+(w.s?esc(w.s)+' · ':'')+['обычный','редкий','эпический','ЛЕГЕНДАРНЫЙ'][w.r]+'</span></div>';
@@ -3570,6 +3601,46 @@ const GFUN={bokken:'Деревянный, как твоя мотивация в 
  kote:'Наручи с иероглифом «держать». Приседаешь, ходишь, терпишь физио — и босс не успевает отъесться.',yoroi:'Броня простого солдата: держит удар и кошелёк.',
  oyoroi:'Великий доспех. Даже в самый тёмный вечер босс не сможет отъесться на твоих слабостях.',kitsuneh:'Девять хвостов обаяния. Девушки улыбаются, монеты звенят.'};
 const SLN={art:'Артефакт',weapon:'Оружие',armor:'Броня'},SLK={art:'宝',weapon:'刀',armor:'鎧'};
+/* ===== Картинки оружия и брони (SVG 48×48) и образ героя ===== */
+const GA={
+ bokken:'<g transform="rotate(-45 24 24)"><rect x="3" y="22.4" width="12" height="3.2" rx="1" fill="#5a3a22"/><path d="M5 22.4v3.2M8 22.4v3.2M11 22.4v3.2" stroke="#2a1a10" stroke-width=".8"/><ellipse cx="15.6" cy="24" rx="1.5" ry="4.6" fill="#2b2117"/><path d="M17 22.5 L41 22.3 Q45.6 23.2 44.6 24.6 L41 25.6 L17 25.5Z" fill="#c08f58"/><path d="M19 24 L41 23.9" stroke="#8a6238" stroke-width=".7"/><path d="M24 23.2 q3 .6 6 0M32 24.9 q3 -.5 6 0" stroke="#9b7244" stroke-width=".5" fill="none"/></g>',
+ tonfa:'<circle cx="35" cy="35" r="8" fill="#e9893a" opacity=".85"/><path d="M24 39 h22" stroke="#c4602a" stroke-width="1.2"/><g transform="rotate(-35 22 22)"><rect x="4" y="21" width="36" height="4.4" rx="2.2" fill="#3b2a1e"/><rect x="11.6" y="12" width="3.4" height="10" rx="1.2" fill="#4d3626"/><circle cx="13.3" cy="11.6" r="2.2" fill="#4d3626"/><path d="M6 21.6 h32" stroke="#6b4a33" stroke-width=".8"/></g>',
+ kusari:'<path d="M9 38 q-4 4 -2 7 q3 2 6 -1 q3 -3 7 -2" fill="none" stroke="#8d939c" stroke-width="1.4" stroke-dasharray="2 1.2"/><circle cx="21" cy="42" r="2.6" fill="#5b6068"/><g transform="rotate(-45 24 24)"><rect x="5" y="22.6" width="17" height="3" rx="1" fill="#6b4a2c"/><path d="M8 22.6v3M11 22.6v3M14 22.6v3" stroke="#3c2817" stroke-width=".7"/><path d="M22 22.4 Q30 9 41 13.5 Q31 14.6 23.5 25.8Z" fill="#d3dae3"/><path d="M23.5 22 Q30 12 39 13.8" stroke="#7b8592" stroke-width=".8" fill="none"/><rect x="15" y="20.6" width="4.6" height="6.8" fill="#efe6cf"/><circle cx="17.3" cy="24" r="1.4" fill="#c22d22"/></g>',
+ yari:'<g transform="rotate(-45 24 24)"><rect x="0" y="23" width="36" height="2" fill="#6b4a2c"/><rect x="33.4" y="22" width="2.6" height="4" fill="#c9a44a"/><path d="M30.5 25 q-2 6 1 9 q2 -4 1.6 -9Z" fill="#c22d22"/><path d="M36 21.6 L48 24 L36 26.4Z" fill="#dfe5ec"/><path d="M36 24 L47 24" stroke="#8d97a3" stroke-width=".7"/></g>',
+ naginata:'<g transform="rotate(-45 24 24)"><rect x="0" y="23" width="32" height="2.2" fill="#3d2b1d"/><path d="M3 23v2.2M7 23v2.2" stroke="#c9a44a" stroke-width="1"/><rect x="30.4" y="21.8" width="2.8" height="4.6" rx=".6" fill="#c9a44a"/><path d="M33 22 Q43 21 47.5 13.5 Q46.6 23 33 26.4Z" fill="#e3e9f0"/><path d="M33.5 24.6 Q42 23.6 46.6 15" stroke="#8d97a3" stroke-width=".8" fill="none"/></g>',
+ kanabo:'<g transform="rotate(-45 24 24)"><rect x="2" y="22.6" width="13" height="2.8" rx="1" fill="#4a3322"/><circle cx="2.6" cy="24" r="2" fill="#2d2d33"/><path d="M14 21.6 L44 18 Q47.4 24 44 30 L14 26.4Z" fill="#3a3c44"/><path d="M14 21.6 L44 18 Q46 21 46 22 L14 23.4Z" fill="#555863"/>'+[[19,22],[19,26],[25,21],[25,24.5],[25,28],[31,20.3],[31,24],[31,27.7],[37,19.5],[37,23.4],[37,27.3],[42,20],[42,24],[42,28]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="1.05" fill="#b9bec7"/>').join('')+'</g>',
+ muramasa:'<defs><linearGradient id="gaMu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fd2f0"/><stop offset="1" stop-color="#f2fbff"/></linearGradient></defs><g transform="rotate(-45 24 24)"><path d="M15.5 22.6 L42 22 Q46.6 22.8 45.4 24.2 Q42 25.8 15.5 25.4Z" fill="none" stroke="#d9473b" stroke-width="2.6" opacity=".45"/><rect x="3" y="22.3" width="11" height="3.4" rx="1" fill="#1c1c22"/><path d="M4 22.3 l2 3.4 l2 -3.4 l2 3.4 l2 -3.4" stroke="#8f2a21" stroke-width=".9" fill="none"/><ellipse cx="14.4" cy="24" rx="1.7" ry="4.6" fill="#a02a20"/><path d="M15.5 22.6 L42 22 Q46.6 22.8 45.4 24.2 Q42 25.8 15.5 25.4Z" fill="url(#gaMu)"/><path d="M17 24.6 q2 -.8 4 0 t4 0 t4 0 t4 0 t4 0 t4 0" stroke="#fff" stroke-width=".6" fill="none"/></g><path d="M36 9 l1 2 2 1 -2 1 -1 2 -1 -2 -2 -1 2 -1Z M41 16 l.6 1.2 1.2.6 -1.2.6 -.6 1.2 -.6 -1.2 -1.2 -.6 1.2 -.6Z" fill="#d8f0ff"/>',
+ kusanagi:'<defs><radialGradient id="gaKu"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><circle cx="27" cy="21" r="20" fill="url(#gaKu)"/><g transform="rotate(-45 24 24)"><circle cx="3.4" cy="24" r="2.4" fill="none" stroke="#d9b56a" stroke-width="1.2"/><rect x="5" y="22.4" width="9" height="3.2" rx="1" fill="#6a3d1f"/><rect x="14" y="20.2" width="2.2" height="7.6" rx=".6" fill="#d9b56a"/><path d="M16.2 21.8 L42 21.8 L47 24 L42 26.2 L16.2 26.2Z" fill="#f3d986"/><path d="M16.2 24 L46 24" stroke="#b88a2a" stroke-width=".9"/></g><path d="M40 6 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2Z" fill="#fff6d0"/>',
+ haori:'<path d="M10 14 L19 9.5 L24 13 L29 9.5 L38 14 L45 30 L36.5 32 L35.5 43 L12.5 43 L11.5 32 L3 30Z" fill="#5a5048"/><path d="M10 14 L3 30 L11.5 32 L13 20Z M38 14 L45 30 L36.5 32 L35 20Z" fill="#463e37"/><path d="M19 9.5 L24 22 L29 9.5" stroke="#e7dfcf" stroke-width="2.4" fill="none"/><path d="M21.5 25 h5" stroke="#c9a44a" stroke-width="1.4"/><circle cx="31" cy="35" r="3" fill="#c9a44a"/><circle cx="31" cy="35" r="1.1" fill="#7a5a1e"/>',
+ fundo:'<path d="M9 16 Q24 22 39 16 L39 21 Q24 27 9 21Z" fill="#f4f1ea"/><path d="M19 22.5 L29 22.5 L28 42 Q24 44 20 42Z" fill="#f4f1ea"/><path d="M19 22.5 L29 22.5 L28.6 26 L19.4 26Z" fill="#dcd6ca"/><circle cx="24" cy="33" r="4" fill="#c22d22"/><path d="M22 32 q2 -2 4 0 q-1 2 -2 2.6 q1 1 2 .4" stroke="#f4f1ea" stroke-width=".8" fill="none"/><path d="M8 12 q2 -3 0 -6M40 12 q-2 -3 0 -6" stroke="#9aa3ad" stroke-width="1" fill="none" opacity=".7"/>',
+ kimono:'<path d="M12 11 L20 9 L24 15 L28 9 L36 11 L43 27 L35.5 28.5 L34.5 43 L13.5 43 L12.5 28.5 L5 27Z" fill="#eef0f2"/><path d="M12 11 L5 27 L12.5 28.5 L14 18Z M36 11 L43 27 L35.5 28.5 L34 18Z" fill="#cfd3d8"/><path d="M20 9 L28 27 M28 9 L22 20" stroke="#b9bec5" stroke-width="1.2" fill="none"/><rect x="13" y="27" width="22" height="3.6" fill="#1a1a1e"/><path d="M24 30.6 l-3 8 M24 30.6 l3 8" stroke="#1a1a1e" stroke-width="2.4"/>',
+ mino:'<path d="M24 5 Q34 9 41 41 L7 41 Q14 9 24 5Z" fill="#b99a5b"/><path d="M24 5 Q30 9 33 18 L15 18 Q18 9 24 5Z" fill="#a9894c"/>'+[10,13,16,19,22,25,28,31,34,37].map(x=>'<path d="M'+x+' '+(x<24?24-(x-10)*.4:24-(37-x)*.4)+' L'+(x-1)+' 41" stroke="#8d7140" stroke-width=".8"/>').join('')+'<path d="M10 29 Q24 25 38 29 M9 35 Q24 31 39 35" stroke="#7a5f33" stroke-width="1" fill="none"/><path d="M20 10 L22 14 M28 10 L26 14" stroke="#7a5f33" stroke-width=".8"/>',
+ kote:[10,26].map(x=>'<g transform="translate('+x+' 6)"><rect x="0" y="0" width="12" height="34" rx="5" fill="#2c3e5c"/><rect x="1.4" y="3" width="9.2" height="7" rx="2" fill="#4a4f58"/><rect x="1.4" y="12" width="9.2" height="7" rx="2" fill="#4a4f58"/><rect x="1.4" y="21" width="9.2" height="7" rx="2" fill="#4a4f58"/><path d="M1.4 6.5h9.2M1.4 15.5h9.2M1.4 24.5h9.2" stroke="#6d737d" stroke-width=".7"/><rect x="0" y="29" width="12" height="5" rx="2" fill="#1d2a3e"/><circle cx="6" cy="31.5" r="1" fill="#c9a44a"/></g>').join(''),
+ yoroi:'<path d="M14 9 L34 9 L37 31 L11 31Z" fill="#7a2a22"/><path d="M12.5 15h23M12 20h24M11.6 25h24.8" stroke="#4d1712" stroke-width="1.1"/><path d="M14 9 L34 9 L34.4 12 L13.6 12Z" fill="#9b3a2f"/><path d="M17 9 L16 5 M31 9 L32 5" stroke="#2a1a14" stroke-width="2"/>'+[0,1,2,3].map(i=>'<rect x="'+(11.5+i*6.4)+'" y="32" width="5.6" height="10" rx="1" fill="#6a241d"/><path d="M'+(11.5+i*6.4)+' 35.5h5.6M'+(11.5+i*6.4)+' 39h5.6" stroke="#4d1712" stroke-width=".8"/>').join(''),
+ oyoroi:'<path d="M15 10 L33 10 L36 30 L12 30Z" fill="#1f2a44"/><path d="M13.6 15h20.8M13 20h22M12.5 25h23" stroke="#e08a3a" stroke-width="1"/><path d="M15 10 L33 10" stroke="#d9b56a" stroke-width="1.6"/>'+[[3,9],[35,9]].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="10" height="17" rx="1.4" fill="#26324f"/><path d="M'+x+' '+(y+4)+'h10M'+x+' '+(y+8)+'h10M'+x+' '+(y+12)+'h10" stroke="#e08a3a" stroke-width=".9"/><rect x="'+x+'" y="'+y+'" width="10" height="2" fill="#d9b56a"/>').join('')+[0,1,2].map(i=>'<rect x="'+(12+i*8.2)+'" y="31" width="7.6" height="12" rx="1" fill="#26324f"/><path d="M'+(12+i*8.2)+' 35h7.6M'+(12+i*8.2)+' 39h7.6" stroke="#e08a3a" stroke-width=".8"/>').join('')+'<path d="M20 6 Q18 1 15 2 M28 6 Q30 1 33 2" stroke="#d9b56a" stroke-width="1.6" fill="none"/><circle cx="24" cy="7" r="2.2" fill="#d9b56a"/>',
+ kitsuneh:'<path d="M36 34 Q47 30 44 18 Q42 26 34 28Z M36 38 Q49 40 47 27 Q43 34 35 33Z" fill="#e8893a"/><path d="M44 18 Q42 26 40 27 M47 27 Q44 33 41 34" stroke="#fff" stroke-width="1" fill="none"/><path d="M10 14 L19 9.5 L24 13 L29 9.5 L38 14 L44 30 L36 32 L35 43 L13 43 L12 32 L4 30Z" fill="#f1ede4"/><path d="M4 30 L12 32 M44 30 L36 32 M13 43 L35 43" stroke="#c22d22" stroke-width="2"/><path d="M19 9.5 L24 22 L29 9.5" stroke="#c22d22" stroke-width="2.2" fill="none"/><path d="M19 27 L22 23 L24 25 L26 23 L29 27 Q24 34 19 27Z" fill="#fff" stroke="#c22d22" stroke-width=".8"/><path d="M21 27.4 l1.6 -.8M27 27.4 l-1.6 -.8" stroke="#c22d22" stroke-width="1"/>'};
+const gearIco=(id,cls,st)=>{const d=IDEF(id);return GA[id]?'<i class="ak gi r'+d.r+(cls?' '+cls:'')+'"'+(st?' style="'+st+'"':'')+'><svg viewBox="0 0 48 48">'+GA[id]+'</svg></i>':'<i class="ak r'+d.r+(cls?' '+cls:'')+'" lang="ja"'+(st?' style="'+st+'"':'')+'>'+d.k+'</i>'};
+/* комплекты: оружие + броня одной темы — постоянный бонус, пока надеты оба */
+const GSET=[['bokken','haori','Странствующий ронин',[[6,'g','золота за всё']]],
+ ['tonfa','kote','Утро понедельника',[[10,'xam','опыта за дела до 12:00']]],
+ ['kusari','kimono','Канцелярский самурай',[[10,'job','опыта за работу и документы']]],
+ ['yari','fundo','Охотник на слабости',[[12,'dcrit','урона по слабости босса']]],
+ ['naginata','yoroi','Асигару «Akkusativ»',[[10,'de','опыта за немецкий']]],
+ ['kanabo','oyoroi','Неприступная крепость',[[8,'body','опыта за спорт'],[10,'regen','']]],
+ ['muramasa','mino','Ночной дозор',[[10,'path','опыта за путь без срыва'],[10,'heal','']]],
+ ['kusanagi','kitsuneh','Ебырь-самурай',[[10,'soc','опыта за общение и Харизму'],[3,'x','опыта за всё']]]];
+const setOn=()=>GSET.find(z=>gearEq('weapon')===z[0]&&gearEq('armor')===z[1])||null;
+const setOf=id=>GSET.find(z=>z[0]===id||z[1]===id);
+/* бафы пути: этап без срыва даёт настоящий бонус (сбрасывается срывом) */
+const PBUF={1:[[2,'x','опыта за всё']],2:[[3,'x','опыта за всё']],3:[[3,'x','опыта за всё'],[6,'body','опыта за спорт']],5:[[4,'x','опыта за всё'],[8,'soc','опыта за общение и Харизму']],
+ 7:[[4,'x','опыта за всё'],[10,'d','урона по боссу']],10:[[5,'x','опыта за всё'],[10,'d','урона по боссу'],[8,'soc','опыта за общение и Харизму']],14:[[5,'x','опыта за всё'],[10,'d','урона по боссу'],[5,'g','золота за всё']],
+ 21:[[6,'x','опыта за всё'],[12,'d','урона по боссу'],[6,'g','золота за всё']],30:[[7,'x','опыта за всё'],[14,'d','урона по боссу'],[7,'g','золота за всё']],45:[[8,'x','опыта за всё'],[15,'d','урона по боссу'],[8,'g','золота за всё'],[10,'regen','']],
+ 60:[[9,'x','опыта за всё'],[16,'d','урона по боссу'],[9,'g','золота за всё'],[10,'regen','']],90:[[10,'x','опыта за всё'],[20,'d','урона по боссу'],[10,'g','золота за всё'],[15,'regen','']],120:[[11,'x','опыта за всё'],[20,'d','урона по боссу'],[11,'g','золота за всё'],[15,'regen','']],
+ 180:[[12,'x','опыта за всё'],[22,'d','урона по боссу'],[12,'g','золота за всё'],[20,'regen','']],365:[[15,'x','опыта за всё'],[25,'d','урона по боссу'],[15,'g','золота за всё'],[20,'regen','']]};
+const pathStage=()=>{const d=dayNum();let k=0;for(const b of BUFFS)if(d>=b[0])k=b[0];return k};
+const pathFx=()=>PBUF[pathStage()]||[];
+const fxList=L=>L.map(([p,t,txt])=>fxTxt(p,t,txt)).join(' · ');
+
 /* единое описание предмета */
 function IDEF(id){const a=ART.find(x=>x[0]===id);if(a)return{id,n:a[1],k:a[2],r:a[3],slot:'art',fx:[[a[5],a[6],a[4]]].concat(a[7]||[]),fun:AFUN[id]||'',uni:AUNI[id]||''};
  const g=GEAR.find(x=>x[0]===id);if(g)return{id,n:g[1],k:g[2],r:g[3],slot:g[4],fx:[[g[6],g[7],g[5]]].concat(g[8]||[]),fun:GFUN[id]||'',uni:''};return null}
@@ -3577,7 +3648,7 @@ const ITEMS=()=>ART.map(a=>a[0]).concat(GEAR.map(g=>g[0]));
 const istate=id=>{const d=IDEF(id);return d?(d.slot==='art'?(S.art||{}):(S.gear||{}))[id]:null};
 const gearEq=k=>{const id=(S.gEq||{})[k];return id&&(S.gear||{})[id]?id:null};
 const eqAll=()=>artEqL().concat([gearEq('weapon'),gearEq('armor')].filter(Boolean));
-function artE(type){let v=0;for(const id of eqAll()){const d=IDEF(id),s=istate(id);if(d&&s)for(const[p,t]of d.fx)if(t===type)v+=p*s.l/100}return v}
+function artE(type){let v=0;for(const id of eqAll()){const d=IDEF(id),s=istate(id);if(d&&s)for(const[p,t]of d.fx)if(t===type)v+=p*s.l/100}{const st=setOn();for(const[p,t]of (st?st[3]:[]).concat(pathFx()))if(t===type)v+=p/100}return v}
 const fxTxt=(p,t,txt)=>t==='chest'?'+'+p+'% к шансу сундука с квеста':t==='regen'?'босс восстанавливается на '+p+'% медленнее':t==='heal'?'срыв лечит босса на '+p+'% меньше':'+'+p+'% '+txt;
 const artDesc=(id,l)=>{const d=IDEF(id);return d.fx.map(([p,t,txt])=>fxTxt(p*l,t,txt)).join(' · ')+(d.uni?' · '+d.uni.toLowerCase():'')};
 function artMods(sk,xp,opt,why,cat){return{x:artE('x')+(xp>=40?artE('x40'):0)+(['body','de','job','art','disc'].includes(sk)?artE(sk):0)+(sk==='soc'||cat==='cha'?artE('soc'):0)+(!(opt.day&&opt.day<today())&&new Date().getHours()<12?artE('xam'):0)+(ART_PATH.test(why||'')?artE('path'):0)+(ART_DRG.test(opt.t||'')?artE('drg'):0)+(cat==='cha'?artE('cha'):0)+(SXQ.includes(opt.sxk)?artE('sxq'):0)+(SXHB.includes(opt.sxk)?artE('sxh'):0),
@@ -3605,8 +3676,9 @@ function itemEquip(id){const d=IDEF(id);if(d.slot==='art'){let L=artEqL();if(L.i
  else{S.gEq=S.gEq||{};S.gEq[d.slot]=gearEq(d.slot)===id?null:id}SFX.tap();save();render()}
 function itemSheet(id){const a=IDEF(id),s=istate(id);if(!a||!s)return;const eq=eqAll().includes(id),need=aNeed(id,s.l),gc=aGold(id,s.l),cap=artCap(),capd=s.l>=cap&&s.l<AMAX,can=s.l<cap&&s.c>=need&&S.gold>=gc;
  const cp=ACARD[a.r],legLock=a.r===3&&rankIdx()<ALEG_RK,left=altarLeft(),nc=rkFirst(r=>artCapFor(r)>s.l);
- sheet('<div class="loot"><div class="spr"><i class="ak r'+a.r+'" lang="ja" style="width:84px;height:84px;font-size:40px">'+a.k+'</i></div><b style="font-size:20px;color:'+ARC[a.r]+'">'+esc(a.n)+'</b><span>'+SLN[a.slot]+' · '+ARN[a.r].toLowerCase()+' · ур. '+s.l+(s.l>=AMAX?' (макс.)':'')+'</span></div>'
-  +(a.fun?'<p class="mut" style="text-align:center;font-style:italic">'+esc(a.fun)+'</p>':'')+'<p style="text-align:center">Сейчас: <b>'+artDesc(id,s.l)+'</b>'+(s.l<AMAX?'<br><span class="mut">На ур. '+(s.l+1)+': '+artDesc(id,s.l+1)+'</span>':'')+'</p>'
+ const gs=setOf(id),gp=gs&&IDEF(gs[0]===id?gs[1]:gs[0]),gon=gs&&setOn()===gs;
+ sheet('<div class="loot"><div class="spr">'+gearIco(id,'big','width:96px;height:96px;font-size:44px')+'</div><b style="font-size:20px;color:'+ARC[a.r]+'">'+esc(a.n)+'</b><span>'+SLN[a.slot]+' · '+ARN[a.r].toLowerCase()+' · ур. '+s.l+(s.l>=AMAX?' (макс.)':'')+'</span></div>'
+  +(a.fun?'<p class="mut" style="text-align:center;font-style:italic">'+esc(a.fun)+'</p>':'')+'<p style="text-align:center">Сейчас: <b>'+artDesc(id,s.l)+'</b>'+(gs?'<br><span style="color:'+(gon?'var(--ok)':'var(--ink3)')+';font-size:13px">'+(gon?'✓ ':'')+'Комплект «'+esc(gs[2])+'» с «'+esc(gp.n)+'»'+(istate(gp.id)?'':' (ещё не найдено)')+': '+fxList(gs[3])+'</span>':'')+(s.l<AMAX?'<br><span class="mut">На ур. '+(s.l+1)+': '+artDesc(id,s.l+1)+'</span>':'')+'</p>'
   +(s.l<AMAX?'<p class="mut" style="text-align:center;font-size:13px">'+(capd?'🔒 Ур. '+(s.l+1)+' — с ранга «'+esc(rkName(nc))+'» · карты: '+s.c+' / '+need:'Карты '+s.c+' / '+need+' · золото '+gc)+'</p>':'')
   +'<div class="row2"><button class="btn'+(eq?'':' gold')+'" id="aEq">'+(eq?'Снять':'Надеть')+'</button>'+(s.l<AMAX?'<button class="btn gold" id="aUp"'+(can?'':' disabled')+'>Улучшить</button>':'<button class="btn" disabled>Максимум</button>')+'</div>'
   +(s.l<AMAX?'<button class="btn" id="aBuy" style="width:100%;margin-top:10px"'+(legLock||!left||S.gold<cp?' disabled':'')+'>'+(legLock?'🔒 Карты — с ранга «'+esc(rkName(ALEG_RK))+'»':'Карта на алтаре · '+cp+' з · сегодня ещё '+left)+'</button>':'')
@@ -4603,7 +4675,7 @@ function cleanSheet(){const d=new Date(S.cleanSince),v=d.getFullYear()+'-'+pad(d
 function buffSheet(){const d=dayNum(),x=true;
  sheet('<h3>Бафы пути</h3>'
   +(x?'<p class="mut" style="font-size:13px">Откровенно, с юмором и честно: где есть наука, где опыт сообществ, а где миф. Без стыда: желание, мастурбация и фетиши нормальны. Цель — свобода от компульсивного порно, а не война с сексуальностью.</p>':'<p>Что ждёт тебя на каждом этапе без срыва. Эффекты индивидуальны.</p>')
-  +BUFFS.map(b=>{const z=B18[b[0]],t=z&&BTAG[z[0]];return '<div class="bfi'+(d>=b[0]?' got':'')+'"><div class="bfh">'+(d>=b[0]?'✓ ':'')+'День '+b[0]+' · '+esc(b[1])+(x&&t?'<span style="--tg:'+t[1]+'">'+t[0]+'</span>':'')+'</div><div class="bft">'+esc(x&&z?z[1]:b[2])+'</div></div>'}).join('')
+  +BUFFS.map(b=>{const z=B18[b[0]],t=z&&BTAG[z[0]];return '<div class="bfi'+(d>=b[0]?' got':'')+'"><div class="bfh">'+(d>=b[0]?'✓ ':'')+'День '+b[0]+' · '+esc(b[1])+(x&&t?'<span style="--tg:'+t[1]+'">'+t[0]+'</span>':'')+'</div><div class="pbf">⚡ '+fxList(PBUF[b[0]])+'</div><div class="bft">'+esc(x&&z?z[1]:b[2])+'</div></div>'}).join('')
   +(x?'<div class="lbl">Мифы и факты</div>'+MYTHS.map(m=>'<div class="bfi got"><div class="bfh">'+esc(m[0])+'</div><div class="bft">'+esc(m[1])+'</div></div>').join('')+'<p class="mut" style="font-size:12.5px;margin-top:12px">Если что-то болит, эрекция пропала надолго или тревога мешает жить — это повод сходить к урологу или сексологу. Это нормально и анонимно.</p>':'')
   +'<button class="btn gold" id="bfOk" style="width:100%;margin-top:14px">Понял</button>');
  $('bfOk').onclick=closeSheet;$('sheetIn').querySelectorAll('.b18t button').forEach(b=>b.onclick=()=>{S.b18=b.dataset.x==='1';SFX.tap();save();buffSheet();$('sheetIn').scrollTop=0})}
@@ -4961,8 +5033,8 @@ function renderPath(){const ms=cleanMs(),d=Math.floor(ms/DAY),hh=Math.floor(ms%D
  // этап пути
  {const dn=dayNum(),cur=[...BUFFS].reverse().find(b=>dn>=b[0]),nx=BUFFS.find(b=>b[0]>dn);
   $('stageBox').innerHTML='<div class="ttl"><h2>Этап пути</h2><button class="linkbtn" id="stAll">все этапы</button></div>'
-   +(cur?'<b class="stn">День '+cur[0]+': '+esc(cur[1])+'</b><p class="stt">'+esc((B18[cur[0]]||[])[1]||cur[2])+'</p>':'<p class="mut">Первый этап откроется через сутки без срыва.</p>')
-   +(nx?'<p class="mut sm">Следующий: «'+esc(nx[1])+'» через '+(nx[0]-dn)+' '+plural(nx[0]-dn,'день','дня','дней')+'</p>':'');$('stAll').onclick=buffSheet}
+   +(cur?'<b class="stn">День '+cur[0]+': '+esc(cur[1])+'</b><p class="pbf">⚡ '+fxList(PBUF[cur[0]])+'</p><p class="stt">'+esc((B18[cur[0]]||[])[1]||cur[2])+'</p>':'<p class="mut">Первый этап откроется в первый день без срыва.</p>')
+   +(nx?'<p class="mut sm">Следующий: «'+esc(nx[1])+'» через '+(nx[0]-dn)+' '+plural(nx[0]-dn,'день','дня','дней')+' · '+fxList(PBUF[nx[0]])+'</p>':'');$('stAll').onclick=buffSheet}
  // мои правила: кто я, зачем, если — то
  {const o=S.oath,it=Object.entries(S.ifthen).filter(x=>x[1]);
   $('ruleView').innerHTML='<p>Я — человек, который <b class="acc">'+esc(o.identity||IDENTITY)+'</b>.</p>'+(o.why.length?'<div class="lbl">Зачем</div><ul>'+o.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':'')
@@ -5001,9 +5073,13 @@ $('bossSpr').onclick=()=>{const b=$('bossBig');b.classList.remove('hit');void b.
 /* снаряжение: оружие, броня, артефакты */
 const fxShort=id=>{const d=IDEF(id),s=istate(id);return d.fx.map(([p,t,txt])=>fxTxt(p*s.l,t,txt)).join(' · ')};
 function renderEquip(){const slot=(k,id)=>{if(!id)return '<button class="eqs empty" data-f="'+k+'"><i class="ak">'+SLK[k]+'</i><b>'+SLN[k]+'</b><small>пусто — выбрать</small></button>';const d=IDEF(id),s=istate(id);
-  return '<button class="eqs r'+d.r+'" data-id="'+id+'" style="--rc:'+ARC[d.r]+'"><i class="ak r'+d.r+'" lang="ja">'+d.k+'</i><b>'+esc(d.n)+'</b><small>'+SLN[k]+' · ур. '+s.l+(itemUp(id)?' · <em>↑ улучшить</em>':'')+'</small><span>'+esc(fxShort(id))+'</span></button>'};
+  return '<button class="eqs r'+d.r+'" data-id="'+id+'" style="--rc:'+ARC[d.r]+'">'+gearIco(id)+'<b>'+esc(d.n)+'</b><small>'+SLN[k]+' · ур. '+s.l+(itemUp(id)?' · <em>↑ улучшить</em>':'')+'</small><span>'+esc(fxShort(id))+'</span></button>'};
  const A=artEqL(),sl=artSlots();
- $('eqBox').innerHTML='<div class="eqg">'+slot('weapon',gearEq('weapon'))+slot('armor',gearEq('armor'))+'</div><div class="lbl">Артефакты · '+A.length+' из '+sl+'</div><div class="eqa">'
+ const st=setOn(),wp=gearEq('weapon'),ar=gearEq('armor'),pz=setOf(wp||ar||''),need=!st&&pz?IDEF(pz[0]===(wp||ar)?pz[1]:pz[0]):null,pf=pathFx();
+ $('eqBox').innerHTML='<div class="eqHero"><div class="eqStage">'+heroSVG(9.5)+'</div><div class="eqLook"><small>Образ</small><b>'+(st?'«'+esc(st[2])+'»':wp||ar?esc([wp,ar].filter(Boolean).map(x=>IDEF(x).n).join(' + ')):'Ронин без меча')+'</b>'
+  +(st?'<span class="ok">Комплект: '+fxList(st[3])+'</span>':need?'<span>Комплект «'+esc(pz[2])+'»: надень «'+esc(need.n)+'»'+(istate(need.id)?'':' — ещё не найдено')+' → '+fxList(pz[3])+'</span>':'<span>Найди оружие и броню в сундуках — они появятся на герое.</span>')
+  +(pf.length?'<span class="pb">Баф пути «'+esc(BUFFS.find(b=>b[0]===pathStage())[1])+'»: '+fxList(pf)+'</span>':'')+'</div></div>'
+  +'<div class="eqg">'+slot('weapon',gearEq('weapon'))+slot('armor',gearEq('armor'))+'</div><div class="lbl">Артефакты · '+A.length+' из '+sl+'</div><div class="eqa">'
   +Array.from({length:4},(_,i)=>{if(i>=sl)return '<div class="eqm lock"><i>🔒</i><small>ранг «'+esc(rkName(rkFirst(r=>artSlotsFor(r)>=4)))+'»</small></div>';const id=A[i];if(!id)return '<button class="eqm empty" data-f="art"><i>+</i><small>пусто</small></button>';const d=IDEF(id),s=istate(id);
    return '<button class="eqm r'+d.r+'" data-id="'+id+'" style="--rc:'+ARC[d.r]+'"><i class="ak r'+d.r+'" lang="ja">'+d.k+'</i><small>'+esc(d.n)+'</small><em>ур. '+s.l+(itemUp(id)?' ↑':'')+'</em></button>'}).join('')+'</div>';
  const dd=Math.round(artE('d')*100),gg=Math.round(artE('g')*100),xx=Math.round(artE('x')*100);$('eqSum').textContent=[dd?'+'+dd+'% урона':'',gg?'+'+gg+'% золота':'',xx?'+'+xx+'% опыта':''].filter(Boolean).join(' · ');
@@ -5019,7 +5095,7 @@ function renderCollection(){S.art=S.art||{};S.gear=S.gear||{};const F=[['all','�
  const lk=L.filter(d=>!istate(d.id)).length;$('colAll').textContent=lk?(COLL?'Скрыть ненайденные':'Показать ненайденные · '+lk):'';$('colAll').onclick=()=>{COLL=!COLL;SFX.tap();renderCollection()};
  $('colGrid').innerHTML=(L.length===lk&&!COLL?'<p class="mut" style="grid-column:1/-1;font-size:13px;margin:4px 0">Пока ничего не найдено. Предметы выпадают картами из сундуков и с алтаря в Лавке.</p>':'')+L.map(d=>{const s=istate(d.id);if(!s)return !COLL?'':'<div class="arti lock" style="--rc:'+ARC[d.r]+'"><i>?</i><b>'+ARN[d.r]+'</b><span>'+SLN[d.slot].toLowerCase()+' · не найдено</span></div>';
   const need=s.l<AMAX?aNeed(d.id,s.l):0,up=itemUp(d.id);
-  return '<button class="arti r'+d.r+(up?' up':'')+(eq.has(d.id)?' on':'')+'" data-a="'+d.id+'" style="--rc:'+ARC[d.r]+'"><i lang="ja">'+d.k+'</i><b>'+esc(d.n)+'</b><span>'+SLN[d.slot].toLowerCase()+' · ур. '+s.l+(eq.has(d.id)?' · надето':'')+'</span>'
+  return '<button class="arti r'+d.r+(up?' up':'')+(eq.has(d.id)?' on':'')+'" data-a="'+d.id+'" style="--rc:'+ARC[d.r]+'">'+(GA[d.id]?'<i class="gi"><svg viewBox="0 0 48 48">'+GA[d.id]+'</svg></i>':'<i lang="ja">'+d.k+'</i>')+'<b>'+esc(d.n)+'</b><span>'+SLN[d.slot].toLowerCase()+' · ур. '+s.l+(eq.has(d.id)?' · надето':'')+'</span>'
    +(s.l<AMAX?'<div class="gauge"><i style="width:'+Math.min(100,s.c/need*100)+'%"></i></div><small>'+s.c+'/'+need+' карт'+(up?' · ↑':'')+'</small>':'<small>максимум</small>')+'</button>'}).join('');
  $('colGrid').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>itemSheet(b.dataset.a))}
 
