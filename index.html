@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-151">
+<meta name="pv-build" content="expedition-152">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -586,7 +586,9 @@ details.hint summary::before{content:"▸ "}details.hint[open] summary::before{c
 .kgring{width:156px;height:156px;margin:16px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--edge2);transition:transform 3s ease-in-out,border-color .3s}
 .kgring.sq{transform:scale(.82);border-color:var(--gold)}
 .kgring.open{transform:scale(1.12);border-color:var(--mp)}
-.kgring b{font:500 24px var(--disp);color:var(--ink)}
+.kgring{box-sizing:border-box;padding:0 16px;text-align:center}
+.kgring b{display:block;font:600 21px/1.15 var(--disp);color:var(--ink);text-align:center;max-width:100%;overflow-wrap:anywhere}
+.kgring small{display:block;margin-top:4px;text-align:center}
 .kgring small{font:12px var(--body);color:var(--ink3)}
 .kgdots{display:flex;gap:6px;justify-content:center;margin:6px 0 2px}
 .kgdots i{width:10px;height:10px;border-radius:50%;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--edge2)}
