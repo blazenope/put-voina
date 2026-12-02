@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-191">
+<meta name="pv-build" content="noscan-192">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -4337,7 +4337,6 @@ const DP=[
  ['noalc','🚱','День без алкоголя','Ни капли сегодня.','Алкоголь глушит эрекцию сегодня и бьёт по сосудам и тестостерону в долгую. Пара бокалов даёт смелость, пять — «он волнуется сильнее меня».',8,'wil',{h:1,f:1},'f'],
  ['sit','🚶','Не сидел больше часа','Каждый час встал на 2–3 минуты: пройтись, присесть пару раз.','Долгое сидение пережимает промежность и сосуды. Для простаты и кровотока важно двигаться.',5,'wil',{h:1,e:1},'o'],
  ['sun','☀️','Дневной свет 15 минут','Утром или днём на улице, без солнечных очков.','Свет утром ставит внутренние часы: лучше сон и гормоны. Витамин D тоже связан с эрекцией, хотя слабее, чем спорт.',6,'wil',{f:2},'o'],
- ['scan','🫀','Скан тела 5 минут','Лёжа, внимание медленно от ступней к макушке. Просто замечай ощущения без оценки. В конце — таз и пах: тепло, пульс, расслабление.','Основа «сенсорного фокуса» Мастерса и Джонсон и mindfulness-терапии (Лори Бротто): учит быть в ощущениях, а не в тревожных мыслях. Улучшает возбуждение и снимает тревогу о «выступлении».',8,'int',{m:3,e:1},'f'],
  ['posture','🧍','Осанка силы','2–3 минуты с таймером: открытая стойка, взгляд, медленная походка, голос ниже.','Открытая «широкая» поза повышала шанс на «да» в исследованиях быстрых свиданий. Девушки считывают осанку раньше слов — тренируй её как мышцу.',8,'cha',{m:2,f:1},'f'],
  ['psy','🧠','Лайфхак для головы','Прочитай одну статью из раздела «Голова» в книге дракона и примени сегодня.','Половина проблем в постели — в голове: тревога, сравнение, «наблюдатель». Психология лечит это не хуже таблеток.',6,'int',{m:2},'o']];
 const DST=[['h','Твёрдость','硬','кровоток и эрекция'],['e','Контроль','制','тазовое дно и длительность'],['f','Огонь','火','либидо и энергия'],['m','Голова','心','спокойствие и уверенность']];
@@ -4348,7 +4347,6 @@ const DRILL={
  breath:['Медленное дыхание',()=>rp(18,[['Вдох носом · 4',4,'open'],['Выдох · 6',6,'']]),'Сядь удобно. Дыши спокойно, без усилия и без задержек. Если закружится голова — дыши ещё мягче.'],
  bridge:['Мост + Кегель',()=>{let r=[];for(let s=1;s<=3;s++){r=r.concat(rp(15,[['Подход '+s+' · вверх + сжать (#/15)',2,'sq'],['Вниз',2,'']]));if(s<3)r.push(['Отдых',30,''])}return r},'Лёжа на спине, стопы на полу. Поднимаешь таз, наверху сжимаешь ягодицы и тазовое дно, опускаешься. Дыхание обычное.'],
  hips:['Раскрыть таз',()=>[['Поза голубя · левая нога',60,'open'],['Смена',5,''],['Поза голубя · правая нога',60,'open'],['Смена',5,''],['Выпад на колене · левая',45,'open'],['Смена',5,''],['Выпад на колене · правая',45,'open'],['Смена',5,''],['Бабочка: стопы вместе, колени вниз',60,'open']],'Тянешь до лёгкого натяжения, без боли. Дыши медленно, на выдохе отпускай глубже.'],
- scan:['Скан тела',()=>['Ступни','Голени и колени','Бёдра','Таз и пах: тепло, пульс, расслабление','Живот','Грудь и дыхание','Кисти и руки','Плечи и шея','Лицо и челюсть','Всё тело целиком'].map(t=>[t,25,'open']),'Лёжа, глаза закрыты. Просто замечай ощущения в каждой зоне, без оценки. Отвлёкся — мягко вернись.'],
  posture:['Осанка силы',()=>[['Стойка: стопы на ширине плеч, грудь открыта, плечи вниз',45,'open'],['Подбородок параллельно полу, взгляд вперёд',30,'open'],['Медленно пройдись по комнате с этой осанкой',60,'open'],['Скажи вслух медленно и низко: «Hi, nice to meet you»',15,'open']],'Открытая поза и медленные движения — то, что девушки считывают как спокойную уверенность. Тренируй, пока это не станет привычкой.']};
 function drillSheet(id){const D=DRILL[id];if(!D)return;const ph=D[1](),tot=ph.reduce((a,x)=>a+x[1],0);let iv=null;
  sheet('<h3>'+esc(D[0])+' · '+Math.round(tot/60*10)/10+' мин</h3><p class="mut" style="font-size:13px;line-height:1.5">'+esc(D[2])+'</p><div id="drB"><button class="btn gold" id="drGo" style="width:100%">Старт</button></div><button class="linkbtn" id="drX" style="display:block;margin:10px auto 0">Закрыть</button>');
@@ -4374,7 +4372,7 @@ Object.assign(DRILL,{
  kglift:['Кегель-лифт',()=>rp(5,[['Этаж 1 · 30% (#/5)',2,'sq'],['Этаж 2 · 60%',2,'sq'],['Этаж 3 · 100%, держи',3,'sq'],['Вниз · 60%',2,'sq'],['Вниз · 30%',2,'sq'],['Отпусти полностью',4,'']]),'Представь лифт: тазовое дно поднимается по этажам и так же плавно опускается. Живот и ягодицы расслаблены.'],
  kghold:['Удержание 30 с',()=>rp(3,[['Лёгкое сжатие ~40% · держи (#/3)',30,'sq'],['Отдых',30,'']]),'Не на максимум — примерно на 40% силы, но долго. Дыхание обычное, не задерживай.'],
  redir:['Перенаправление',()=>[['20 приседаний или отжиманий в своём темпе',60,'open'],['Встряхни руки, медленный выдох',15,'']],'Возбуждение — в мышцы. Темп свой, без рывков.']});
-const DPG=[['Таз и контроль',['rev','bridge','hips','kglift','kghold']],['Тестостерон',['lift','sleep','sun','prot','noalc','cold']],['Сперма и яйца',['nuts','food','cool','naked']],['Желание и голова',['wish','fant','flirt','posture','breath','scan','psy','redir']],['Быт',['sit']]];
+const DPG=[['Таз и контроль',['rev','bridge','hips','kglift','kghold']],['Тестостерон',['lift','sleep','sun','prot','noalc','cold']],['Сперма и яйца',['nuts','food','cool','naked']],['Желание и голова',['wish','fant','flirt','posture','breath','psy','redir']],['Быт',['sit']]];
 function tDay(d){return ['sleep','lift','sun','prot','noalc'].filter(x=>dpHas(x,d)).length}
 function tWeek(){let t=0;for(let i=0;i<7;i++)t+=tDay(shift(today(),-i));return Math.round(t/35*100)}
 function fantSheet(){S.fant=S.fant||{};const d=today();sheet('<h3>💭 Фантазия дня</h3><p class="mut" style="font-size:13px">Реальная девушка, взаимное желание. Где вы, как начали, что почувствовал. Только для тебя — хранится на телефоне.</p><textarea class="sfin" id="fnT" rows="5" maxlength="800">'+esc(S.fant[d]||'')+'</textarea><button class="btn gold" id="fnOk" style="width:100%;margin-top:10px">Сохранить</button>');
@@ -4397,12 +4395,12 @@ function drgStats(){const p=S.dpS||{},kr=Object.keys(S.kr2||{}).length;return {h
 const statLv=v=>Math.floor(Math.sqrt(v/6)),statNx=l=>6*(l+1)*(l+1);
 // индекс «каменности»: средний за 7 дней, максимум 10 баллов в день
 function stoneDay(d){const k=(S.kgH||{})[d]||0;let s=k>=3?2:k?1:0;if(cardioOn(d))s+=2;if(dpHas('sleep',d))s+=1;if(dpHas('food',d))s+=1;if(dpHas('noalc',d))s+=1;if(S.days[d]==='c')s+=1;
- if(['rev','bridge','hips'].some(x=>dpHas(x,d)))s+=1;if(['breath','scan'].some(x=>dpHas(x,d)))s+=1;return Math.min(10,s)}
+ if(['rev','bridge','hips'].some(x=>dpHas(x,d)))s+=1;if(dpHas('breath',d))s+=1;return Math.min(10,s)}
 function stoneIdx(){let t=0;for(let i=0;i<7;i++){t+=stoneDay(shift(today(),-i))}return Math.round(t/70*100)}
 const STONE=[[0,'Варёная макаронина','🍝'],[15,'Сосиска','🌭'],[30,'Огурец','🥒'],[45,'Рабочий инструмент','🔧'],[60,'Крепыш','💪'],[75,'Каменный','🗿'],[90,'Алмазный','💎']];
 const stoneT=v=>{let r=STONE[0];STONE.forEach(x=>{if(v>=x[0])r=x});return r};
 function stoneTip(){const d=today(),g=[];if(kgToday()<3)g.push(['Кегель '+kgToday()+'/3','до +2']);if(!cardioOn(today()))g.push(['Спорт (любой квест на Силу) / 10 000 шагов','+2']);if(!dpHas('sleep'))g.push(['Сон 7–9 ч','+1']);if(!dpHas('food'))g.push(['Еда для сосудов','+1']);if(!dpHas('noalc'))g.push(['Без алкоголя','+1']);
- if(!['rev','bridge','hips'].some(x=>dpHas(x)))g.push(['Таз: обратный Кегель / мост','+1']);if(!['breath','scan'].some(x=>dpHas(x)))g.push(['Дыхание или скан тела','+1']);return g}
+ if(!['rev','bridge','hips'].some(x=>dpHas(x)))g.push(['Таз: обратный Кегель / мост','+1']);if(!dpHas('breath'))g.push(['Дыхание 4/6','+1']);return g}
 function dpDo(id){const e=DP.find(x=>x[0]===id),d=today();S.dpH=S.dpH||{};if(dpDay(d).includes(id))return toast('Сегодня уже засчитано');
  S.dpH[d]=dpDay(d).concat(id);if(id==='naked')S.nkN=(S.nkN||0)+1;if(id==='flirt'){try{if(loveCnt('eye')<5){S.love=S.love||{d:{},rej:0};S.love.d.eye=(S.love.d.eye||0)+1}}catch(x){}}const ks=Object.keys(S.dpH).sort();while(ks.length>45)delete S.dpH[ks.shift()];
  S.dpS=S.dpS||{};const st=drgStats(),before={};DST.forEach(([k])=>before[k]=statLv(st[k]));Object.entries(e[7]).forEach(([k,v])=>S.dpS[k]=(S.dpS[k]||0)+v);S.dp=(S.dp||0)+Object.values(e[7]).reduce((a,b)=>a+b,0)*2;S.dpN=(S.dpN||0)+1;
@@ -4411,7 +4409,7 @@ function dpDo(id){const e=DP.find(x=>x[0]===id),d=today();S.dpH=S.dpH||{};if(dpD
  addLog('Тренировка дракона: '+e[2]);try{dpPlanCheck()}catch(x){}buzz();save();render();toast(e[1]+' '+e[2]+(up?' · '+up:''))}
 const dpRow=e=>{const on=dpHas(e[0]),auto=on&&!dpDay(today()).includes(e[0]);return '<details class="dpr'+(on?' on':'')+'" data-k="dp_'+e[0]+'"><summary><span>'+e[1]+'</span><b>'+e[2]+'</b><em>'+(on?'✓':'+'+e[5])+'</em></summary><p>'+esc(e[3])+'</p><p class="mut">'+esc(e[4])+' <i class="btag" style="color:'+BTAG[e[8]][1]+'">'+BTAG[e[8]][0]+'</i></p>'
    +(e[0]==='wish'?'<button class="btn'+(on?'':' gold')+'" data-wish="1" style="width:100%">'+(on?'Карта желаний · '+wishCnt():'Открыть кинк дня · +'+e[5]+' XP')+'</button>':e[0]==='fant'?'<button class="btn'+(on?'':' gold')+'" data-fant="1" style="width:100%">'+(on?'Открыть фантазию':'Написать · +'+e[5]+' XP')+'</button>':DRILL[e[0]]?'<div class="row2"><button class="btn'+(on?'':' gold')+'" data-drill="'+e[0]+'">⏱ С таймером</button>'+(on?'<button class="btn" disabled>✓ Сегодня</button>':'<button class="btn" data-dp="'+e[0]+'">Сделал сам</button>')+'</div>':on?(auto?'<p class="mut" style="font-size:12px">Засчитано автоматически.</p>':''):'<button class="btn gold" data-dp="'+e[0]+'" style="width:100%">Сделал · +'+e[5]+' XP</button>')+'</details>'};
-const DPLAN=[['Таз и контроль',['kglift','kghold','rev','bridge','hips']],['Тело и тестостерон',['lift','sun','prot','cold','food','sit']],['Голова и желание',['breath','scan','posture','wish','fant','redir','psy']]];
+const DPLAN=[['Таз и контроль',['kglift','kghold','rev','bridge','hips']],['Тело и тестостерон',['lift','sun','prot','cold','food','sit']],['Голова и желание',['breath','posture','wish','fant','redir','psy']]];
 function dpPlan(){const d=today();if(S.dpPl&&S.dpPl.d===d)return S.dpPl.ids;const st=drgStats(),weak=DST.map(x=>x[0]).sort((a,b)=>st[a]-st[b])[0];
  const ids=DPLAN.map(([g,L],gi)=>{const ok=L.filter(id=>DP.some(e=>e[0]===id));const w=ok.filter(id=>(DP.find(e=>e[0]===id)[7]||{})[weak]);const pool=w.length?w:ok;return pool[seedPick(d+'dp'+gi,1,pool.length)[0]]}).filter(Boolean);
  S.dpPl={d,ids};return ids}
