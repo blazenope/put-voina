@@ -56,6 +56,23 @@ test('mergeO combines both-device gains and preserves best values and list entri
   assert.deepEqual(Array.from(merged.s.inv, item => item.id).sort(), ['base', 'local', 'remote']);
 });
 
+test('mergeO adds dojo reps from both devices and keeps the best set', () => {
+  const block = html.slice(html.indexOf('const MDELTA='), html.indexOf('/* снимок «как было»'));
+  const context = {
+    same: (a, b) => JSON.stringify(a) === JSON.stringify(b),
+    stab: value => JSON.stringify(value),
+    Date,
+  };
+  vm.runInNewContext(`${block};globalThis.merge=mergeO`, context);
+  const base = {s: {ts: 1, wo: {pu: {tot: 10, best: 20}, h: {'2026-12-01': {pu: 10, sq: 0}}}}, plans: {}};
+  const local = {s: {ts: 3, wo: {pu: {tot: 40, best: 25}, h: {'2026-12-01': {pu: 25, sq: 0}}}}, plans: {}};
+  const remote = {s: {ts: 2, wo: {pu: {tot: 30, best: 30}, h: {'2026-12-01': {pu: 30, sq: 0}}}}, plans: {}};
+  const merged = context.merge(base, local, remote).s.wo;
+  assert.equal(merged.pu.tot, 60);
+  assert.equal(merged.pu.best, 30);
+  assert.equal(merged.h['2026-12-01'].pu, 45);
+});
+
 test('plan writes report quota failures and quest completion snapshots before mutation', () => {
   const putPlan = functionSource('putPlan');
   let message = '';

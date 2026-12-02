@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="noscan-192">
+<meta name="pv-build" content="dojo-193">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1564,6 +1564,52 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 /* салют лепестками: разлёт и затухание (анимация терялась — висел синий квадрат посередине) */
 @keyframes petFly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .petb{animation:petFly 1.1s cubic-bezier(.2,.7,.3,1) forwards;margin:-3px 0 0 -3px}.petb:nth-child(3n){background:var(--pink)}.petb:nth-child(3n+1){background:var(--gold)}
+/* 道場 Додзё (02.12.2026): тренировка дня, раннер, «Форма» с чипсами */
+.woday{padding:14px;border-radius:var(--rm);background:var(--panel2);border:1px solid var(--edge);margin-bottom:14px}
+.woday.on{border-color:var(--okln)}
+.wotop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.wotop small{display:block;font:12.5px var(--body);color:var(--ink3)}
+.wotop b{display:block;font:800 26px/1.15 var(--disp);color:var(--ink)}
+.wotop em{font:600 13px var(--body);font-style:normal;color:var(--ink2);white-space:nowrap}
+.wodesc{margin:6px 0 12px;font:13.5px/1.45 var(--body);color:var(--ink2)}
+.wogo{width:100%;min-height:52px;font-size:17px}
+.wofmt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.wofmt.wq2{grid-template-columns:1fr 1fr;margin:4px 0 0}
+.wofmt button{padding:9px 0;border-radius:var(--rs);border:1px solid var(--edge);background:none;color:var(--ink3);font:600 12.5px var(--body)}
+.wofmt button.on{color:var(--ink);border-color:var(--a1);background:var(--panel3)}
+.wost3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.wost3 b{display:block;font:800 24px var(--disp);color:var(--ink)}
+.wost3 small{display:block;font:11.5px/1.3 var(--body);color:var(--ink3);margin-top:2px}
+.wobars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:70px;margin:14px 0 2px;align-items:end}
+.wobars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.wobars i{display:block;width:100%;max-width:24px;border-radius:5px;background:var(--panel3)}
+.wobars i.q{background:var(--a1);opacity:.55}.wobars i.s{background:var(--grad)}
+.wobars small{font:10.5px var(--body);color:var(--ink3)}.wobars .td small{color:var(--ink)}
+.worh{display:flex;justify-content:space-between;align-items:baseline}.worh b{font:800 21px var(--disp);color:var(--ink)}.worh span{font:600 15px var(--body);color:var(--ink3);font-variant-numeric:tabular-nums}
+.wost{text-align:center;padding:16px 0 10px}
+.wost small{display:block;font:13px var(--body);color:var(--ink3)}
+.wonum{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 4px}
+.wonum b{font:800 78px/1 var(--disp);color:var(--ink);min-width:1.2em;font-variant-numeric:tabular-nums}
+.wonum b.woem{font-size:56px}
+.wonum i{font:700 34px var(--disp);font-style:normal;color:var(--ink3)}
+.wonum button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge2);background:var(--panel3);color:var(--ink);font:700 20px var(--body);padding:0}
+.wonum button[data-a="-5"],.wonum button[data-a="5"]{width:38px;height:38px;font-size:12.5px;color:var(--ink2)}
+.wost>span{display:block;font:600 16px var(--body);color:var(--ink2)}
+.wost em{display:block;font-style:normal;font-size:12.5px;color:var(--gold);margin-top:4px}
+.wocd{display:block;font:800 68px/1 var(--disp);color:var(--ink);font-variant-numeric:tabular-nums;margin:10px 0 6px}
+.wocd.sm{font-size:30px;color:var(--a1);margin:12px 0 0}
+.wobtn{display:flex!important;width:100%!important;min-height:60px;font-size:18px}
+.wonx{display:block;text-align:center;font:13px var(--body);color:var(--ink3);margin:10px 0 0}
+.wosum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:12px 0}
+.wosum b{display:block;font:800 32px var(--disp);color:var(--ink)}.wosum small{font-size:12px;color:var(--ink3)}
+.wodl{text-align:center;color:var(--ok);font-weight:700;margin:4px 0}.wodl.dn{color:var(--ink3)}
+.worec{text-align:center;color:var(--gold);font-weight:700;margin:6px 0}
+.woprog{text-align:center;color:var(--ink2);font-size:13.5px;margin:6px 0}
+.dfxh{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 8px}.dfxh b{font:700 15px var(--disp);color:var(--ink)}.dfxh span{font-size:12.5px;color:var(--ink3)}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dchip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--edge2);background:var(--panel2);color:var(--ink);font:600 13px var(--body)}
+.dchip em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}
+.dchip.on{border-color:var(--okln);color:var(--ink3)}.dchip.on em{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -1659,9 +1705,10 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
   <h1 class="scrh">Дракон <span lang="ja">龍</span></h1>
   <div class="segm" id="drgTabs"></div>
   <div data-seg="drg">
+    <section class="pnl"><div class="ttl"><h2>Тренировка <span lang="ja">道場</span></h2><span class="c" id="woC"></span></div><div id="woBox"></div></section>
     <section class="pnl"><div class="ttl"><h2>Сегодня</h2><span class="c" id="drgTd"></span></div><div id="drgToday"></div></section>
     <section class="pnl"><div class="ttl"><h2>Дракон</h2><span class="c" id="drgLvN"></span></div><div id="drg"></div></section>
-    <section class="pnl"><div class="ttl"><h2>Тренировки</h2><span class="c" id="drgXc"></span></div><div id="drgX"></div></section>
+    <section class="pnl"><div class="ttl"><h2>Форма</h2><span class="c" id="drgXc"></span></div><div id="drgX"></div></section>
     <section class="pnl"><div class="ttl"><h2>📏 Размер</h2></div><div id="szBox"></div></section>
   </div>
   <div data-seg="love" hidden style="display:none!important"><!-- 29.11: Линия Сердца убрана по просьбе, код и данные S.love живы -->
@@ -1994,7 +2041,7 @@ async function syRead(){const g=await gh(GH+'/'+SY.gist),f=g.files&&g.files[GF];
  if(f.truncated)c=await (await fetch(f.raw_url,{cache:'no-store'})).text();return JSON.parse(c)}
 const syWrite=o=>gh(GH+'/'+SY.gist,{method:'PATCH',body:JSON.stringify({files:{[GF]:{content:JSON.stringify(packO(o))}}})});
 /* merge: counters add up both devices' gains, lists are united, the rest — newer device wins */
-const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|zenG|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|exp\.(node|shield|focus|steps|res\.\w+)|xpd\.[\d-]+)$/,MMAX=/^(ts|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n|dly\.(n|best|tot)|snBest)$/;
+const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|zenG|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|exp\.(node|shield|focus|steps|res\.\w+)|xpd\.[\d-]+|wo\.(pu|sq)\.tot|wo\.(n|rot)|wo\.h\.[\d-]+\.(pu|sq|n|x|q|qx))$/,MMAX=/^(ts|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n|dly\.(n|best|tot)|snBest|wo\.(pu|sq)\.best)$/;
 const idOf=x=>x&&typeof x==='object'?(x.id!=null?'i'+x.id:typeof x.t==='string'&&x.d==null?'t'+x.t:'j'+stab(x)):'p'+stab(x);
 function mg(b,m,t,p,mn){if(same(m,t))return m;if(b!==undefined&&same(m,b))return t;if(b!==undefined&&same(t,b))return m;
  if(typeof m==='number'&&typeof t==='number'){if(MDELTA.test(p))return Math.max(0,typeof b==='number'?Math.round((t+m-b)*100)/100:Math.max(m,t));if(MMAX.test(p))return Math.max(m,t);return mn?m:t}
@@ -3968,6 +4015,10 @@ const FUN=[
  ['f_pet','Гладил дракона','撫','Погладить дракона 50 раз',()=>(S.drgPet||0)>=50],
  ['f_stone','Каменный','石','Индекс твёрдости 75%+',()=>{try{return stoneIdx()>=75}catch(e){return false}}],
  ['f_dp100','Дрессировщик','訓','100 тренировок дракона',()=>(S.dpN||0)>=100],
+ ['f_wo10','Додзё','道','10 тренировок «отжимания + приседания»',()=>((S.wo||{}).n||0)>=10],
+ ['f_pu50','Полтинник','五','50 отжиманий подряд',()=>(((S.wo||{}).pu||{}).best||0)>=50],
+ ['f_pu100','Сотка','百','100 отжиманий за день',()=>Object.values((S.wo||{}).h||{}).some(x=>(x.pu||0)>=100)],
+ ['f_sq1k','Железные ноги','脚','1000 приседаний всего',()=>(((S.wo||{}).sq||{}).tot||0)>=1000],
  ['f_naked','Свободный дракон','裸','30 ночей голым сном',()=>(S.nkN||0)>=30],
  ['f_hunt','Гроза леса','狩','10 охот дракона',()=>(S.huntN||0)>=10],
  ['f_oath','Слово самурая','誓','Сдержать 3 обязательства',()=>(S.cmWon||0)>=3],
@@ -4155,7 +4206,7 @@ function renderDrg(){if(!$('drg'))return;const p=drgPow(),i=drgLv(),cur=DRL[i],n
  $('drgK').onclick=()=>{const A=DRSAY.concat(DRSAY2);let t;do{t=A[Math.floor(Math.random()*A.length)]}while(A.length>1&&t===$('drgSay').textContent);$('drgSay').textContent=t;const k=$('drgK');k.classList.remove('roar');void k.offsetWidth;k.classList.add('roar');buzz();S.drgPet=(S.drgPet||0)+1;save()};
  $('libBtn').onclick=libSheet;if($('txBtn'))$('txBtn').onclick=txSheet;$('wdBtn').onclick=e=>{e.stopPropagation();wetTap()};
  $('mwBtn').onclick=()=>{if((S.mwD||{})[today()])return;S.mwD=S.mwD||{};S.mwD[today()]=1;const ks=Object.keys(S.mwD).sort();while(ks.length>60)delete S.mwD[ks.shift()];S.mw=(S.mw||0)+1;award(5,'wil','',{t:'Утренний стояк отмечен'});save();render()};
- renderSx();renderKinks();renderDrgX();try{renderSize()}catch(e){}try{renderHunt()}catch(e){}drgEvo(i)}
+ renderSx();renderKinks();renderDrgX();try{renderWo()}catch(e){console.error(e)}try{renderSize()}catch(e){}try{renderHunt()}catch(e){}drgEvo(i)}
 /* Кегель: 3 подхода в день, когда удобно (лёжа / сидя / стоя), прогрессия по полным дням 3/3 */
 const KGL=[[0,'Новичок',3,3,10,10],[5,'Ученик',5,5,10,10],[10,'Боец',6,6,10,15],[20,'Мастер',8,8,10,15],[30,'Железный хват',10,10,10,20]]; // [дней 3/3, имя, сжатие с, отдых с, медленных, быстрых]
 const KGPOS=['лёжа на спине, колени согнуты','сидя, спина прямая','стоя, ноги на ширине плеч'];
@@ -4372,7 +4423,6 @@ Object.assign(DRILL,{
  kglift:['Кегель-лифт',()=>rp(5,[['Этаж 1 · 30% (#/5)',2,'sq'],['Этаж 2 · 60%',2,'sq'],['Этаж 3 · 100%, держи',3,'sq'],['Вниз · 60%',2,'sq'],['Вниз · 30%',2,'sq'],['Отпусти полностью',4,'']]),'Представь лифт: тазовое дно поднимается по этажам и так же плавно опускается. Живот и ягодицы расслаблены.'],
  kghold:['Удержание 30 с',()=>rp(3,[['Лёгкое сжатие ~40% · держи (#/3)',30,'sq'],['Отдых',30,'']]),'Не на максимум — примерно на 40% силы, но долго. Дыхание обычное, не задерживай.'],
  redir:['Перенаправление',()=>[['20 приседаний или отжиманий в своём темпе',60,'open'],['Встряхни руки, медленный выдох',15,'']],'Возбуждение — в мышцы. Темп свой, без рывков.']});
-const DPG=[['Таз и контроль',['rev','bridge','hips','kglift','kghold']],['Тестостерон',['lift','sleep','sun','prot','noalc','cold']],['Сперма и яйца',['nuts','food','cool','naked']],['Желание и голова',['wish','fant','flirt','posture','breath','psy','redir']],['Быт',['sit']]];
 function tDay(d){return ['sleep','lift','sun','prot','noalc'].filter(x=>dpHas(x,d)).length}
 function tWeek(){let t=0;for(let i=0;i<7;i++)t+=tDay(shift(today(),-i));return Math.round(t/35*100)}
 function fantSheet(){S.fant=S.fant||{};const d=today();sheet('<h3>💭 Фантазия дня</h3><p class="mut" style="font-size:13px">Реальная девушка, взаимное желание. Где вы, как начали, что почувствовал. Только для тебя — хранится на телефоне.</p><textarea class="sfin" id="fnT" rows="5" maxlength="800">'+esc(S.fant[d]||'')+'</textarea><button class="btn gold" id="fnOk" style="width:100%;margin-top:10px">Сохранить</button>');
@@ -4389,8 +4439,8 @@ const txDue=()=>!S.tx||(Date.now()-new Date(S.tx).getTime())>28*864e5;
 function txSheet(){sheet('<h3>Самопроверка яичек</h3><p class="mut" style="font-size:13px">Рак яичка чаще всего бывает в 15–35 лет и почти всегда излечим, если найти рано. 2 минуты раз в месяц.</p><div class="mut" style="font-size:13.5px;line-height:1.55;color:var(--ink2)">1. В тёплом душе, когда мошонка расслаблена.<br>2. Каждое яичко по очереди мягко покатай между большим и остальными пальцами.<br>3. Норма: гладкое, упругое, как варёное яйцо без скорлупы. Одно может быть чуть больше — это нормально.<br>4. Сзади сверху — придаток (мягкий «шнур»), это нормально.<br>5. Насторожить должны: твёрдый узелок, уплотнение, изменение размера, тяжесть, боль.</div><p class="mut" style="font-size:12.5px">Нашёл что-то необычное — не паникуй, но в ближайшие 2 недели к урологу. Чаще всего это безобидно.</p><button class="btn gold" id="txOk" style="width:100%">Проверил ✓</button>');
  $('txOk').onclick=()=>{S.tx=today();S.txN=(S.txN||0)+1;award(15,'wil','',{t:'Самопроверка яичек'});addLog('Самопроверка яичек');save();closeSheet();render()}}
 function dpDay(d){S.dpH=S.dpH||{};return S.dpH[d||today()]||[]}
-function cardioOn(d){if(dpDay(d).includes('cardio')||dpDay(d).includes('lift'))return true;try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(((v&&(v.tasks||v))||[]).some(x=>x&&x.done&&x.c==='str'))return true}catch(e){}if(S.stp&&S.stp.d===d&&S.stp.n>=10000)return true;if((hdGet(d).steps||0)>=10000)return true;return !!(S.enD&&S.enD.d===d&&S.enD.l.some(x=>x==='run'||x==='gym'))}
-function dpHas(id,d){d=d||today();if(id==='sleep'){const s=((S.mood||{})[d]||{}).s;if(s>=7&&s<=9)return true}return dpDay(d).includes(id)}
+function cardioOn(d){if(dpDay(d).includes('cardio')||dpDay(d).includes('lift')||woOn(d))return true;try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(((v&&(v.tasks||v))||[]).some(x=>x&&x.done&&x.c==='str'))return true}catch(e){}if(S.stp&&S.stp.d===d&&S.stp.n>=10000)return true;if((hdGet(d).steps||0)>=10000)return true;return !!(S.enD&&S.enD.d===d&&S.enD.l.some(x=>x==='run'||x==='gym'))}
+function dpHas(id,d){d=d||today();if(id==='sleep'){const s=((S.mood||{})[d]||{}).s;if(s>=7&&s<=9)return true}if(id==='lift'&&woOn(d))return true;return dpDay(d).includes(id)}
 function drgStats(){const p=S.dpS||{},kr=Object.keys(S.kr2||{}).length;return {h:(p.h||0)+(S.kgFull||0)*3+(S.mw||0),e:(p.e||0)+(S.kg||0)+sxCtl(),f:(p.f||0)+totalClean()*2+(S.mw||0)*2+sxPow(),m:(p.m||0)+(S.qzOk||0)*3+kr}}
 const statLv=v=>Math.floor(Math.sqrt(v/6)),statNx=l=>6*(l+1)*(l+1);
 // индекс «каменности»: средний за 7 дней, максимум 10 баллов в день
@@ -4399,36 +4449,131 @@ function stoneDay(d){const k=(S.kgH||{})[d]||0;let s=k>=3?2:k?1:0;if(cardioOn(d)
 function stoneIdx(){let t=0;for(let i=0;i<7;i++){t+=stoneDay(shift(today(),-i))}return Math.round(t/70*100)}
 const STONE=[[0,'Варёная макаронина','🍝'],[15,'Сосиска','🌭'],[30,'Огурец','🥒'],[45,'Рабочий инструмент','🔧'],[60,'Крепыш','💪'],[75,'Каменный','🗿'],[90,'Алмазный','💎']];
 const stoneT=v=>{let r=STONE[0];STONE.forEach(x=>{if(v>=x[0])r=x});return r};
-function stoneTip(){const d=today(),g=[];if(kgToday()<3)g.push(['Кегель '+kgToday()+'/3','до +2']);if(!cardioOn(today()))g.push(['Спорт (любой квест на Силу) / 10 000 шагов','+2']);if(!dpHas('sleep'))g.push(['Сон 7–9 ч','+1']);if(!dpHas('food'))g.push(['Еда для сосудов','+1']);if(!dpHas('noalc'))g.push(['Без алкоголя','+1']);
- if(!['rev','bridge','hips'].some(x=>dpHas(x)))g.push(['Таз: обратный Кегель / мост','+1']);if(!dpHas('breath'))g.push(['Дыхание 4/6','+1']);return g}
 function dpDo(id){const e=DP.find(x=>x[0]===id),d=today();S.dpH=S.dpH||{};if(dpDay(d).includes(id))return toast('Сегодня уже засчитано');
  S.dpH[d]=dpDay(d).concat(id);if(id==='naked')S.nkN=(S.nkN||0)+1;if(id==='flirt'){try{if(loveCnt('eye')<5){S.love=S.love||{d:{},rej:0};S.love.d.eye=(S.love.d.eye||0)+1}}catch(x){}}const ks=Object.keys(S.dpH).sort();while(ks.length>45)delete S.dpH[ks.shift()];
  S.dpS=S.dpS||{};const st=drgStats(),before={};DST.forEach(([k])=>before[k]=statLv(st[k]));Object.entries(e[7]).forEach(([k,v])=>S.dpS[k]=(S.dpS[k]||0)+v);S.dp=(S.dp||0)+Object.values(e[7]).reduce((a,b)=>a+b,0)*2;S.dpN=(S.dpN||0)+1;
  award(e[5],e[6],'',{t:'Тренировка дракона: '+e[2]});const st2=drgStats();let up='';DST.forEach(([k,n])=>{if(statLv(st2[k])>before[k])up=n+' растёт'});
- if(dpDay(d).length===DP.length-1)award(25,'wil','',{t:'Дракон: почти все тренировки за день'});
- addLog('Тренировка дракона: '+e[2]);try{dpPlanCheck()}catch(x){}buzz();save();render();toast(e[1]+' '+e[2]+(up?' · '+up:''))}
-const dpRow=e=>{const on=dpHas(e[0]),auto=on&&!dpDay(today()).includes(e[0]);return '<details class="dpr'+(on?' on':'')+'" data-k="dp_'+e[0]+'"><summary><span>'+e[1]+'</span><b>'+e[2]+'</b><em>'+(on?'✓':'+'+e[5])+'</em></summary><p>'+esc(e[3])+'</p><p class="mut">'+esc(e[4])+' <i class="btag" style="color:'+BTAG[e[8]][1]+'">'+BTAG[e[8]][0]+'</i></p>'
-   +(e[0]==='wish'?'<button class="btn'+(on?'':' gold')+'" data-wish="1" style="width:100%">'+(on?'Карта желаний · '+wishCnt():'Открыть кинк дня · +'+e[5]+' XP')+'</button>':e[0]==='fant'?'<button class="btn'+(on?'':' gold')+'" data-fant="1" style="width:100%">'+(on?'Открыть фантазию':'Написать · +'+e[5]+' XP')+'</button>':DRILL[e[0]]?'<div class="row2"><button class="btn'+(on?'':' gold')+'" data-drill="'+e[0]+'">⏱ С таймером</button>'+(on?'<button class="btn" disabled>✓ Сегодня</button>':'<button class="btn" data-dp="'+e[0]+'">Сделал сам</button>')+'</div>':on?(auto?'<p class="mut" style="font-size:12px">Засчитано автоматически.</p>':''):'<button class="btn gold" data-dp="'+e[0]+'" style="width:100%">Сделал · +'+e[5]+' XP</button>')+'</details>'};
-const DPLAN=[['Таз и контроль',['kglift','kghold','rev','bridge','hips']],['Тело и тестостерон',['lift','sun','prot','cold','food','sit']],['Голова и желание',['breath','posture','wish','fant','redir','psy']]];
-function dpPlan(){const d=today();if(S.dpPl&&S.dpPl.d===d)return S.dpPl.ids;const st=drgStats(),weak=DST.map(x=>x[0]).sort((a,b)=>st[a]-st[b])[0];
- const ids=DPLAN.map(([g,L],gi)=>{const ok=L.filter(id=>DP.some(e=>e[0]===id));const w=ok.filter(id=>(DP.find(e=>e[0]===id)[7]||{})[weak]);const pool=w.length?w:ok;return pool[seedPick(d+'dp'+gi,1,pool.length)[0]]}).filter(Boolean);
- S.dpPl={d,ids};return ids}
-function dpPlanCheck(){const d=today(),ids=dpPlan();if(S.dpPB===d||!ids.every(id=>dpHas(id)))return;S.dpPB=d;S.dpPN=(S.dpPN||0)+1;award(20,'wil','',{t:'Программа дракона на день выполнена'});setTimeout(()=>toast('🐉 Программа дня выполнена · +20 XP'),900)}
-const dpBtn=(e,on)=>e[0]==='wish'?'<button class="btn'+(on?'':' gold')+'" data-wish="1">'+(on?'Карта':'Открыть')+'</button>':e[0]==='fant'?'<button class="btn'+(on?'':' gold')+'" data-fant="1">'+(on?'Открыть':'Написать')+'</button>':on?'<span class="dpok">✓</span>':DRILL[e[0]]?'<button class="btn gold" data-drill="'+e[0]+'">Старт</button>':'<button class="btn gold" data-dp="'+e[0]+'">Сделал</button>';
-function renderDrgX(){const el=$('drgX');if(!el)return;const st=drgStats(),si=stoneIdx(),t=stoneT(si),tips=stoneTip(),d=today();
- $('drgXc').textContent=DP.filter(x=>dpHas(x[0])).length+' / '+DP.length+' сегодня';
- const plan=dpPlan().map(id=>DP.find(e=>e[0]===id)).filter(Boolean),pd=plan.filter(e=>dpHas(e[0])).length,pmin=plan.reduce((a,e)=>{const D=DRILL[e[0]];return a+(D?Math.ceil(D[1]().reduce((x,p)=>x+p[1],0)/60):3)},0);
+ addLog('Тренировка дракона: '+e[2]);buzz();save();render();toast(e[1]+' '+e[2]+(up?' · '+up:''))}
+/* «Форма» дракона: индекс твёрдости + что поднимет сегодня (чипсы-действия) + 4 характеристики */
+function renderDrgX(){const el=$('drgX');if(!el)return;const st=drgStats(),si=stoneIdx(),t=stoneT(si),d=today(),kg=kgToday();
+ $('drgXc').textContent='индекс '+si+'%';
  const wk=Array.from({length:7},(_,i)=>{const dd=shift(today(),-(6-i)),v=stoneDay(dd);return '<i style="height:'+Math.max(8,v*10)+'%" class="'+(i===6?'td':'')+'" title="'+dd+': '+v+'/10"></i>'}).join('');
- el.innerHTML='<div class="dplan"><div class="dplh"><b>Программа на сегодня</b><span>'+pd+' / '+plan.length+' · ~'+pmin+' мин · бонус +20 XP</span></div>'
-  +plan.map((e,i)=>{const on=dpHas(e[0]);return '<div class="dpl'+(on?' on':'')+'"><span>'+e[1]+'</span><div><small>'+DPLAN[i][0]+'</small><b>'+esc(e[2])+'</b></div>'+dpBtn(e,on)+'</div>'}).join('')
-  +(pd===plan.length?'<p class="dpdone">Программа выполнена. Дракон доволен.</p>':'')+'</div>'
-  +'<div class="stone"><div class="stoneh"><span>'+t[2]+'</span><div><b>'+t[1]+'</b><small>индекс твёрдости '+si+'% · форма за 7 дней</small></div><div class="swk">'+wk+'</div></div><div class="gauge g-gold"><i style="width:'+si+'%"></i></div>'
-  +(tips.length?'<p class="mut" style="font-size:12px;margin:8px 0 0">Сегодня поднимет: '+tips.slice(0,4).map(x=>x[0]+' <b style="color:var(--gold)">'+x[1]+'</b>').join(' · ')+'</p>':'<p class="mut" style="font-size:12px;margin:8px 0 0">Сегодня всё, что поднимает индекс, сделано. Дракон в камне.</p>')+'</div>'
-  +'<div class="dstats dsc">'+DST.map(([k,n,j,w])=>{const v=st[k],l=statLv(v),a=6*l*l,b=statNx(l);return '<div><b>'+n+'</b><div class="gauge g-xp"><i style="width:'+Math.round((v-a)/(b-a)*100)+'%"></i></div></div>'}).join('')+'</div>'
-  +'<p class="tday">Т-день <b>'+tDay(d)+'/5</b> · неделя '+tWeek()+'%</p>'
-  +'<details class="dpall" data-k="dpall"><summary><b>Все тренировки</b><em>'+DP.filter(x=>dpHas(x[0])).length+' / '+DP.length+'</em></summary>'+DPG.map(([g,ids])=>{const L=ids.map(x=>DP.find(e=>e[0]===x)).filter(Boolean),dn=L.filter(e=>dpHas(e[0])).length;return '<details class="dpg" data-k="dpg_'+g+'"><summary><b>'+g+'</b><em>'+dn+' / '+L.length+'</em></summary>'+L.map(dpRow).join('')+'</details>'}).join('')+'</details>'
-  ;
- el.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>dpDo(b.dataset.dp));el.querySelectorAll('[data-wish]').forEach(b=>b.onclick=()=>wishSheet());el.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>drillSheet(b.dataset.drill));el.querySelectorAll('[data-fant]').forEach(b=>b.onclick=fantSheet)}
+ const C=[['kg','Кегель '+Math.min(kg,3)+'/3','+2',kg>=3],['tr','Тренировка','+2',cardioOn(d)],['sleep','Сон 7–9 ч','+1',dpHas('sleep')],['noalc','Без алкоголя','+1',dpHas('noalc')],['food','Еда для сосудов','+1',dpHas('food')],['pel','Таз','+1',['rev','bridge','hips'].some(x=>dpHas(x))],['breath','Дыхание 4/6','+1',dpHas('breath')],['prot','Белок','Т',dpHas('prot')],['sun','Свет 15 мин','Т',dpHas('sun')]];
+ el.innerHTML='<div class="stone"><div class="stoneh"><span>'+t[2]+'</span><div><b>'+t[1]+'</b><small>форма за 7 дней</small></div><div class="swk">'+wk+'</div></div><div class="gauge g-gold"><i style="width:'+si+'%"></i></div></div>'
+  +'<div class="dfxh"><b>Сегодня '+stoneDay(d)+'/10</b><span>Т-день '+tDay(d)+'/5</span></div>'
+  +'<div class="dchips">'+C.map(([k,n,p,on])=>'<button class="dchip'+(on?' on':'')+'" data-c="'+k+'">'+n+'<em>'+(on?'✓':p)+'</em></button>').join('')+'</div>'
+  +'<div class="dstats dsc">'+DST.map(([k,n])=>{const v=st[k],l=statLv(v),a=6*l*l,b=statNx(l);return '<div><b>'+n+'</b><div class="gauge g-xp"><i style="width:'+Math.round((v-a)/(b-a)*100)+'%"></i></div></div>'}).join('')+'</div>';
+ el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;
+  if(k==='kg')return kegelSheet();if(k==='tr')return cardioOn(d)?toast('Спорт сегодня засчитан'):woRun(woFmt());if(k==='pel')return pelSheet();
+  if(dpHas(k))return toast('Сегодня уже засчитано');if(k==='breath')return drillSheet('breath');dpDo(k)})}
+function pelSheet(){sheet('<h3>Таз</h3>'+['bridge','rev','hips'].map(id=>{const D=DRILL[id],m=Math.round(D[1]().reduce((a,p)=>a+p[1],0)/6)/10,on=dpHas(id);return '<div class="dpl'+(on?' on':'')+'"><span>'+DP.find(e=>e[0]===id)[1]+'</span><div><b>'+esc(D[0])+'</b><small>'+m+' мин</small></div>'+(on?'<span class="dpok">✓</span>':'<button class="btn gold" data-drill="'+id+'">Старт</button>')+'</div>'}).join(''));
+ $('sheetIn').querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>drillSheet(b.dataset.drill))}
+/* засчитать тренировку дракона без отдельной награды (финиш тренировки) */
+function dpMark(id){const e=DP.find(x=>x[0]===id),d=today();if(!e||dpDay(d).includes(id))return;S.dpH[d]=dpDay(d).concat(id);S.dpS=S.dpS||{};Object.entries(e[7]).forEach(([k,v])=>S.dpS[k]=(S.dpS[k]||0)+v);S.dp=(S.dp||0)+Object.values(e[7]).reduce((a,b)=>a+b,0)*2;S.dpN=(S.dpN||0)+1}
+
+/* ===== 道場 Додзё (02.12.2026): отжимания + приседания. Цифры от теста максимума, 3 формата по кругу + тест раз в неделю, прогрессия «Подходов», финиш для таза. S.wo ===== */
+const WOK={pu:['Отжимания','отжиманий'],sq:['Приседания','приседаний']};
+const WOF={set:['Подходы'],lad:['Лестница'],emom:['EMOM'],test:['Тест']},WOROT=['set','lad','emom'];
+const WFIN={bridge:['Мост + Кегель','🌉',()=>{let r=[];for(let s=1;s<=2;s++){r=r.concat(rp(12,[['Мост '+s+'/2 · вверх + сжать (#/12)',2,'sq'],['Вниз',2,'']]));if(s<2)r.push(['Отдых',20,''])}return r}],
+ rev:['Обратный Кегель','🌊',()=>rp(8,[['Вдох 4 · отпусти таз (#/8)',4,'open'],['Выдох 6',6,'']])],
+ hips:['Раскрыть таз','🧘',()=>[['Голубь · левая',40,'open'],['Смена',5,''],['Голубь · правая',40,'open'],['Смена',5,''],['Бабочка',40,'open']]]};
+const mmss=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+function wo(){const w=S.wo=S.wo||{};w.pu=w.pu||{};w.sq=w.sq||{};w.h=w.h||{};return w}
+const woDay=d=>wo().h[d||today()]||{};
+function woOn(d){const h=woDay(d);return (h.n||0)>0||((h.pu||0)+(h.sq||0)/2)>=50}
+const woFromMx=(k,m)=>Math.max(k==='pu'?3:5,Math.round(m*(k==='pu'?.55:.5)));
+function woW(k){const e=wo()[k];return e.w||(e.mx?woFromMx(k,e.mx):(k==='pu'?12:20))}
+const woLadN=()=>Math.max(4,Math.min(15,Math.round(woW('pu')*.6)));
+const woEm=k=>Math.max(k==='pu'?3:5,Math.round(woW(k)*.6));
+function woFmt(){const w=wo(),d=today();if(w.pick&&w.pick.d===d&&WOF[w.pick.f])return w.pick.f;if(!w.pu.mx||!w.t||dDiff(w.t,d)>=7)return 'test';return WOROT[(w.rot||0)%3]}
+function woFin(){const L=['bridge','rev','hips'],i=Math.floor(parseD(today()).getTime()/864e5)%3;for(let j=0;j<3;j++){const id=L[(i+j)%3];if(!dpHas(id))return id}return L[i]}
+function woPlan(f){const P=woW('pu'),Q=woW('sq'),st=[];
+ if(f==='set')for(let r=1;r<=5;r++){st.push({t:'rep',k:'pu',n:P,lab:'Круг '+r+'/5',last:r===5});st.push({t:'rep',k:'sq',n:Q,lab:'Круг '+r+'/5',last:r===5});if(r<5)st.push({t:'rest',s:60})}
+ if(f==='lad'){const N=woLadN();for(let k=1;k<=N;k++){st.push({t:'rung',pu:k,sq:2*k,lab:'Ступень '+k+'/'+N});if(k<N)st.push({t:'rest',s:k<=N/2?15:25})}}
+ if(f==='emom'){const X=woEm('pu'),Y=woEm('sq');for(let m=1;m<=12;m++)st.push({t:'emom',k:m%2?'pu':'sq',n:m%2?X:Y,s:60,lab:'Минута '+m+'/12'})}
+ if(f==='test'){st.push({t:'max',k:'pu',lab:'Тест 1/2'});st.push({t:'rest',s:120});st.push({t:'max',k:'sq',lab:'Тест 2/2'})}
+ return st}
+function woMin(f){const P=woW('pu'),Q=woW('sq'),N=woLadN();return Math.round((f==='set'?(5*(P*2.5+Q*2.2)+240)/60:f==='lad'?(N*(N+1)/2*2.5+N*(N+1)*2.2+(N-1)*20)/60:f==='emom'?12:5)+2)}
+function woDesc(f){const w=wo();
+ return f==='set'?'5 кругов: '+woW('pu')+' отжиманий + '+woW('sq')+' приседаний · отдых 60 с':f==='lad'?'Ступени 1 → '+woLadN()+': отжимания + приседания ×2':f==='emom'?'12 минут: в начале минуты '+woEm('pu')+' отжиманий / '+woEm('sq')+' приседаний':(w.pu.mx?'Отжимания и приседания на максимум · прошлый '+w.pu.mx+' / '+(w.sq.mx||'—'):'Сначала тест: отжимания и приседания на максимум')}
+function woWeek(){const d=today(),k=(parseD(d).getDay()+6)%7,mon=shift(d,-k),h=wo().h;let n=0,r=0;for(let i=0;i<=k;i++){const x=h[shift(mon,i)];if(x){if(x.n)n++;r+=(x.pu||0)+(x.sq||0)}}return{mon,n,r}}
+function woPrune(){const h=wo().h,ks=Object.keys(h).sort();while(ks.length>120)delete h[ks.shift()]}
+function renderWo(){const el=$('woBox');if(!el)return;const w=wo(),d=today(),f=woFmt(),h=woDay(d),done=(h.n||0)>0,W=woWeek(),fin=WFIN[woFin()];
+ $('woC').textContent='неделя '+Math.min(W.n,3)+'/3';
+ const bars=Array.from({length:7},(_,i)=>{const dd=shift(d,i-6),x=woDay(dd);return[dd,(x.pu||0)+(x.sq||0),(x.n||0)>0]}),mx=Math.max(60,...bars.map(b=>b[1]));
+ el.innerHTML='<div class="woday'+(done?' on':'')+'"><div class="wotop"><div><small>'+(done?'Сегодня ✓ · '+(h.pu||0)+' отж. · '+(h.sq||0)+' прис.':'Тренировка дня')+'</small><b>'+WOF[f][0]+'</b></div><em>~'+woMin(f)+' мин</em></div>'
+  +'<p class="wodesc">'+woDesc(f)+' · финиш: '+fin[0]+'</p>'
+  +'<button class="btn'+(done?'':' gold')+' wogo" id="woGo">'+(done?'Ещё раз':'Начать')+'</button>'
+  +'<div class="wofmt">'+Object.keys(WOF).map(k=>'<button data-f="'+k+'" class="'+(k===f?'on':'')+'">'+WOF[k][0]+'</button>').join('')+'</div></div>'
+  +'<div class="wost3"><div><b>'+(w.pu.best||'—')+'</b><small>отжиманий подряд</small></div><div><b>'+(w.sq.best||'—')+'</b><small>приседаний подряд</small></div><div><b>'+W.r+'</b><small>повторений за неделю</small></div></div>'
+  +'<div class="wobars">'+bars.map(([dd,v,s],i)=>'<div class="'+(i===6?'td':'')+'"><i style="height:'+(v?Math.max(6,Math.round(v/mx*100)):3)+'%" class="'+(s?'s':v?'q':'')+'"></i><small>'+'ВсПнВтСрЧтПтСб'.substr(parseD(dd).getDay()*2,2)+'</small></div>').join('')+'</div>'
+  +'<div class="row2"><button class="btn" id="woQp">+ отжимания</button><button class="btn" id="woQs">+ приседания</button></div>';
+ $('woGo').onclick=()=>woRun(f);$('woQp').onclick=()=>woQuick('pu');$('woQs').onclick=()=>woQuick('sq');
+ el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{w.pick={d,f:b.dataset.f};save();renderWo();buzz()})}
+/* раннер: один лист, шаги rep/rung/rest/emom/max/fin/tm */
+let WOR=null;
+function woRun(f){if(WOR){if($('woR'))return;woFinish(false,1)}const st=woPlan(f);st.push({t:'fin',id:woFin()});
+ WOR={f,st,i:0,t0:Date.now(),s0:Date.now(),pu:0,sq:0,sets:{pu:[],sq:[]},mx:{},finDone:null,adj:0,beep:0,iv:null,wl:null};
+ sheet('<div id="woR" class="wor"><div class="worh"><b>'+WOF[f][0]+'</b><span id="woEl">0:00</span></div><div class="kgbar2"><i id="woP"></i></div><div id="woM"></div><button class="linkbtn" id="woEnd" style="display:block;margin:14px auto 0">Завершить</button></div>');
+ $('woEnd').onclick=()=>woFinish(false);
+ try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{if(WOR)WOR.wl=l;else l.release()}).catch(()=>{})}catch(e){}
+ woDraw();WOR.iv=setInterval(woTick,250)}
+function woNx(j){const s=WOR.st[j];if(!s)return '';
+ if(s.t==='rest'){const n=woNx(j+1);return n?'отдых '+s.s+' с → '+n:''}if(s.t==='rep'||s.t==='emom')return s.n+' '+WOK[s.k][1];if(s.t==='rung')return s.pu+' + '+s.sq;if(s.t==='max')return WOK[s.k][0].toLowerCase()+' на максимум';if(s.t==='fin')return 'финиш · '+WFIN[s.id][0];return ''}
+function woDraw(){const R=WOR;if(!R)return;const s=R.st[R.i],M=$('woM');if(!M||!s)return;$('woP').style.width=Math.round(R.i/R.st.length*100)+'%';
+ const nx=woNx(R.i+1),nxp=nx?'<p class="wonx">Дальше: '+nx+'</p>':'',num=v=>'<div class="wonum"><button data-a="-5">−5</button><button data-a="-1">−</button><b id="woN">'+v+'</b><button data-a="1">+</button><button data-a="5">+5</button></div>';
+ if(s.t==='rep'||s.t==='max'){const e=wo()[s.k];R.adj=s.t==='max'?(e.mx||woW(s.k)*2):s.n;
+  M.innerHTML='<div class="wost"><small>'+esc(s.lab)+(s.last?' · сколько сможешь':'')+'</small>'+num(R.adj)+'<span>'+(s.t==='max'?WOK[s.k][0]+' на максимум':WOK[s.k][1])+'</span>'+(s.t==='max'&&e.best?'<em>рекорд '+e.best+'</em>':'')+'</div><button class="btn gold wobtn" id="woOk">Готово</button>'+nxp;
+  M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{R.adj=Math.max(0,R.adj+ +b.dataset.a);$('woN').textContent=R.adj;buzz()});$('woOk').onclick=()=>woNext(R.adj)}
+ else if(s.t==='rung'){M.innerHTML='<div class="wost"><small>'+esc(s.lab)+'</small><div class="wonum"><b>'+s.pu+'</b><i>+</i><b>'+s.sq+'</b></div><span>отжиманий + приседаний</span></div><button class="btn gold wobtn" id="woOk">Готово</button>'+nxp;$('woOk').onclick=()=>woNext()}
+ else if(s.t==='rest'){M.innerHTML='<div class="wost"><small>Отдых</small><b class="wocd" id="woCd">'+mmss(s.s)+'</b>'+(nx?'<span class="wonx">дальше: '+woNx(R.i+1)+'</span>':'')+'</div><div class="row2"><button class="btn" id="woAdd">+15 с</button><button class="btn gold" id="woSk">Дальше</button></div>';
+  $('woAdd').onclick=()=>{s.s+=15;woTick()};$('woSk').onclick=()=>woNext()}
+ else if(s.t==='emom'){M.innerHTML='<div class="wost"><small>'+esc(s.lab)+'</small><div class="wonum"><b>'+s.n+'</b></div><span>'+WOK[s.k][1]+'</span><b class="wocd sm" id="woCd">1:00</b></div>'+nxp}
+ else if(s.t==='fin'){const F=WFIN[s.id];M.innerHTML='<div class="wost"><small>Финиш · ~2 мин</small><div class="wonum"><b class="woem">'+F[1]+'</b></div><span>'+F[0]+'</span></div><div class="row2"><button class="btn" id="woSk">Пропустить</button><button class="btn gold" id="woFi">Начать</button></div>';
+  $('woSk').onclick=()=>woFinish(true);$('woFi').onclick=()=>{const ph=F[2]().map((p,j,a)=>({t:'tm',lab:p[0],s:p[1],cl:p[2],last:j===a.length-1,id:s.id}));R.st.splice(R.i+1,0,...ph);woNext()}}
+ else if(s.t==='tm'){M.innerHTML='<div class="kgring" id="woRing"><b>'+esc(s.lab)+'</b><small id="woCd">'+s.s+' с</small></div>';const r=$('woRing');r.style.transitionDuration=Math.min(s.s,4)+'s';requestAnimationFrame(()=>{if(s.cl)r.classList.add(s.cl)})}}
+function woTick(){const R=WOR;if(!R)return;if(!$('woR')||$('sheet').classList.contains('hide')){woFinish(false,1);return}
+ $('woEl').textContent=mmss(Math.floor((Date.now()-R.s0)/1000));const s=R.st[R.i];if(!s||!['rest','emom','tm'].includes(s.t))return;
+ const left=Math.max(0,Math.ceil(s.s-(Date.now()-R.t0)/1000)),c=$('woCd');if(c)c.textContent=s.t==='tm'?left+' с':mmss(left);
+ if(s.t!=='tm'&&left<=3&&left>0&&R.beep!==left){R.beep=left;try{SFX.tap()}catch(e){}}
+ if(left<=0)woNext()}
+function woNext(v){const R=WOR;if(!R)return;const s=R.st[R.i];
+ if(s.t==='rep'){R[s.k]+=v;R.sets[s.k].push([v,s.n])}else if(s.t==='rung'){R.pu+=s.pu;R.sq+=s.sq}else if(s.t==='emom'){R[s.k]+=s.n}else if(s.t==='max'){R[s.k]+=v;if(v>0)R.mx[s.k]=v}else if(s.t==='tm'&&s.last)R.finDone=s.id;
+ R.i++;R.t0=Date.now();R.beep=0;if(R.i>=R.st.length)return woFinish(true);
+ buzz();try{(R.st[R.i].t==='rest'?SFX.tap:SFX.check)()}catch(e){}woDraw()}
+function woFinish(full,silent){const R=WOR;if(!R)return;clearInterval(R.iv);WOR=null;try{if(R.wl)R.wl.release()}catch(e){}
+ const w=wo(),d=today(),tot=R.pu+R.sq;if(!tot){if(!silent)closeSheet();return}
+ const h=w.h[d]=w.h[d]||{},first=!((h.n||0)>0),rec=[],prog=[];
+ h.pu=(h.pu||0)+R.pu;h.sq=(h.sq||0)+R.sq;h.n=(h.n||0)+1;h.f=(h.f?h.f+',':'')+R.f;w.pu.tot=(w.pu.tot||0)+R.pu;w.sq.tot=(w.sq.tot||0)+R.sq;w.n=(w.n||0)+1;
+ ['pu','sq'].forEach(k=>{const m=Math.max(0,...R.sets[k].map(x=>x[0]),R.mx[k]||0);if(m>(w[k].best||0)){if(w[k].best)rec.push(m+' '+WOK[k][1]+' подряд');w[k].best=m}});
+ if(R.f==='test'){['pu','sq'].forEach(k=>{if(R.mx[k]){const o=w[k].mx?woW(k):0;w[k].mx=R.mx[k];w[k].w=woFromMx(k,R.mx[k]);if(o!==w[k].w)prog.push(WOK[k][0]+' '+(o?o+' → ':'')+w[k].w)}});if(R.mx.pu&&R.mx.sq)w.t=d}
+ else if(full){w.rot=(w.rot||0)+1;if(R.f==='set')['pu','sq'].forEach(k=>{const L=R.sets[k];if(L.length===5&&L.every(x=>x[0]>=x[1])){const o=woW(k);w[k].w=o+(k==='pu'?1:2);prog.push(WOK[k][0]+' '+o+' → '+w[k].w)}})}
+ if(w.pick&&w.pick.d===d)delete w.pick;
+ w.last=w.last||{};const L0=w.last[R.f],dl=L0&&R.f!=='test'?tot-(L0.pu+L0.sq):null;w.last[R.f]={d,pu:R.pu,sq:R.sq};
+ if(R.finDone)dpMark(R.finDone);S.dpS=S.dpS||{};S.dpS.h=(S.dpS.h||0)+2;S.dpS.f=(S.dpS.f||0)+1;S.dp=(S.dp||0)+6;S.dpN=(S.dpN||0)+1;
+ let xp=Math.max(full?10:1,Math.min(60,Math.round((full?10:0)+R.pu*.2+R.sq*.1)+(R.finDone?5:0)+rec.length*10));if(!first)xp=Math.round(xp/2);h.x=(h.x||0)+xp;woPrune();
+ const sec=Math.round((Date.now()-R.s0)/1000);
+ award(xp,'str','',{t:'Тренировка: '+WOF[R.f][0].toLowerCase()+' · '+R.pu+' отжиманий, '+R.sq+' приседаний',manual:1});
+ addLog('Тренировка «'+WOF[R.f][0]+'»: '+R.pu+' отжиманий, '+R.sq+' приседаний'+(rec.length?' · рекорд':''));
+ const W=woWeek();let wb=0;if(W.n>=3&&w.wkB!==W.mon){w.wkB=W.mon;wb=1;award(30,'str','',{t:'Додзё: 3 тренировки за неделю'})}
+ save();render();if(silent){toast('Тренировка сохранена · '+tot+' повторений');return}
+ sheet('<h3>✓ '+WOF[R.f][0]+'</h3><div class="wosum"><div><b>'+R.pu+'</b><small>отжиманий</small></div><div><b>'+R.sq+'</b><small>приседаний</small></div><div><b>'+mmss(sec)+'</b><small>время</small></div></div>'
+  +(dl!==null?'<p class="wodl'+(dl<0?' dn':'')+'">'+(dl>=0?'+':'')+dl+' к прошлому разу</p>':'')
+  +rec.map(x=>'<p class="worec">🏆 Рекорд: '+x+'</p>').join('')
+  +(prog.length?'<p class="woprog">'+(R.f==='test'?'Рабочий подход':'Следующий раз')+': '+prog.join(' · ')+'</p>':'')
+  +(R.finDone?'<p class="woprog">'+WFIN[R.finDone][1]+' '+WFIN[R.finDone][0]+' ✓</p>':'')
+  +'<p class="woprog">+'+xp+' XP · 🐉 +6 силы'+(wb?' · неделя 3/3 · +30 XP':'')+'</p><button class="btn gold" id="woX" style="width:100%;margin-top:8px">Готово</button>');
+ $('woX').onclick=closeSheet;if(rec.length||wb)try{SFX.level()}catch(e){}}
+/* подход в любой момент: тянет, перерыв, утро */
+function woQuick(k){let n=woW(k);
+ const draw=()=>{sheet('<h3>Подход</h3><div class="wofmt wq2">'+['pu','sq'].map(x=>'<button data-k="'+x+'" class="'+(x===k?'on':'')+'">'+WOK[x][0]+'</button>').join('')+'</div><div class="wost"><div class="wonum"><button data-a="-5">−5</button><button data-a="-1">−</button><b id="woN">'+n+'</b><button data-a="1">+</button><button data-a="5">+5</button></div><span>'+WOK[k][1]+'</span>'+(wo()[k].best?'<em>рекорд '+wo()[k].best+'</em>':'')+'</div><button class="btn gold wobtn" id="woQok">Записать</button>');
+  $('sheetIn').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{n=Math.max(0,n+ +b.dataset.a);$('woN').textContent=n;buzz()});
+  $('sheetIn').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k===k)return;k=b.dataset.k;n=woW(k);draw()});
+  $('woQok').onclick=()=>{closeSheet();woAddSet(k,n)}};draw()}
+function woAddSet(k,n){if(!(n>0))return;const w=wo(),d=today(),h=w.h[d]=w.h[d]||{};h[k]=(h[k]||0)+n;h.q=(h.q||0)+1;w[k].tot=(w[k].tot||0)+n;const rec=n>(w[k].best||0)&&(w[k].best||0)>0;if(n>(w[k].best||0))w[k].best=n;woPrune();
+ const xp=Math.min(30-(h.qx||0),Math.max(2,Math.min(10,Math.round(n*(k==='pu'?.25:.12)))));
+ if(xp>0){h.qx=(h.qx||0)+xp;award(xp,'str','',{t:'Подход: '+n+' '+WOK[k][1]})}else{toast(n+' '+WOK[k][1]+' записано');buzz()}
+ if(rec)setTimeout(()=>{toast('🏆 Рекорд: '+n+' '+WOK[k][1]+' подряд');try{SFX.level()}catch(e){}},1200);save();render()}
 /* Карта желаний: кинк дня с отметкой хочу / может / нет */
 function wishCnt(){const v=Object.values(S.wish||{});return v.filter(x=>x==='y').length+' 🔥 · '+v.filter(x=>x==='m').length+' 🤔'}
 function wishPool(){const w=S.wish||{};return KINKS.filter(k=>!/Breath play/.test(k[0])&&!w[k[0]])}
@@ -5387,7 +5532,7 @@ function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:
  return msg}
 /* поля remote.json, которые понимает этот код. Обновление с незнакомым полем не отмечается применённым:
    оно дождётся новой версии страницы (раньше старая страница из кэша «съедала» новые поля — kegel, kgFull, wetUndo). */
-const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt','sxWho','bc0','sxFix','huFix']);
+const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt','sxWho','bc0','sxFix','huFix','wo']);
 /* Кегель из чата: идемпотентно (по уже записанным подходам и максимуму kgFull) — можно безопасно повторить */
 function rKg(o,msgs){if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
  if(was<3&&nn>=3){const y=shift(kd,-1);S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
@@ -5419,6 +5564,7 @@ if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.
  if(Array.isArray(o.huFix)){let n=0;for(const f of o.huFix){const H=[].concat(f.h||[]),c=huS().c.find(x=>H.includes(nmH(x.n)));if(!c)continue;if(f.stg&&HST.some(z=>z[0]===f.stg))c.stg=f.stg;if(f.out!=null)c.out=f.out?1:0;c.last=today();n++}if(!n)throw new Error('нет карточки в охоте');msgs.push('Охота: карточек изменено '+n)}
  if(Array.isArray(o.sxFix)){let n=0;for(const op of o.sxFix)n+=sxFixOp(op);if(n)msgs.push('Постель: правок '+n)}
  if(o.bc0>0){const H=huS();if((+H.bc0||0)<+o.bc0){H.bc0=Math.min(999,+o.bc0);msgs.push('Body count: было до приложения '+H.bc0)}}
+ if(o.wo&&typeof o.wo==='object'){let d=o.date&&/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:today();if(d>today())d=today();const w=wo(),h=w.h[d]=w.h[d]||{},a=[];['pu','sq'].forEach(k=>{const n=Math.max(0,Math.min(2000,Math.round(+o.wo[k]||0)));if(n){h[k]=(h[k]||0)+n;w[k].tot=(w[k].tot||0)+n;a.push(n+' '+WOK[k][1])}const b=Math.min(500,Math.round(+o.wo[k+'B']||0));if(b>(w[k].best||0))w[k].best=b});if(o.wo.n&&a.length){h.n=(h.n||0)+1;w.n=(w.n||0)+1}woPrune();if(a.length)msgs.push('Додзё: '+a.join(', '))}
  if(o.sxWho&&o.sxWho.d&&(o.sxWho.h||o.sxWho.n)){const p=o.sxWho.n?sxPEnsure(String(o.sxWho.n)):sxP().find(x=>nmH(x.n)===o.sxWho.h);if(!p)throw new Error('нет карточки девушки');if(sxClaim(o.sxWho.d,p.n))msgs.push('Записано на '+p.n)}
  if(o.hunt&&typeof o.hunt==='object'){let x=0;for(const[k,n]of Object.entries(o.hunt)){const q=HQ.find(z=>z[0]===k);if(!q)continue;for(let i=0;i<Math.min(10,+n||0);i++){huAct(k,q[3],k!=='date');x+=q[3]}}if(x)msgs.push('Охота: +'+x+' XP')}
  if(o.sx&&typeof o.sx==='object'){let x=0;for(const[k,n]of Object.entries(o.sx)){for(let i=0;i<Math.min(10,+n||0);i++)x+=sxDo(k,o.date)}if(x)msgs.push('Было с ней: +'+x+' XP')}
