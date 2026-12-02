@@ -315,3 +315,14 @@ test('control chapter: remote field known, best syncs as max, week closes on 5 d
   ctx.ctlTick();
   assert.equal(ctx.awards.filter(a => /неделя 1/.test(a[1])).length, 1);
 });
+
+test('ranks 2.0: clean-day trials follow level pace and do not wait on external flags', () => {
+  const src = html.slice(html.indexOf('const TR=[null'), html.indexOf('const rankIdx=()'));
+  const ctx = { S: { flags: {}, sk: { de: { n: 0 }, job: { n: 0 }, soc: { n: 0 } } }, clean: 16, RANKS: [[1], [3], [5], [8], [12], [16], [20], [25], [30], [40], [50]], SKILLS: { de: 1 }, skLvl: () => 1, skE: k => ctx.S.sk[k] || { n: 0 } };
+  vm.createContext(ctx);
+  vm.runInContext('const totalClean=()=>clean;' + src + ';this.rankIdxFor=rankIdxFor;this.TR=TR;', ctx);
+  assert.equal(ctx.rankIdxFor(13), 3);
+  ctx.clean = 21;
+  assert.equal(ctx.rankIdxFor(13), 4);
+  assert.ok(!JSON.stringify(ctx.TR).includes('f:'));
+});
