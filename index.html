@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="kegel-first-197">
+<meta name="pv-build" content="kegel-test-198">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1610,6 +1610,13 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .dchip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--edge2);background:var(--panel2);color:var(--ink);font:600 13px var(--body)}
 .dchip em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}
 .dchip.on{border-color:var(--okln);color:var(--ink3)}.dchip.on em{color:var(--ok)}
+.kgring i.kgc{display:block;font:800 46px/1 var(--disp);font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}.kgring i.kgc:empty{display:none}
+.kgring b{white-space:nowrap;overflow-wrap:normal;font-size:19px}
+.kgst{display:flex;gap:6px;margin:10px 0 4px}.kgst span{flex:1;background:var(--panel2);border-radius:10px;padding:7px 4px;text-align:center;font:11.5px var(--body);color:var(--ink3)}
+.kgst b{display:block;font:700 16px var(--disp);color:var(--ink);white-space:nowrap}
+.kgsub{font-size:12.5px;color:var(--ink3);margin:4px 0 6px}
+.kgres{display:flex;gap:8px;margin:14px 0 6px}.kgres div{flex:1;background:var(--panel2);border-radius:12px;padding:14px 6px;text-align:center}
+.kgres b{display:block;font:800 30px var(--disp);color:var(--ink)}.kgres em{font:600 14px var(--body);font-style:normal}.kgres em.up{color:var(--ok)}.kgres em.dn{color:var(--hp)}.kgres small{font-size:12px;color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -2041,7 +2048,7 @@ async function syRead(){const g=await gh(GH+'/'+SY.gist),f=g.files&&g.files[GF];
  if(f.truncated)c=await (await fetch(f.raw_url,{cache:'no-store'})).text();return JSON.parse(c)}
 const syWrite=o=>gh(GH+'/'+SY.gist,{method:'PATCH',body:JSON.stringify({files:{[GF]:{content:JSON.stringify(packO(o))}}})});
 /* merge: counters add up both devices' gains, lists are united, the rest — newer device wins */
-const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|zenG|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|exp\.(node|shield|focus|steps|res\.\w+)|xpd\.[\d-]+|wo\.(pu|sq)\.tot|wo\.(n|rot)|wo\.h\.[\d-]+\.(pu|sq|n|x|q|qx))$/,MMAX=/^(ts|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n|dly\.(n|best|tot)|snBest|wo\.(pu|sq)\.best)$/;
+const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|zenG|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|exp\.(node|shield|focus|steps|res\.\w+)|xpd\.[\d-]+|wo\.(pu|sq)\.tot|wo\.(n|rot)|wo\.h\.[\d-]+\.(pu|sq|n|x|q|qx))$/,MMAX=/^(ts|kgT\.(hb|fb)|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n|dly\.(n|best|tot)|snBest|wo\.(pu|sq)\.best)$/;
 const idOf=x=>x&&typeof x==='object'?(x.id!=null?'i'+x.id:typeof x.t==='string'&&x.d==null?'t'+x.t:'j'+stab(x)):'p'+stab(x);
 function mg(b,m,t,p,mn){if(same(m,t))return m;if(b!==undefined&&same(m,b))return t;if(b!==undefined&&same(t,b))return m;
  if(typeof m==='number'&&typeof t==='number'){if(MDELTA.test(p))return Math.max(0,typeof b==='number'?Math.round((t+m-b)*100)/100:Math.max(m,t));if(MMAX.test(p))return Math.max(m,t);return mn?m:t}
@@ -4214,6 +4221,10 @@ function kgMig(){if(S.kgFull==null){S.kgFull=S.kg||0;S.kgH=S.kgH||{}}S.kgH=S.kgH
 function kgLv(){kgMig();let i=0;KGL.forEach((x,j)=>{if(S.kgFull>=x[0])i=j});return i}
 function kgToday(){kgMig();return S.kgH[today()]||0}
 function kgWeek(){kgMig();return Array.from({length:7},(_,k)=>{const x=new Date();x.setDate(x.getDate()-6+k);const n=S.kgH[dkey(x)]||0;return '<u class="'+(n>=3?'on':'')+'"'+(n&&n<3?' style="color:var(--gold)"':'')+'>'+(n>=3?'✓':n?n+'/3':['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][x.getDay()])+'</u>'}).join('')}
+/* тест Кегеля (как в Додзё): удержание на максимум + быстрые за 10 с; рабочее сжатие = 60% удержания */
+function kgTst(){return S.kgT&&S.kgT.h?S.kgT:null}
+function kgTH(){const t=kgTst();return t?Math.max(3,Math.min(15,Math.round(t.h*.6))):0}
+function kgTDue(){const t=kgTst();return !t||dDiff(t.at,today())>=7}
 function kgSlot(){const h=new Date().getHours();return h<12?'утро':h<18?'день':'вечер'}
 function renderKgBar(){const b=$('kgBar');if(!b)return;const n=kgToday();$('kgBarN').textContent=n>3?'3+'+(n-3):n+'/3';b.classList.toggle('done',n>=3);$('kgBarT').textContent=n>=3?'кегель ✓':'кегель';const u=$('rtKb');if(u)u.style.width=Math.min(100,Math.round(n/3*100))+'%'}
 function kgDone(){kgMig();const d=today(),n=(S.kgH[d]||0)+1;S.kgH[d]=n;S.kg=(S.kg||0)+1;const ks=Object.keys(S.kgH).sort();while(ks.length>90)delete S.kgH[ks.shift()];
@@ -4228,10 +4239,12 @@ const KGS={sq:()=>{bell(659,0,.07);tone(330,.9,'sine',.07,0,495,.3)},tick:()=>wo
  ok:()=>bell(988,0,.07),rl:()=>{tone(495,.9,'sine',.06,0,262,.4);pluck(392,.05,.16,.4)},fs:()=>wood(1800,0,.09),fr:()=>wood(1100,0,.045),
  short:()=>wood(620,0,.08),done:()=>{gong(110,0,.12);[392,523,659,784].forEach((f,i)=>pluck(f,.05+i*.08,.22,.4))}};
 function kgSfx(k){if(S.kgSnd===0||document.hidden)return;const o=S.sound;S.sound=true;try{KGS[k]()}catch(e){}S.sound=o}
-function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H,R,NS,NF]=L,n=kgToday(),nx=KGL[kgLv()+1];let iv=null,mode=null;
+function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H0,R0,NS,NF]=L,H=kgTH()||H0,R=kgTH()?Math.max(H0,Math.min(H,R0+2)):R0,n=kgToday(),nx=KGL[kgLv()+1],tt=kgTst(),due=kgTDue();let iv=null,mode=null;
  sheet('<h3>締 Кегель · подход '+(n+1)+(n<3?' / 3':' · бонус')+'<button class="linkbtn" id="kgSnd" style="float:right;font-size:18px">'+(S.kgSnd===0?'🔈':'🔊')+'</button></h3><div class="kgdots">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'
-  +'<p class="mut" style="font-size:13px;line-height:1.5;margin-top:8px"><b style="color:var(--ink)">'+nm+'</b> · '+NS+' × '+H+' с, отдых '+R+' с · '+NF+' быстрых'+(n<3?' · '+KGPOS[n]:' · бонус '+(n<6?'+4 XP':'без XP'))+(nx?' · до «'+nx[1]+'»: '+(nx[0]-S.kgFull)+' дн.':'')+'</p>'
+  +'<div class="kgst"><span><b>'+NS+'×'+H+' с</b>сжатие</span><span><b>'+R+' с</b>отдых</span><span><b>'+NF+'</b>быстрых</span>'+(tt?'<span><b>'+tt.h+' с</b>тест</span>':'')+'</div>'
+  +'<p class="kgsub">'+nm+(nx?' · до «'+nx[1]+'» '+(nx[0]-S.kgFull)+' дн.':'')+' · '+(n<3?KGPOS[n].split(',')[0]:'бонус '+(n<6?'+4 XP':'без XP'))+'</p>'
   +'<div id="kgBody"><div class="row2"><button class="btn gold" id="kgTm">С таймером</button><button class="btn" id="kgHd">Сам, кнопкой</button></div>'
+  +'<button class="btn'+(due?' gold':'')+'" id="kgTs" style="width:100%;margin-top:8px">'+(due?'Тест на максимум':'Тест · через '+(7-dDiff(tt.at,today()))+' дн.')+'</button>'
   +'<button class="btn" id="kgSelf" style="width:100%;margin-top:8px">✓ Сделал сам, без приложения</button>'
   +'</div>'
   +'<button class="linkbtn" id="kgX" style="display:block;margin:10px auto 0">Закрыть</button>');
@@ -4240,8 +4253,10 @@ function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H,R,NS,NF]=L,n=kgToday(),
  $('kgSelf').onclick=()=>{$('kgBody').innerHTML='<div class="kgring"><b>Засчитано</b><small>подход '+(n+1)+(n<3?' / 3':' · бонус')+'</small></div>';kgSfx('ok');kgDone();setTimeout(closeSheet,900)};
  const fin=()=>{stop();if(!$('kgBody')||$('kgBody').dataset.f)return;$('kgBody').dataset.f=1;$('kgBody').innerHTML='<div class="kgring"><b>Готово</b><small>подход засчитан</small></div>';kgSfx('done');kgDone();setTimeout(closeSheet,1100)};
  // режим с таймером
+ const kt=(a,c)=>{if($('kgT'))$('kgT').textContent=a;if($('kgC'))$('kgC').textContent=c==null?'':c};
+ $('kgTs').onclick=()=>kgTest(fin);
  $('kgTm').onclick=()=>{const ph=[];for(let i=0;i<NS;i++)ph.push(['sq',H,i],['rl',R,i]);for(let i=0;i<NF;i++)ph.push(['fs',1,i],['fr',1,i]);
-  $('kgBody').innerHTML='<div class="kgring" id="kgR"><b id="kgT">Готов</b><small id="kgN"></small></div><div class="kgbar2"><i id="kgP"></i></div>';
+  $('kgBody').innerHTML='<div class="kgring" id="kgR"><b id="kgT">Готов</b><i class="kgc" id="kgC"></i><small id="kgN"></small></div><div class="kgbar2"><i id="kgP"></i></div>';
   /* по часам, а не по тикам: в свёрнутом приложении таймер стоит, при возврате догоняет (без звука за пропущенное) */
   const tot=ph.reduce((a,x)=>a+x[1],0),T0=Date.now();let pk=-1,pel=-1;
   const step=()=>{if(!iv||!$('kgR')){stop();document.removeEventListener('visibilitychange',step);return}
@@ -4250,24 +4265,44 @@ function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H,R,NS,NF]=L,n=kgToday(),
    if(k!==pk){r.style.transitionDuration=(p[0]==='f'?.4:Math.min(dur,3))+'s';r.classList.toggle('sq',sq);if(!hid&&!jump){if(sq)buzz();kgSfx(t?'tick':p)}}
    else if(el!==pel&&p==='sq'&&!hid)kgSfx(dur-t<=3?'last':'tick');
    pk=k;pel=el;
-   $('kgT').textContent=p==='sq'?'Сжать · '+(dur-t):p==='rl'?'Расслабить · '+(dur-t):p==='fs'?'Быстро сжать':'Отпустить';
+   kt(p==='sq'?'Сжать':p==='rl'?'Расслабить':p==='fs'?'Сжать':'Отпустить',p[0]==='f'?'':dur-t);
    $('kgN').textContent=p[0]==='f'?'быстрые '+(i+1)+' / '+NF:'медленные '+(i+1)+' / '+NS;$('kgP').style.width=Math.round(el/tot*100)+'%'};
   iv=setInterval(step,250);step();document.addEventListener('visibilitychange',step)};
  // режим «сам»: зажал = сжал
  $('kgHd').onclick=()=>{let rep=0,fast=0,t0=0,lock=0;
-  $('kgBody').innerHTML='<div class="kgring" id="kgR"><b id="kgT">Зажми и сожми</b><small id="kgN">медленные 0 / '+NS+'</small></div><div class="kgbar2"><i id="kgP"></i></div><button class="btn kghold" id="kgH">Держу</button><p class="mut" id="kgS" style="font-size:12px;text-align:center;margin-top:8px">держи '+H+' с — телефон дрогнет, когда хватит</p>';
+  $('kgBody').innerHTML='<div class="kgring" id="kgR"><b id="kgT">Зажми и сожми</b><i class="kgc" id="kgC"></i><small id="kgN">медленные 0 / '+NS+'</small></div><div class="kgbar2"><i id="kgP"></i></div><button class="btn kghold" id="kgH">Держу</button><p class="mut" id="kgS" style="font-size:12px;text-align:center;margin-top:8px">держи '+H+' с — телефон дрогнет, когда хватит</p>';
   const b=$('kgH'),r=$('kgR');let tk=null;
   const prog=()=>$('kgP').style.width=Math.round((rep+fast)/(NS+NF)*100)+'%';
-  const down=e=>{e.preventDefault();if(Date.now()<lock||t0)return;t0=Date.now();b.classList.add('act');r.style.transitionDuration=rep<NS?Math.min(H,3)+'s':'.3s';r.classList.add('sq');
-   if(rep<NS){kgSfx('sq');let z=0,ls=0;tk=setInterval(()=>{const s=(Date.now()-t0)/1000,c=Math.floor(s);if(c>ls&&c<H){ls=c;kgSfx(H-c<=3?'last':'tick')}$('kgT').textContent=s>=H?'Отпускай':'Сжато · '+Math.max(0,Math.ceil(H-s));if(s>=H&&!z){z=1;buzz();kgSfx('ok')}},100)}else kgSfx('fs')};
+  const down=e=>{e.preventDefault();if(Date.now()<lock||t0)return;t0=Date.now();b.classList.add('act');kt(rep<NS?'Сжато':'Сжал','');r.style.transitionDuration=rep<NS?Math.min(H,3)+'s':'.3s';r.classList.add('sq');
+   if(rep<NS){kgSfx('sq');let z=0,ls=0;tk=setInterval(()=>{const s=(Date.now()-t0)/1000,c=Math.floor(s);if(c>ls&&c<H){ls=c;kgSfx(H-c<=3?'last':'tick')}kt(s>=H?'Отпускай':'Сжато',s>=H?'':Math.max(0,Math.ceil(H-s)));if(s>=H&&!z){z=1;buzz();kgSfx('ok')}},100)}else kgSfx('fs')};
   const up=e=>{e.preventDefault();if(!t0)return;const s=(Date.now()-t0)/1000;t0=0;clearInterval(tk);b.classList.remove('act');r.classList.remove('sq');
-   if(rep<NS){if(s>=H-.3){kgSfx('rl');rep++;lock=Date.now()+R*1000-300;b.disabled=true;let left=R;$('kgT').textContent='Расслабь · '+left;
-     const rl=setInterval(()=>{left--;if(!$('kgT')){clearInterval(rl);return}if(left>0)$('kgT').textContent='Расслабь · '+left;else{clearInterval(rl);b.disabled=false;kgSfx('ok');$('kgT').textContent=rep<NS?'Зажми и сожми':'Быстрые: жми коротко';if(rep>=NS){b.textContent='Сжал-отпустил';$('kgS').textContent='короткое сильное сжатие на каждое нажатие'}buzz()}},1000)}
-    else{kgSfx('short');$('kgT').textContent='Чуть дольше';$('kgS').textContent='нужно '+H+' с, было '+s.toFixed(1)+' с'}
+   if(rep<NS){if(s>=H-.3){kgSfx('rl');rep++;lock=Date.now()+R*1000-300;b.disabled=true;let left=R;kt('Расслабь',left);
+     const rl=setInterval(()=>{left--;if(!$('kgT')){clearInterval(rl);return}if(left>0)kt('Расслабь',left);else{clearInterval(rl);b.disabled=false;kgSfx('ok');kt(rep<NS?'Зажми и сожми':'Быстрые');if(rep>=NS){b.textContent='Сжал-отпустил';$('kgS').textContent='короткое сильное сжатие на каждое нажатие'}buzz()}},1000)}
+    else{kgSfx('short');kt('Чуть дольше');$('kgS').textContent='нужно '+H+' с, было '+s.toFixed(1)+' с'}
     $('kgN').textContent='медленные '+rep+' / '+NS}
-   else{if(s<.15)return;kgSfx('fr');fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;$('kgT').textContent=fast<NF?'Ещё':'Всё';if(fast>=NF){prog();fin();return}}
+   else{if(s<.15)return;kgSfx('fr');fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;kt(fast<NF?'Ещё':'Всё');if(fast>=NF){prog();fin();return}}
    prog()};
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.oncontextmenu=e=>e.preventDefault()}}
+function kgTest(fin){const B=$('kgBody'),T=S.kgT||{},num=v=>'<div class="wonum"><button data-a="-5">−5</button><button data-a="-1">−</button><b id="woN">'+v+'</b><button data-a="1">+</button><button data-a="5">+5</button></div>';let hold=0,fast=0;
+ const adj=(v,lab,unit,rec,go)=>{let a=v;B.innerHTML='<div class="wost"><small>'+lab+'</small>'+num(a)+'<span>'+unit+'</span>'+(rec?'<em>рекорд '+rec+'</em>':'')+'</div><button class="btn gold wobtn" id="kgOk">Готово</button>';
+  B.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{a=Math.max(0,a+ +b.dataset.a);$('woN').textContent=a;buzz()});$('kgOk').onclick=()=>go(a)};
+ // 1. удержание: держишь кнопку = держишь сжатие
+ B.innerHTML='<div class="wost"><small>Тест 1/2 · удержание</small><div class="wonum"><b id="woN">0</b></div><span>секунд — держи, пока держится</span>'+(T.hb?'<em>рекорд '+T.hb+' с</em>':'')+'</div><button class="btn kghold" id="kgH">Зажми и держи</button>';
+ const b=$('kgH');let t0=0,tk=null;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(t0)return;t0=Date.now();b.classList.add('act');b.textContent='Держу';kgSfx('sq');buzz();let ls=0;tk=setInterval(()=>{const c=Math.floor((Date.now()-t0)/1000);if(!$('woN')){clearInterval(tk);return}if(c>ls){ls=c;$('woN').textContent=c;kgSfx('tick')}},100)});
+ const up=e=>{e.preventDefault();if(!t0)return;clearInterval(tk);const s=Math.round((Date.now()-t0)/1000);t0=0;kgSfx('rl');if(s<1){b.classList.remove('act');b.textContent='Зажми и держи';return}
+  adj(s,'Тест 1/2 · удержание','секунд',T.hb?T.hb+' с':0,v=>{hold=v;fastT()})};
+ b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.oncontextmenu=e=>e.preventDefault();
+ // 2. быстрые за 10 с: тап = сжатие
+ const fastT=()=>{let n=0,st=0,iv=null;B.innerHTML='<div class="wost"><small>Тест 2/2 · быстрые за 10 с</small><div class="wonum"><b id="woN">0</b></div><span id="kgFs">тап = одно сжатие</span>'+(T.fb?'<em>рекорд '+T.fb+'</em>':'')+'</div><button class="btn kghold" id="kgH">Старт</button>';
+  const fb=$('kgH');fb.addEventListener('pointerdown',e=>{e.preventDefault();if(st<0)return;if(!st){st=Date.now();fb.textContent='Сжал';kgSfx('fs');iv=setInterval(()=>{if(!$('kgFs')){clearInterval(iv);return}const l=10-Math.floor((Date.now()-st)/1000);$('kgFs').textContent=l>0?l+' с':'стоп';if(l<=0){clearInterval(iv);st=-1;kgSfx('done');buzz();setTimeout(()=>adj(n,'Тест 2/2 · быстрые за 10 с','сжатий',T.fb||0,v=>{fast=v;done()}),500)}},100);return}
+   n++;$('woN').textContent=n;kgSfx('fr')});fb.oncontextmenu=e=>e.preventDefault()};
+ const done=()=>{const d=today(),o=S.kgT||{},nb=hold>(o.hb||0)&&o.hb,nf=fast>(o.fb||0)&&o.fb,first=!o.at||o.at!==d;
+  S.kgT={h:hold,f:fast,at:d,hb:Math.max(o.hb||0,hold),fb:Math.max(o.fb||0,fast),ph:o.h||0,pf:o.f||0};
+  const H=kgTH(),dh=o.h?hold-o.h:null,df=o.f?fast-o.f:null,sg=x=>x==null?'':' <em class="'+(x>=0?'up':'dn')+'">'+(x>=0?'+':'')+x+'</em>';
+  if(first)award(10+(nb?5:0)+(nf?5:0),'str','',{t:'Кегель: тест'});
+  B.innerHTML='<div class="kgres"><div><b>'+hold+' с'+sg(dh)+'</b><small>удержание'+(nb?' · рекорд':'')+'</small></div><div><b>'+fast+sg(df)+'</b><small>быстрых за 10 с'+(nf?' · рекорд':'')+'</small></div></div><p class="kgsub" style="text-align:center">Рабочее сжатие теперь <b style="color:var(--ink)">'+H+' с</b> · тест засчитан как подход</p><button class="btn gold wobtn" id="kgOk">Готово</button>';
+  kgSfx('done');$('kgOk').onclick=()=>fin()}}
 $('kgBar').onclick=kegelSheet;
 
 const KINKS=[['Стоп-слово','Не кинк, а фундамент всех кинков. «Красный» — стоп, «жёлтый» — помедленнее. Без него никакой экзотики.'],
