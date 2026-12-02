@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-187">
+<meta name="pv-build" content="expedition-188">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -3622,7 +3622,7 @@ function chInfo(k){const c=chS().sl[k];if(!c)return;const T=CHT[c.t],m=chMergeab
  $('chiO').onclick=()=>{closeSheet();setTimeout(()=>chOpen(k),250)};if($('chiM'))$('chiM').onclick=()=>{closeSheet();chMerge(c.t)}}
 /* рулетка: лента карт крутится и останавливается на главном призе */
 function chRoll(d,items,t,done){const W=ODDS[t],all=ITEMS().map(IDEF),win=items.reduce((a,x)=>x.r>a.r?x:a,items[0]),N=46,WI=40;
- const fake=rf=>{let r=Math.random()*100,i=0;while(i<3&&r>=W[i]){r-=W[i];i++}if(rf!=null)i=rf;else if(Math.random()<.18)return{h:'<b class="cg">'+coin(3)+'</b>',n:'золото',r:0};const p=all.filter(a=>a.r===i),a=p[Math.floor(Math.random()*p.length)];return{h:'<i class="ak r'+a.r+'" lang="ja">'+a.k+'</i>',n:a.n,r:a.r}};
+ const fake=rf=>{let r=Math.random()*100,i=0;while(i<3&&r>=W[i]){r-=W[i];i++}if(rf!=null)i=rf;else if(Math.random()<.18)return{h:'<b class="cg">'+coin(3)+'</b>',n:'золото',r:0};const p=all.filter(a=>a.r===i),a=p[Math.floor(Math.random()*p.length)];return{h:gearIco(a.id),n:a.n,r:a.r}};
  const L=Array.from({length:N},(_,i)=>i===WI?win:fake());
  // «почти»: рядом с призом — карта повыше, чтобы сердце ёкнуло
  if(win.r<3)L[WI+1]=fake(win.r+1);
