@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-189">
+<meta name="pv-build" content="expedition-190">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1555,6 +1555,12 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .dpl{padding:8px 0!important}.dpl small{font-size:11px}.dplh{margin-bottom:4px}
 .dstats.dsc{grid-template-columns:repeat(4,1fr);gap:8px}.dstats.dsc>div{padding:8px;min-width:0}.dstats.dsc b{font-size:12px;display:block;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tday{margin:8px 0 0;font-size:12.5px}
+/* Лавка 2.1: одна страница, товары строками */
+#s-shop .bgrid{display:flex;flex-direction:column;gap:0}
+#s-shop .btile{display:grid;grid-template-columns:34px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:9px 0;border:0;border-bottom:1px solid var(--edge);border-radius:0;background:none}
+#s-shop .btile:last-child{border-bottom:0}#s-shop .btile i{grid-row:1/3;font-size:24px;text-align:center}#s-shop .btile b{grid-column:2;font-size:14.5px}#s-shop .btile span{grid-column:2;font-size:12px}
+#s-shop .btile .btn{grid-column:3;grid-row:1/3;margin:0;width:auto;min-width:72px;padding:8px 12px}#s-shop .btile.sale{border-color:var(--edge)}#s-shop .btile.on{border-color:var(--edge)}#s-shop .btile.on b{color:var(--a1)}
+.shcat summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;list-style:none}.shcat summary::-webkit-details-marker{display:none}.shcat summary b{font:700 18px var(--disp)}.shcat summary em{font-style:normal;font-size:12.5px;color:var(--ink3);margin-left:auto}
 </style>
 </head>
 <body>
@@ -1712,10 +1718,10 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
     </section>
     <section class="pnl"><div class="ttl"><h2>Цели недели</h2><span class="c" id="wkCnt"></span></div><div id="wkList"></div></section>
   </div>
-  <div data-seg="ach">
+  <div data-seg="ach" hidden style="display:none!important">
     <section class="pnl"><div class="ttl"><h2>Достижения</h2><span class="c" id="achCnt"></span></div><div class="achs" id="achs"></div></section>
   </div>
-  <div data-seg="log">
+  <div data-seg="log" hidden style="display:none!important">
     <section class="pnl"><div class="ttl"><h2 id="monTitle">Итоги месяца</h2><button class="linkbtn" id="weekBtn">итоги недели</button></div><div class="msum" id="monSum"></div></section>
     <section class="pnl"><div class="ttl"><h2>Настроение и сон</h2><span class="c">14 дней</span></div><div id="moodChart"></div></section>
     <section class="pnl"><div class="ttl"><h2>Летопись</h2></div><div class="chips" id="logF"></div><div class="tl" id="logList"></div></section>
@@ -1726,29 +1732,20 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 <main class="screen hide" id="s-shop">
   <div class="scrh shophd"><h1>Лавка <span lang="ja">店</span></h1><span class="coins big" id="shopGold"></span></div>
   <div class="rwrate" id="rwRate"></div>
-  <div class="segm" id="shopTabs"></div>
-  <div data-seg="loot">
   <section class="pnl dlyp"><div class="ttl"><h2>Награда дня <span lang="ja">日</span></h2><span class="c" id="dlyCnt"></span></div><div id="dlyBox"></div></section>
   <section class="pnl"><div class="ttl"><h2>Сундуки</h2><span class="c" id="chCnt"></span></div><div class="chslots" id="chSlots"></div><div id="chMore"></div><div id="chFree"></div></section>
-  <section class="pnl"><div class="ttl"><h2>Алтарь карт</h2><span class="c" id="altCnt"></span></div><div id="altar"></div></section>
-  </div>
-  <div data-seg="rw">
+  <section class="pnl"><div class="ttl"><h2>Скидки недели</h2><span class="c">−30%</span></div><div class="bgrid" id="saleBox"></div></section>
+  <section class="pnl"><div class="ttl"><h2>Товары</h2></div><div id="buyBox"></div></section>
   <section class="pnl">
     <div class="ttl"><h2>Мои награды</h2></div>
     <div id="rewards"></div>
     <div class="add"><input type="text" id="rwName" placeholder="Своя награда" aria-label="Название награды"><input type="text" id="rwCost" inputmode="numeric" placeholder="Цена" class="cost" aria-label="Цена"><button class="btn gold" id="rwAdd" aria-label="Добавить">+</button></div>
-    <div class="lbl">Быстро добавить</div><div class="chips hscr" id="rwTpl"></div>
+    <div class="chips hscr" id="rwTpl" style="margin-top:8px"></div>
   </section>
-  </div>
-  <div data-seg="buy">
-  <section class="pnl"><div class="ttl"><h2>Скидки недели</h2><span class="c">−30% · до понедельника</span></div><div class="bgrid" id="saleBox"></div></section>
-  <section class="pnl"><div id="buyBox"></div></section>
-  </div>
-  <div data-seg="cat">
-  <section class="pnl"><div class="ttl"><h2>Котику</h2></div><div class="bgrid" id="catFood"></div>
+  <section class="pnl"><div class="ttl"><h2>Алтарь карт</h2><span class="c" id="altCnt"></span></div><div id="altar"></div></section>
+  <section class="pnl"><details class="shcat"><summary><b>Котик</b><em>еда · аксессуары · сцена</em></summary><div class="bgrid" id="catFood"></div>
     <div class="lbl">Аксессуары</div><div class="bgrid" id="catShop"></div>
-    <div class="lbl">Сцена</div><div class="bgrid" id="scenes"></div></section>
-  </div>
+    <div class="lbl">Сцена</div><div class="bgrid" id="scenes"></div></details></section>
 </main>
 
 <!-- ================= НАСТРОЙКИ ================= -->
@@ -4026,7 +4023,7 @@ function achNext(){let q=ACHQ.shift();if(!q){achBusy=false;return}achBusy=true;
  const[nm,k,xp]=q;
  try{SFX.level()}catch(e){}buzz();setTimeout(buzz,180);setTimeout(buzz,360);
  const b=document.createElement('button');b.className='achb';b.innerHTML='<i lang="ja">'+esc(k||'★')+'</i><div><small>Достижение!</small><b>'+esc(nm)+'</b><span>+'+xp+' XP</span></div>';
- b.onclick=()=>{b.remove();try{heroSeg('ach')}catch(e){}};document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));
+ b.onclick=()=>{b.remove();};document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));
  try{if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('🏆 '+nm,{body:'+'+xp+' XP · Путь Воина',icon:'./icon-192.png',badge:'./icon-192.png',tag:'ach-'+nm}))}catch(e){}
  setTimeout(()=>{b.classList.remove('in');setTimeout(()=>{b.remove();achNext()},400)},3600)}
 function achNotifAsk(){if(!('Notification' in window))return toast('Уведомления работают, если сайт добавлен на экран «Домой» (iOS 16.4+)');Notification.requestPermission().then(p=>{toast(p==='granted'?'Уведомления о достижениях включены 🔔':'Уведомления не разрешены — включи в настройках iPhone');render()})}
@@ -4970,7 +4967,7 @@ const NAVI={day:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2
  drg:'<path d="M12 21.5c3.9 0 6.5-2.7 6.5-6.4 0-4.6-4.3-6.6-4.6-11.6-2.6 1.6-4 4.2-4 6.6-1.1-.7-1.8-1.9-2-3.3-1.7 1.8-2.9 4.4-2.9 7.6 0 4.1 2.8 7.1 7 7.1z"/>',
  hero:'<path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 12.2l2.1 2.1 4.1-4.3"/>',
  shop:'<path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/>'};
-const SEGS={drg:[['drg','Дракон'],['hunt','Охота'],['sx','Постель']],hero:[['me','Герой'],['boss','Босс'],['ach','Слава'],['log','Летопись']],shop:[['loot','Сундуки'],['rw','Награды'],['buy','Товары'],['cat','Котик']]};
+const SEGS={drg:[['drg','Дракон'],['hunt','Охота'],['sx','Постель']],hero:[['me','Герой'],['boss','Босс']]};
 /* 29.11: вкладки и прокрутка помнятся только пока приложение открыто. Вышел из приложения (дольше 10 с) или открыл заново — «Сегодня» сверху. */
 const UIK=KEY+'_ui';let UIS={seg:{},y:{}};try{localStorage.removeItem(UIK)}catch(e){}
 function uiSave(){}
@@ -5305,7 +5302,7 @@ function renderShopTab(){$('shopGold').innerHTML=coin(2.6)+S.gold;
   $('rbNo').onclick=closeSheet;$('rbYes').onclick=()=>{$('sheet').classList.add('hide');buy()}});
  $('rewards').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.rewards.splice(b.dataset.del,1);save();render()});
  renderRwTpl();renderChests();renderAltar();
- segRender('shop');renderBuy();
+ renderBuy();
  renderCatShop();renderScenes()}
 function renderChests(){if(!$('chSlots'))return;chFill();renderDly();const C=chS(),now=Date.now();
  $('chSlots').innerHTML=['s0','s1','s2','s3'].map(k=>{const c=C.sl[k];if(!c)return '<div class="chsl empty"><span>пусто</span></div>';const T=CHT[c.t];
