@@ -4450,7 +4450,7 @@ function stoneIdx(){let t=0;for(let i=0;i<7;i++){t+=stoneDay(shift(today(),-i))}
 const STONE=[[0,'Варёная макаронина','🍝'],[15,'Сосиска','🌭'],[30,'Огурец','🥒'],[45,'Рабочий инструмент','🔧'],[60,'Крепыш','💪'],[75,'Каменный','🗿'],[90,'Алмазный','💎']];
 const stoneT=v=>{let r=STONE[0];STONE.forEach(x=>{if(v>=x[0])r=x});return r};
 function dpDo(id){const e=DP.find(x=>x[0]===id),d=today();S.dpH=S.dpH||{};if(dpDay(d).includes(id))return toast('Сегодня уже засчитано');
- S.dpH[d]=dpDay(d).concat(id);if(id==='naked')S.nkN=(S.nkN||0)+1;if(id==='flirt'){try{if(loveCnt('eye')<5){S.love=S.love||{d:{},rej:0};S.love.d.eye=(S.love.d.eye||0)+1}}catch(x){}}const ks=Object.keys(S.dpH).sort();while(ks.length>45)delete S.dpH[ks.shift()];
+ S.dpH[d]=dpDay(d).concat(id);if(id==='naked')S.nkN=(S.nkN||0)+1;if(id==='cold'){S.en=S.en||{};S.en.cold=(S.en.cold||0)+1}if(id==='flirt'){try{if(loveCnt('eye')<5){S.love=S.love||{d:{},rej:0};S.love.d.eye=(S.love.d.eye||0)+1}}catch(x){}}const ks=Object.keys(S.dpH).sort();while(ks.length>45)delete S.dpH[ks.shift()];
  S.dpS=S.dpS||{};const st=drgStats(),before={};DST.forEach(([k])=>before[k]=statLv(st[k]));Object.entries(e[7]).forEach(([k,v])=>S.dpS[k]=(S.dpS[k]||0)+v);S.dp=(S.dp||0)+Object.values(e[7]).reduce((a,b)=>a+b,0)*2;S.dpN=(S.dpN||0)+1;
  award(e[5],e[6],'',{t:'Тренировка дракона: '+e[2]});const st2=drgStats();let up='';DST.forEach(([k,n])=>{if(statLv(st2[k])>before[k])up=n+' растёт'});
  addLog('Тренировка дракона: '+e[2]);buzz();save();render();toast(e[1]+' '+e[2]+(up?' · '+up:''))}
@@ -4458,7 +4458,7 @@ function dpDo(id){const e=DP.find(x=>x[0]===id),d=today();S.dpH=S.dpH||{};if(dpD
 function renderDrgX(){const el=$('drgX');if(!el)return;const st=drgStats(),si=stoneIdx(),t=stoneT(si),d=today(),kg=kgToday();
  $('drgXc').textContent='индекс '+si+'%';
  const wk=Array.from({length:7},(_,i)=>{const dd=shift(today(),-(6-i)),v=stoneDay(dd);return '<i style="height:'+Math.max(8,v*10)+'%" class="'+(i===6?'td':'')+'" title="'+dd+': '+v+'/10"></i>'}).join('');
- const C=[['kg','Кегель '+Math.min(kg,3)+'/3','+2',kg>=3],['tr','Тренировка','+2',cardioOn(d)],['sleep','Сон 7–9 ч','+1',dpHas('sleep')],['noalc','Без алкоголя','+1',dpHas('noalc')],['food','Еда для сосудов','+1',dpHas('food')],['pel','Таз','+1',['rev','bridge','hips'].some(x=>dpHas(x))],['breath','Дыхание 4/6','+1',dpHas('breath')],['prot','Белок','Т',dpHas('prot')],['sun','Свет 15 мин','Т',dpHas('sun')]];
+ const C=[['kg','Кегель '+Math.min(kg,3)+'/3','+2',kg>=3],['tr','Тренировка','+2',cardioOn(d)],['sleep','Сон 7–9 ч','+1',dpHas('sleep')],['noalc','Без алкоголя','+1',dpHas('noalc')],['food','Еда для сосудов','+1',dpHas('food')],['pel','Таз','+1',['rev','bridge','hips'].some(x=>dpHas(x))],['breath','Дыхание 4/6','+1',dpHas('breath')],['prot','Белок','Т',dpHas('prot')],['sun','Свет 15 мин','Т',dpHas('sun')],['cold','Прохладный душ','Т',dpHas('cold')]];
  el.innerHTML='<div class="stone"><div class="stoneh"><span>'+t[2]+'</span><div><b>'+t[1]+'</b><small>форма за 7 дней</small></div><div class="swk">'+wk+'</div></div><div class="gauge g-gold"><i style="width:'+si+'%"></i></div></div>'
   +'<div class="dfxh"><b>Сегодня '+stoneDay(d)+'/10</b><span>Т-день '+tDay(d)+'/5</span></div>'
   +'<div class="dchips">'+C.map(([k,n,p,on])=>'<button class="dchip'+(on?' on':'')+'" data-c="'+k+'">'+n+'<em>'+(on?'✓':p)+'</em></button>').join('')+'</div>'
