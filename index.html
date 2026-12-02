@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="wo-bars-199">
+<meta name="pv-build" content="kegel-long-200">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -4205,11 +4205,11 @@ function renderDrg(){if(!$('drg'))return;const p=drgPow(),i=drgLv(),cur=DRL[i],n
  $('drg').innerHTML='<button class="dstage" id="drgK" title="Погладить дракона">'+drgSvg(i,m[0])+'<span class="dtap">погладь</span></button><div class="drgc"><div class="drgb"><b>'+cur[1]+'</b><small>сила '+p+(nx?' · до «'+nx[1]+'» ещё '+(nx[0]-p):' · максимум')+'</small><div class="gauge g-xp"><i style="width:'+(nx?Math.round((p-cur[0])/(nx[0]-cur[0])*100):100)+'%"></i></div><span class="drgm">настроение: '+m[0]+'</span></div></div>'
   +'<p class="drgld">'+esc(DRLD[i]||'')+'</p><p class="drgsay" id="drgSay">'+esc(m[1])+'</p>';
  {const lb=!!(S.lib||{})[d];$('drgTd').textContent=[kgT,mwT,lb].filter(Boolean).length+'/3';}
- $('drgToday').innerHTML='<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>сжатие '+KGL[kl][2]+' с × '+KGL[kl][4]+' + '+KGL[kl][5]+' быстрых · серия '+(S.kgStr&&S.kgLast&&shift(today(),-1)<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
+ $('drgToday').innerHTML='<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>'+KGL[kl][4]+'×'+(kgTH()||KGL[kl][2])+' с + '+KGL[kl][5]+' быстрых + '+kgLH()+' с · '+(kgTDue()?'<button class="linkbtn" id="kgTsB" style="font-size:12px">тест ›</button>':'тест '+S.kgT.h+' с')+' · серия '+(S.kgStr&&S.kgLast&&shift(today(),-1)<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
   +'<div class="drgrow"><div><b>Утренний стояк</b><small>признак хорошего сна и кровотока · <button class="linkbtn" id="wdBtn" style="font-size:12px">'+((S.wdD||{})[today()]?'💧 мокрый сон ✓ · отменить':'мокрый сон 💧')+'</button></small><div class="drgw">'+wk+'</div></div><button class="btn'+(mwT?'':' gold')+'" id="mwBtn"'+(mwT?' disabled':'')+'>'+(mwT?'Был ✓':'Был')+'</button></div>'
   +'<div class="drgrow"><div><b>Либидо</b><small>'+((S.lib||{})[d]?'желание '+((S.lib[d].l)||'—')+'/10 · EHS '+((S.lib[d].e)||'—')+'/4':'одна отметка в день')+'</small><div class="lspark">'+libSpark()+'</div></div><button class="btn'+((S.lib||{})[d]?'':' gold')+'" id="libBtn">'+((S.lib||{})[d]?'✓':'Отметить')+'</button></div>'
   +(txDue()?'<div class="drgrow"><div><b>Самопроверка яичек</b><small>раз в месяц · 2 минуты в душе</small></div><button class="btn" id="txBtn">Как</button></div>':'');
- $('kgBtn').onclick=kegelSheet;
+ $('kgBtn').onclick=kegelSheet;if($('kgTsB'))$('kgTsB').onclick=e=>{e.stopPropagation();kegelSheet();setTimeout(()=>$('kgTs')&&$('kgTs').click(),50)};
  $('drgK').onclick=()=>{const A=DRSAY.concat(DRSAY2);let t;do{t=A[Math.floor(Math.random()*A.length)]}while(A.length>1&&t===$('drgSay').textContent);$('drgSay').textContent=t;const k=$('drgK');k.classList.remove('roar');void k.offsetWidth;k.classList.add('roar');buzz();S.drgPet=(S.drgPet||0)+1;save()};
  $('libBtn').onclick=libSheet;if($('txBtn'))$('txBtn').onclick=txSheet;$('wdBtn').onclick=e=>{e.stopPropagation();wetTap()};
  $('mwBtn').onclick=()=>{if((S.mwD||{})[today()])return;S.mwD=S.mwD||{};S.mwD[today()]=1;const ks=Object.keys(S.mwD).sort();while(ks.length>60)delete S.mwD[ks.shift()];S.mw=(S.mw||0)+1;award(5,'wil','',{t:'Утренний стояк отмечен'});save();render()};
@@ -4224,6 +4224,8 @@ function kgWeek(){kgMig();return Array.from({length:7},(_,k)=>{const x=new Date(
 /* тест Кегеля (как в Додзё): удержание на максимум + быстрые за 10 с; рабочее сжатие = 60% удержания */
 function kgTst(){return S.kgT&&S.kgT.h?S.kgT:null}
 function kgTH(){const t=kgTst();return t?Math.max(3,Math.min(15,Math.round(t.h*.6))):0}
+/* долгое зажатие в конце подхода: 80% теста (10–60 с), без теста — по уровню */
+function kgLH(){const t=kgTst();return t?Math.max(10,Math.min(60,Math.round(t.h*.8))):[10,15,20,25,30][kgLv()]||10}
 function kgTDue(){const t=kgTst();return !t||dDiff(t.at,today())>=7}
 function kgSlot(){const h=new Date().getHours();return h<12?'утро':h<18?'день':'вечер'}
 function renderKgBar(){const b=$('kgBar');if(!b)return;const n=kgToday();$('kgBarN').textContent=n>3?'3+'+(n-3):n+'/3';b.classList.toggle('done',n>=3);$('kgBarT').textContent=n>=3?'кегель ✓':'кегель';const u=$('rtKb');if(u)u.style.width=Math.min(100,Math.round(n/3*100))+'%'}
@@ -4239,9 +4241,9 @@ const KGS={sq:()=>{bell(659,0,.07);tone(330,.9,'sine',.07,0,495,.3)},tick:()=>wo
  ok:()=>bell(988,0,.07),rl:()=>{tone(495,.9,'sine',.06,0,262,.4);pluck(392,.05,.16,.4)},fs:()=>wood(1800,0,.09),fr:()=>wood(1100,0,.045),
  short:()=>wood(620,0,.08),done:()=>{gong(110,0,.12);[392,523,659,784].forEach((f,i)=>pluck(f,.05+i*.08,.22,.4))}};
 function kgSfx(k){if(S.kgSnd===0||document.hidden)return;const o=S.sound;S.sound=true;try{KGS[k]()}catch(e){}S.sound=o}
-function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H0,R0,NS,NF]=L,H=kgTH()||H0,R=kgTH()?Math.max(H0,Math.min(H,R0+2)):R0,n=kgToday(),nx=KGL[kgLv()+1],tt=kgTst(),due=kgTDue();let iv=null,mode=null;
+function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H0,R0,NS,NF]=L,H=kgTH()||H0,R=kgTH()?Math.max(H0,Math.min(H,R0+2)):R0,n=kgToday(),nx=KGL[kgLv()+1],tt=kgTst(),due=kgTDue(),LH=kgLH();let iv=null,mode=null;
  sheet('<h3>締 Кегель · подход '+(n+1)+(n<3?' / 3':' · бонус')+'<button class="linkbtn" id="kgSnd" style="float:right;font-size:18px">'+(S.kgSnd===0?'🔈':'🔊')+'</button></h3><div class="kgdots">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'
-  +'<div class="kgst"><span><b>'+NS+'×'+H+' с</b>сжатие</span><span><b>'+R+' с</b>отдых</span><span><b>'+NF+'</b>быстрых</span>'+(tt?'<span><b>'+tt.h+' с</b>тест</span>':'')+'</div>'
+  +'<div class="kgst"><span><b>'+NS+'×'+H+' с</b>сжатие</span><span><b>'+R+' с</b>отдых</span><span><b>'+NF+'</b>быстрых</span><span><b>'+LH+' с</b>долгое</span></div>'
   +'<p class="kgsub">'+nm+(nx?' · до «'+nx[1]+'» '+(nx[0]-S.kgFull)+' дн.':'')+' · '+(n<3?KGPOS[n].split(',')[0]:'бонус '+(n<6?'+4 XP':'без XP'))+'</p>'
   +'<div id="kgBody"><div class="row2"><button class="btn gold" id="kgTm">С таймером</button><button class="btn" id="kgHd">Сам, кнопкой</button></div>'
   +'<button class="btn'+(due?' gold':'')+'" id="kgTs" style="width:100%;margin-top:8px">'+(due?'Тест на максимум':'Тест · через '+(7-dDiff(tt.at,today()))+' дн.')+'</button>'
@@ -4255,32 +4257,34 @@ function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H0,R0,NS,NF]=L,H=kgTH()||
  // режим с таймером
  const kt=(a,c)=>{if($('kgT'))$('kgT').textContent=a;if($('kgC'))$('kgC').textContent=c==null?'':c};
  $('kgTs').onclick=()=>kgTest(fin);
- $('kgTm').onclick=()=>{const ph=[];for(let i=0;i<NS;i++)ph.push(['sq',H,i],['rl',R,i]);for(let i=0;i<NF;i++)ph.push(['fs',1,i],['fr',1,i]);
+ $('kgTm').onclick=()=>{const ph=[];for(let i=0;i<NS;i++)ph.push(['sq',H,i],['rl',R,i]);for(let i=0;i<NF;i++)ph.push(['fs',1,i],['fr',1,i]);ph.push(['rl',3,0],['lh',LH,0]);
   $('kgBody').innerHTML='<div class="kgring" id="kgR"><b id="kgT">Готов</b><i class="kgc" id="kgC"></i><small id="kgN"></small></div><div class="kgbar2"><i id="kgP"></i></div>';
   /* по часам, а не по тикам: в свёрнутом приложении таймер стоит, при возврате догоняет (без звука за пропущенное) */
   const tot=ph.reduce((a,x)=>a+x[1],0),T0=Date.now();let pk=-1,pel=-1;
   const step=()=>{if(!iv||!$('kgR')){stop();document.removeEventListener('visibilitychange',step);return}
    const el=Math.floor((Date.now()-T0)/1000);if(el>=tot){document.removeEventListener('visibilitychange',step);$('kgP').style.width='100%';fin();return}
-   let k=0,a=0;while(a+ph[k][1]<=el){a+=ph[k][1];k++}const t=el-a,[p,dur,i]=ph[k],sq=p==='sq'||p==='fs',r=$('kgR'),hid=document.hidden,jump=pk>=0&&k-pk>1;
-   if(k!==pk){r.style.transitionDuration=(p[0]==='f'?.4:Math.min(dur,3))+'s';r.classList.toggle('sq',sq);if(!hid&&!jump){if(sq)buzz();kgSfx(t?'tick':p)}}
-   else if(el!==pel&&p==='sq'&&!hid)kgSfx(dur-t<=3?'last':'tick');
+   let k=0,a=0;while(a+ph[k][1]<=el){a+=ph[k][1];k++}const t=el-a,[p,dur,i]=ph[k],sq=p==='sq'||p==='fs'||p==='lh',r=$('kgR'),hid=document.hidden,jump=pk>=0&&k-pk>1;
+   if(k!==pk){r.style.transitionDuration=(p[0]==='f'?.4:Math.min(dur,3))+'s';r.classList.toggle('sq',sq);if(!hid&&!jump){if(sq)buzz();kgSfx(t?'tick':p==='lh'?'sq':p)}}
+   else if(el!==pel&&(p==='sq'||p==='lh')&&!hid)kgSfx(dur-t<=3?'last':'tick');
    pk=k;pel=el;
-   kt(p==='sq'?'Сжать':p==='rl'?'Расслабить':p==='fs'?'Сжать':'Отпустить',p[0]==='f'?'':dur-t);
-   $('kgN').textContent=p[0]==='f'?'быстрые '+(i+1)+' / '+NF:'медленные '+(i+1)+' / '+NS;$('kgP').style.width=Math.round(el/tot*100)+'%'};
+   kt(p==='lh'?'Держи долго':p==='sq'?'Сжать':p==='rl'?'Расслабить':p==='fs'?'Сжать':'Отпустить',p[0]==='f'?'':dur-t);
+   $('kgN').textContent=p==='lh'||(p==='rl'&&k===ph.length-2)?'долгое зажатие · '+LH+' с':p[0]==='f'?'быстрые '+(i+1)+' / '+NF:'медленные '+(i+1)+' / '+NS;$('kgP').style.width=Math.round(el/tot*100)+'%'};
   iv=setInterval(step,250);step();document.addEventListener('visibilitychange',step)};
  // режим «сам»: зажал = сжал
- $('kgHd').onclick=()=>{let rep=0,fast=0,t0=0,lock=0;
+ $('kgHd').onclick=()=>{let rep=0,fast=0,t0=0,lock=0,lng=0;
   $('kgBody').innerHTML='<div class="kgring" id="kgR"><b id="kgT">Зажми и сожми</b><i class="kgc" id="kgC"></i><small id="kgN">медленные 0 / '+NS+'</small></div><div class="kgbar2"><i id="kgP"></i></div><button class="btn kghold" id="kgH">Держу</button><p class="mut" id="kgS" style="font-size:12px;text-align:center;margin-top:8px">держи '+H+' с — телефон дрогнет, когда хватит</p>';
   const b=$('kgH'),r=$('kgR');let tk=null;
-  const prog=()=>$('kgP').style.width=Math.round((rep+fast)/(NS+NF)*100)+'%';
-  const down=e=>{e.preventDefault();if(Date.now()<lock||t0)return;t0=Date.now();b.classList.add('act');kt(rep<NS?'Сжато':'Сжал','');r.style.transitionDuration=rep<NS?Math.min(H,3)+'s':'.3s';r.classList.add('sq');
+  const prog=()=>$('kgP').style.width=Math.round((rep+fast)/(NS+NF+1)*100)+'%';
+  const down=e=>{e.preventDefault();if(Date.now()<lock||t0)return;t0=Date.now();b.classList.add('act');
+   if(lng){r.style.transitionDuration='3s';r.classList.add('sq');kgSfx('sq');buzz();let z=0,ls=0;tk=setInterval(()=>{const s=(Date.now()-t0)/1000,c=Math.floor(s);if(c>ls&&c<LH){ls=c;kgSfx(LH-c<=3?'last':'tick')}kt(s>=LH?'Отпускай':'Держи долго',s>=LH?'':Math.max(0,Math.ceil(LH-s)));if(s>=LH&&!z){z=1;buzz();kgSfx('ok')}},100);return}kt(rep<NS?'Сжато':'Сжал','');r.style.transitionDuration=rep<NS?Math.min(H,3)+'s':'.3s';r.classList.add('sq');
    if(rep<NS){kgSfx('sq');let z=0,ls=0;tk=setInterval(()=>{const s=(Date.now()-t0)/1000,c=Math.floor(s);if(c>ls&&c<H){ls=c;kgSfx(H-c<=3?'last':'tick')}kt(s>=H?'Отпускай':'Сжато',s>=H?'':Math.max(0,Math.ceil(H-s)));if(s>=H&&!z){z=1;buzz();kgSfx('ok')}},100)}else kgSfx('fs')};
   const up=e=>{e.preventDefault();if(!t0)return;const s=(Date.now()-t0)/1000;t0=0;clearInterval(tk);b.classList.remove('act');r.classList.remove('sq');
+   if(lng){if(s>=LH-.5){kgSfx('rl');$('kgP').style.width='100%';fin()}else{kgSfx('short');kt('Чуть дольше',LH);$('kgS').textContent='нужно '+LH+' с, было '+s.toFixed(1)+' с'}return}
    if(rep<NS){if(s>=H-.3){kgSfx('rl');rep++;lock=Date.now()+R*1000-300;b.disabled=true;let left=R;kt('Расслабь',left);
      const rl=setInterval(()=>{left--;if(!$('kgT')){clearInterval(rl);return}if(left>0)kt('Расслабь',left);else{clearInterval(rl);b.disabled=false;kgSfx('ok');kt(rep<NS?'Зажми и сожми':'Быстрые');if(rep>=NS){b.textContent='Сжал-отпустил';$('kgS').textContent='короткое сильное сжатие на каждое нажатие'}buzz()}},1000)}
     else{kgSfx('short');kt('Чуть дольше');$('kgS').textContent='нужно '+H+' с, было '+s.toFixed(1)+' с'}
     $('kgN').textContent='медленные '+rep+' / '+NS}
-   else{if(s<.15)return;kgSfx('fr');fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;kt(fast<NF?'Ещё':'Всё');if(fast>=NF){prog();fin();return}}
+   else{if(s<.15)return;kgSfx('fr');fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;kt(fast<NF?'Ещё':'Долгое зажатие',fast<NF?'':LH);if(fast>=NF){prog();lng=1;lock=Date.now()+2500;b.textContent='Держу долго';$('kgN').textContent='долгое зажатие · '+LH+' с';$('kgS').textContent='зажми и держи '+LH+' с';return}}
    prog()};
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.oncontextmenu=e=>e.preventDefault()}}
 function kgTest(fin){const B=$('kgBody'),T=S.kgT||{},num=v=>'<div class="wonum"><button data-a="-5">−5</button><button data-a="-1">−</button><b id="woN">'+v+'</b><button data-a="1">+</button><button data-a="5">+5</button></div>';let hold=0,fast=0;
