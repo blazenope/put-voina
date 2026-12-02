@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-190">
+<meta name="pv-build" content="expedition-191">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1561,6 +1561,9 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 #s-shop .btile:last-child{border-bottom:0}#s-shop .btile i{grid-row:1/3;font-size:24px;text-align:center}#s-shop .btile b{grid-column:2;font-size:14.5px}#s-shop .btile span{grid-column:2;font-size:12px}
 #s-shop .btile .btn{grid-column:3;grid-row:1/3;margin:0;width:auto;min-width:72px;padding:8px 12px}#s-shop .btile.sale{border-color:var(--edge)}#s-shop .btile.on{border-color:var(--edge)}#s-shop .btile.on b{color:var(--a1)}
 .shcat summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;list-style:none}.shcat summary::-webkit-details-marker{display:none}.shcat summary b{font:700 18px var(--disp)}.shcat summary em{font-style:normal;font-size:12.5px;color:var(--ink3);margin-left:auto}
+/* салют лепестками: разлёт и затухание (анимация терялась — висел синий квадрат посередине) */
+@keyframes petFly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.petb{animation:petFly 1.1s cubic-bezier(.2,.7,.3,1) forwards;margin:-3px 0 0 -3px}.petb:nth-child(3n){background:var(--pink)}.petb:nth-child(3n+1){background:var(--gold)}
 </style>
 </head>
 <body>
@@ -3531,7 +3534,7 @@ function catReact(k){const a=$('petArt');if(!a||$('s-day').classList.contains('h
 function coinFly(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t=$('hudGold').getBoundingClientRect(),tx=t.left+14,ty=t.top+t.height/2;n=Math.max(2,Math.min(7,n));
  for(let i=0;i<n;i++){const c=document.createElement('i');c.className='coinf';const x=LP[0]+(Math.random()*40-20),y=LP[1]+(Math.random()*30-15);c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);
   setTimeout(()=>{c.style.transform='translate('+(tx-x)+'px,'+(ty-y)+'px) scale(.6)';c.style.opacity=0},30+i*55);setTimeout(()=>{c.remove();if(i===n-1){const g=$('hudGold');g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump');SFX.coin()}},820+i*55)}}
-function burst(x,y,n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petb';p.style.left=x+'px';p.style.top=y+'px';const a=Math.random()*Math.PI*2,d=60+Math.random()*120;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d+60)+'px');p.style.setProperty('--r',(Math.random()*540)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),1500)}}
+function burst(x,y,n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petb';p.style.left=x+'px';p.style.top=y+'px';const a=Math.random()*Math.PI*2,d=60+Math.random()*120;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d+60)+'px');p.style.setProperty('--r',(Math.random()*540)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),1150)}}
 let LVQ=[];function lvlFx(l,k){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(document.getElementById('lvfx')){LVQ.push([l,k]);return}const d=document.createElement('div');d.id='lvfx';const rk=typeof l!=='number';
  d.innerHTML='<svg viewBox="0 0 300 300"><g class="ink"><path d="M150 18 C230 22 286 84 280 156 C274 236 206 286 140 280 C66 274 14 214 20 140 C26 70 86 16 150 18Z" fill="#b8281e" opacity=".9"/><circle cx="262" cy="70" r="9" fill="#b8281e"/><circle cx="40" cy="250" r="6" fill="#b8281e"/><circle cx="276" cy="232" r="4" fill="#b8281e"/></g><text x="150" y="210" text-anchor="middle" lang="ja">'+k+'</text></svg><b>'+(rk?'Новый ранг':'Уровень '+l)+'</b><span>'+(rk?esc(l):'Ты становишься тем, кем решил стать')+'</span>';
  document.body.appendChild(d);burst(innerWidth/2,innerHeight*.45,34);let shut=0;const close=()=>{if(shut)return;shut=1;d.classList.add('out');setTimeout(()=>{d.remove();const n=LVQ.shift();if(n)setTimeout(()=>lvlFx(n[0],n[1]),150)},400)};d.onclick=close;setTimeout(close,2600)}
