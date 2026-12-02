@@ -185,7 +185,7 @@ test('remote data IDs are unique and the app tabs/cache version stay aligned', (
   assert.match(version, /^pv-v\d+$/);
   for (const id of ['s-day', 's-path', 's-drg', 's-hero', 's-shop']) assert.ok(html.includes(`id="${id}"`));
   assert.match(html, /const TABS=\[\['day','Сегодня'\],\['path','Путь'\],\['drg','Дракон'\],\['hero','Герой'\],\['shop','Лавка'\]\]/);
-  assert.match(html, /const SEGS=\{drg:\[\['drg','Дракон'\],\['hunt','Охота'\],\['sx','Постель'\]\],hero:\[\['me','Герой'\],\['boss','Босс'\]\]\}/);
+  assert.match(html, /const SEGS=\{drg:\[\['drg','Дракон'\],\['ctl','Контроль'\],\['hunt','Охота'\],\['sx','Постель'\]\],hero:\[\['me','Герой'\],\['boss','Босс'\]\]\}/);
 });
 
 test('daily reward is saved with its chest before the reveal animation', () => {
@@ -295,4 +295,23 @@ test('automatic sync never applies a merge or newer cloud copy that is poorer th
   const src = functionSource('syRun');
   assert.match(src, /const M=mergeO\(B,L,T\);if\(poorer\(M,L\)\)\{syAsk\(L,T\);return\}/);
   assert.match(src, /\(T\.s\.ts\|\|0\)>\(L\.s\.ts\|\|0\)\)\{if\(poorer\(T,L\)\)\{syAsk\(L,T\);return\}applyO\(T\)\}/);
+});
+
+test('control chapter: remote field known, best syncs as max, week closes on 5 days', () => {
+  assert.match(html, /'restUndo','ctl'\]\)/);
+  assert.match(html, /\|ctl\\\.best\)\$\//);
+  const ctx = { S: { ctl: { st: '2026-11-01', cd: {}, aw: {}, n: [] } }, today: () => '2026-11-10',
+    shift: (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); },
+    dDiff: (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5),
+    awards: [], award: (x, c, w, o) => { ctx.awards.push([x, o.t]); return 1; }, dpHas: () => false, addLog() {}, save() {}, toast() {}, setTimeout() {}, chGive() {} };
+  vm.createContext(ctx);
+  const src = html.slice(html.indexOf('const CPH='), html.indexOf('/* параметры подхода Кегеля'));
+  vm.runInContext(src + ';' + functionSource('ctlTick') + ';this.ctlS=ctlS;this.ctlW=ctlW;this.ctlTick=ctlTick;', ctx);
+  ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-06'].forEach(d => ctx.S.ctl.cd[d] = 1);
+  assert.equal(ctx.ctlW(), 2);
+  ctx.ctlTick();
+  assert.equal(ctx.S.ctl.aw[1], 5);
+  assert.equal(ctx.awards.filter(a => /неделя 1/.test(a[1])).length, 1);
+  ctx.ctlTick();
+  assert.equal(ctx.awards.filter(a => /неделя 1/.test(a[1])).length, 1);
 });
