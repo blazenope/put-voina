@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-188">
+<meta name="pv-build" content="expedition-189">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1550,6 +1550,11 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .pchm{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;position:static}.pchm span{position:static;font-size:12px;padding:4px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--edge);color:var(--ink2)}
 .prf{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--edge)}.prf small{font-size:12px;color:var(--ink3)}.prf div{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:12.5px;color:var(--ink2)}
 .exr b small{font-weight:400;color:var(--ink3);font-size:11.5px}
+.stx summary{font-size:12.5px}.stx .stt{margin-top:6px}#stageBox .stn{display:block}
+.rl1{margin:0 0 8px;font-size:14px}.rlc{display:flex;flex-wrap:wrap;gap:6px}.rlc span{font-size:12.5px;padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--edge);color:var(--ink2)}
+.dpl{padding:8px 0!important}.dpl small{font-size:11px}.dplh{margin-bottom:4px}
+.dstats.dsc{grid-template-columns:repeat(4,1fr);gap:8px}.dstats.dsc>div{padding:8px;min-width:0}.dstats.dsc b{font-size:12px;display:block;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tday{margin:8px 0 0;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -4417,12 +4422,12 @@ function renderDrgX(){const el=$('drgX');if(!el)return;const st=drgStats(),si=st
  const plan=dpPlan().map(id=>DP.find(e=>e[0]===id)).filter(Boolean),pd=plan.filter(e=>dpHas(e[0])).length,pmin=plan.reduce((a,e)=>{const D=DRILL[e[0]];return a+(D?Math.ceil(D[1]().reduce((x,p)=>x+p[1],0)/60):3)},0);
  const wk=Array.from({length:7},(_,i)=>{const dd=shift(today(),-(6-i)),v=stoneDay(dd);return '<i style="height:'+Math.max(8,v*10)+'%" class="'+(i===6?'td':'')+'" title="'+dd+': '+v+'/10"></i>'}).join('');
  el.innerHTML='<div class="dplan"><div class="dplh"><b>Программа на сегодня</b><span>'+pd+' / '+plan.length+' · ~'+pmin+' мин · бонус +20 XP</span></div>'
-  +plan.map((e,i)=>{const on=dpHas(e[0]);return '<div class="dpl'+(on?' on':'')+'"><span>'+e[1]+'</span><div><small>'+DPLAN[i][0]+'</small><b>'+esc(e[2])+'</b><em>'+esc(e[3].split('. ')[0])+'.</em></div>'+dpBtn(e,on)+'</div>'}).join('')
+  +plan.map((e,i)=>{const on=dpHas(e[0]);return '<div class="dpl'+(on?' on':'')+'"><span>'+e[1]+'</span><div><small>'+DPLAN[i][0]+'</small><b>'+esc(e[2])+'</b></div>'+dpBtn(e,on)+'</div>'}).join('')
   +(pd===plan.length?'<p class="dpdone">Программа выполнена. Дракон доволен.</p>':'')+'</div>'
   +'<div class="stone"><div class="stoneh"><span>'+t[2]+'</span><div><b>'+t[1]+'</b><small>индекс твёрдости '+si+'% · форма за 7 дней</small></div><div class="swk">'+wk+'</div></div><div class="gauge g-gold"><i style="width:'+si+'%"></i></div>'
   +(tips.length?'<p class="mut" style="font-size:12px;margin:8px 0 0">Сегодня поднимет: '+tips.slice(0,4).map(x=>x[0]+' <b style="color:var(--gold)">'+x[1]+'</b>').join(' · ')+'</p>':'<p class="mut" style="font-size:12px;margin:8px 0 0">Сегодня всё, что поднимает индекс, сделано. Дракон в камне.</p>')+'</div>'
-  +'<div class="dstats">'+DST.map(([k,n,j,w])=>{const v=st[k],l=statLv(v),a=6*l*l,b=statNx(l);return '<div><span lang="ja">'+j+'</span><b>'+n+'</b><small>'+w+'</small><div class="gauge g-xp"><i style="width:'+Math.round((v-a)/(b-a)*100)+'%"></i></div></div>'}).join('')+'</div>'
-  +'<p class="tday">Т-день: <b>'+tDay(d)+' / 5</b> · неделя '+tWeek()+'% <span>сон · силовая · свет · белок · без алкоголя — всё, что держит тестостерон</span></p>'
+  +'<div class="dstats dsc">'+DST.map(([k,n,j,w])=>{const v=st[k],l=statLv(v),a=6*l*l,b=statNx(l);return '<div><b>'+n+'</b><div class="gauge g-xp"><i style="width:'+Math.round((v-a)/(b-a)*100)+'%"></i></div></div>'}).join('')+'</div>'
+  +'<p class="tday">Т-день <b>'+tDay(d)+'/5</b> · неделя '+tWeek()+'%</p>'
   +'<details class="dpall" data-k="dpall"><summary><b>Все тренировки</b><em>'+DP.filter(x=>dpHas(x[0])).length+' / '+DP.length+'</em></summary>'+DPG.map(([g,ids])=>{const L=ids.map(x=>DP.find(e=>e[0]===x)).filter(Boolean),dn=L.filter(e=>dpHas(e[0])).length;return '<details class="dpg" data-k="dpg_'+g+'"><summary><b>'+g+'</b><em>'+dn+' / '+L.length+'</em></summary>'+L.map(dpRow).join('')+'</details>'}).join('')+'</details>'
   ;
  el.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>dpDo(b.dataset.dp));el.querySelectorAll('[data-wish]').forEach(b=>b.onclick=()=>wishSheet());el.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>drillSheet(b.dataset.drill));el.querySelectorAll('[data-fant]').forEach(b=>b.onclick=fantSheet)}
@@ -5224,12 +5229,11 @@ function renderPath(){const ms=cleanMs(),d=Math.floor(ms/DAY),hh=Math.floor(ms%D
  // этап пути
  {const dn=dayNum(),cur=[...BUFFS].reverse().find(b=>dn>=b[0]),nx=BUFFS.find(b=>b[0]>dn);
   $('stageBox').innerHTML='<div class="ttl"><h2>Этап пути</h2><button class="linkbtn" id="stAll">все этапы</button></div>'
-   +(cur?'<b class="stn">День '+cur[0]+': '+esc(cur[1])+'</b><p class="pbf">⚡ '+fxList(PBUF[cur[0]])+'</p><p class="stt">'+esc((B18[cur[0]]||[])[1]||cur[2])+'</p>':'<p class="mut">Первый этап откроется в первый день без срыва.</p>')
-   +(nx?'<p class="mut sm">Следующий: «'+esc(nx[1])+'» через '+(nx[0]-dn)+' '+plural(nx[0]-dn,'день','дня','дней')+' · '+fxList(PBUF[nx[0]])+'</p>':'');$('stAll').onclick=buffSheet}
+   +(cur?'<b class="stn">День '+cur[0]+' · '+esc(cur[1])+'</b><p class="pbf">⚡ '+fxList(PBUF[cur[0]])+'</p><details class="hint stx"><summary>Подробнее</summary><p class="stt">'+esc((B18[cur[0]]||[])[1]||cur[2])+'</p></details>':'<p class="mut">Первый этап — в первый день без срыва.</p>')
+   +(nx?'<p class="mut sm">Дальше: «'+esc(nx[1])+'» через '+(nx[0]-dn)+' '+plural(nx[0]-dn,'день','дня','дней')+'</p>':'');$('stAll').onclick=buffSheet}
  // мои правила: кто я, зачем, если — то
  {const o=S.oath,it=Object.entries(S.ifthen).filter(x=>x[1]);
-  $('ruleView').innerHTML='<p>Я — человек, который <b class="acc">'+esc(o.identity||IDENTITY)+'</b>.</p>'+(o.why.length?'<div class="lbl">Зачем</div><ul>'+o.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':'')
-   +(it.length?'<div class="lbl">Если — то</div><ul>'+it.map(([k,v])=>'<li>Если <b>'+esc(k.toLowerCase())+'</b> → <b class="acc">'+esc(v)+'</b></li>').join('')+'</ul>':'')}
+  $('ruleView').innerHTML='<p class="rl1">Я — тот, кто <b class="acc">'+esc(o.identity||IDENTITY)+'</b></p>'+(o.why.length||it.length?'<div class="rlc">'+o.why.map(w=>'<span>'+esc(w)+'</span>').join('')+it.map(([k,v])=>'<span>'+esc(k.toLowerCase())+' → <b class="acc">'+esc(v)+'</b></span>').join('')+'</div>':'')}
 }
 $('calPrev').onclick=()=>{calOff--;renderPath()};$('calNext').onclick=()=>{if(calOff<0){calOff++;renderPath()}};$('ruleEdit').onclick=()=>oathSheet(false);
 
