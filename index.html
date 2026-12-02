@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="kegel-ctl-203">
+<meta name="pv-build" content="ofr-204">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -3761,7 +3761,10 @@ function typing(){const a=document.activeElement;return !!a&&(a.tagName==='TEXTA
 function dlyAuto(){const D=dlyS();if(D.d===today()||S.dlyPop===today()||phaseNow()==='night'||typing()||!(S.oath&&S.oath.done)||!$('sheet').classList.contains('hide')||$('chfx')||!$('night').classList.contains('hide'))return;S.dlyPop=today();dlySheet()}
 function renderDly(){if(!$('dlyBox'))return;const D=dlyS(),done=D.d===today();$('dlyCnt').textContent=done?'забрано':'готово!';
  $('dlyBox').innerHTML=dlyRow()+(done?'':'<button class="btn gold wide" id="dlyB">Забрать награду дня</button>');if($('dlyB'))$('dlyB').onclick=dlySheet}
-function navBadge(){const C=chS(),now=Date.now(),n=Object.values(C.sl).filter(Boolean).length+(now-(C.free||0)>=4*36e5?1:0)+(dlyS().d!==today()?1:0);const b=document.querySelector('#nav [data-s="shop"]');if(b){b.classList.toggle('bd',n>0);b.dataset.n=n||''}}
+/* подношение у храма: каждые 4 ч, невзятые копятся (до OFRMAX = сутки) */
+const OFRT=4*36e5,OFRMAX=6;
+function ofrN(){const C=chS();return Math.min(OFRMAX,Math.floor(Math.max(0,Date.now()-(C.free||0))/OFRT))}
+function navBadge(){const C=chS(),now=Date.now(),n=Object.values(C.sl).filter(Boolean).length+ofrN()+(dlyS().d!==today()?1:0);const b=document.querySelector('#nav [data-s="shop"]');if(b){b.classList.toggle('bd',n>0);b.dataset.n=n||''}}
 setInterval(()=>{if(!document.hidden&&!$('s-shop').classList.contains('hide'))renderChests();navBadge()},15000);
 /* ===== Арсенал: артефакты, оружие и броня — одна система карт и уровней =====
    Предмет находится картой из сундука или на алтаре и растёт картами + золотом до ур. 7 (потолок = ранг + 2).
@@ -5578,9 +5581,9 @@ function renderChests(){if(!$('chSlots'))return;chFill();renderDly();const C=chS
    +(n>1||mg.length?'<div class="chact">'+(n>1?'<button class="btn gold" id="chAll">Открыть все · '+n+'</button>':'')+mg.map(t=>'<button class="btn" data-mg="'+t+'">3 × '+esc(CHT[t][1])+' → '+esc(CHT[t+1][1])+'</button>').join('')+'</div>':'')
    +'<div class="chpit"><span>Гарант</span><div><small>эпик</small><u><i style="width:'+Math.min(100,(C.pe||0)/PITY_E*100)+'%;background:'+ARC[2]+'"></i></u><b>'+(C.pe||0)+'/'+PITY_E+'</b></div><div><small>легенда</small><u><i style="width:'+Math.min(100,(C.pl||0)/PITY_L*100)+'%;background:'+ARC[3]+'"></i></u><b>'+(C.pl||0)+'/'+PITY_L+'</b></div></div>';
   if($('chAll'))$('chAll').onclick=chOpenAll;$('chMore').querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>chMerge(+b.dataset.mg))}
- const fl=Math.max(0,(C.free||0)+4*36e5-now);
- $('chFree').innerHTML='<div class="chfree"><span lang="ja">供</span><div><b>Подношение у храма</b><small>'+(fl?'через '+fmtLeft(fl):'готово: золото и карты')+'</small></div><button class="btn'+(fl?'" disabled':' gold"')+' id="chFr">Взять</button></div>';
- $('chFr').onclick=()=>{if(Math.max(0,(C.free||0)+4*36e5-Date.now()))return;C.free=Date.now();const g=12+Math.round(Math.random()*12);S.gold+=g;S.goldTotal+=g;const cards=artRoll(2+Math.round(Math.random()*2),0);addLog('Подношение у храма: +'+g+' золота');save();render();chReveal(0,'Подношение у храма',g,cards,null)};
+ const on=ofrN(),fl=on?0:Math.max(0,(C.free||0)+OFRT-now),nx=on&&on<OFRMAX?Math.max(0,(C.free||0)+(on+1)*OFRT-now):0;
+ $('chFree').innerHTML='<div class="chfree"><span lang="ja">供</span><div><b>Подношение у храма'+(on>1?' ×'+on:'')+'</b><small>'+(fl?'через '+fmtLeft(fl):on>=OFRMAX?'копилка полна · '+on+'/'+OFRMAX:'накоплено '+on+'/'+OFRMAX+(nx?' · ещё через '+fmtLeft(nx):''))+'</small></div><button class="btn'+(on?' gold"':'" disabled')+' id="chFr">'+(on>1?'Взять все':'Взять')+'</button></div>';
+ $('chFr').onclick=()=>{const n=ofrN();if(!n)return;const t=Date.now(),el=t-(C.free||0);C.free=el>=(OFRMAX+1)*OFRT?t:(C.free||0)+n*OFRT;let g=0,k=0;for(let i=0;i<n;i++){g+=12+Math.round(Math.random()*12);k+=2+Math.round(Math.random()*2)}S.gold+=g;S.goldTotal+=g;const cards=artRoll(k,0);addLog('Подношение у храма'+(n>1?' ×'+n:'')+': +'+g+' золота');save();render();chReveal(0,'Подношение у храма'+(n>1?' ×'+n:''),g,cards,null)};
  $('chCnt').textContent=Object.values(C.sl).filter(Boolean).length+'/4'+((C.q||[]).length?' + '+C.q.length+' в очереди':'')}
 function renderAltar(){const ri=rankIdx(),lf=altarLeft();$('altCnt').textContent=lf+' из '+altarLim(ri)+' сегодня';
  $('altar').innerHTML='<div class="altar"><button class="btn gold" id="artFate"'+(lf&&S.gold>=AFATE?'':' disabled')+'>🎴 Карта судьбы · '+AFATE+' з</button><button class="btn" id="artCol">Коллекция →</button></div>'
