@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="ctl-213">
+<meta name="pv-build" content="vol-214">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2234,7 +2234,7 @@ document.addEventListener('visibilitychange',()=>{try{if(AC&&document.hidden)AC.
 let RV=null,CMP=null;
 function irBuf(a){const len=Math.floor(a.sampleRate*2.4),b=a.createBuffer(2,len,a.sampleRate),L=b.getChannelData(0),R=b.getChannelData(1);for(let i=0;i<len;i++){const k=1-i/len,e=k*k*k*Math.pow(k,.4);L[i]=(Math.random()*2-1)*e;R[i]=(Math.random()*2-1)*e}return b}
 const vol=()=>S.vol==null?.8:S.vol;
-function ac(){if(!AC){setSession();try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=2*vol();CMP=AC.createDynamicsCompressor();CMP.threshold.value=-16;CMP.knee.value=8;CMP.ratio.value=5;CMP.attack.value=.003;CMP.release.value=.22;MG.connect(CMP);CMP.connect(AC.destination);
+function ac(){if(!AC){setSession();try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=2*vol();CMP=AC.createDynamicsCompressor();CMP.threshold.value=-16;CMP.knee.value=8;CMP.ratio.value=5;CMP.attack.value=.003;CMP.release.value=.22;MG.connect(CMP);const OG=AC.createGain();OG.gain.value=.5;CMP.connect(OG);OG.connect(AC.destination);
  RV=AC.createConvolver();RV.buffer=irBuf(AC);const rg=AC.createGain();rg.gain.value=.8;RV.connect(rg);rg.connect(MG)}catch(e){return null}}if(AC.state!=='running'){try{AC.resume()}catch(e){}}
  clearTimeout(ACT);ACT=setTimeout(()=>{try{if(AC&&!(S.sound&&S.amb)&&AC.state==='running')AC.suspend()}catch(e){}},8000);return AC}
 let ACT=0;
