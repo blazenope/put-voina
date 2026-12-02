@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="squat-209">
+<meta name="pv-build" content="exp-211">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1476,7 +1476,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .exp-r{border:1px solid var(--hair);border-radius:11px;padding:8px 4px;text-align:center;background:var(--panel2)}
 .exp-r b{display:block;font:700 18px var(--disp)}
 .exp-r span{font-size:11px;color:var(--ink3)}
-.exp-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.exp-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.exp-actions .exp-result{grid-column:1/-1}.exp-actions button em{display:block;font-style:normal;font-size:11px;margin-top:6px;color:var(--ink3)}.exp-actions button em.ok{color:var(--ok)}.exp-rl{grid-column:1/-1;font-size:11.5px;color:var(--ink3)}.exp-r.on{border-color:var(--ok)}.exp-r.on b{color:var(--ok)}
 .exp-actions button{min-height:72px;border:1px solid var(--hair);border-radius:12px;background:var(--panel2);color:var(--ink);padding:8px 5px}
 .exp-actions button b{display:block;font:700 14px var(--body)}
 .exp-actions button span{display:block;font-size:11px;line-height:1.35;color:var(--ink3);margin-top:4px}
@@ -1771,7 +1771,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
   </div>
   <div data-seg="boss">
     <section class="pnl expedition" id="expedCard">
-      <div class="ttl"><h2>Экспедиция</h2><span class="c" id="expNode"></span></div>
+      <div class="ttl"><h2>Поход</h2><span class="c" id="expNode"></span></div>
       <div class="exp-map" id="expMap"></div>
       <div class="exp-res" id="expRes"></div>
       <div class="exp-actions" id="expActions"></div>
@@ -2062,7 +2062,7 @@ async function syRead(){const g=await gh(GH+'/'+SY.gist),f=g.files&&g.files[GF];
  if(f.truncated)c=await (await fetch(f.raw_url,{cache:'no-store'})).text();return JSON.parse(c)}
 const syWrite=o=>gh(GH+'/'+SY.gist,{method:'PATCH',body:JSON.stringify({files:{[GF]:{content:JSON.stringify(packO(o))}}})});
 /* merge: counters add up both devices' gains, lists are united, the rest — newer device wins */
-const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|zenG|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|exp\.(node|shield|focus|steps|res\.\w+)|xpd\.[\d-]+|wo\.(pu|sq)\.tot|wo\.(n|rot)|wo\.h\.[\d-]+\.(pu|sq|n|x|q|qx))$/,MMAX=/^(ts|kgT\.(hb|fb)|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n|dly\.(n|best|tot)|snBest|wo\.(pu|sq)\.best|ctl\.best)$/;
+const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|zenG|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|exp\.(shield|focus|steps|res\.\w+)|xpd\.[\d-]+|wo\.(pu|sq)\.tot|wo\.(n|rot)|wo\.h\.[\d-]+\.(pu|sq|n|x|q|qx))$/,MMAX=/^(ts|kgT\.(hb|fb)|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n|dly\.(n|best|tot)|snBest|wo\.(pu|sq)\.best|ctl\.best|exp\.n)$/;
 const idOf=x=>x&&typeof x==='object'?(x.id!=null?'i'+x.id:typeof x.t==='string'&&x.d==null?'t'+x.t:'j'+stab(x)):'p'+stab(x);
 function mg(b,m,t,p,mn){if(same(m,t))return m;if(b!==undefined&&same(m,b))return t;if(b!==undefined&&same(t,b))return m;
  if(typeof m==='number'&&typeof t==='number'){if(MDELTA.test(p))return Math.max(0,typeof b==='number'?Math.round((t+m-b)*100)/100:Math.max(m,t));if(MMAX.test(p))return Math.max(m,t);return mn?m:t}
@@ -2455,7 +2455,7 @@ function rewardCalc(xp,cat,why,opt,D){opt=opt||{};D=D||((S.ds||{})[today()]||{})
  const skk=skOf(opt.t||why,cat),am=artMods(skk,xp,opt,why,cat),md=opt.manual?dayMods():{m:1,L:[]};
  const fire=opt.day&&opt.day<today()?0:Math.min(3,D.am||0)*.1;
  return{ax:Math.round(xp*(1+b.xp+am.x)*md.m),ag:Math.round(goldOf(xp)*(1+b.gold+streakB+am.g+fire)*tired),
-  ad:Math.round((opt.dmg||dmgOf(xp))*(1+b.dmg+am.d)*(crit?2:1)*armor*paper),crit,skk,md}}
+  ad:Math.round((opt.dmg||dmgOf(xp))*(1+b.dmg+am.d)*(crit?(S.exp&&S.exp.wk===today()?3:2):1)*armor*paper),crit,skk,md}}
 function award(xp,cat,why,opt){opt=opt||{};const AD=opt.day&&/^\d{4}-\d\d-\d\d$/.test(opt.day)&&opt.day<today()?opt.day:today();
  const D=ds(AD),{ax,ag,ad,crit,skk,md}=rewardCalc(xp,cat,why,opt,D);
  if(md.m!==1)why=(why?why+' · ':'')+md.L.filter(x=>x[1].startsWith('Ночь')||x[1].startsWith('Истощ')||x[1].startsWith('Высп')).map(x=>x[1].split(':')[0].toLowerCase()+(md.m<1?' ':' ')+x[1].split(':')[1].trim()).join(', ');
@@ -2489,82 +2489,47 @@ function bossRegen(){if(!S.lastRegen||S.noRegen>Date.now()){S.lastRegen=shift(to
  S.lastRegen=shift(today(),-1);if(healed){addLog(bossOf(S.camp.ch)[0]+' восстановил силы за '+healed+' '+plural(healed,'день','дня','дней')+' без квестов');setTimeout(()=>toast('Босс восстановился, пока ты отдыхал'),900)}}
 function healBoss(f){const mx=bossOf(S.camp.ch)[2];S.camp.hp=Math.min(mx,Math.round(S.camp.hp+mx*f*healCut()))}
 
-/* ================= EXPEDITION =================
-   Три решения на узле, источники решений приходят из реальных дел.
-   Состояние добавлено в S.exp; старые сохранения дозаполняются в hydrate. */
-const EXP_NODES=[
- ['Лагерь','перед тропой','△'],
- ['Разведка','открывает обход','目'],
- ['Перекрёсток','плата и риск','道'],
- ['Тайная тропа','решение перед боем','影'],
- ['Лагерь босса','последний шаг','鬼']
-];
-function expEnsure(){
- if(!S.exp||typeof S.exp!=='object')S.exp={};
- const e=S.exp,freshExp={ch:S.camp.ch,node:0,route:'',shield:0,focus:0,steps:0,moves:{},res:{str:0,int:0,cha:0,wil:0},log:[]};
- S.exp=Object.assign(freshExp,e);
- if(S.exp.ch!==S.camp.ch){S.exp=Object.assign({},freshExp,{ch:S.camp.ch})}
- if(!S.exp.res||typeof S.exp.res!=='object')S.exp.res={str:0,int:0,cha:0,wil:0};
- if(!S.exp.moves||typeof S.exp.moves!=='object')S.exp.moves={};
- if(!Array.isArray(S.exp.log))S.exp.log=[];
- S.exp.res.str=Math.max(0,Math.min(6,+S.exp.res.str||0));S.exp.res.int=Math.max(0,Math.min(6,+S.exp.res.int||0));S.exp.res.cha=Math.max(0,Math.min(6,+S.exp.res.cha||0));S.exp.res.wil=Math.max(0,Math.min(6,+S.exp.res.wil||0));
- return S.exp
-}
-function expGain(cat,xp,d){
- if(d&&d!==today())return;
- const e=expEnsure();e.res[cat]=Math.min(6,(+e.res[cat]||0)+(xp>=40?2:1));
- if(cat===weakOf(S.camp.ch))e.focus=Math.min(6,(+e.focus||0)+1);
- e.last=today();
-}
-function expHave(cat,n){const e=expEnsure();return (+e.res[cat]||0)>=n}
-function expMove(kind){
- expEnsure();const e=S.exp,d=today();
- if(e.moves[d])return toast('На этой карте уже сделан ход сегодня');
- const before=dumpO();
- let ok=false,title='',text='';
- if(kind==='rush'){
-  if(!expHave(weakOf(S.camp.ch),2))return toast('Нужны 2 очка слабости босса');
-  const cat=weakOf(S.camp.ch);e.res[cat]=Math.max(0,e.res[cat]-2);e.route='rush';e.steps=(e.steps||0)+1;
-  const mx=bossOf(S.camp.ch)[2],bonus=Math.round(mx*(.045+Math.min(.025,e.focus*.004)));
-  hitBoss(bonus);title='Рывок';text='Боевая позиция занята. −'+bonus+' HP босса.';
-  ok=true
- }else if(kind==='scout'){
-  if(!expHave('int',2))return toast('Нужны 2 очка Разума');
-  e.res.int=Math.max(0,e.res.int-2);e.route='scout';e.focus=Math.min(6,(e.focus||0)+2);e.steps=(e.steps||0)+1;
-  title='Разведка';text='Обход открыт: +2 Фокус, следующий удар сильнее.';
-  ok=true
- }else if(kind==='guard'){
-  if(!expHave('wil',1))return toast('Нужно 1 очко Воли');
-  e.res.wil=Math.max(0,e.res.wil-1);e.route='guard';e.shield=Math.min(4,(e.shield||0)+1);e.steps=(e.steps||0)+1;
-  title='Укрепление';text='Лагерь держится: +1 Щит.';
-  ok=true
- }
- if(!ok)return;
- e.moves[d]=kind;e.node=Math.min(EXP_NODES.length-1,(e.node||0)+1);e.log.unshift(d+' · '+title);e.log=e.log.slice(0,8);
- if(e.node===EXP_NODES.length-1){
-  e.node=0;e.steps=(e.steps||0)+1;e.log.unshift(d+' · Экспедиция завершена');e.log=e.log.slice(0,8);
-  S.gold+=100;S.goldTotal+=100;chGive(2,'экспедиция');
-  setTimeout(()=>lootSheet('Экспедиция завершена',null,title+'. Маршрут пройден. +100 золота и +3 карты/шага награды.'),500);
- }
- if(!save())return restoreO(before);
- SFX.hit();buzz();renderHeroTab();try{render()}catch(E){}
- toast(title+' · '+text)
-}
-function renderExpedition(){
- expEnsure();const el=$('expedCard');if(!el)return;const e=S.exp,d=today();
- $('expNode').textContent='Узел '+(e.node+1)+' / '+EXP_NODES.length+(e.moves[d]?' · ход сделан':'');
- $('expMap').innerHTML=EXP_NODES.map((n,i)=>'<div class="exp-node '+(i<e.node?'done':i===e.node?'now':'')+'"><i>'+n[2]+'</i><b>'+n[0]+'</b></div>').join('');
- const names={str:'Сила',int:'Разум',cha:'Обаяние',wil:'Воля'};
- $('expRes').innerHTML=['str','int','cha','wil'].map(k=>'<div class="exp-r"><b>'+e.res[k]+'/6</b><span>'+names[k]+'</span></div>').join('');
- const weak=weakOf(S.camp.ch),wn=STATS[weak][0],done=!!e.moves[d];
- $('expActions').innerHTML=[
-  '<button data-exp="rush" '+(done||!expHave(weak,2)?'disabled':'')+'><b>Рывок</b><span>−2 '+wn+', удар по слабости</span></button>',
-  '<button data-exp="scout" '+(done||!expHave('int',2)?'disabled':'')+'><b>Разведка</b><span>−2 Разум, +2 Фокус</span></button>',
-  '<button data-exp="guard" '+(done||!expHave('wil',1)?'disabled':'')+'><b>Укрепить</b><span>−1 Воля, +1 Щит</span></button>'
- ].join('');
+/* ================= ПОХОД 2.0 (02.12.2026) =================
+   Было: 4 ресурса, всегда 6/6, «Щит» и «Фокус» ни на что не влияли, «Лагерь босса» не показывался. Александр: «непонятная механика работает плохо».
+   Стало: 4 шага до босса, один шаг в день. На каждом шаге 2 варианта: условие — сегодняшнее дело на нужную характеристику, эффект — прямо по боссу или награда.
+   S.exp={ch,node,moves:{дата:id},log,wk:дата (слабость ×3),n:походов}. Старые поля (res, shield, focus) не используются. */
+const EXP_NODES=[['Лагерь','△'],['Разведка','目'],['Перекрёсток','道'],['Тайная тропа','影'],['Лагерь босса','鬼']];
+const EXPO=[
+ [['march','Марш','str',1,'−5% HP босса'],['plan','План','int',1,'удар по слабости ×3 до конца дня']],
+ [['trap','Ловушка','int',1,'босс не лечится 3 дня'],['bribe','Подкуп','cha',1,'+80 золота']],
+ [['break','Прорыв','str',1,'−8% HP босса'],['ally','Союзник','cha',1,'лаковая шкатулка']],
+ [['storm','Штурм','wil',1,'−12% HP босса',3],['wait','Осада','wil',1,'−6% HP и босс не лечится 3 дня']]];
+function expEnsure(){if(!S.exp||typeof S.exp!=='object')S.exp={};const e=S.exp;
+ if(e.ch!==S.camp.ch){e.ch=S.camp.ch;e.node=0}
+ if(!e.moves||typeof e.moves!=='object')e.moves={};if(!Array.isArray(e.log))e.log=[];
+ e.node=Math.max(0,Math.min(EXPO.length-1,Math.round(+e.node||0)));return e}
+function expGain(){}
+const expDone=()=>!!expEnsure().moves[today()];
+function expOk(o){const D=ds(today());return (D[o[2]]||0)>=o[3]&&(!o[5]||(D.n||0)>=o[5])}
+function expMove(id){const e=expEnsure(),d=today(),o=EXPO[e.node].find(x=>x[0]===id);if(!o)return;
+ if(e.moves[d])return toast('Сегодня шаг уже сделан');if(!expOk(o))return toast('Нужно сегодня: '+expNeed(o));
+ const before=dumpO(),mx=bossOf(S.camp.ch)[2],hp=p=>{const v=Math.round(mx*p);hitBoss(v);return v};let r='';
+ if(id==='march')r='−'+hp(.05)+' HP';else if(id==='plan'){e.wk=d;r='слабость ×3 до конца дня'}
+ else if(id==='trap'){S.noRegen=Math.max(S.noRegen||0,Date.now()+3*864e5);r='босс не лечится 3 дня'}
+ else if(id==='bribe'){S.gold+=80;S.goldTotal+=80;r='+80 золота'}
+ else if(id==='break')r='−'+hp(.08)+' HP';else if(id==='ally'){chGive(1,'поход');r='лаковая шкатулка'}
+ else if(id==='storm')r='−'+hp(.12)+' HP';else if(id==='wait'){S.noRegen=Math.max(S.noRegen||0,Date.now()+3*864e5);r='−'+hp(.06)+' HP · без лечения 3 дня'}
+ e.moves[d]=id;const ks=Object.keys(e.moves).sort();while(ks.length>30)delete e.moves[ks.shift()];
+ e.log.unshift(d.slice(8)+'.'+d.slice(5,7)+' · '+o[1]+': '+r);e.log=e.log.slice(0,6);
+ let fin=false;if(e.node>=EXPO.length-1){fin=true;e.node=0;e.n=(e.n||0)+1;S.gold+=100;S.goldTotal+=100;chGive(2,'поход');e.log.unshift('Поход '+e.n+' пройден · +100 золота, бронзовый сундук')}else e.node++;
+ if(!save())return restoreO(before);SFX.hit();buzz();render();
+ toast(o[1]+' · '+r);if(fin)setTimeout(()=>lootSheet('Поход пройден',null,'+100 золота и бронзовый сундук. Завтра — новый поход.'),600)}
+const EXPACC={str:'Силу',int:'Разум',cha:'Харизму',wil:'Волю'};
+function expNeed(o){return '1 дело на '+EXPACC[o[2]]+(o[5]?' и '+o[5]+' дела всего':'')}
+function renderExpedition(){const el=$('expedCard');if(!el)return;const e=expEnsure(),d=today(),D=ds(d),done=!!e.moves[d];
+ $('expNode').textContent='шаг '+(e.node+1)+' / '+EXPO.length+(e.n?' · походов '+e.n:'');
+ $('expMap').innerHTML=EXP_NODES.map((n,i)=>'<div class="exp-node '+(i<e.node+(done?0:0)?'done':i===e.node+(done?0:0)?'now':'')+'"><i>'+n[1]+'</i><b>'+n[0]+'</b></div>').join('');
+ $('expRes').innerHTML='<small class="exp-rl">дела сегодня</small>'+['str','int','cha','wil'].map(k=>'<div class="exp-r'+(D[k]?' on':'')+'"><b>'+(D[k]||0)+'</b><span>'+STATS[k][0]+'</span></div>').join('');
+ const fx=[];if(e.wk===d)fx.push('слабость ×3 сегодня');if((S.noRegen||0)>Date.now())fx.push('босс не лечится до '+new Date(S.noRegen).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}));
+ $('expActions').innerHTML=done?'<div class="exp-result"><b>Шаг сделан</b><span>следующий — завтра, после дела на нужную характеристику</span></div>'
+  :EXPO[e.node].map(o=>{const ok=expOk(o);return '<button data-exp="'+o[0]+'"'+(ok?'':' disabled')+'><b>'+o[1]+'</b><span>'+o[4]+'</span><em class="'+(ok?'ok':'')+'">'+(ok?'✓ ':'нужно: ')+expNeed(o)+'</em></button>'}).join('');
  $('expActions').querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>expMove(b.dataset.exp));
- $('expLog').innerHTML=(e.log&&e.log.length?e.log.slice(0,3).map(x=>esc(x)).join('<br>'):'Ресурсы появляются после выполненных реальных дел.');
-}
+ $('expLog').innerHTML=(fx.length?'<b>'+fx.join(' · ')+'</b><br>':'')+(e.log.length?e.log.slice(0,3).map(esc).join('<br>'):'Один шаг в день · 4 шага — +100 золота и бронзовый сундук.')}
 
 /* ================= DAY ROLLOVER ================= */
 const VIDT='Видео на канал: снять, смонтировать, выложить';

@@ -244,10 +244,11 @@ test('partial replacement writes restore the previous save and plans', () => {
 test('expedition state is hydrated, merged and rollback-safe', () => {
   assert.match(html, /<div class="exp-map" id="expMap"/);
   assert.match(html, /exp:\{ch:0,node:0/);
-  assert.ok(html.includes('exp\\.(node|shield|focus|steps|res'));
-  assert.match(html, /const before=dumpO\(\)/);
-  assert.match(html, /if\(!save\(\)\)return restoreO\(before\)/);
-  assert.match(functionSource('expEnsure'), /S\.exp\.res\.str=Math\.max/);
+  assert.ok(!html.includes('exp\\.(node|'), 'step position must not be summed by sync');
+  assert.ok(html.includes('|exp\\.n)$/'));
+  assert.match(functionSource('expMove'), /const before=dumpO\(\)/);
+  assert.match(functionSource('expMove'), /if\(!save\(\)\)return restoreO\(before\)/);
+  assert.match(functionSource('expEnsure'), /Math\.min\(EXPO\.length-1/);
 });
 
 test('backup parsing accepts only plan keys and both imports use rollback-safe replacement', () => {
@@ -299,7 +300,7 @@ test('automatic sync never applies a merge or newer cloud copy that is poorer th
 
 test('control chapter: remote field known, best syncs as max, week closes on 5 days', () => {
   assert.match(html, /'restUndo','ctl'\]\)/);
-  assert.match(html, /\|ctl\\\.best\)\$\//);
+  assert.ok(html.includes('|ctl\\.best|'));
   const ctx = { S: { ctl: { st: '2026-11-01', cd: {}, aw: {}, n: [] } }, today: () => '2026-11-10',
     shift: (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); },
     dDiff: (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5),
