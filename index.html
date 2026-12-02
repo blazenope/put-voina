@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="ctl-206">
+<meta name="pv-build" content="drill-207">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -4261,7 +4261,7 @@ const CPH=[[1,'Почувствовать',['kg','rev','breath'],'Шкала 1�
  [8,'Ступени',['kg','brake','kglift','rev'],'Сжатие на грани вместо паузы',10,20,'стоя'],
  [11,'Контроль',['brake','kglift','rev','breath'],'Без остановок: медленнее, выдох 6, таз отпущен',10,20,'стоя, в приседе']],
  KGCN=['никак','слабо','средне','хорошо','полностью'],
- CDR={kg:['締','Кегель 3/3','медленные + быстрые + отпустить'],brake:['🛑','Тормоз','3×10 резких сжатий · 1 с сжал, 2 с отпустил'],rev:['🌊','Отпустить таз','10 × вдох 4 вниз · выдох 6'],kglift:['🛗','Ступени','30% → 60% → 100% и вниз × 5'],breath:['🌬','Дыхание 4/6','3 мин, без задержек']},
+ CDR={kg:['締','Кегель 3/3','медленные + быстрые + отпустить'],brake:['🛑','Тормоз','3×10 резких сжатий · 1 с сжал, 2 с отпустил'],rev:['🌊','Отпустить таз','10 × вдох 4 вниз · выдох 6'],kglift:['🛗','Ступени','30% → 60% → 100% и вниз × 5'],breath:['🌬','Дыхание 4/6','1–3 мин, без задержек']},
  CTQ=[['ss','Стоп-старт','на 7 из 10 — стоп 20–40 с, дальше',['До секса одной фразой: «иногда буду замедляться — так дольше и тебе лучше».','На 7 из 10 — остановись: замри внутри или выйди.','Медленный выдох на 6, отпусти таз, живот, ягодицы. Не сжимай.','Пауза — не простой: целуй её, шея, грудь, пальцы или куни. Её возбуждение не падает, твоё — падает.','Жди, пока опустится до 4–5 (обычно 20–40 с), и продолжай.','За раз 3–4 паузы. Через пару недель паузы короче, а до 7 доходишь позже.']],
  ['sq','Сжатие на грани','на 7–8 — сильно сжать таз 5–10 с',['Работает после 2–3 недель «Тормоза»: мышца должна сжиматься резко и сильно.','На 7–8 из 10 — резко и сильно сжми тазовое дно, как будто останавливаешь мочу. Держи 5–10 с.','Движение замедли или замри, выдох медленный.','Отпусти полностью и продолжай медленнее.','На 9 уже поздно — тормози раньше.','Запасной вариант: выйди и сам сожми член под головкой, у уздечки, 10 с — возбуждение спадёт.']],
  ['br','Пауза-дыхание','не останавливаясь: медленнее, выдох 6',['Цель недель 11–12: контроль без остановок.','Темп вдвое медленнее, движения глубже, а не быстрее.','Дыши: вдох 4, выдох 6. Быстрое дыхание и задержка разгоняют финиш.','Проверь зажимы: таз, ягодицы, живот, челюсть, кулаки — отпусти.','Внимание на ощущения и на неё, а не на «только бы не кончить».','Почувствовал 7 — ещё медленнее и длиннее выдох, и только если не помогает — стоп-старт.']],
@@ -4575,13 +4575,20 @@ const DRILL={
  bridge:['Мост + Кегель',()=>{let r=[];for(let s=1;s<=3;s++){r=r.concat(rp(15,[['Подход '+s+' · вверх + сжать (#/15)',2,'sq'],['Вниз',2,'']]));if(s<3)r.push(['Отдых',30,''])}return r},'Лёжа на спине, стопы на полу. Поднимаешь таз, наверху сжимаешь ягодицы и тазовое дно, опускаешься. Дыхание обычное.'],
  hips:['Раскрыть таз',()=>[['Поза голубя · левая нога',60,'open'],['Смена',5,''],['Поза голубя · правая нога',60,'open'],['Смена',5,''],['Выпад на колене · левая',45,'open'],['Смена',5,''],['Выпад на колене · правая',45,'open'],['Смена',5,''],['Бабочка: стопы вместе, колени вниз',60,'open']],'Тянешь до лёгкого натяжения, без боли. Дыши медленно, на выдохе отпускай глубже.'],
  posture:['Осанка силы',()=>[['Стойка: стопы на ширине плеч, грудь открыта, плечи вниз',45,'open'],['Подбородок параллельно полу, взгляд вперёд',30,'open'],['Медленно пройдись по комнате с этой осанкой',60,'open'],['Скажи вслух медленно и низко: «Hi, nice to meet you»',15,'open']],'Открытая поза и медленные движения — то, что девушки считывают как спокойную уверенность. Тренируй, пока это не станет привычкой.']};
-function drillSheet(id){const D=DRILL[id];if(!D)return;const ph=D[1](),tot=ph.reduce((a,x)=>a+x[1],0);let iv=null;
- sheet('<h3>'+esc(D[0])+' · '+Math.round(tot/60*10)/10+' мин</h3><p class="mut" style="font-size:13px;line-height:1.5">'+esc(D[2])+'</p><div id="drB"><button class="btn gold" id="drGo" style="width:100%">Старт</button></div><button class="linkbtn" id="drX" style="display:block;margin:10px auto 0">Закрыть</button>');
+function drillSheet(id){const D=DRILL[id];if(!D)return;const BRM=id==='breath';let ph=D[1](),tot=0,iv=null;
+ /* дыхание: 1 / 2 / 3 мин (запоминается S.brM); любую тренировку можно закончить раньше — после 30 с засчитывается */
+ const setL=()=>{if(BRM)ph=rp((S.brM||1)*6,[['Вдох носом · 4',4,'open'],['Выдох · 6',6,'']]);tot=ph.reduce((a,x)=>a+x[1],0);if($('drH'))$('drH').textContent=D[0]+' · '+Math.round(tot/60*10)/10+' мин'};setL();
+ sheet('<h3 id="drH"></h3><p class="mut" style="font-size:13px;line-height:1.5">'+esc(D[2])+'</p>'+(BRM?'<div class="kgcs" id="drM" style="margin-bottom:10px">'+[1,2,3].map(m=>'<button data-m="'+m+'">'+m+' мин</button>').join('')+'</div>':'')+'<div id="drB"><button class="btn gold" id="drGo" style="width:100%">Старт</button></div><button class="linkbtn" id="drX" style="display:block;margin:10px auto 0">Закрыть</button>');setL();
+ const drM=()=>{if($('drM'))$('drM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.m===(S.brM||1)))};drM();
+ if($('drM'))$('drM').querySelectorAll('button').forEach(x=>x.onclick=()=>{S.brM=+x.dataset.m;save();setL();drM();buzz()});
  const stop=()=>{if(iv)clearInterval(iv);iv=null};$('drX').onclick=()=>{stop();closeSheet()};
- $('drGo').onclick=()=>{$('drB').innerHTML='<div class="kgring" id="drR"><b id="drT" style="font-size:15px;padding:0 10px;text-align:center"></b><small id="drN"></small></div><div class="kgbar2"><i id="drP"></i></div>';let k=0,t=0,el=0;
+ const done=()=>{stop();$('drB').innerHTML='<div class="kgring"><b>Готово</b><small>'+esc(D[0])+'</small></div>';if(!dpHas(id))setTimeout(()=>{dpDo(id)},300);else toast('Ещё раз — для себя. Сегодня уже засчитано');setTimeout(closeSheet,1200)};
+ $('drGo').onclick=()=>{if($('drM'))$('drM').remove();$('drB').innerHTML='<div class="kgring" id="drR"><b id="drT" style="font-size:15px;padding:0 10px;text-align:center"></b><small id="drN"></small></div><div class="kgbar2"><i id="drP"></i></div><button class="btn" id="drE" style="width:100%;margin-top:10px" disabled>Закончить ✓ · через 30 с</button>';let k=0,t=0,el=0;
+  $('drE').onclick=()=>{if(el>=30)done()};
   const step=()=>{if(!$('drR')){stop();return}const[lab,dur,cl]=ph[k],r=$('drR');if(t===0){r.style.transitionDuration=Math.min(dur,4)+'s';r.classList.toggle('sq',cl==='sq');r.classList.toggle('open',cl==='open');buzz()}
    $('drT').textContent=lab;$('drN').textContent=(dur-t)+' с';$('drP').style.width=Math.round(el/tot*100)+'%';t++;el++;
-   if(t>=dur){t=0;k++;if(k>=ph.length){stop();$('drB').innerHTML='<div class="kgring"><b>Готово</b><small>'+esc(D[0])+'</small></div>';if(!dpHas(id))setTimeout(()=>{dpDo(id)},300);else toast('Ещё раз — для себя. Сегодня уже засчитано');setTimeout(closeSheet,1200)}}};
+   const e=$('drE');if(e){e.disabled=el<30;e.textContent=el<30?'Закончить ✓ · через '+(30-el)+' с':'Закончить ✓'}
+   if(t>=dur){t=0;k++;if(k>=ph.length)done()}};
   step();iv=setInterval(step,1000)}}
 /* ===== Мужское здоровье: Т-день, либидо-дневник, самопроверка, поллюции, чек-ап ===== */
 DP.push(
