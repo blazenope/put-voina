@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="kegel-long-201">
+<meta name="pv-build" content="kegel-stat-202">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1611,6 +1611,10 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .dchip em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}
 .dchip.on{border-color:var(--okln);color:var(--ink3)}.dchip.on em{color:var(--ok)}
 .kghold{display:flex!important;width:100%!important;justify-content:center;align-items:center}
+.kggr{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:6px}.kggr i{width:12px;height:4px;border-radius:2px;background:var(--edge2)}.kggr i.on{background:var(--grad)}.kgres .kggr b{display:inline;font:600 12px var(--body);color:var(--ink2);margin-left:5px}.kgres div.kggr,.kgres .kggr{background:none;padding:0;flex:none}.kgres>div{min-width:0}
+.kghist{display:flex;align-items:flex-end;gap:6px;height:92px;margin:12px 0 8px;padding:0 2px}.kghist div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.kghist i{display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--grad);opacity:.85}.kghist div:last-child i{opacity:1}.kghist b{font:600 11px var(--body);color:var(--ink);margin-top:3px;order:-1;margin-bottom:3px}.kghist small{font-size:10px;color:var(--ink3);margin-top:3px}
+.kgln{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--edge);font-size:13px}.kgln span{color:var(--ink3)}.kgln b{color:var(--ink);font-weight:600;text-align:right}
 .kgring i.kgc{display:block;font:800 46px/1 var(--disp);font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}.kgring i.kgc:empty{display:none}
 .kgring b{white-space:nowrap;overflow-wrap:normal;font-size:19px}
 .kgst{display:flex;gap:6px;margin:10px 0 4px}.kgst span{flex:1;background:var(--panel2);border-radius:10px;padding:7px 4px;text-align:center;font:11.5px var(--body);color:var(--ink3)}
@@ -4206,11 +4210,11 @@ function renderDrg(){if(!$('drg'))return;const p=drgPow(),i=drgLv(),cur=DRL[i],n
  $('drg').innerHTML='<button class="dstage" id="drgK" title="Погладить дракона">'+drgSvg(i,m[0])+'<span class="dtap">погладь</span></button><div class="drgc"><div class="drgb"><b>'+cur[1]+'</b><small>сила '+p+(nx?' · до «'+nx[1]+'» ещё '+(nx[0]-p):' · максимум')+'</small><div class="gauge g-xp"><i style="width:'+(nx?Math.round((p-cur[0])/(nx[0]-cur[0])*100):100)+'%"></i></div><span class="drgm">настроение: '+m[0]+'</span></div></div>'
   +'<p class="drgld">'+esc(DRLD[i]||'')+'</p><p class="drgsay" id="drgSay">'+esc(m[1])+'</p>';
  {const lb=!!(S.lib||{})[d];$('drgTd').textContent=[kgT,mwT,lb].filter(Boolean).length+'/3';}
- $('drgToday').innerHTML='<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>'+KGL[kl][4]+'×'+(kgTH()||KGL[kl][2])+' с + '+KGL[kl][5]+' быстрых + '+kgLH()+' с · '+(kgTDue()?'<button class="linkbtn" id="kgTsB" style="font-size:12px">тест ›</button>':'тест '+S.kgT.h+' с')+' · серия '+(S.kgStr&&S.kgLast&&shift(today(),-1)<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
+ $('drgToday').innerHTML='<div class="drgrow"><div><b>Кегель · '+(kgN>3?'3/3 +'+(kgN-3):kgN+' / 3')+'</b><small>'+KGL[kl][4]+'×'+(kgTH()||KGL[kl][2])+' с + '+KGL[kl][5]+' быстрых + '+kgLH()+' с · '+(kgTDue()?'<button class="linkbtn" id="kgTsB" style="font-size:12px">тест ›</button>':'<button class="linkbtn" id="kgTsS" style="font-size:12px">тест '+S.kgT.h+' с ›</button>')+' · серия '+(S.kgStr&&S.kgLast&&shift(today(),-1)<=S.kgLast?S.kgStr:0)+' дн.</small><div class="drgw">'+kgWeek()+'</div></div><button class="btn'+(kgT?'':' gold')+'" id="kgBtn">'+(kgT?'3/3 ✓':'Подход')+'</button></div>'
   +'<div class="drgrow"><div><b>Утренний стояк</b><small>признак хорошего сна и кровотока · <button class="linkbtn" id="wdBtn" style="font-size:12px">'+((S.wdD||{})[today()]?'💧 мокрый сон ✓ · отменить':'мокрый сон 💧')+'</button></small><div class="drgw">'+wk+'</div></div><button class="btn'+(mwT?'':' gold')+'" id="mwBtn"'+(mwT?' disabled':'')+'>'+(mwT?'Был ✓':'Был')+'</button></div>'
   +'<div class="drgrow"><div><b>Либидо</b><small>'+((S.lib||{})[d]?'желание '+((S.lib[d].l)||'—')+'/10 · EHS '+((S.lib[d].e)||'—')+'/4':'одна отметка в день')+'</small><div class="lspark">'+libSpark()+'</div></div><button class="btn'+((S.lib||{})[d]?'':' gold')+'" id="libBtn">'+((S.lib||{})[d]?'✓':'Отметить')+'</button></div>'
   +(txDue()?'<div class="drgrow"><div><b>Самопроверка яичек</b><small>раз в месяц · 2 минуты в душе</small></div><button class="btn" id="txBtn">Как</button></div>':'');
- $('kgBtn').onclick=kegelSheet;if($('kgTsB'))$('kgTsB').onclick=e=>{e.stopPropagation();kegelSheet();setTimeout(()=>$('kgTs')&&$('kgTs').click(),50)};
+ $('kgBtn').onclick=kegelSheet;if($('kgTsS'))$('kgTsS').onclick=e=>{e.stopPropagation();kgStatSheet()};if($('kgTsB'))$('kgTsB').onclick=e=>{e.stopPropagation();kegelSheet();setTimeout(()=>$('kgTs')&&$('kgTs').click(),50)};
  $('drgK').onclick=()=>{const A=DRSAY.concat(DRSAY2);let t;do{t=A[Math.floor(Math.random()*A.length)]}while(A.length>1&&t===$('drgSay').textContent);$('drgSay').textContent=t;const k=$('drgK');k.classList.remove('roar');void k.offsetWidth;k.classList.add('roar');buzz();S.drgPet=(S.drgPet||0)+1;save()};
  $('libBtn').onclick=libSheet;if($('txBtn'))$('txBtn').onclick=txSheet;$('wdBtn').onclick=e=>{e.stopPropagation();wetTap()};
  $('mwBtn').onclick=()=>{if((S.mwD||{})[today()])return;S.mwD=S.mwD||{};S.mwD[today()]=1;const ks=Object.keys(S.mwD).sort();while(ks.length>60)delete S.mwD[ks.shift()];S.mw=(S.mw||0)+1;award(5,'wil','',{t:'Утренний стояк отмечен'});save();render()};
@@ -4247,7 +4251,7 @@ function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H0,R0,NS,NF]=L,H=kgTH()||
   +'<div class="kgst"><span><b>'+NS+'×'+H+' с</b>сжатие</span><span><b>'+R+' с</b>отдых</span><span><b>'+NF+'</b>быстрых</span><span><b>'+LH+' с</b>долгое</span></div>'
   +'<p class="kgsub">'+nm+(nx?' · до «'+nx[1]+'» '+(nx[0]-S.kgFull)+' дн.':'')+' · '+(n<3?KGPOS[n].split(',')[0]:'бонус '+(n<6?'+4 XP':'без XP'))+'</p>'
   +'<div id="kgBody"><div class="row2"><button class="btn gold" id="kgTm">С таймером</button><button class="btn" id="kgHd">Сам, кнопкой</button></div>'
-  +'<button class="btn'+(due?' gold':'')+'" id="kgTs" style="width:100%;margin-top:8px">'+(due?'Тест на максимум':'Тест · через '+(7-dDiff(tt.at,today()))+' дн.')+'</button>'
+  +'<button class="btn'+(due?' gold':'')+'" id="kgTs" style="width:100%;margin-top:8px">'+(due?'Тест на максимум':'Тест · '+tt.h+' с · через '+(7-dDiff(tt.at,today()))+' дн.')+'</button>'
   +'<button class="btn" id="kgSelf" style="width:100%;margin-top:8px">✓ Сделал сам, без приложения</button>'
   +'</div>'
   +'<button class="linkbtn" id="kgX" style="display:block;margin:10px auto 0">Закрыть</button>');
@@ -4302,12 +4306,29 @@ function kgTest(fin){const B=$('kgBody'),T=S.kgT||{},num=v=>'<div class="wonum">
  const fastT=()=>{let n=0,st=0,iv=null;B.innerHTML='<div class="wost"><small>Тест 2/2 · быстрые за 10 с</small><div class="wonum"><b id="woN">0</b></div><span id="kgFs">тап = одно сжатие</span>'+(T.fb?'<em>рекорд '+T.fb+'</em>':'')+'</div><button class="btn kghold" id="kgH">Старт</button>';
   const fb=$('kgH');fb.addEventListener('pointerdown',e=>{e.preventDefault();if(st<0)return;if(!st){st=Date.now();fb.textContent='Сжал';kgSfx('fs');iv=setInterval(()=>{if(!$('kgFs')){clearInterval(iv);return}const l=10-Math.floor((Date.now()-st)/1000);$('kgFs').textContent=l>0?l+' с':'стоп';if(l<=0){clearInterval(iv);st=-1;kgSfx('done');buzz();setTimeout(()=>adj(n,'Тест 2/2 · быстрые за 10 с','сжатий',T.fb||0,v=>{fast=v;done()}),500)}},100);return}
    n++;$('woN').textContent=n;kgSfx('fr')});fb.oncontextmenu=e=>e.preventDefault()};
- const done=()=>{const d=today(),o=S.kgT||{},nb=hold>(o.hb||0)&&o.hb,nf=fast>(o.fb||0)&&o.fb,first=!o.at||o.at!==d;
-  S.kgT={h:hold,f:fast,at:d,hb:Math.max(o.hb||0,hold),fb:Math.max(o.fb||0,fast),ph:o.h||0,pf:o.f||0};
-  const H=kgTH(),dh=o.h?hold-o.h:null,df=o.f?fast-o.f:null,sg=x=>x==null?'':' <em class="'+(x>=0?'up':'dn')+'">'+(x>=0?'+':'')+x+'</em>';
+ const done=()=>{const d=today(),o=S.kgT||{},nb=hold>(o.hb||0)&&o.hb,nf=fast>(o.fb||0)&&o.fb,first=!o.at||o.at!==d,hs=Object.assign({},o.hs||{});
+  if(o.at&&o.h&&!hs[o.at])hs[o.at]=[o.h,o.f||0];hs[d]=[hold,fast];const ks=Object.keys(hs).sort();while(ks.length>30)delete hs[ks.shift()];
+  S.kgT={h:hold,f:fast,at:d,hb:Math.max(o.hb||0,hold),fb:Math.max(o.fb||0,fast),ph:o.h||0,pf:o.f||0,hs};
   if(first)award(10+(nb?5:0)+(nf?5:0),'str','',{t:'Кегель: тест'});
-  B.innerHTML='<div class="kgres"><div><b>'+hold+' с'+sg(dh)+'</b><small>удержание'+(nb?' · рекорд':'')+'</small></div><div><b>'+fast+sg(df)+'</b><small>быстрых за 10 с'+(nf?' · рекорд':'')+'</small></div></div><p class="kgsub" style="text-align:center">Рабочее сжатие теперь <b style="color:var(--ink)">'+H+' с</b> · тест засчитан как подход</p><button class="btn gold wobtn" id="kgOk">Готово</button>';
+  B.innerHTML=kgStatH({dh:o.h?hold-o.h:null,df:o.f?fast-o.f:null,nb,nf})+'<button class="btn gold wobtn" id="kgOk">Готово</button><p class="kgsub" style="text-align:center">тест засчитан как подход</p>';
   kgSfx('done');$('kgOk').onclick=()=>fin()}}
+/* итог теста Кегеля: оценка, прогресс, история, что поменялось */
+const KGHG=[[5,'слабо'],[10,'средне'],[20,'хорошо'],[40,'сильно'],[1e9,'железо']],KGFG=[[7,'слабо'],[11,'средне'],[15,'хорошо'],[19,'сильно'],[1e9,'железо']];
+function kgGr(v,G){const i=G.findIndex(x=>v<=x[0]);return '<span class="kggr">'+G.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')+'<b>'+G[i][1]+'</b></span>'}
+function kgStatH(o){o=o||{};const T=S.kgT;if(!T)return '';const hs=T.hs||{[T.at]:[T.h,T.f]},ks=Object.keys(hs).sort(),f0=hs[ks[0]],n=ks.length,
+  sg=x=>x==null?'':' <em class="'+(x>=0?'up':'dn')+'">'+(x>=0?'+':'')+x+'</em>',dd=x=>{const q=x.split('-');return q[2]+'.'+q[1]},
+  L=KGL[kgLv()],H=kgTH(),R=Math.max(L[2],Math.min(H,L[3]+2)),last=ks.slice(-8),mx=Math.max(...last.map(k=>hs[k][0]),1);
+ let pr='';if(n>1){const dh=T.h-f0[0],df=T.f-f0[1],w=dDiff(ks[0],T.at)/7,pc=f0[0]?Math.round(dh/f0[0]*100):0;
+  pr='<div class="kgln"><span>С первого теста ('+dd(ks[0])+')</span><b>'+(dh>=0?'+':'')+dh+' с'+(pc?' ('+(pc>0?'+':'')+pc+'%)':'')+' · быстрые '+(df>=0?'+':'')+df+'</b></div>'
+   +(w>=1?'<div class="kgln"><span>Темп</span><b>'+(dh/w>=0?'+':'')+String(Math.round(dh/w*10)/10).replace('.',',')+' с в неделю</b></div>':'')}
+ return '<div class="kgres"><div><b>'+T.h+' с'+sg(o.dh)+'</b><small>удержание'+(o.nb?' · рекорд':'')+'</small>'+kgGr(T.h,KGHG)+'</div><div><b>'+T.f+sg(o.df)+'</b><small>быстрых за 10 с'+(o.nf?' · рекорд':'')+'</small>'+kgGr(T.f,KGFG)+'</div></div>'
+  +(n>1?'<div class="kghist">'+last.map(k=>'<div><i style="height:'+Math.max(6,Math.round(hs[k][0]/mx*100))+'%"></i><b>'+hs[k][0]+'</b><small>'+dd(k)+'</small></div>').join('')+'</div>':'')
+  +'<div class="kgln"><span>Рекорд</span><b>'+T.hb+' с · '+T.fb+' быстрых</b></div>'+pr
+  +'<div class="kgln"><span>Тестов</span><b>'+n+'</b></div>'
+  +'<div class="kgln"><span>Подход теперь</span><b>'+L[4]+'×'+H+' с · отдых '+R+' с · долгое '+kgLH()+' с</b></div>'
+  +'<div class="kgln"><span>Следующий тест</span><b>'+dd(shift(T.at,7))+'</b></div>'}
+function kgStatSheet(){sheet('<h3>締 Тест Кегеля</h3>'+kgStatH()+'<div class="row2" style="margin-top:12px"><button class="btn" id="kgSx">Закрыть</button><button class="btn gold" id="kgSt">Пройти тест</button></div>');
+ $('kgSx').onclick=closeSheet;$('kgSt').onclick=()=>{closeSheet();setTimeout(()=>{kegelSheet();setTimeout(()=>$('kgTs')&&$('kgTs').click(),50)},250)}}
 $('kgBar').onclick=kegelSheet;
 
 const KINKS=[['Стоп-слово','Не кинк, а фундамент всех кинков. «Красный» — стоп, «жёлтый» — помедленнее. Без него никакой экзотики.'],
