@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="expedition-186">
+<meta name="pv-build" content="expedition-187">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1681,7 +1681,6 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
       <div class="hc"><div class="spr" id="heroSpr"></div>
         <div class="hci"><h3 id="heroRank"></h3><div class="mut" id="heroLvl"></div><div class="gauge g-xp"><i id="heroXp"></i></div><div class="mut sm" id="heroNext"></div></div></div>
       <div id="trial"></div>
-      <button class="btn" id="heroFc" style="width:100%;margin-top:10px">🔮 Прогноз: где я буду через месяц</button>
     </section>
     <section class="pnl"><div class="ttl"><h2>Снаряжение</h2><span class="c" id="eqSum"></span></div><div id="eqBox"></div></section>
     <section class="pnl"><div class="ttl"><h2>Характеристики</h2></div><div id="stats"></div></section>
@@ -5013,7 +5012,7 @@ function navBack(){if(!$('sheet').classList.contains('hide')){closeSheet();retur
   if(on){ar.style.opacity=Math.min(1,dx/90);ar.style.transform='translate('+Math.min(60,dx/2)+'px,-50%) scale('+(dx>80?1.15:1)+')';ar.style.top=y0+'px'}},{passive:true});
  const end=()=>{if(x0!=null&&on&&dx>80)navBack();x0=null;on=false;ar.style.opacity=0;ar.style.transform='translate(0,-50%)'};
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',()=>{dx=0;end()},{passive:true})}
-$('heroFc').onclick=()=>{buzz();fcSheet()};$('hudSet').onclick=()=>go('set');$('setBack').onclick=()=>{if(!navBack())go(UIS.back||'day')};$('hudMe').onclick=()=>heroSeg('me');$('hudGold').onclick=()=>go('shop');
+$('hudSet').onclick=()=>go('set');$('setBack').onclick=()=>{if(!navBack())go(UIS.back||'day')};$('hudMe').onclick=()=>heroSeg('me');$('hudGold').onclick=()=>go('shop');
 
 /* ===== общий рендер: «Сегодня» и шапка всегда, остальные вкладки — когда открыты ===== */
 const SCRR={path:renderPath,drg:renderDrgTab,hero:renderHeroTab,shop:renderShopTab,set:renderSet};let DIRTY=new Set(Object.keys(SCRR));
