@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="rank-208">
+<meta name="pv-build" content="squat-209">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1963,7 +1963,7 @@ const regenOf=ch=>REGEN[ch%NB]*(1+circ(ch)*.25);
 const baseHp=ch=>Math.round(CHAPTERS[ch%NB][2]*(1+circ(ch)*.5));
 const bossOf=ch=>{const c=CHAPTERS[ch%NB],mx=ch===S.camp.ch&&S.camp.mx?S.camp.mx:baseHp(ch);return [ch<NB?c[0]:c[0]+' · круг '+(circ(ch)+1),c[1],mx,c[3]]};
 
-const ACTIONS=['Встань и выйди из комнаты','20 отжиманий или приседаний','Умой лицо холодной водой','Выйди на улицу','Выпей стакан воды','Напиши кому-нибудь','Включи немецкий урок','Положи телефон в другую комнату','Сделай один квест из списка','Приберись на столе 3 минуты'];
+const ACTIONS=['Встань и выйди из комнаты','20 отжиманий или глубоких приседаний','Умой лицо холодной водой','Выйди на улицу','Выпей стакан воды','Напиши кому-нибудь','Включи немецкий урок','Положи телефон в другую комнату','Сделай один квест из списка','Приберись на столе 3 минуты'];
 const HALT={'Голоден':'Поешь что-нибудь нормальное','Злюсь':'Выйди, пройдись быстрым шагом 5 минут','Одиноко':'Напиши или позвони кому-нибудь','Устал':'Ляг без телефона, телефон в другой комнате'};
 const TRIGS=['Скука','Стресс','Одиночество','Телефон в кровати','Не спится','Соцсети','Усталость','Флирт с девушкой','Другое'],TFL='Флирт с девушкой';
 const BUFFS=[
@@ -2691,7 +2691,7 @@ const dtKey=d=>d.dataset.k||((d.parentElement&&d.parentElement.closest('[id]'))|
 const DEW=[['der Termin','встреча, приём'],['die Bewerbung','заявка на работу'],['die Wohnung','квартира'],['sich bewerben','подавать заявку'],['der Lebenslauf','резюме'],['die Erfahrung','опыт'],['zuverlässig','надёжный'],['die Ausbildung','профобучение'],['der Antrag','заявление'],['die Frist','срок'],['erledigen','сделать, уладить'],['sich kümmern um','заботиться о'],['die Unterlagen','документы'],['der Vertrag','договор'],['vereinbaren','договориться'],['gelassen','спокойный'],['die Geduld','терпение'],['der Fortschritt','прогресс'],['übernehmen','взять на себя'],['die Gelegenheit','возможность']];
 const CHECKS=[['energy','Сколько сейчас энергии? 1 — пусто, 10 — горы сверну.','s',5,'wil',9,21],['stress','Насколько ты сейчас напряжён? 1 — спокоен, 10 — на пределе.','s',5,'wil',9,23],
  ['water','Выпей стакан воды.','d',5,'wil',9,21],['breath','Минута медленного дыхания: вдох на 4, выдох на 6. Спокойно, без усилия.','d',10,'wil',9,23],
- ['move','Встань: 10 приседаний или минуту потянись.','d',10,'str',9,20],['walk','Выйди на улицу хотя бы на 10 минут.','d',15,'str',10,19],
+ ['move','Встань: 10 глубоких приседаний или минуту потянись.','d',10,'str',9,20],['walk','Выйди на улицу хотя бы на 10 минут.','d',15,'str',10,19],
  ['tidy','5 минут уборки: стол, кровать или пол.','d',10,'wil',10,21],['body','Разожми челюсть, опусти плечи, выпрямись.','d',5,'wil',9,23],
  ['deword','Немецкое слово: {w}. Напиши с ним одну фразу.','t',10,'int',9,21],['focus','Какое одно дело сейчас самое важное?','t',10,'int',9,15],
  ['msg','Напиши кому-нибудь пару тёплых слов.','d',10,'cha',11,21],['grat','За что ты сегодня благодарен?','t',10,'wil',15,23],
@@ -2753,7 +2753,7 @@ function checkClean(){const d=cleanDays();S.days[today()]='c';if(S.fell){S.phoen
 /* ================= СРЫВ: психология возврата (Марлатт: эффект нарушения воздержания; DBT: анализ цепочки; самосострадание) ================= */
 const VULN=['Устал','Недоспал','Одиноко','Скучно','Стресс','Возбуждён','Голоден','Злюсь'];
 const FIRSTS=['Фото/замеры себя','Трогал себя «просто так»','Телефон в кровати','Рилсы/соцсети','«Просто посмотреть» картинки','Лежал без дела','Один дома вечером','Не спал допоздна','Алкоголь','Другое'];
-const FIRSTFIX={'Фото/замеры себя':'не фоткаю и не меряю, сразу выхожу из комнаты','Трогал себя «просто так»':'руки заняты: встаю, умываюсь холодной водой, иду на кухню','Телефон в кровати':'телефон заряжается в другой комнате, в кровати только сон','Рилсы/соцсети':'закрываю приложение и включаю немецкий подкаст','«Просто посмотреть» картинки':'закрываю вкладку на первой картинке и жму «Тянет!»','Лежал без дела':'встаю и делаю 10 приседаний или выхожу на улицу','Один дома вечером':'вечером выхожу из дома или звоню кому-нибудь','Не спал допоздна':'в 23:30 телефон на зарядку, свет выключен','Алкоголь':'не пью, когда вечер один'};
+const FIRSTFIX={'Фото/замеры себя':'не фоткаю и не меряю, сразу выхожу из комнаты','Трогал себя «просто так»':'руки заняты: встаю, умываюсь холодной водой, иду на кухню','Телефон в кровати':'телефон заряжается в другой комнате, в кровати только сон','Рилсы/соцсети':'закрываю приложение и включаю немецкий подкаст','«Просто посмотреть» картинки':'закрываю вкладку на первой картинке и жму «Тянет!»','Лежал без дела':'встаю и делаю 10 глубоких приседаний или выхожу на улицу','Один дома вечером':'вечером выхожу из дома или звоню кому-нибудь','Не спал допоздна':'в 23:30 телефон на зарядку, свет выключен','Алкоголь':'не пью, когда вечер один'};
 const REPAIR=[['Душ и чистая одежда',10],['Прогулка 15 минут',15],['Нормально поесть',10],['Написать или позвонить кому-то',15],['Телефон в другую комнату',10],['Лечь спать до 23:30',15]];
 const KIND=['Я сорвался, но я не сломан. Это был эпизод, а не моя суть.','Так бывает у всех, кто меняет сильную привычку. Я не исключение и не провал.','Я сделал плохо — это вина, она помогает. «Я плохой» — это стыд, он толкает назад. Выбираю вину.','Что я сказал бы другу? «Бывает. Что сделаешь завтра?» Себе говорю так же.'];
 const lapses=()=>Array.isArray(S.lapses)?S.lapses:(S.lapses=[]);
@@ -3031,10 +3031,9 @@ function renderHunt(){const el=$('huBox');if(!el)return;const H=huS(),bc=huBC(),
  h+='<div class="lbl">Быстро отметить</div><div class="bgrid">'+HQ.map(q=>'<button class="hqb" data-q="'+q[0]+'"><i>'+q[1]+'</i><b>'+q[2]+'</b><small>+'+q[3]+' XP</small></button>').join('')+'</div>';
  if(F.tries)h+='<div class="lbl">Твоя статистика</div><div class="hubc"><div><b>'+F.tries+'</b><small>попыток</small></div><div><b>'+F.dates+'</b><small>свиданий</small></div><div><b>'+F.rej+'</b><small>отказов</small></div></div>'+(F.dates?'<p class="mut" style="font-size:12.5px;margin:6px 0 0">1 свидание ≈ '+Math.max(1,Math.round(F.tries/F.dates))+' попыток. </p>':'');
  const done=H.c.filter(c=>c.out||c.stg==='sex');if(done.length)h+='<details class="hint"><summary>Архив · '+done.length+'</summary>'+done.map(c=>'<button class="hur off" data-h="'+c.id+'"><i>'+(c.out?'✖':'🔥')+'</i><div><b>'+esc(c.n)+'</b><small>'+(c.out?'отказ':'было')+'</small></div></button>').join('')+'</details>';
- h+='<button class="linkbtn" id="huBc0" style="display:block;margin:10px auto 0">Было до приложения: '+(+H.bc0||0)+' ✎</button>';
  el.innerHTML=h;$('huAdd').onclick=huAdd;el.querySelectorAll('[data-gw]').forEach(b=>b.onclick=()=>sxGirlSheet(b.dataset.gw));el.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{buzz();huAct('again',30,1);save();render();toast('Позвал '+b.dataset.ag+' · +30 XP')});el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>huSheet(b.dataset.h));
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=HQ.find(x=>x[0]===b.dataset.q);buzz();huAct(q[0],q[3],q[0]!=='date');save();render();toast(q[1]+' '+q[2]+' · +'+q[3]+' XP')});
- $('huBc0').onclick=()=>{const v=parseInt(prompt('Сколько девушек было до приложения?',H.bc0||0),10);if(v>=0&&v<1000){H.bc0=v;save();render()}};
+if($('huBc0')) $('huBc0').onclick=()=>{const v=parseInt(prompt('Сколько девушек было до приложения?',H.bc0||0),10);if(v>=0&&v<1000){H.bc0=v;save();render()}};
  const c=$('huCnt');if(c)c.textContent='body count '+bc}
 function renderSxGirls(){const el=$('sxGirls');if(!el)return;const pD=S.sx.pDel||[];sxE().forEach(e=>{if(e.who&&!sxPGet(e.who)&&!pD.includes(e.who.toLowerCase()))sxPEnsure(e.who)});const L=sxNames().map(n=>[sxPGet(n),sxPSt(n)]).filter(x=>x[0]);
  el.innerHTML='<div class="lbl">Девушки <span class="mut">(только на телефоне)</span></div><div class="sxgl">'+L.map(([p,t])=>'<button class="sxg'+(p.st==='on'?'':' off')+'" data-g="'+esc(p.n)+'"><b>'+esc(p.n)+'</b><small>'+(t.nights?t.nights+' '+plural(t.nights,'ночь','ночи','ночей'):'без ночей')+(t.rate?' · '+t.rate.toFixed(1)+'★':'')+'</small><small>'+(p.st==='on'?(t.last?sxAgo(t.last):'новая'):(SXST.find(x=>x[0]===p.st)||['',''])[1])+'</small></button>').join('')+'<button class="sxg add" id="sxGAdd"><b>+</b><small>девушка</small></button></div>';
@@ -3270,7 +3269,7 @@ $('loveScrolls').onclick=scrollList;
 /* ================= STORM (DBT) ================= */
 
 const EMOX={
- 'Злость':[['Выпусти пар телом','Отжимания или приседания до жжения, подушку в кулаки, быстрая ходьба 10 минут. Тело переработает адреналин. Никаких сообщений, пока злость выше 5.'],['Тише и медленнее','Говори тише и медленнее, чем хочется. Злость на человека? Напиши черновик и не отправляй до утра.']],
+ 'Злость':[['Выпусти пар телом','Отжимания или глубокие приседания до жжения, подушку в кулаки, быстрая ходьба 10 минут. Тело переработает адреналин. Никаких сообщений, пока злость выше 5.'],['Тише и медленнее','Говори тише и медленнее, чем хочется. Злость на человека? Напиши черновик и не отправляй до утра.']],
  'Тревога':[['Земля под ногами','5–4–3–2–1: назови 5 вещей, которые видишь, 4 — которые слышишь, 3 — что чувствует тело, 2 запаха, 1 вкус. Тревога живёт в будущем, это возвращает в «сейчас».'],['Один шаг на завтра','Тревожит переезд, Jobcenter, деньги? Выпиши каждую тревогу и одно действие на завтра для неё. Остальное — не сегодня.']],
  'Пустота':[['Подвинь телом','Пустоту не передумать — её двигают телом: умыться холодной водой, выйти на улицу на 10 минут, нормально поесть.'],['Один контакт','Напиши одному человеку что угодно: мем, «как ты?». Пустота сжимается от живого контакта.']],
  'Обида':[['Чего я хотел?','Обида — это неудовлетворённая потребность. Чего я на самом деле хотел: уважения, внимания, честности? Можно ли попросить это прямо?'],['Сутки на решение','Не мсти и не закрывайся. Дай себе сутки, потом реши, говорить ли. Решения на пике обиды почти всегда плохие.']],
@@ -3436,7 +3435,7 @@ const SURF=[
    const upd=()=>$('sfGo').disabled=!(r.size||$('sfYN').value.trim());mchips($('sfY'),['Живая девушка','Энергия и сила','Самоуважение','Канал и видео','Немецкий и работа','Свобода от экрана','Нормальный сон'],r,upd);$('sfYN').oninput=upd;
    $('sfGo').onclick=()=>{if(FB.lock)return;FB.lock=1;S.why=S.why||{};r.forEach(x=>S.why[x]=(S.why[x]||0)+1);const n=$('sfYN').value.trim();if(n)S.whyNote=n;sfDown(.10,true,'Твоя причина сильнее волны');setTimeout(surfNext,700)}}},
  {k:'Шаг 7 · Не сейчас',t:'Не «никогда», а «не сейчас»',d:'Обещать себе вечность тяжело. Пообещай только ближайшие 15 минут. Потом решишь заново — и почти всегда волны уже не будет.',
-  run:b=>{const tips=[];if(fTrig===TFL)tips.push('Ответь ей коротко и тепло — и позови встретиться: «Пойдём на этой неделе на кофе или прогулку?»','Не переписывайся из кровати: встань, включи свет. После ответа — телефон на 15 минут в другую комнату.','Остаток заряда — в 20 приседаний или прохладный душ. Возбуждение без действий — не срыв.');if(fTrig&&S.ifthen&&S.ifthen[fTrig])tips.push('Твой план на «'+fTrig+'»: '+S.ifthen[fTrig]);if(fHalt&&HALT[fHalt])tips.push('Сейчас тебе нужно: '+HALT[fHalt].toLowerCase());
+  run:b=>{const tips=[];if(fTrig===TFL)tips.push('Ответь ей коротко и тепло — и позови встретиться: «Пойдём на этой неделе на кофе или прогулку?»','Не переписывайся из кровати: встань, включи свет. После ответа — телефон на 15 минут в другую комнату.','Остаток заряда — в 20 глубоких приседаний или прохладный душ. Возбуждение без действий — не срыв.');if(fTrig&&S.ifthen&&S.ifthen[fTrig])tips.push('Твой план на «'+fTrig+'»: '+S.ifthen[fTrig]);if(fHalt&&HALT[fHalt])tips.push('Сейчас тебе нужно: '+HALT[fHalt].toLowerCase());
    b.innerHTML=(tips.length?'<div class="sfob"><span>'+tips.map(esc).join('<br>')+'</span></div>':'')+'<button class="btn gold" id="sfGo" style="width:100%">Договорились: не сейчас</button>';
    $('sfGo').onclick=()=>{if(FB.lock)return;FB.lock=1;sfDown(.08,true,'15 минут — и ты свободен');setTimeout(surfEnd,700)}}}];
 function sfCol(L){return 'hsl('+Math.round(215+L*1.4)%360+' 46% 38%)'}
@@ -4047,14 +4046,14 @@ const FUN=[
  ['f_pet','Гладил дракона','撫','Погладить дракона 50 раз',()=>(S.drgPet||0)>=50],
  ['f_stone','Каменный','石','Индекс твёрдости 75%+',()=>{try{return stoneIdx()>=75}catch(e){return false}}],
  ['f_dp100','Дрессировщик','訓','100 тренировок дракона',()=>(S.dpN||0)>=100],
- ['f_wo10','Додзё','道','10 тренировок «отжимания + приседания»',()=>((S.wo||{}).n||0)>=10],
+ ['f_wo10','Додзё','道','10 тренировок «отжимания + глубокие приседания»',()=>((S.wo||{}).n||0)>=10],
  ['f_ctl7','Ручной тормоз','制','7 дней курса «Контроль»',()=>Object.keys((S.ctl||{}).cd||{}).length>=7],
  ['f_ctl12','Мастер контроля','制','Курс «Контроль» 12 недель',()=>!!(S.ctl||{}).fin],
  ['f_ctl10','Марафонец','長','10+ минут до финиша',()=>((S.ctl||{}).best||0)>=10],
  ['f_ctlx2','Вдвое дольше','倍','Вдвое дольше, чем на старте',()=>{const C=S.ctl||{};return !!(C.b&&C.b.m>0&&(C.best||0)>=C.b.m*2)}],
  ['f_pu50','Полтинник','五','50 отжиманий подряд',()=>(((S.wo||{}).pu||{}).best||0)>=50],
  ['f_pu100','Сотка','百','100 отжиманий за день',()=>Object.values((S.wo||{}).h||{}).some(x=>(x.pu||0)>=100)],
- ['f_sq1k','Железные ноги','脚','1000 приседаний всего',()=>(((S.wo||{}).sq||{}).tot||0)>=1000],
+ ['f_sq1k','Железные ноги','脚','1000 глубоких приседаний всего',()=>(((S.wo||{}).sq||{}).tot||0)>=1000],
  ['f_naked','Свободный дракон','裸','30 ночей голым сном',()=>(S.nkN||0)>=30],
  ['f_hunt','Гроза леса','狩','10 охот дракона',()=>(S.huntN||0)>=10],
  ['f_oath','Слово самурая','誓','Сдержать 3 обязательства',()=>(S.cmWon||0)>=3],
@@ -4603,11 +4602,11 @@ DP.push(
  ['flirt','😉','Взгляд или комплимент','Поймай взгляд девушки и улыбнись — или скажи кому-нибудь искренний комплимент.','Маленький шаг флирта каждый день снимает страх и держит желание направленным на живых людей. Засчитывается и в Линию Сердца.',8,'cha',{m:1,f:1},'o'],
  ['kglift','🛗','Кегель-лифт','С таймером: сжатие в три «этажа» — 30% → 60% → 100%, задержка и так же вниз.','Тонкий контроль тазового дна: не просто «сжал-отпустил», а управление силой. Это и есть контроль длительности.',8,'str',{e:3},'o'],
  ['kghold','⏳','Удержание 30 с','С таймером: 3 раза по 30 секунд лёгкого сжатия (~40% силы), отдых 30 секунд. Дыхание обычное.','Выносливость тазового дна: медленные мышечные волокна помогают эрекции держаться долго.',8,'str',{e:2,h:1},'o'],
- ['redir','💪','Перенаправление','Возбудился или тянет — 20 приседаний или отжиманий с таймером.','Возбуждение — это адреналин и кровь к мышцам. Нагрузка за минуту переводит его в силу, а тягу — в ноль.',6,'str',{f:1,e:1},'o']);
+ ['redir','💪','Перенаправление','Возбудился или тянет — 20 глубоких приседаний или отжиманий с таймером.','Возбуждение — это адреналин и кровь к мышцам. Нагрузка за минуту переводит его в силу, а тягу — в ноль.',6,'str',{f:1,e:1},'o']);
 Object.assign(DRILL,{
  kglift:['Кегель-лифт',()=>rp(5,[['Этаж 1 · 30% (#/5)',2,'sq'],['Этаж 2 · 60%',2,'sq'],['Этаж 3 · 100%, держи',3,'sq'],['Вниз · 60%',2,'sq'],['Вниз · 30%',2,'sq'],['Отпусти полностью',4,'']]),'Представь лифт: тазовое дно поднимается по этажам и так же плавно опускается. Живот и ягодицы расслаблены.'],
  kghold:['Удержание 30 с',()=>rp(3,[['Лёгкое сжатие ~40% · держи (#/3)',30,'sq'],['Отдых',30,'']]),'Не на максимум — примерно на 40% силы, но долго. Дыхание обычное, не задерживай.'],
- redir:['Перенаправление',()=>[['20 приседаний или отжиманий в своём темпе',60,'open'],['Встряхни руки, медленный выдох',15,'']],'Возбуждение — в мышцы. Темп свой, без рывков.'],
+ redir:['Перенаправление',()=>[['20 глубоких приседаний или отжиманий в своём темпе',60,'open'],['Встряхни руки, медленный выдох',15,'']],'Возбуждение — в мышцы. Темп свой, без рывков.'],
  brake:['Тормоз',()=>{let r=[];for(let s=1;s<=3;s++){r=r.concat(rp(10,[['Серия '+s+'/3 · сжал резко (#/10)',1,'sq'],['Отпусти полностью',2,'']]));if(s<3)r.push(['Отдых',20,''])}return r},'Резко на максимум — и сразу полностью отпустить. Живот и ягодицы не участвуют.']});
 DP.push(['brake','🛑','Тормоз','3 серии по 10 резких сжатий: 1 с сжал, 2 с отпустил, отдых 20 с.','',8,'str',{e:3},'o']);
 function tDay(d){return ['sleep','lift','sun','prot','noalc'].filter(x=>dpHas(x,d)).length}
@@ -4659,7 +4658,7 @@ function pelSheet(){sheet('<h3>Таз</h3>'+['bridge','rev','hips'].map(id=>{con
 function dpMark(id){const e=DP.find(x=>x[0]===id),d=today();if(!e||dpDay(d).includes(id))return;S.dpH[d]=dpDay(d).concat(id);S.dpS=S.dpS||{};Object.entries(e[7]).forEach(([k,v])=>S.dpS[k]=(S.dpS[k]||0)+v);S.dp=(S.dp||0)+Object.values(e[7]).reduce((a,b)=>a+b,0)*2;S.dpN=(S.dpN||0)+1}
 
 /* ===== 道場 Додзё (02.12.2026): отжимания + приседания. Цифры от теста максимума, 3 формата по кругу + тест раз в неделю, прогрессия «Подходов», финиш для таза. S.wo ===== */
-const WOK={pu:['Отжимания на упорах','отжиманий'],sq:['Приседания','приседаний']};
+const WOK={pu:['Отжимания на упорах','отжиманий'],sq:['Глубокие приседания','глубоких приседаний']};
 const WOF={set:['Подходы'],lad:['Лестница'],emom:['EMOM'],test:['Тест']},WOROT=['set','lad','emom'];
 const WFIN={bridge:['Мост + Кегель','🌉',()=>{let r=[];for(let s=1;s<=2;s++){r=r.concat(rp(12,[['Мост '+s+'/2 · вверх + сжать (#/12)',2,'sq'],['Вниз',2,'']]));if(s<2)r.push(['Отдых',20,''])}return r}],
  rev:['Обратный Кегель','🌊',()=>rp(8,[['Вдох 4 · отпусти таз (#/8)',4,'open'],['Выдох 6',6,'']])],
@@ -4667,22 +4666,22 @@ const WFIN={bridge:['Мост + Кегель','🌉',()=>{let r=[];for(let s=1;s
 const mmss=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
 function wo(){const w=S.wo=S.wo||{};w.pu=w.pu||{};w.sq=w.sq||{};w.h=w.h||{};return w}
 const woDay=d=>wo().h[d||today()]||{};
-function woOn(d){const h=woDay(d);return (h.n||0)>0||((h.pu||0)+(h.sq||0)/2)>=50}
+function woOn(d){const h=woDay(d);return (h.n||0)>0||((h.pu||0)+(h.sq||0)*.7)>=50}
 const woFromMx=(k,m)=>Math.max(k==='pu'?3:5,Math.round(m*(k==='pu'?.5:.5)));
-function woW(k){const e=wo()[k];return e.w||(e.mx?woFromMx(k,e.mx):(k==='pu'?10:20))}
+function woW(k){const e=wo()[k];return e.w||(e.mx?woFromMx(k,e.mx):(k==='pu'?10:15))}
 const woLadN=()=>Math.max(4,Math.min(15,Math.round(woW('pu')*.6)));
 const woEm=k=>Math.max(k==='pu'?3:5,Math.round(woW(k)*.6));
 function woFmt(){const w=wo(),d=today();if(w.pick&&w.pick.d===d&&WOF[w.pick.f])return w.pick.f;if(!w.pu.mx||!w.t||dDiff(w.t,d)>=7)return 'test';return WOROT[(w.rot||0)%3]}
 function woFin(){const L=['bridge','rev','hips'],i=Math.floor(parseD(today()).getTime()/864e5)%3;for(let j=0;j<3;j++){const id=L[(i+j)%3];if(!dpHas(id))return id}return L[i]}
 function woPlan(f){const P=woW('pu'),Q=woW('sq'),st=[];
  if(f==='set')for(let r=1;r<=5;r++){st.push({t:'rep',k:'pu',n:P,lab:'Круг '+r+'/5',last:r===5});st.push({t:'rep',k:'sq',n:Q,lab:'Круг '+r+'/5',last:r===5});if(r<5)st.push({t:'rest',s:60})}
- if(f==='lad'){const N=woLadN();for(let k=1;k<=N;k++){st.push({t:'rung',pu:k,sq:2*k,lab:'Ступень '+k+'/'+N});if(k<N)st.push({t:'rest',s:k<=N/2?15:25})}}
+ if(f==='lad'){const N=woLadN();for(let k=1;k<=N;k++){st.push({t:'rung',pu:k,sq:Math.round(1.5*k),lab:'Ступень '+k+'/'+N});if(k<N)st.push({t:'rest',s:k<=N/2?15:25})}}
  if(f==='emom'){const X=woEm('pu'),Y=woEm('sq');for(let m=1;m<=12;m++)st.push({t:'emom',k:m%2?'pu':'sq',n:m%2?X:Y,s:60,lab:'Минута '+m+'/12'})}
  if(f==='test'){st.push({t:'max',k:'pu',lab:'Тест 1/2'});st.push({t:'rest',s:120});st.push({t:'max',k:'sq',lab:'Тест 2/2'})}
  return st}
-function woMin(f){const P=woW('pu'),Q=woW('sq'),N=woLadN();return Math.round((f==='set'?(5*(P*2.5+Q*2.2)+240)/60:f==='lad'?(N*(N+1)/2*2.5+N*(N+1)*2.2+(N-1)*20)/60:f==='emom'?12:5)+2)}
+function woMin(f){const P=woW('pu'),Q=woW('sq'),N=woLadN();return Math.round((f==='set'?(5*(P*2.5+Q*3)+240)/60:f==='lad'?(N*(N+1)/2*2.5+N*(N+1)*.75*3+(N-1)*20)/60:f==='emom'?12:5)+2)}
 function woDesc(f){const w=wo();
- return f==='set'?'5 кругов: '+woW('pu')+' отжиманий + '+woW('sq')+' приседаний · отдых 60 с':f==='lad'?'Ступени 1 → '+woLadN()+': отжимания + приседания ×2':f==='emom'?'12 минут: в начале минуты '+woEm('pu')+' отжиманий / '+woEm('sq')+' приседаний':(w.pu.mx?'Отжимания и приседания на максимум · прошлый '+w.pu.mx+' / '+(w.sq.mx||'—'):'Сначала тест: отжимания и приседания на максимум')}
+ return f==='set'?'5 кругов: '+woW('pu')+' отжиманий + '+woW('sq')+' глубоких приседаний · отдых 60 с':f==='lad'?'Ступени 1 → '+woLadN()+': отжимания + глубокие приседания ×1,5':f==='emom'?'12 минут: в начале минуты '+woEm('pu')+' отжиманий / '+woEm('sq')+' глубоких приседаний':(w.pu.mx?'Отжимания и глубокие приседания на максимум · прошлый '+w.pu.mx+' / '+(w.sq.mx||'—'):'Сначала тест: отжимания и глубокие приседания на максимум')}
 function woWeek(){const d=today(),k=(parseD(d).getDay()+6)%7,mon=shift(d,-k),h=wo().h;let n=0,r=0;for(let i=0;i<=k;i++){const x=h[shift(mon,i)];if(x){if(x.n)n++;r+=(x.pu||0)+(x.sq||0)}}return{mon,n,r}}
 function woPrune(){const h=wo().h,ks=Object.keys(h).sort();while(ks.length>120)delete h[ks.shift()]}
 function renderWo(){const el=$('woBox');if(!el)return;const w=wo(),d=today(),f=woFmt(),h=woDay(d),done=(h.n||0)>0,W=woWeek(),fin=WFIN[woFin()];
@@ -4692,9 +4691,9 @@ function renderWo(){const el=$('woBox');if(!el)return;const w=wo(),d=today(),f=w
   +'<p class="wodesc">'+woDesc(f)+' · финиш: '+fin[0]+'</p>'
   +'<button class="btn'+(done?'':' gold')+' wogo" id="woGo">'+(done?'Ещё раз':'Начать')+'</button>'
   +'<div class="wofmt">'+Object.keys(WOF).map(k=>'<button data-f="'+k+'" class="'+(k===f?'on':'')+'">'+WOF[k][0]+'</button>').join('')+'</div></div>'
-  +'<div class="wost3"><div><b>'+(w.pu.best||'—')+'</b><small>отжиманий подряд</small></div><div><b>'+(w.sq.best||'—')+'</b><small>приседаний подряд</small></div><div><b>'+W.r+'</b><small>повторений за неделю</small></div></div>'
+  +'<div class="wost3"><div><b>'+(w.pu.best||'—')+'</b><small>отжиманий подряд</small></div><div><b>'+(w.sq.best||'—')+'</b><small>глубоких подряд</small></div><div><b>'+W.r+'</b><small>повторений за неделю</small></div></div>'
   +'<div class="wobars">'+bars.map(([dd,v,s],i)=>'<div class="'+(i===6?'td':'')+'"><i style="height:'+(v?Math.max(6,Math.round(v/mx*100)):3)+'%" class="'+(s?'s':v?'q':'')+'"></i><small>'+'ВсПнВтСрЧтПтСб'.substr(parseD(dd).getDay()*2,2)+'</small></div>').join('')+'</div>'
-  +'<div class="row2"><button class="btn" id="woQp">+ отжимания</button><button class="btn" id="woQs">+ приседания</button></div>';
+  +'<div class="row2"><button class="btn" id="woQp">+ отжимания</button><button class="btn" id="woQs">+ глубокие присед.</button></div>';
  $('woGo').onclick=()=>woRun(f);$('woQp').onclick=()=>woQuick('pu');$('woQs').onclick=()=>woQuick('sq');
  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{w.pick={d,f:b.dataset.f};save();renderWo();buzz()})}
 /* раннер: один лист, шаги rep/rung/rest/emom/max/fin/tm */
@@ -4712,7 +4711,7 @@ function woDraw(){const R=WOR;if(!R)return;const s=R.st[R.i],M=$('woM');if(!M||!
  if(s.t==='rep'||s.t==='max'){const e=wo()[s.k];R.adj=s.t==='max'?(e.mx||woW(s.k)*2):s.n;
   M.innerHTML='<div class="wost"><small>'+esc(s.lab)+(s.last?' · сколько сможешь':'')+'</small>'+num(R.adj)+'<span>'+(s.t==='max'?WOK[s.k][0]+' на максимум':WOK[s.k][1])+'</span>'+(s.t==='max'&&e.best?'<em>рекорд '+e.best+'</em>':'')+'</div><button class="btn gold wobtn" id="woOk">Готово</button>'+nxp;
   M.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{R.adj=Math.max(0,R.adj+ +b.dataset.a);$('woN').textContent=R.adj;buzz()});$('woOk').onclick=()=>woNext(R.adj)}
- else if(s.t==='rung'){M.innerHTML='<div class="wost"><small>'+esc(s.lab)+'</small><div class="wonum"><b>'+s.pu+'</b><i>+</i><b>'+s.sq+'</b></div><span>отжиманий + приседаний</span></div><button class="btn gold wobtn" id="woOk">Готово</button>'+nxp;$('woOk').onclick=()=>woNext()}
+ else if(s.t==='rung'){M.innerHTML='<div class="wost"><small>'+esc(s.lab)+'</small><div class="wonum"><b>'+s.pu+'</b><i>+</i><b>'+s.sq+'</b></div><span>отжиманий + глубоких приседаний</span></div><button class="btn gold wobtn" id="woOk">Готово</button>'+nxp;$('woOk').onclick=()=>woNext()}
  else if(s.t==='rest'){M.innerHTML='<div class="wost"><small>Отдых</small><b class="wocd" id="woCd">'+mmss(s.s)+'</b>'+(nx?'<span class="wonx">дальше: '+woNx(R.i+1)+'</span>':'')+'</div><div class="row2"><button class="btn" id="woAdd">+15 с</button><button class="btn gold" id="woSk">Дальше</button></div>';
   $('woAdd').onclick=()=>{s.s+=15;woTick()};$('woSk').onclick=()=>woNext()}
  else if(s.t==='emom'){M.innerHTML='<div class="wost"><small>'+esc(s.lab)+'</small><div class="wonum"><b>'+s.n+'</b></div><span>'+WOK[s.k][1]+'</span><b class="wocd sm" id="woCd">1:00</b></div>'+nxp}
@@ -4738,13 +4737,13 @@ function woFinish(full,silent){const R=WOR;if(!R)return;clearInterval(R.iv);WOR=
  if(w.pick&&w.pick.d===d)delete w.pick;
  w.last=w.last||{};const L0=w.last[R.f],dl=L0&&R.f!=='test'?tot-(L0.pu+L0.sq):null;w.last[R.f]={d,pu:R.pu,sq:R.sq};
  if(R.finDone)dpMark(R.finDone);S.dpS=S.dpS||{};S.dpS.h=(S.dpS.h||0)+2;S.dpS.f=(S.dpS.f||0)+1;S.dp=(S.dp||0)+6;S.dpN=(S.dpN||0)+1;
- let xp=Math.max(full?10:1,Math.min(60,Math.round((full?10:0)+R.pu*.25+R.sq*.1)+(R.finDone?5:0)+rec.length*10));if(!first)xp=Math.round(xp/2);h.x=(h.x||0)+xp;woPrune();
+ let xp=Math.max(full?10:1,Math.min(60,Math.round((full?10:0)+R.pu*.25+R.sq*.15)+(R.finDone?5:0)+rec.length*10));if(!first)xp=Math.round(xp/2);h.x=(h.x||0)+xp;woPrune();
  const sec=Math.round((Date.now()-R.s0)/1000);
- award(xp,'str','',{t:'Тренировка: '+WOF[R.f][0].toLowerCase()+' · '+R.pu+' отжиманий, '+R.sq+' приседаний',manual:1});
- addLog('Тренировка «'+WOF[R.f][0]+'»: '+R.pu+' отжиманий, '+R.sq+' приседаний'+(rec.length?' · рекорд':''));
+ award(xp,'str','',{t:'Тренировка: '+WOF[R.f][0].toLowerCase()+' · '+R.pu+' отжиманий, '+R.sq+' глубоких приседаний',manual:1});
+ addLog('Тренировка «'+WOF[R.f][0]+'»: '+R.pu+' отжиманий, '+R.sq+' глубоких приседаний'+(rec.length?' · рекорд':''));
  const W=woWeek();let wb=0;if(W.n>=3&&w.wkB!==W.mon){w.wkB=W.mon;wb=1;award(30,'str','',{t:'Додзё: 3 тренировки за неделю'})}
  save();render();if(silent){toast('Тренировка сохранена · '+tot+' повторений');return}
- sheet('<h3>✓ '+WOF[R.f][0]+'</h3><div class="wosum"><div><b>'+R.pu+'</b><small>отжиманий</small></div><div><b>'+R.sq+'</b><small>приседаний</small></div><div><b>'+mmss(sec)+'</b><small>время</small></div></div>'
+ sheet('<h3>✓ '+WOF[R.f][0]+'</h3><div class="wosum"><div><b>'+R.pu+'</b><small>отжиманий</small></div><div><b>'+R.sq+'</b><small>глубоких приседаний</small></div><div><b>'+mmss(sec)+'</b><small>время</small></div></div>'
   +(dl!==null?'<p class="wodl'+(dl<0?' dn':'')+'">'+(dl>=0?'+':'')+dl+' к прошлому разу</p>':'')
   +rec.map(x=>'<p class="worec">🏆 Рекорд: '+x+'</p>').join('')
   +(prog.length?'<p class="woprog">'+(R.f==='test'?'Рабочий подход':'Следующий раз')+': '+prog.join(' · ')+'</p>':'')
@@ -4758,7 +4757,7 @@ function woQuick(k){let n=woW(k);
   $('sheetIn').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k===k)return;k=b.dataset.k;n=woW(k);draw()});
   $('woQok').onclick=()=>{closeSheet();woAddSet(k,n)}};draw()}
 function woAddSet(k,n){if(!(n>0))return;const w=wo(),d=today(),h=w.h[d]=w.h[d]||{};h[k]=(h[k]||0)+n;h.q=(h.q||0)+1;w[k].tot=(w[k].tot||0)+n;const rec=n>(w[k].best||0)&&(w[k].best||0)>0;if(n>(w[k].best||0))w[k].best=n;woPrune();
- const xp=Math.min(30-(h.qx||0),Math.max(2,Math.min(10,Math.round(n*(k==='pu'?.3:.12)))));
+ const xp=Math.min(30-(h.qx||0),Math.max(2,Math.min(10,Math.round(n*(k==='pu'?.3:.18)))));
  if(xp>0){h.qx=(h.qx||0)+xp;award(xp,'str','',{t:'Подход: '+n+' '+WOK[k][1]})}else{toast(n+' '+WOK[k][1]+' записано');buzz()}
  if(rec)setTimeout(()=>{toast('🏆 Рекорд: '+n+' '+WOK[k][1]+' подряд');try{SFX.level()}catch(e){}},1200);save();render()}
 /* Карта желаний: кинк дня с отметкой хочу / может / нет */
@@ -5503,7 +5502,7 @@ const QSUG=[ /* 29.11.2026: только то, что можно делать к
  ['Видео на канал: снять, смонтировать, выложить',40,'int','video',''],['Придумать 3 идеи для видео',15,'int','video',''],
  ['Немецкий 30 минут',25,'int','de',''],['10 новых немецких слов',15,'int','de',''],['Немецкий подкаст или видео 20 минут',15,'int','de',''],['5 предложений о своём дне на немецком',15,'int','de','e'],
  ['Выпить 2 литра воды',10,'wil','water',''],
- ['20 отжиманий',10,'str','body',''],['20 отжиманий и 20 приседаний',15,'str','body',''],['Тренировка 30 минут',30,'str','body','md'],['Прогулка 30 минут',15,'str','body',''],['Растяжка 10 минут',10,'str','body','e'],['10 минут дневного света утром',10,'str','body','m'],
+ ['20 отжиманий',10,'str','body',''],['20 отжиманий и 20 глубоких приседаний',15,'str','body',''],['Тренировка 30 минут',30,'str','body','md'],['Прогулка 30 минут',15,'str','body',''],['Растяжка 10 минут',10,'str','body','e'],['10 минут дневного света утром',10,'str','body','m'],
  ['Прибраться в комнате 15 минут',10,'wil','home',''],['Приготовить еду дома',15,'wil','home','de'],
  ['Позвонить или написать маме',10,'cha','soc','']];
 const SUGRX={water:/вод[аыу]/i,de:/немец|deutsch|тандем|слов|grammat|граммат|b2/i,job:/заявк|bewerb|ausbild|\beq\b|jobcenter|lebenslauf|вакан|резюме|документ|фирм/i,body:/трен|прогул|отжим|присед|растяж|зал|бег|пробеж|шаг|свет/i,
