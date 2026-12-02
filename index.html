@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="kegel-long-200">
+<meta name="pv-build" content="kegel-long-201">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1610,6 +1610,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .dchip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--edge2);background:var(--panel2);color:var(--ink);font:600 13px var(--body)}
 .dchip em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold)}
 .dchip.on{border-color:var(--okln);color:var(--ink3)}.dchip.on em{color:var(--ok)}
+.kghold{display:flex!important;width:100%!important;justify-content:center;align-items:center}
 .kgring i.kgc{display:block;font:800 46px/1 var(--disp);font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}.kgring i.kgc:empty{display:none}
 .kgring b{white-space:nowrap;overflow-wrap:normal;font-size:19px}
 .kgst{display:flex;gap:6px;margin:10px 0 4px}.kgst span{flex:1;background:var(--panel2);border-radius:10px;padding:7px 4px;text-align:center;font:11.5px var(--body);color:var(--ink3)}
@@ -4267,8 +4268,8 @@ function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H0,R0,NS,NF]=L,H=kgTH()||
    if(k!==pk){r.style.transitionDuration=(p[0]==='f'?.4:Math.min(dur,3))+'s';r.classList.toggle('sq',sq);if(!hid&&!jump){if(sq)buzz();kgSfx(t?'tick':p==='lh'?'sq':p)}}
    else if(el!==pel&&(p==='sq'||p==='lh')&&!hid)kgSfx(dur-t<=3?'last':'tick');
    pk=k;pel=el;
-   kt(p==='lh'?'Держи долго':p==='sq'?'Сжать':p==='rl'?'Расслабить':p==='fs'?'Сжать':'Отпустить',p[0]==='f'?'':dur-t);
-   $('kgN').textContent=p==='lh'||(p==='rl'&&k===ph.length-2)?'долгое зажатие · '+LH+' с':p[0]==='f'?'быстрые '+(i+1)+' / '+NF:'медленные '+(i+1)+' / '+NS;$('kgP').style.width=Math.round(el/tot*100)+'%'};
+   kt(p==='lh'?'Держи':p==='sq'?'Сжать':p==='rl'?'Расслабить':p==='fs'?'Сжать':'Отпустить',p[0]==='f'?'':dur-t);
+   $('kgN').textContent=p==='lh'||(p==='rl'&&k===ph.length-2)?'долгое · '+LH+' с':p[0]==='f'?'быстрые '+(i+1)+' / '+NF:'медленные '+(i+1)+' / '+NS;$('kgP').style.width=Math.round(el/tot*100)+'%'};
   iv=setInterval(step,250);step();document.addEventListener('visibilitychange',step)};
  // режим «сам»: зажал = сжал
  $('kgHd').onclick=()=>{let rep=0,fast=0,t0=0,lock=0,lng=0;
@@ -4276,7 +4277,7 @@ function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H0,R0,NS,NF]=L,H=kgTH()||
   const b=$('kgH'),r=$('kgR');let tk=null;
   const prog=()=>$('kgP').style.width=Math.round((rep+fast)/(NS+NF+1)*100)+'%';
   const down=e=>{e.preventDefault();if(Date.now()<lock||t0)return;t0=Date.now();b.classList.add('act');
-   if(lng){r.style.transitionDuration='3s';r.classList.add('sq');kgSfx('sq');buzz();let z=0,ls=0;tk=setInterval(()=>{const s=(Date.now()-t0)/1000,c=Math.floor(s);if(c>ls&&c<LH){ls=c;kgSfx(LH-c<=3?'last':'tick')}kt(s>=LH?'Отпускай':'Держи долго',s>=LH?'':Math.max(0,Math.ceil(LH-s)));if(s>=LH&&!z){z=1;buzz();kgSfx('ok')}},100);return}kt(rep<NS?'Сжато':'Сжал','');r.style.transitionDuration=rep<NS?Math.min(H,3)+'s':'.3s';r.classList.add('sq');
+   if(lng){r.style.transitionDuration='3s';r.classList.add('sq');kgSfx('sq');buzz();let z=0,ls=0;tk=setInterval(()=>{const s=(Date.now()-t0)/1000,c=Math.floor(s);if(c>ls&&c<LH){ls=c;kgSfx(LH-c<=3?'last':'tick')}kt(s>=LH?'Отпускай':'Держи',s>=LH?'':Math.max(0,Math.ceil(LH-s)));if(s>=LH&&!z){z=1;buzz();kgSfx('ok')}},100);return}kt(rep<NS?'Сжато':'Сжал','');r.style.transitionDuration=rep<NS?Math.min(H,3)+'s':'.3s';r.classList.add('sq');
    if(rep<NS){kgSfx('sq');let z=0,ls=0;tk=setInterval(()=>{const s=(Date.now()-t0)/1000,c=Math.floor(s);if(c>ls&&c<H){ls=c;kgSfx(H-c<=3?'last':'tick')}kt(s>=H?'Отпускай':'Сжато',s>=H?'':Math.max(0,Math.ceil(H-s)));if(s>=H&&!z){z=1;buzz();kgSfx('ok')}},100)}else kgSfx('fs')};
   const up=e=>{e.preventDefault();if(!t0)return;const s=(Date.now()-t0)/1000;t0=0;clearInterval(tk);b.classList.remove('act');r.classList.remove('sq');
    if(lng){if(s>=LH-.5){kgSfx('rl');$('kgP').style.width='100%';fin()}else{kgSfx('short');kt('Чуть дольше',LH);$('kgS').textContent='нужно '+LH+' с, было '+s.toFixed(1)+' с'}return}
@@ -4284,7 +4285,7 @@ function kegelSheet(){kgMig();const L=KGL[kgLv()],[,nm,H0,R0,NS,NF]=L,H=kgTH()||
      const rl=setInterval(()=>{left--;if(!$('kgT')){clearInterval(rl);return}if(left>0)kt('Расслабь',left);else{clearInterval(rl);b.disabled=false;kgSfx('ok');kt(rep<NS?'Зажми и сожми':'Быстрые');if(rep>=NS){b.textContent='Сжал-отпустил';$('kgS').textContent='короткое сильное сжатие на каждое нажатие'}buzz()}},1000)}
     else{kgSfx('short');kt('Чуть дольше');$('kgS').textContent='нужно '+H+' с, было '+s.toFixed(1)+' с'}
     $('kgN').textContent='медленные '+rep+' / '+NS}
-   else{if(s<.15)return;kgSfx('fr');fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;kt(fast<NF?'Ещё':'Долгое зажатие',fast<NF?'':LH);if(fast>=NF){prog();lng=1;lock=Date.now()+2500;b.textContent='Держу долго';$('kgN').textContent='долгое зажатие · '+LH+' с';$('kgS').textContent='зажми и держи '+LH+' с';return}}
+   else{if(s<.15)return;kgSfx('fr');fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;kt(fast<NF?'Ещё':'Долгое зажатие',fast<NF?'':LH);if(fast>=NF){prog();lng=1;lock=Date.now()+2500;b.textContent='Держу долго';$('kgN').textContent='долгое · '+LH+' с';$('kgS').textContent='зажми и держи '+LH+' с';return}}
    prog()};
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.oncontextmenu=e=>e.preventDefault()}}
 function kgTest(fin){const B=$('kgBody'),T=S.kgT||{},num=v=>'<div class="wonum"><button data-a="-5">−5</button><button data-a="-1">−</button><b id="woN">'+v+'</b><button data-a="1">+</button><button data-a="5">+5</button></div>';let hold=0,fast=0;
