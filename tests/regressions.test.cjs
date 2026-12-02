@@ -299,7 +299,7 @@ test('automatic sync never applies a merge or newer cloud copy that is poorer th
 });
 
 test('control chapter: remote field known, best syncs as max, week closes on 5 days', () => {
-  assert.match(html, /'restUndo','ctl'\]\)/);
+  assert.match(html, /'restUndo','ctl','ctlWeek'\]\)/);
   assert.ok(html.includes('|ctl\\.best|'));
   const ctx = { S: { ctl: { st: '2026-11-01', cd: {}, aw: {}, n: [] } }, today: () => '2026-11-10',
     shift: (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); },

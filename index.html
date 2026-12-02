@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="ctl-212">
+<meta name="pv-build" content="ctl-213">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1622,7 +1622,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .kgsub{font-size:12.5px;color:var(--ink3);margin:4px 0 6px}
 .ctlq{border-bottom:1px solid var(--edge)}.ctlq summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 2px;cursor:pointer}.ctlq summary::-webkit-details-marker{display:none}.ctlq summary span{flex:1}.ctlq summary b{display:block;font-weight:600;color:var(--ink);font-size:14px}.ctlq summary small{color:var(--ink3);font-size:12.5px}.ctlq summary em{font-style:normal;color:var(--ink3);font-size:12.5px}.ctlq summary::after{content:'▸';color:var(--ink3)}.ctlq[open] summary::after{content:'▾'}.ctlq ol,.ctlq ul{margin:0 0 10px;padding-left:20px;font-size:13.5px;line-height:1.5;color:var(--ink2,var(--ink))}.ctlq li{margin:4px 0}
 .ctltask{background:var(--panel2);border-radius:12px;padding:10px 12px;margin-bottom:6px}.ctltask small{display:block;color:var(--ink3);font-size:11.5px}.ctltask b{font-weight:600;font-size:14px;color:var(--ink)}
-.kgpw{display:flex;gap:4px;margin:8px 0 10px}.kgpw i{flex:1;height:8px;border-radius:4px;background:var(--panel2)}.kgpw i.ok{background:var(--ok)}.kgpw i.mis{background:var(--hp);opacity:.45}.kgpw i.cur{box-shadow:inset 0 0 0 2px var(--a1)}
+.kgpw{display:flex;gap:4px;margin:8px 0 10px}.kgpw i{flex:1;height:8px;border-radius:4px;background:var(--panel2)}.kgpw i.ok{background:var(--ok)}.kgpw i.mis{background:var(--hp);opacity:.45}.kgpw i.sk{background:var(--panel3,var(--panel2));opacity:.6}.kgpw i.cur{box-shadow:inset 0 0 0 2px var(--a1)}
 .kgcs{display:flex;gap:5px}.kgcs button{flex:1;padding:9px 2px;border-radius:10px;background:var(--panel2);color:var(--ink2,var(--ink));border:1px solid transparent;font:600 11.5px var(--body)}.kgcs button.on{border-color:var(--a1);color:var(--ink);background:var(--accbg,var(--panel3))}
 .kgres{display:flex;gap:8px;margin:14px 0 6px}.kgres div{flex:1;background:var(--panel2);border-radius:12px;padding:14px 6px;text-align:center}
 .kgres b{display:block;font:800 30px var(--disp);color:var(--ink)}.kgres em{font:600 14px var(--body);font-style:normal}.kgres em.up{color:var(--ok)}.kgres em.dn{color:var(--hp)}.kgres small{font-size:12px;color:var(--ink3)}
@@ -4298,8 +4298,8 @@ function renderCtl(){if(!$('ctlRes'))return;const C=ctlS(),w=ctlW(),ph=ctlPh(),N
  const drills=ph?ph[2]:['kg','brake','rev','kglift','breath'],dn=drills.filter(k=>ctlDone(k)).length;
  const rows=drills.map(k=>{const D=CDR[k],on=ctlDone(k),kn=k==='kg'?Math.min(3,kgToday()):0;return '<div class="dpl'+(on?' on':'')+'"><span>'+D[0]+'</span><div><b>'+D[1]+(k==='kg'&&!on?' · '+kn+'/3':'')+'</b><small>'+(k==='kg'&&ph?'10×'+kgPar().H+' с · '+ph[5]+' быстрых · '+ph[6]:D[2])+'</small></div>'+(on?'<span class="dpok">✓</span>':'<button class="btn gold" data-cd="'+k+'">Старт</button>')+'</div>'}).join('');
  let co='';
- if(C.fin)co='<p class="kgsub">Пройден '+C.fin.split('-').reverse().join('.')+' · недель в норме '+Object.values(C.aw).filter(n=>n>=5).length+'/12</p>';
- else if(ph){const cw=Math.min(12,w);co='<p class="kgsub">Неделя '+cw+'/12 · '+ph[1]+' · дней '+ctlWDays(cw)+'/7, норма 5'+(C.cd[d]?' · сегодня ✓':'')+'</p><div class="kgpw">'+Array.from({length:12},(_,i)=>{const k=i+1,v=C.aw[k];return '<i class="'+(v!=null?(v>=5?'ok':'mis'):k===cw?'cur':'')+'"></i>'}).join('')+'</div>'}
+ if(C.fin)co='<p class="kgsub">Пройден '+C.fin.split('-').reverse().join('.')+' · недель в норме '+Object.values(C.aw).filter(n=>n>=5).length+'/'+Object.values(C.aw).filter(n=>n>=0).length+'</p>';
+ else if(ph){const cw=Math.min(12,w);co='<p class="kgsub">Неделя '+cw+'/12 · '+ph[1]+' · дней '+ctlWDays(cw)+'/7, норма 5'+(C.cd[d]?' · сегодня ✓':'')+'</p><div class="kgpw">'+Array.from({length:12},(_,i)=>{const k=i+1,v=C.aw[k];return '<i class="'+(v!=null?(v<0?'sk':v>=5?'ok':'mis'):k===cw?'cur':'')+'"></i>'}).join('')+'</div>'}
  else co=CPH.map((x,i)=>'<div class="kgln"><span>нед. '+x[0]+'–'+((CPH[i+1]||[13])[0]-1)+' · '+x[1]+'</span><b>'+x[2].map(k=>CDR[k][1].replace(' 3/3','')).join(' · ')+'</b></div>').join('')+'<div class="kgln"><span>норма</span><b>5 дней из 7</b></div>';
  $('ctlCourse').innerHTML=co+'<div class="lbl" style="margin-top:10px">Сегодня '+dn+'/'+drills.length+'</div>'+rows
   +(C.fin||!ph?'<button class="btn'+(ph?'':' gold')+'" id="ctlGo" style="width:100%;margin-top:10px">'+(C.fin?'Пройти курс заново':'Начать курс 12 недель')+'</button>':'<button class="linkbtn" id="ctlRs" style="display:block;margin:10px auto 0;font-size:12px">Начать курс заново</button>');
@@ -5684,7 +5684,7 @@ function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:
  return msg}
 /* поля remote.json, которые понимает этот код. Обновление с незнакомым полем не отмечается применённым:
    оно дождётся новой версии страницы (раньше старая страница из кэша «съедала» новые поля — kegel, kgFull, wetUndo). */
-const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt','sxWho','bc0','sxFix','huFix','wo','restUndo','ctl']);
+const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt','sxWho','bc0','sxFix','huFix','wo','restUndo','ctl','ctlWeek']);
 /* Кегель из чата: идемпотентно (по уже записанным подходам и максимуму kgFull) — можно безопасно повторить */
 function rKg(o,msgs){if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
  if(was<3&&nn>=3){const y=shift(kd,-1);S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
@@ -5717,6 +5717,7 @@ if(o.focus&&o.focus.t){S.focus=S.focus||{};S.focus[o.date||today()]={t:String(o.
  if(Array.isArray(o.sxFix)){let n=0;for(const op of o.sxFix)n+=sxFixOp(op);if(n)msgs.push('Постель: правок '+n)}
  if(o.bc0>0){const H=huS();if((+H.bc0||0)<+o.bc0){H.bc0=Math.min(999,+o.bc0);msgs.push('Body count: было до приложения '+H.bc0)}}
  if(o.restUndo&&typeof o.restUndo==='object'){const R=S.rest=S.rest||{},d0=String(o.restUndo.d||today()),k=R[d0]?d0:Object.keys(R).filter(x=>x>=d0).sort().pop();if(k){delete R[k];const g=Math.max(0,Math.min(1000,Math.round(+o.restUndo.g||200)));S.gold=(S.gold||0)+g;addLog('Возврат: день отдыха · +'+g+' золота');msgs.push('День отдыха отменён · +'+g+' золота')}}
+ if(+o.ctlWeek>=1&&+o.ctlWeek<=12){const w=Math.round(+o.ctlWeek),ref=o.date&&/^\d{4}-\d\d-\d\d$/.test(o.date)&&o.date<=today()?o.date:today(),C=ctlS();C.st=shift(ref,-7*(w-1));C.fin=null;C.aw={};for(let k=1;k<w;k++)C.aw[k]=-1;addLog('Контроль: курс с недели '+w);msgs.push('Контроль: неделя '+w+'/12')}
  if(o.ctl&&typeof o.ctl==='object'){let d=o.date&&/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:today();if(d>today())d=today();const C=ctlS();if(o.ctl.b&&typeof o.ctl.b==='object'){C.b={d,m:Math.max(0,+o.ctl.b.m||0),c:Math.max(0,Math.min(5,Math.round(+o.ctl.b.c||0)))};msgs.push('Контроль: старт '+fmtC(C.b.m)+' мин')}if(+o.ctl.m>0||+o.ctl.c>0||Array.isArray(o.ctl.tq)){ctlNight({d,m:+o.ctl.m||0,c:Math.round(+o.ctl.c||0),tq:Array.isArray(o.ctl.tq)?o.ctl.tq:[]});msgs.push('Контроль: ночь'+(+o.ctl.m>0?' '+fmtC(+o.ctl.m)+' мин':''))}}
  if(o.wo&&typeof o.wo==='object'){let d=o.date&&/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:today();if(d>today())d=today();const w=wo(),h=w.h[d]=w.h[d]||{},a=[];['pu','sq'].forEach(k=>{const n=Math.max(0,Math.min(2000,Math.round(+o.wo[k]||0)));if(n){h[k]=(h[k]||0)+n;w[k].tot=(w[k].tot||0)+n;a.push(n+' '+WOK[k][1])}const b=Math.min(500,Math.round(+o.wo[k+'B']||0));if(b>(w[k].best||0))w[k].best=b});if(o.wo.n&&a.length){h.n=(h.n||0)+1;w.n=(w.n||0)+1}woPrune();if(a.length)msgs.push('Додзё: '+a.join(', '))}
  if(o.sxWho&&o.sxWho.d&&(o.sxWho.h||o.sxWho.n)){const p=o.sxWho.n?sxPEnsure(String(o.sxWho.n)):sxP().find(x=>nmH(x.n)===o.sxWho.h);if(!p)throw new Error('нет карточки девушки');if(sxClaim(o.sxWho.d,p.n))msgs.push('Записано на '+p.n)}
