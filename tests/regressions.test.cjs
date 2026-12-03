@@ -350,3 +350,9 @@ test('kegel hold: one rule in and out of the Control course, never over 10 s, co
   assert.equal(ctx.run(3, 0, 0).NF, 20);
   assert.equal(ctx.run(3, 0).NF, 15);
 });
+
+test('build fingerprint follows the service worker version (otherwise phones do not notice updates)', () => {
+  const ver = sw.match(/const VER='pv-v(\d+)'/)[1];
+  const build = html.match(/name="pv-build" content="vol-(\d+)"/)[1];
+  assert.equal(build, ver, 'bump <meta name="pv-build"> together with VER in sw.js');
+});
