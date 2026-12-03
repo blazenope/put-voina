@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-222">
+<meta name="pv-build" content="vol-223">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2236,7 +2236,7 @@ document.addEventListener('visibilitychange',()=>{try{if(AC&&document.hidden)AC.
 let RV=null,CMP=null;
 function irBuf(a){const len=Math.floor(a.sampleRate*2.4),b=a.createBuffer(2,len,a.sampleRate),L=b.getChannelData(0),R=b.getChannelData(1);for(let i=0;i<len;i++){const k=1-i/len,e=k*k*k*Math.pow(k,.4);L[i]=(Math.random()*2-1)*e;R[i]=(Math.random()*2-1)*e}return b}
 const vol=()=>S.vol==null?.8:S.vol;
-function ac(){if(!AC){setSession();try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=2*vol();CMP=AC.createDynamicsCompressor();CMP.threshold.value=-16;CMP.knee.value=8;CMP.ratio.value=5;CMP.attack.value=.003;CMP.release.value=.22;MG.connect(CMP);const OG=AC.createGain();OG.gain.value=.5;CMP.connect(OG);OG.connect(AC.destination);
+function ac(){if(!AC){setSession();try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=2*vol();CMP=AC.createDynamicsCompressor();CMP.threshold.value=-16;CMP.knee.value=8;CMP.ratio.value=5;CMP.attack.value=.003;CMP.release.value=.22;const LPF=AC.createBiquadFilter();LPF.type='lowpass';LPF.frequency.value=5200;LPF.Q.value=.5;MG.connect(LPF);LPF.connect(CMP);const OG=AC.createGain();OG.gain.value=.5;CMP.connect(OG);OG.connect(AC.destination);
  RV=AC.createConvolver();RV.buffer=irBuf(AC);const rg=AC.createGain();rg.gain.value=.8;RV.connect(rg);rg.connect(MG)}catch(e){return null}}if(AC.state!=='running'){try{AC.resume()}catch(e){}}
  clearTimeout(ACT);ACT=setTimeout(()=>{try{if(AC&&!(S.sound&&S.amb)&&AC.state==='running')AC.suspend()}catch(e){}},8000);return AC}
 let ACT=0;
@@ -2245,11 +2245,11 @@ let MG=null;
 function unlockAudio(){if(!S.sound)return;ambTick();const a=ac();if(!a)return;try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
 function tone(f,d,type,vol,t0,slide,wet){if(!S.sound)return;const a=ac();if(!a)return;const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();
  o.type=type||'triangle';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.05,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);out(g,wet);o.start(t);o.stop(t+d+.03)}
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.05,t+Math.min(.015,d*.3));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);out(g,wet);o.start(t);o.stop(t+d+.03)}
 const KSC={};let NZB=null;
 function ksBuf(a,f,dur){const k=Math.round(f)+'_'+dur;if(KSC[k])return KSC[k];const sr=a.sampleRate,N=Math.floor(sr*dur),p=Math.max(2,Math.round(sr/f)),b=a.createBuffer(1,N,sr),d=b.getChannelData(0),buf=new Float32Array(p);
  for(let i=0;i<p;i++)buf[i]=(Math.random()*2-1)*(i%2?.7:1);let j=0;for(let i=0;i<N;i++){const n=(j+1)%p,v=buf[j];d[i]=v;buf[j]=.9965*.5*(v+buf[n]);j=n}return KSC[k]=b}
-function pluck(f,t0,v,wet){if(!S.sound)return;const a=ac();if(!a)return;const s=a.createBufferSource();s.buffer=ksBuf(a,f,1.6);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(9000,f*7);const g=a.createGain();g.gain.value=v||.3;s.connect(lp);lp.connect(g);out(g,wet==null?.3:wet);s.start(a.currentTime+(t0||0))}
+function pluck(f,t0,v,wet){if(!S.sound)return;const a=ac();if(!a)return;const s=a.createBufferSource();s.buffer=ksBuf(a,f,1.6);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(5000,f*4);const g=a.createGain();g.gain.value=v||.3;s.connect(lp);lp.connect(g);out(g,wet==null?.3:wet);s.start(a.currentTime+(t0||0))}
 function nz(t0,d,type,f,q,v,wet,f2){if(!S.sound)return;const a=ac();if(!a)return;if(!NZB){NZB=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const x=NZB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
  const t=a.currentTime+(t0||0),s=a.createBufferSource(),bq=a.createBiquadFilter(),g=a.createGain();s.buffer=NZB;bq.type=type;bq.frequency.setValueAtTime(f,t);if(f2)bq.frequency.exponentialRampToValueAtTime(f2,t+d);bq.Q.value=q||1;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(bq);bq.connect(g);out(g,wet);s.start(t,Math.random());s.stop(t+d+.05)}
@@ -2258,9 +2258,10 @@ function flute(f,t0,d,v){if(!S.sound)return;const a=ac();if(!a)return;const t=a.
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.09);g.gain.setValueAtTime(v,t+d-.12);g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);o.connect(g);o2.connect(g2);g2.connect(g);out(g,.5);
  [o,o2,l].forEach(x=>{x.start(t);x.stop(t+d+.3)});nz(t0,d*.7,'bandpass',f*2,1.2,v*.25,.4)}
 function gong(f,t0,v){[[1,1,3],[1.47,.6,2.4],[2.03,.45,2],[2.73,.3,1.5],[3.61,.22,1.1],[4.41,.15,.8]].forEach(([r,g,d])=>tone(f*r*(1+(Math.random()-.5)*.004),d,'sine',v*g,t0,0,.55));nz(t0,.25,'lowpass',900,.7,v*.5,.3)}
-function bell(f,t0,v){tone(f,.6,'sine',v,t0,0,.35);tone(f*2.76,.3,'sine',v*.4,t0,0,.3);tone(f*5.4,.15,'sine',v*.2,t0,0,.2)}
+function bell(f,t0,v){tone(f,.7,'sine',v,t0,0,.35);tone(f*2.76,.3,'sine',v*.25,t0,0,.3);tone(f*5.4,.12,'sine',v*.08,t0,0,.2)}
 function taiko(t0,v){tone(120,.55,'sine',v,t0,46,.25);tone(240,.12,'triangle',v*.3,t0,90);nz(t0,.14,'lowpass',500,.8,v*.5,.2)}
-function wood(f,t0,v){tone(f,.05,'sine',v,t0,f*.85,.15);tone(f*1.5,.03,'sine',v*.4,t0);nz(t0,.025,'bandpass',f*1.4,5,v*.6)}
+/* 03.12: мягче — ниже, без щелчка шума (тапы, тики Кегеля и рулетки) */
+function wood(f,t0,v){tone(f*.55,.09,'sine',v,t0,f*.48,.2);tone(f*1.1,.04,'sine',v*.2,t0);nz(t0,.02,'lowpass',f,.7,v*.2)}
 function purr(d){if(!S.sound)return;const a=ac();if(!a)return;if(!NZB)nz(0,.01,'lowpass',100,1,.0001);const t=a.currentTime,s=a.createBufferSource(),lp=a.createBiquadFilter(),g=a.createGain(),am=a.createGain(),l=a.createOscillator(),lg=a.createGain();
  s.buffer=NZB;s.loop=true;lp.type='lowpass';lp.frequency.value=170;l.frequency.value=24;lg.gain.value=.5;am.gain.value=.5;l.connect(lg);lg.connect(am.gain);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.2);g.gain.setValueAtTime(.55,t+d-.3);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(lp);lp.connect(am);am.connect(g);out(g,.1);s.start(t);l.start(t);s.stop(t+d+.05);l.stop(t+d+.05)}
@@ -2270,10 +2271,10 @@ function meow(t0,p){if(!S.sound)return;const a=ac();if(!a)return;p=p||1;const t=
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(f1);o.connect(f2);f1.connect(m);f2.connect(m);m.gain.value=1;m.connect(g);out(g,.2);o.start(t);o.stop(t+.6)}
 const SFX={tap:()=>wood(1900,0,.07),
  check:()=>{pluck(587,0,.32);pluck(880,.07,.26)},
- coin:()=>{bell(1568,0,.06);bell(2093,.07,.05)},
+ coin:()=>{bell(1047,0,.05);bell(1568,.08,.04)},
  hit:()=>taiko(0,.45),
- crit:()=>{taiko(0,.6);tone(2200,.18,'square',.02,.01);bell(2637,.02,.05)},
- parry:()=>{[1800,2430,3150,4100].forEach((f,i)=>tone(f,.35-i*.05,'sine',.06,0,0,.4));nz(0,.05,'highpass',3000,1,.12)},
+ crit:()=>{taiko(0,.6);tone(1100,.18,'triangle',.02,.01);bell(1760,.02,.04)},
+ parry:()=>{[900,1215,1575,2050].forEach((f,i)=>tone(f,.35-i*.05,'sine',.05,0,0,.4));nz(0,.05,'bandpass',1800,1,.06)},
  stamp:()=>{tone(150,.12,'sine',.35,0,70);nz(0,.06,'lowpass',1400,.7,.2)},
  undo:()=>{pluck(440,0,.2);pluck(330,.09,.18)},
  level:()=>{gong(98,0,.18);[[587,0,.2],[784,.2,.2],[880,.4,.2],[1175,.62,.7]].forEach(([f,t,d])=>flute(f,t,d,.09));pluck(294,0,.25,.5)},
@@ -2283,7 +2284,7 @@ const SFX={tap:()=>wood(1900,0,.07),
  purr:()=>purr(1.6),meow:()=>meow(0),
  sad:()=>[392,349,294].forEach((f,i)=>pluck(f,i*.22,.22,.5)),
  open:()=>nz(0,.35,'bandpass',300,1.2,.18,.3,3200),
- whoosh:()=>nz(0,.28,'bandpass',2400,1,.1,.2,500),
+ whoosh:()=>nz(0,.28,'bandpass',1600,1,.07,.2,400),
  err:()=>wood(620,0,.12)};
 /* iPhone: never grab the audio session on a plain tap — that pauses the user's music/video. Audio starts only when a sound is actually played. */
 setSession();{const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios&&!navigator.audioSession&&S.sndMig!==1){S.sndMig=1;S.sound=false;save()}}
