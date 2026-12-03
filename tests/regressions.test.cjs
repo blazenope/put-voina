@@ -340,12 +340,13 @@ test('kegel hold: one rule in and out of the Control course, never over 10 s, co
   assert.equal(ctx.run(3, 0).H, 8);
   assert.equal(ctx.run(3, 0, 0).H, 8);
   // сильный тест не даёт больше 10 с, слабый — не меньше уровня
-  for (const ph of [null, 0, 1, 2, 3]) {
+  for (const ph of [null, 0]) {
     assert.equal(ctx.run(3, 60, ph).H, 10);
     assert.equal(ctx.run(3, 6, ph).H, 8);
     assert.ok(ctx.run(3, 60, ph).R <= 10);
   }
   // долгое — не больше 15 с, быстрых в курсе не меньше уровня
   assert.ok(ctx.run(4, 60).LH <= 15);
-  assert.equal(ctx.run(3, 0, 0).NF, 15);
+  assert.equal(ctx.run(3, 0, 0).NF, 20);
+  assert.equal(ctx.run(3, 0).NF, 15);
 });
