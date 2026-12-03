@@ -4550,7 +4550,7 @@ function drillSheet(id){const D=DRILL[id];if(!D)return;const BRM=id==='breath';l
  if($('drM'))$('drM').querySelectorAll('button').forEach(x=>x.onclick=()=>{S.brM=+x.dataset.m;save();setL();drM();buzz()});
  const stop=()=>{if(iv)clearInterval(iv);iv=null};$('drX').onclick=()=>{stop();closeSheet()};
  const done=()=>{stop();$('drB').innerHTML='<div class="kgring"><b>Готово</b><small>'+esc(D[0])+'</small></div>';if(!dpHas(id))setTimeout(()=>{dpDo(id)},300);else toast('Ещё раз — для себя. Сегодня уже засчитано');setTimeout(closeSheet,1200)};
- $('drGo').onclick=()=>{if($('drM'))$('drM').remove();$('drB').innerHTML='<div class="kgring" id="drR"><b id="drT" style="font-size:15px;padding:0 10px;text-align:center"></b><small id="drN"></small></div><div class="kgbar2"><i id="drP"></i></div><button class="btn" id="drE" style="width:100%;margin-top:10px" disabled>Закончить ✓ · через 30 с</button>';let k=0,t=0,el=0;
+ $('drGo').onclick=()=>{if($('drM'))$('drM').remove();$('drB').innerHTML='<div class="kgring" id="drR"><b id="drT" style="font-size:14px;line-height:1.25;white-space:normal;overflow-wrap:break-word;padding:0 4px;text-align:center;max-width:100%"></b><small id="drN"></small></div><div class="kgbar2"><i id="drP"></i></div><button class="btn" id="drE" style="width:100%;margin-top:10px" disabled>Закончить ✓ · через 30 с</button>';let k=0,t=0,el=0;
   $('drE').onclick=()=>{if(el>=30)done()};
   const step=()=>{if(!$('drR')){stop();return}const[lab,dur,cl]=ph[k],r=$('drR');if(t===0){r.style.transitionDuration=Math.min(dur,4)+'s';r.classList.toggle('sq',cl==='sq');r.classList.toggle('open',cl==='open');buzz()}
    $('drT').textContent=lab;$('drN').textContent=(dur-t)+' с';$('drP').style.width=Math.round(el/tot*100)+'%';t++;el++;
