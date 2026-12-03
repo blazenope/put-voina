@@ -327,3 +327,25 @@ test('ranks 2.0: clean-day trials follow level pace and do not wait on external 
   assert.equal(ctx.rankIdxFor(13), 4);
   assert.ok(!JSON.stringify(ctx.TR).includes('f:'));
 });
+
+test('kegel hold: one rule in and out of the Control course, never over 10 s, course never easier than level', () => {
+  const kgl = html.match(/const KGL=(\[\[.*?\]\]);/)[1];
+  const cph = html.slice(html.indexOf('const CPH='), html.indexOf(',\n KGCN='));
+  const ctx = {S: {}, today: () => '2026-12-03', dDiff: () => 0, shift: d => d, Math};
+  vm.runInNewContext(`const KGL=${kgl};${cph.replace('const CPH=', 'var CPH=')};let PH=null,LV=3;
+    function kgLv(){return LV} function ctlPh(){return PH} function ctlW(){return 2}
+    ${functionSource('kgTst')}${functionSource('kgTH')}${functionSource('kgLH')}${functionSource('kgPar')}
+    globalThis.run=(lv,test,ph)=>{LV=lv;S.kgT=test?{h:test}:null;PH=ph==null?null:CPH[ph];return kgPar()}`, ctx);
+  // «Мастер» без теста — 8 с, как было; в курсе так же, не 5
+  assert.equal(ctx.run(3, 0).H, 8);
+  assert.equal(ctx.run(3, 0, 0).H, 8);
+  // сильный тест не даёт больше 10 с, слабый — не меньше уровня
+  for (const ph of [null, 0, 1, 2, 3]) {
+    assert.equal(ctx.run(3, 60, ph).H, 10);
+    assert.equal(ctx.run(3, 6, ph).H, 8);
+    assert.ok(ctx.run(3, 60, ph).R <= 10);
+  }
+  // долгое — не больше 15 с, быстрых в курсе не меньше уровня
+  assert.ok(ctx.run(4, 60).LH <= 15);
+  assert.equal(ctx.run(3, 0, 0).NF, 15);
+});

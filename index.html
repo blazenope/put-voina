@@ -4209,23 +4209,23 @@ function renderDrg(){if(!$('drg'))return;const KP=kgPar(),CP=ctlPh(),p=drgPow(),
  $('mwBtn').onclick=()=>{if((S.mwD||{})[today()])return;S.mwD=S.mwD||{};S.mwD[today()]=1;const ks=Object.keys(S.mwD).sort();while(ks.length>60)delete S.mwD[ks.shift()];S.mw=(S.mw||0)+1;award(5,'wil','',{t:'Утренний стояк отмечен'});save();render()};
  renderSx();renderKinks();renderDrgX();try{renderCtl()}catch(e){console.error(e)}try{renderWo()}catch(e){console.error(e)}try{renderSize()}catch(e){}try{renderHunt()}catch(e){}drgEvo(i)}
 /* Кегель: 3 подхода в день, когда удобно (лёжа / сидя / стоя), прогрессия по полным дням 3/3 */
-const KGL=[[0,'Новичок',6,6,10,10],[5,'Ученик',8,8,10,10],[10,'Боец',10,10,10,15],[20,'Мастер',12,12,10,15],[30,'Железный хват',15,15,10,20]]; // [дней 3/3, имя, сжатие с, отдых с, медленных, быстрых]
+const KGL=[[0,'Новичок',3,3,10,10],[5,'Ученик',5,5,10,10],[10,'Боец',6,6,10,15],[20,'Мастер',8,8,10,15],[30,'Железный хват',10,10,10,20]]; // [дней 3/3, имя, сжатие с, отдых с, медленных, быстрых]
 const KGPOS=['лёжа на спине, колени согнуты','сидя, спина прямая','стоя, ноги на ширине плеч'];
 function kgMig(){if(S.kgFull==null){S.kgFull=S.kg||0;S.kgH=S.kgH||{}}S.kgH=S.kgH||{}}
 function kgLv(){kgMig();let i=0;KGL.forEach((x,j)=>{if(S.kgFull>=x[0])i=j});return i}
 function kgToday(){kgMig();return S.kgH[today()]||0}
 function kgWeek(){kgMig();return Array.from({length:7},(_,k)=>{const x=new Date();x.setDate(x.getDate()-6+k);const n=S.kgH[dkey(x)]||0;return '<u class="'+(n>=3?'on':'')+'"'+(n&&n<3?' style="color:var(--gold)"':'')+'>'+(n>=3?'✓':n?n+'/3':['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][x.getDay()])+'</u>'}).join('')}
-/* тест Кегеля (как в Додзё): удержание на максимум + быстрые за 10 с; рабочее сжатие = 60% удержания */
+/* тест Кегеля (как в Додзё): удержание на максимум + быстрые за 10 с; рабочее сжатие = 50% удержания, но не меньше уровня и не больше 10 с */
 function kgTst(){return S.kgT&&S.kgT.h?S.kgT:null}
-function kgTH(){const t=kgTst();return t?Math.max(6,Math.min(20,Math.round(t.h*.6))):0}
-/* долгое зажатие в конце подхода: 50% теста (8–15 с), без теста — по уровню */
-function kgLH(){const t=kgTst();return t?Math.max(12,Math.min(30,Math.round(t.h*.8))):[15,20,20,25,30][kgLv()]||15}
+function kgTH(){const t=kgTst();return t?Math.max(3,Math.min(10,Math.round(t.h*.5))):0}
+/* долгое зажатие в конце подхода — вполсилы, на 5 с дольше рабочего, не больше 15 с */
+function kgLH(H){return Math.min(15,(H||kgPar().H)+5)}
 /* ===== 制 Контроль (02.12.2026): отдельная глава «Дракона» — тренировка против раннего финиша. S.ctl ===== */
-/* курс 12 недель по Pastore 2014 (12 нед. тренировки таза: до финиша 40 → 146 с, контроль у 82%). Фазы: [с недели, имя, упражнения дня, задача с ней, Кегель: сжатие с, быстрых, поза] */
-const CPH=[[1,'Почувствовать',['kg','rev','breath'],'Шкала 1–10: найди цифру, после которой не остановиться',8,10,'лёжа'],
- [4,'Тормоз',['kg','brake','rev'],'Стоп-старт: 2–3 паузы на 7 из 10',10,15,'сидя'],
- [8,'Ступени',['kg','brake','kglift','rev'],'Сжатие на грани вместо паузы',12,20,'стоя'],
- [11,'Контроль',['brake','kglift','rev','breath'],'Без остановок: медленнее, выдох 6, таз отпущен',15,20,'стоя, в приседе']],
+/* курс 12 недель по Pastore 2014 (12 нед. тренировки таза: до финиша 40 → 146 с, контроль у 82%). Фазы: [с недели, имя, упражнения дня, задача с ней, —, Кегель: быстрых (не меньше уровня), поза]. Сжатие в курсе — как вне курса (уровень/тест), курс его не урезает */
+const CPH=[[1,'Почувствовать',['kg','rev','breath'],'Шкала 1–10: найди цифру, после которой не остановиться',0,10,'лёжа'],
+ [4,'Тормоз',['kg','brake','rev'],'Стоп-старт: 2–3 паузы на 7 из 10',0,15,'сидя'],
+ [8,'Ступени',['kg','brake','kglift','rev'],'Сжатие на грани вместо паузы',0,20,'стоя'],
+ [11,'Контроль',['brake','kglift','rev','breath'],'Без остановок: медленнее, выдох 6, таз отпущен',0,20,'стоя, в приседе']],
  KGCN=['никак','слабо','средне','хорошо','полностью'],
  CDR={kg:['締','Кегель 3/3','медленные + быстрые + отпустить'],brake:['🛑','Тормоз','3×10 резких сжатий · 1 с сжал, 2 с отпустил'],rev:['🌊','Отпустить таз','10 × вдох 4 вниз · выдох 6'],kglift:['🛗','Ступени','30% → 60% → 100% и вниз × 5'],breath:['🌬','Дыхание 4/6','1–3 мин, без задержек']},
  CTQ=[['ss','Стоп-старт','на 7 из 10 — стоп 20–40 с, дальше',['До секса одной фразой: «иногда буду замедляться — так дольше и тебе лучше».','На 7 из 10 — остановись: замри внутри или выйди.','Медленный выдох на 6, отпусти таз, живот, ягодицы. Не сжимай.','Пауза — не простой: целуй её, шея, грудь, пальцы или куни. Её возбуждение не падает, твоё — падает.','Жди, пока опустится до 4–5 (обычно 20–40 с), и продолжай.','За раз 3–4 паузы. Через пару недель паузы короче, а до 7 доходишь позже.']],
@@ -4243,10 +4243,11 @@ function ctlW(){const C=S.ctl;if(!C||!C.st||C.fin)return 0;return Math.min(13,Ma
 function ctlPh(){const w=ctlW();if(!w||w>12)return null;let p=CPH[0];CPH.forEach(x=>{if(w>=x[0])p=x});return p}
 function ctlDone(k,d){d=d||today();return k==='kg'?((S.kgH||{})[d]||0)>=3:dpHas(k,d)}
 function ctlWDays(w){const C=ctlS(),a=shift(C.st,7*(w-1));let n=0;for(let i=0;i<7;i++)if(C.cd[shift(a,i)])n++;return n}
-/* параметры подхода Кегеля: фаза курса или обычный режим; отдых не короче сжатия */
-function kgPar(){const L=KGL[kgLv()],p=ctlPh(),t=kgTst();
- if(p){const H=t?Math.max(p[4],Math.min(20,Math.round(t.h*.6))):p[4];return {H,R:Math.max(10,H),NS:10,NF:p[5],LH:0,RV:3,pos:p[6],nm:'Контроль · нед. '+ctlW()+'/12 · '+p[1]}}
- const H=kgTH()||L[2];return {H,R:Math.max(L[3],H),NS:L[4],NF:L[5],LH:kgLH(),RV:0,pos:'',nm:L[1]}}
+/* параметры подхода Кегеля — одно правило и в курсе, и вне его: сжатие = max(уровень, 50% теста), не больше 10 с; отдых = сжатию.
+   Курс «Контроль» меняет только быстрые (не меньше уровня), позу и конец подхода («отпусти вниз» вместо долгого) */
+function kgPar(){const L=KGL[kgLv()],p=ctlPh(),H=Math.min(10,Math.max(L[2],kgTH())),R=H;
+ if(p)return {H,R,NS:L[4],NF:Math.max(L[5],p[5]),LH:0,RV:3,pos:p[6],nm:'Контроль · нед. '+ctlW()+'/12 · '+p[1]};
+ return {H,R,NS:L[4],NF:L[5],LH:kgLH(H),RV:0,pos:'',nm:L[1]}}
 /* день закрыт = все упражнения фазы; неделя 5+ дней → +30 XP; после 12-й недели — финал */
 function ctlTick(){const C=S.ctl;if(!C||!C.st||C.fin)return;ctlS();const d=today(),w=ctlW(),ph=ctlPh();let ch=0;
  if(ph&&!C.cd[d]&&ph[2].every(k=>ctlDone(k,d))){C.cd[d]=1;ch=1;award(15,'str','',{t:'Контроль: день закрыт'});addLog('Контроль: день '+Object.keys(C.cd).length);setTimeout(()=>toast('制 День контроля закрыт · неделя '+ctlWDays(Math.min(12,w))+'/7'),300)}
@@ -4296,7 +4297,7 @@ function renderCtl(){if(!$('ctlRes'))return;const C=ctlS(),w=ctlW(),ph=ctlPh(),N
   +'<button class="btn gold" id="ctlAdd" style="width:100%;margin-top:10px">+ Записать ночь</button>';
  // курс и упражнения дня
  const drills=ph?ph[2]:['kg','brake','rev','kglift','breath'],dn=drills.filter(k=>ctlDone(k)).length;
- const rows=drills.map(k=>{const D=CDR[k],on=ctlDone(k),kn=k==='kg'?Math.min(3,kgToday()):0;return '<div class="dpl'+(on?' on':'')+'"><span>'+D[0]+'</span><div><b>'+D[1]+(k==='kg'&&!on?' · '+kn+'/3':'')+'</b><small>'+(k==='kg'&&ph?'10×'+kgPar().H+' с · '+ph[5]+' быстрых · '+ph[6]:D[2])+'</small></div>'+(on?'<span class="dpok">✓</span>':'<button class="btn gold" data-cd="'+k+'">Старт</button>')+'</div>'}).join('');
+ const rows=drills.map(k=>{const D=CDR[k],on=ctlDone(k),kn=k==='kg'?Math.min(3,kgToday()):0;return '<div class="dpl'+(on?' on':'')+'"><span>'+D[0]+'</span><div><b>'+D[1]+(k==='kg'&&!on?' · '+kn+'/3':'')+'</b><small>'+(k==='kg'&&ph?(P=>P.NS+'×'+P.H+' с · '+P.NF+' быстрых · '+ph[6])(kgPar()):D[2])+'</small></div>'+(on?'<span class="dpok">✓</span>':'<button class="btn gold" data-cd="'+k+'">Старт</button>')+'</div>'}).join('');
  let co='';
  if(C.fin)co='<p class="kgsub">Пройден '+C.fin.split('-').reverse().join('.')+' · недель в норме '+Object.values(C.aw).filter(n=>n>=5).length+'/'+Object.values(C.aw).filter(n=>n>=0).length+'</p>';
  else if(ph){const cw=Math.min(12,w);co='<p class="kgsub">Неделя '+cw+'/12 · '+ph[1]+' · дней '+ctlWDays(cw)+'/7, норма 5'+(C.cd[d]?' · сегодня ✓':'')+'</p><div class="kgpw">'+Array.from({length:12},(_,i)=>{const k=i+1,v=C.aw[k];return '<i class="'+(v!=null?(v<0?'sk':v>=5?'ok':'mis'):k===cw?'cur':'')+'"></i>'}).join('')+'</div>'}
@@ -4320,7 +4321,7 @@ function kgDone(){kgMig();const d=today(),n=(S.kgH[d]||0)+1;S.kgH[d]=n;S.kg=(S.k
  if(n<=3)award(8,'str','',{t:'Кегель: подход '+n+'/3'});else if(n<=6)award(4,'str','',{t:'Кегель: бонусный подход '+n});
  if(n===3){const y=shift(today(),-1),lv0=kgLv();S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=d;S.kgD=d;S.kgFull++;
   award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.');msg='День Кегеля закрыт · серия '+S.kgStr;
-  const lv1=kgLv();if(lv1>lv0){msg='Новый уровень Кегеля: '+KGL[lv1][1]+' — сжатие '+KGL[lv1][2]+' с';addLog(msg)}}
+  const lv1=kgLv();if(lv1>lv0){msg='Новый уровень Кегеля: '+KGL[lv1][1]+' — сжатие '+kgPar().H+' с';addLog(msg)}}
  save();render();toast('締 '+msg)}
 /* звук Кегеля: своё «вкл/выкл» (S.kgSnd), играет даже при выключенном общем звуке */
 const KGS={sq:()=>{bell(659,0,.07);tone(330,.9,'sine',.07,0,495,.3)},tick:()=>wood(1500,0,.035),last:()=>wood(2100,0,.05),
@@ -4329,7 +4330,7 @@ const KGS={sq:()=>{bell(659,0,.07);tone(330,.9,'sine',.07,0,495,.3)},tick:()=>wo
 function kgSfx(k){if(S.kgSnd===0||document.hidden)return;const o=S.sound;S.sound=true;try{KGS[k]()}catch(e){}S.sound=o}
 function kegelSheet(){kgMig();const P=kgPar(),{H,R,NS,NF,LH,RV}=P,nm=P.nm,pg=!!RV,n=kgToday(),nx=pg?null:KGL[kgLv()+1],tt=kgTst(),due=kgTDue();let iv=null,mode=null;
  sheet('<h3>締 Кегель · подход '+(n+1)+(n<3?' / 3':' · бонус')+'<button class="linkbtn" id="kgSnd" style="float:right;font-size:18px">'+(S.kgSnd===0?'🔈':'🔊')+'</button></h3><div class="kgdots">'+[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'
-  +'<div class="kgst"><span><b>'+NS+'×'+H+' с</b>сжатие</span><span><b>'+R+' с</b>отдых</span><span><b>'+NF+'</b>быстрых</span>'+(RV?'<span><b>'+RV+'×5 с</b>отпустить</span>':'<span><b>'+LH+' с</b>долгое</span>')+'</div>'
+  +'<div class="kgst"><span><b>'+NS+'×'+H+' с</b>сжатие</span><span><b>'+R+' с</b>отдых</span><span><b>'+NF+'</b>быстрых</span>'+(RV?'<span><b>'+RV+'×5 с</b>отпустить</span>':'<span><b>'+LH+' с</b>долгое, вполсилы</span>')+'</div>'
   +'<p class="kgsub">'+nm+(nx?' · до «'+nx[1]+'» '+(nx[0]-S.kgFull)+' дн.':'')+' · '+(n<3?(pg?P.pos:KGPOS[n].split(',')[0]):'бонус '+(n<6?'+4 XP':'без XP'))+'</p>'
   +'<div id="kgBody"><div class="row2"><button class="btn gold" id="kgTm">С таймером</button><button class="btn" id="kgHd">Сам, кнопкой</button></div>'
   +'<button class="btn'+(due?' gold':'')+'" id="kgTs" style="width:100%;margin-top:8px">'+(due?'Тест на максимум':'Тест · '+tt.h+' с · через '+(7-dDiff(tt.at,today()))+' дн.')+'</button>'
@@ -4353,7 +4354,7 @@ function kegelSheet(){kgMig();const P=kgPar(),{H,R,NS,NF,LH,RV}=P,nm=P.nm,pg=!!R
    if(k!==pk){r.style.transitionDuration=(p[0]==='f'?.4:Math.min(dur,3))+'s';r.classList.toggle('sq',sq);if(!hid&&!jump){if(sq)buzz();kgSfx(t?'tick':p==='lh'?'sq':p==='rv'?'rl':p)}}
    else if(el!==pel&&(p==='sq'||p==='lh')&&!hid)kgSfx(dur-t<=3?'last':'tick');
    pk=k;pel=el;
-   kt(p==='lh'?'Держи':p==='rv'?'Отпусти вниз':p==='sq'?'Сжать':p==='rl'?'Расслабить':p==='fs'?'Сжать':'Отпустить',p[0]==='f'?'':dur-t);
+   kt(p==='lh'?'Вполсилы':p==='rv'?'Отпусти вниз':p==='sq'?'Сжать':p==='rl'?'Расслабить':p==='fs'?'Сжать':'Отпустить',p[0]==='f'?'':dur-t);
    $('kgN').textContent=RV&&k>=NS*2+NF*2?'отпустить '+(Math.min(RV,i+1))+' / '+RV:p==='lh'||(p==='rl'&&k===ph.length-2)?'долгое · '+LH+' с':p[0]==='f'?'быстрые '+(i+1)+' / '+NF:'медленные '+(i+1)+' / '+NS;$('kgP').style.width=Math.round(el/tot*100)+'%'};
   iv=setInterval(step,250);step();document.addEventListener('visibilitychange',step)};
  // режим «сам»: зажал = сжал
@@ -4371,7 +4372,7 @@ function kegelSheet(){kgMig();const P=kgPar(),{H,R,NS,NF,LH,RV}=P,nm=P.nm,pg=!!R
      const rl=setInterval(()=>{left--;if(!$('kgT')){clearInterval(rl);return}if(left>0)kt('Расслабь',left);else{clearInterval(rl);b.disabled=false;kgSfx('ok');kt(rep<NS?'Зажми и сожми':'Быстрые');if(rep>=NS){b.textContent='Сжал-отпустил';$('kgS').textContent='короткое сильное сжатие на каждое нажатие'}buzz()}},1000)}
     else{kgSfx('short');kt('Чуть дольше');$('kgS').textContent='нужно '+H+' с, было '+s.toFixed(1)+' с'}
     $('kgN').textContent='медленные '+rep+' / '+NS}
-   else{if(s<.15)return;kgSfx('fr');fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;kt(fast<NF?'Ещё':RV?'Отпусти':'Долгое зажатие',fast<NF?'':RV?'':LH);if(fast>=NF){prog();if(RV){rvRun();return}lng=1;lock=Date.now()+2500;b.textContent='Держу долго';$('kgN').textContent='долгое · '+LH+' с';$('kgS').textContent='зажми и держи '+LH+' с';return}}
+   else{if(s<.15)return;kgSfx('fr');fast++;lock=Date.now()+500;$('kgN').textContent='быстрые '+fast+' / '+NF;kt(fast<NF?'Ещё':RV?'Отпусти':'Долгое зажатие',fast<NF?'':RV?'':LH);if(fast>=NF){prog();if(RV){rvRun();return}lng=1;lock=Date.now()+2500;b.textContent='Держу долго';$('kgN').textContent='долгое · '+LH+' с';$('kgS').textContent='вполсилы, держи '+LH+' с';return}}
    prog()};
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.oncontextmenu=e=>e.preventDefault()}}
 function kgTest(fin){const B=$('kgBody'),T=S.kgT||{},num=v=>'<div class="wonum"><button data-a="-5">−5</button><button data-a="-1">−</button><b id="woN">'+v+'</b><button data-a="1">+</button><button data-a="5">+5</button></div>';let hold=0,fast=0;
