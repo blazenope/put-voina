@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-223">
+<meta name="pv-build" content="vol-224">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1628,6 +1628,14 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .kgres b{display:block;font:800 30px var(--disp);color:var(--ink)}.kgres em{font:600 14px var(--body);font-style:normal}.kgres em.up{color:var(--ok)}.kgres em.dn{color:var(--hp)}.kgres small{font-size:12px;color:var(--ink3)}
 /* 03.12: подписи тренировок (Тормоз и др.) не вылезают за кольцо */
 #drR #drT{white-space:normal;overflow-wrap:break-word;font-size:14px!important;line-height:1.25;max-width:100%}
+/* Ближайшие цели (04.12.2026) */
+#glCard{margin:10px 0}.glh{display:flex;gap:4px}.glh button{font:inherit;font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:var(--mut,#98a3c0)}.glh button.on{background:var(--grad);color:#fff;border-color:transparent}
+.glr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 2px;background:none;border:0;border-top:1px solid rgba(255,255,255,.06);color:var(--ink);font:inherit}.glr:first-of-type{border-top:0}
+.gln{flex:0 0 54px;display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:12px;background:rgba(79,184,255,.1)}.gln b{font-family:var(--disp);font-size:22px;line-height:1}.gln em{font-style:normal;font-size:10px;color:var(--mut,#98a3c0);margin-top:2px}
+.glr.hot .gln{background:rgba(255,110,110,.14)}.glr.pin .gln{background:rgba(240,181,65,.14)}
+.glt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.glt b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glt small{font-size:12px;color:var(--mut,#98a3c0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glk{display:none}.glb{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}.glb u{display:block;height:100%;background:var(--grad);border-radius:2px}
+.gla{color:var(--mut,#98a3c0);font-size:18px}.glno{margin:6px 0}
 </style>
 </head>
 <body>
@@ -1651,6 +1659,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
   <div class="banner recov hide" id="recov" role="button"></div>
   <div class="dmods" id="dMods"></div>
   <div class="week"><button class="wk" id="wPrev" aria-label="Прошлая неделя">‹</button><div class="days" id="days"></div><button class="wk" id="wNext" aria-label="Следующая неделя">›</button></div>
+  <section class="pnl gl hide" id="glCard"></section>
 
   <div class="scene" id="scene">
     <div class="sky" id="sky"></div>
@@ -5378,6 +5387,34 @@ function lbHit(t,xp){const B=S.lb;if(!B||B.done||!xp)return 0;const rx=lbRx();if
 function lbWin(src){const B=S.lb;if(!B||B.done)return '';B.done=today();B.hp=0;S.lbWon=(S.lbWon||0)+1;S.lbH=(S.lbH||[]).concat([{t:B.t,d:today()}]).slice(-30);
  award(100,'wil','подвиг',{t:'Подвиг: '+B.t,dmg:100});chGive(3,'босс из жизни');addLog('Босс из жизни повержен: '+B.t);
  setTimeout(()=>{burst(innerWidth/2,innerHeight/3,36);lvlFx('Подвиг','勝')},400);return 'Босс из жизни повержен: '+B.t+'. +100 XP и золотой сундук'}
+/* Ближайшие цели (04.12.2026): «Сегодня» строится вокруг ближайших дат — веха без срыва (7, 14, 21…), уровень, ранг, слово, босс из жизни, цели недели, курс контроля, важные квесты вперёд. Горизонт 7 дн. / 30 дн. / всё — S.glH */
+const GLM=[1,3,7,14,21,30,45,60,90,120,180,270,365,500,730,1000];
+const xpTo=L=>{let a=0;for(let l=1;l<L;l++)a+=needOf(l);return a};
+function glRate(){const t=today(),X=S.xpd||{};let s=0;for(let i=1;i<=7;i++)s+=X[shift(t,-i)]||0;return s/7}
+function glItems(){const t=today(),L=[],r=glRate(),dXP=x=>x<=0?0:r>0?Math.ceil(x/r):null;
+ {const ms=cleanMs(),d=Math.floor(ms/DAY),g=GLM.find(x=>x>d)||(Math.floor(d/365)+1)*365,pv=GLM.filter(x=>x<=d).pop()||0;
+  L.push({k:'道',t:g+' '+plural(g,'день','дня','дней')+' без срыва',s:'сейчас '+d,n:Math.max(0,Math.ceil((g*DAY-ms)/DAY)),p:(d-pv)/(g-pv),go:()=>go('path')})}
+ {const li=lvlInfo(S.xp);L.push({k:'級',t:'Уровень '+(li.l+1),s:'ещё '+(li.need-li.cur).toLocaleString('ru-RU')+' XP'+(r>0?' · ~'+Math.round(r)+'/день':''),n:dXP(li.need-li.cur),p:li.cur/li.need,go:()=>go('hero')})}
+ {const i=rankIdx()+1;if(RANKS[i]){const R=RANKS[i],tr=TR[i]||[],c=tr.find(x=>x[0]==='clean'),rest=tr.filter(x=>x[0]!=='clean'&&trVal(x[0])<x[1]);
+  const nL=dXP(xpTo(R[0])-S.xp),nC=c?Math.max(0,c[1]-totalClean()):0,n=rest.length||nL==null?null:Math.max(nL,nC);
+  L.push({k:R[2],t:'Ранг «'+R[1]+'»',s:[lvlInfo(S.xp).l<R[0]?'ур. '+R[0]:'',c&&nC>0?'чистых '+totalClean()+'/'+c[1]:''].concat(rest.map(x=>TRL[x[0]].toLowerCase()+' '+trVal(x[0])+'/'+x[1])).filter(Boolean).join(' · ')||'испытание пройдено',n,p:Math.min(1,S.xp/Math.max(1,xpTo(R[0]))),go:()=>go('hero')})}}
+ {const B=S.lb;if(B&&!B.done&&B.date&&B.date>=t)L.push({k:'鬼',t:B.t,s:'HP '+B.hp+'/'+B.mx,n:dDiff(t,B.date),p:1-B.hp/Math.max(1,B.mx),hot:1,go:lbSheet})}
+ cmAct().forEach(c=>{const D=cmDays(c),e=D[D.length-1],k=D.filter(x=>x<=t&&/[ym]/.test(cmMark(c,x))).length;
+  L.push({k:'誓',t:c.t,s:'сдержано '+k+'/'+D.length+(c.stake?' · залог '+c.stake:''),n:Math.max(0,dDiff(t,e)),p:k/D.length,go:()=>{go('path');setTimeout(()=>{const x=$('cmSec');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},200)}})});
+ {const W=wk();if(!W.all){const n=dDiff(t,shift(weekStart(),6));L.push({k:'週',t:'Цели недели',s:W.done.length+'/'+WEEKLY.length+' · '+WEEKLY.filter((w,i)=>!W.done.includes(i)).map(w=>w[0].split(':')[0]).join(', '),n,p:W.done.length/WEEKLY.length,go:()=>heroSeg('boss')})}}
+ {const C=S.ctl;if(C&&C.st&&!C.fin){const e=shift(C.st,83);if(e>=t)L.push({k:'制',t:'Курс контроля: 12 недель',s:'неделя '+ctlW()+'/12',n:dDiff(t,e),p:Math.min(1,dDiff(C.st,t)/84),go:()=>{go('drg');setTimeout(()=>{try{drgSeg('ctl')}catch(x){}},60)}})}}
+ {let q=0;for(let i=1;i<=30&&q<6;i++){const d=shift(t,i);let v=null;try{v=JSON.parse(localStorage.getItem(planKey(d))||'null')}catch(x){}const T=Array.isArray(v)?v:(v&&v.tasks)||[];
+  T.filter(x=>x&&x.t&&!x.done&&(x.pin||(+x.xp||0)>=40)&&!/^Видео на канал/.test(x.t)).sort((a,b)=>(b.pin||0)-(a.pin||0)||(+b.xp||0)-(+a.xp||0)).slice(0,2).forEach(x=>{q++;
+   L.push({k:x.pin?'★':'日',t:x.t,s:(x.time?x.time+' · ':'')+(+x.xp||25)+' XP',n:i,q:1,pin:x.pin,go:()=>selectDay(d)})})}}
+ return L}
+function renderGl(){const el=$('glCard');if(!el)return;if(SEL!==today()){el.innerHTML='';el.classList.add('hide');return}el.classList.remove('hide');
+ const H=S.glH||7,A=glItems(),L=A.filter(x=>H>=365?true:x.n!=null&&x.n<=H).sort((a,b)=>(a.n==null?1e9:a.n)-(b.n==null?1e9:b.n)||(a.q||0)-(b.q||0)),t=today();
+ const dt=n=>n==null?'':parseD(shift(t,n)).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','');
+ el.innerHTML='<div class="ttl"><h2>Ближайшие цели</h2><span class="glh">'+[[7,'7 дн.'],[30,'30 дн.'],[365,'всё']].map(x=>'<button data-h="'+x[0]+'" class="'+(H===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</span></div>'
+  +(L.length?L.slice(0,8).map((x,i)=>'<button class="glr'+(x.hot?' hot':'')+(x.pin?' pin':'')+'" data-i="'+i+'"><span class="gln">'+(x.n==null?'<b>?</b><em>дн.</em>':x.n===0?'<b>0</b><em>сег.</em>':'<b>'+x.n+'</b><em>'+plural(x.n,'день','дня','дней')+'</em>')+'</span><span class="glt"><span class="glk" lang="ja">'+esc(x.k)+'</span><b>'+esc(x.t)+'</b><small>'+(x.n?dt(x.n)+' · ':'')+esc(x.s||'')+'</small>'+(x.p!=null?'<i class="glb"><u style="width:'+Math.round(Math.max(.03,Math.min(1,x.p))*100)+'%"></u></i>':'')+'</span><span class="gla">›</span></button>').join('')
+   :'<p class="mut glno">В эти '+H+' дн. целей нет — открой «30 дн.».</p>');
+ el.querySelectorAll('[data-h]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.glH=+b.dataset.h;save();renderGl();SFX.tap()});
+ const V=L.slice(0,8);el.querySelectorAll('.glr').forEach(b=>b.onclick=()=>{const x=V[+b.dataset.i];if(x&&x.go){SFX.tap();x.go()}})}
 function renderLb(){const el=$('lbCard');if(!el)return;const B=S.lb;if(!B||(B.done&&B.done!==today())||SEL!==today()){el.innerHTML='';el.classList.add('hide');return}el.classList.remove('hide');
  const left=B.date?dDiff(today(),B.date):null,p=B.mx?Math.round(B.hp/B.mx*100):0;
  el.innerHTML='<button class="lbc" id="lbGo"><span class="lbk" lang="ja">'+(B.done?'勝':'鬼')+'</span><span class="lbt"><small>'+(B.done?'Повержен сегодня':'Босс из жизни'+(left!=null?(left>0?' · через '+left+' '+plural(left,'день','дня','дней'):left===0?' · сегодня!':' · '+(-left)+' дн. назад'):''))+'</small><b>'+esc(B.t)+'</b>'
@@ -5407,7 +5444,7 @@ function renderDay(){
  {const st=stageIdx(),sv=petSVG();if(sv!==PETC){PETC=sv;$('petArt').innerHTML='<div class="bob">'+sv+'</div>'}renderScene();$('petArt').classList.toggle('dim',S.pet.fuel<15);
   $('petName').textContent=S.pet.name||'Котик';$('petStage').textContent=STAGES[st][1]+' · '+(st+1)+'/5';$('petSay').textContent=petLine();$('pFuel').style.width=S.pet.fuel+'%';$('pMood').style.width=S.pet.mood+'%'}
  // предложения квестов (нужны и «Следующему шагу»)
- renderSug(diff);try{renderLb()}catch(e){console.error(e)}
+ renderSug(diff);try{renderLb()}catch(e){console.error(e)}try{renderGl()}catch(e){console.error(e)}
  // следующий шаг
  {let t='',why='',act=null,B=[];const T=allTasks(),undone=T.filter(x=>!x.done),h=new Date().getHours(),ph=phaseNow(),nt=ntGet(),est=isT?sleepEst():null;
   const find=w=>()=>{const el=[...document.querySelectorAll('#tasks .task')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w.t))||$('tasks');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
