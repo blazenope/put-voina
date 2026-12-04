@@ -2317,7 +2317,7 @@ function heroSVG(s){const ar=gearEq('armor'),wp=gearEq('weapon'),am=artEqL().len
   naginata:'<path d="M56 62 L56 13" stroke="#3d2b1d" stroke-width="1.8"/><rect x="54.6" y="11" width="2.8" height="3" fill="#c9a44a"/><path d="M55 11.4 Q54 4 59 0.5 Q59.6 7 57 11.4Z" fill="#e3e9f0"/>',
   kanabo:'<path d="M41 33 L46 26" stroke="#4a3322" stroke-width="2.2" stroke-linecap="round"/><path d="M44.6 27.4 L58 8 Q61.6 9.6 61 12 L47.6 29.6Z" fill="#3a3c44"/>'+[[48,25],[51,21],[54,17],[57,13],[50.5,26.5],[53.5,22.5],[56.5,18.5],[59.3,14.6]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r=".8" fill="#b9bec7"/>').join(''),
   kusari:'',tonfa:'',bokken:'',muramasa:'',kusanagi:''}[wp]||'';
- back+=W;
+ const WB=['yari','naginata','kanabo'].includes(wp),WG=GA[wp]?'<g transform="'+(WB?'translate(15 -3) scale(1.02)':'translate(12 16) scale(.96)')+'">'+GA[wp]+'</g>':'';
  /* ноги */
  body+=ar==='fundo'?'<path d="M22 40 L20 59 L29 59 L31 44 L33 44 L35 59 L44 59 L42 40Z" fill="'+skin+'"/><path d="M20 59h9M35 59h9" stroke="#3a2a1c" stroke-width="1.4"/>':'<path d="M22 40 L19 59 L30 59 L32 44 L34 59 L45 59 L42 40Z" fill="#1a1917"/><path d="M32 44 L32 59" stroke="#0d0c0b" stroke-width="1"/>';
  /* тело */
@@ -2338,16 +2338,16 @@ function heroSVG(s){const ar=gearEq('armor'),wp=gearEq('weapon'),am=artEqL().len
   tonfa:[[16,44],[48,44]].map(([x,y])=>'<rect x="'+(x-1.2)+'" y="'+y+'" width="2.6" height="15" rx="1.2" fill="#3b2a1e"/><rect x="'+(x-3.6)+'" y="'+(y+3)+'" width="3.6" height="1.8" rx=".8" fill="#4d3626"/>').join(''),
   kusari:'<path d="M48 58 L54 44" stroke="#6b4a2c" stroke-width="2.2" stroke-linecap="round"/><path d="M53.4 45.4 Q51 36 58 33 Q55.6 39 55.6 45.6Z" fill="#d3dae3"/><path d="M48 58 q-6 4 -12 2 q-5 -2 -8 1" stroke="#8d939c" stroke-width="1.1" stroke-dasharray="1.6 1" fill="none"/><circle cx="27" cy="61.4" r="1.6" fill="#5b6068"/>',
   yari:'',naginata:'',kanabo:''}[wp];
- front+=F!=null?F:'';
+ front+=WB?'':wp==='tonfa'?F:WG;
  if(om)front+='<path d="M26 41 v3" stroke="#d8cfbd" stroke-width=".7"/><rect x="24.4" y="44" width="3.2" height="4.4" rx=".6" fill="'+om+'"/>';
  /* голова и шляпа */
  hat='<path d="M27 19 C27 24 29 26 32 26 C35 26 37 24 37 19Z" fill="'+skin+'"/><path d="M27 17.5 h10 v3 h-10Z" fill="#0d0c0b" opacity=".85"/>'
-  +'<circle cx="29.6" cy="19.2" r=".9" fill="'+eye+'"/><circle cx="34.4" cy="19.2" r=".9" fill="'+eye+'"/>'
-  +'<path d="M8 17.5 L32 6 L56 17.5 Q32 21.5 8 17.5Z" fill="'+(ar==='oyoroi'?'#2a2f3e':'#b9975e')+'"/><path d="M8 17.5 Q32 21.5 56 17.5 Q32 23.5 8 17.5Z" fill="'+(ar==='oyoroi'?'#151a26':'#7a6239')+'"/>'
-  +'<path d="M32 6 L20 18.6M32 6 L26 19.4M32 6 L38 19.4M32 6 L44 18.6" stroke="'+(ar==='oyoroi'?'#d9b56a':'#8f7445')+'" stroke-width=".6"/>'
+  +'<circle cx="29.6" cy="19.2" r="2.2" fill="'+eye+'" opacity=".25"/><circle cx="34.4" cy="19.2" r="2.2" fill="'+eye+'" opacity=".25"/><circle cx="29.6" cy="19.2" r="1" fill="'+eye+'"/><circle cx="34.4" cy="19.2" r="1" fill="'+eye+'"/>'
+  +'<path d="M8 17.5 L32 6 L56 17.5 Q32 21.5 8 17.5Z" fill="'+(ar==='oyoroi'?'url(#gNv)':'url(#gSk)')+'"/><path d="M8 17.5 Q32 21.5 56 17.5 Q32 23.5 8 17.5Z" fill="'+(ar==='oyoroi'?'#151a26':'#7a6239')+'"/>'
+  +'<path d="M10 17.2 Q32 13 54 17.2" stroke="#fff" stroke-width=".7" opacity=".45" fill="none"/>'+'<path d="M32 6 L20 18.6M32 6 L26 19.4M32 6 L38 19.4M32 6 L44 18.6" stroke="'+(ar==='oyoroi'?'#d9b56a':'#8f7445')+'" stroke-width=".6"/>'
   +(ar==='oyoroi'?'<path d="M29 7.6 Q26 1 22 1.6 M35 7.6 Q38 1 42 1.6" stroke="#d9b56a" stroke-width="1.3" fill="none"/>':'')
   +(ar==='kitsuneh'?'<path d="M44 15.4 L46.4 11 L48.6 14 L51 11.4 L52 16.6 Q48 20 44 15.4Z" fill="#fff" stroke="#c22d22" stroke-width=".6"/>':'');
- return '<svg class="art" viewBox="0 0 64 64" width="'+(16*s)+'" height="'+(16*s)+'">'+back+'<ellipse cx="32" cy="60.5" rx="19" ry="2.4" fill="#000" opacity=".4"/><g filter="url(#pvO)">'+body+over+front+hat+'</g></svg>'}
+ return '<svg class="art" viewBox="0 0 64 64" width="'+(16*s)+'" height="'+(16*s)+'"><defs><linearGradient id="hSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>'+back+'<ellipse cx="32" cy="60.5" rx="19" ry="2.4" fill="#000" opacity=".4"/><g filter="url(#pvO)">'+(WB?WG:'')+body+over+'<path d="'+BODY+'" fill="url(#hSh)"/>'+front+hat+'</g></svg>'}
 /* cat: grows with total clean days, wears bought accessories, sleeps at night */
 const CAT_ACC=[['bow','Шнурок мидзухики',120],['bell','Колокольчик судзу',150],['temari','Мячик тэмари',160],['zabuton','Подушка дзабутон',200],['scarf','Шарф-тэнугуи',220],['furin','Ветряной колокольчик фурин',260],['cape','Хаори для кота',500],['crown','Кабуто (шлем)',900]];
 const catAsleep=()=>{const h=new Date().getHours();return h>=1&&h<7};
@@ -3618,19 +3618,35 @@ const chLeft=c=>c&&c.un?Math.max(0,c.un-Date.now()):null;
 const fmtLeft=ms=>{const m=Math.ceil(ms/6e4);return m>=60?Math.floor(m/60)+' ч '+(m%60)+' мин':m+' мин'};
 const chCost=ms=>Math.max(5,Math.ceil(ms/18e4));
 function chSpeed(min){const C=chS(),k=Object.keys(C.sl).find(k=>C.sl[k]&&C.sl[k].un>Date.now());if(k)C.sl[k].un-=min*6e4}
-function chestSVG(t,s){const c=CHT[t][2],u='g'+t+Math.random().toString(36).slice(2,6),MF="Yu Mincho,serif";return '<svg viewBox="0 0 120 110" width="'+s+'" height="'+Math.round(s*.92)+'" class="chsv"><defs>'
- +'<linearGradient id="'+u+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".55"/></linearGradient>'
- +'<linearGradient id="'+u+'m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e2b768"/><stop offset="1" stop-color="#8a6026"/></linearGradient>'
- +'<radialGradient id="'+u+'g"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>'
- +'<ellipse cx="60" cy="104" rx="44" ry="5" fill="#000" opacity=".45"/>'
- +'<rect x="14" y="52" width="92" height="50" rx="7" fill="#1a120c"/><rect x="14" y="52" width="92" height="50" rx="7" fill="url(#'+u+'b)"/>'
- +'<path d="M18 62 H102 M18 76 H102 M18 90 H102" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/>'
- +'<rect x="14" y="52" width="9" height="50" rx="3" fill="url(#'+u+'m)"/><rect x="97" y="52" width="9" height="50" rx="3" fill="url(#'+u+'m)"/><rect x="14" y="94" width="92" height="8" rx="3" fill="url(#'+u+'m)"/>'
- +'<g class="lid"><path d="M14 56 Q14 20 60 20 Q106 20 106 56Z" fill="#1a120c"/><path d="M14 56 Q14 20 60 20 Q106 20 106 56Z" fill="url(#'+u+'b)"/><path d="M24 40 Q34 26 60 25" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>'
- +'<path d="M14 56 Q14 26 26 22 L28 56Z M106 56 Q106 26 94 22 L92 56Z" fill="url(#'+u+'m)"/><rect x="12" y="50" width="96" height="8" rx="3" fill="url(#'+u+'m)"/></g>'
- +'<circle cx="60" cy="66" r="20" fill="url(#'+u+'g)" opacity=".7"/><rect x="48" y="54" width="24" height="26" rx="5" fill="url(#'+u+'m)" stroke="#5a3c14" stroke-width="1"/>'
- +'<text x="60" y="73" text-anchor="middle" font-size="15" font-weight="800" fill="#3a2408" font-family="'+MF+'">'+CHT[t][1]+'</text>'
- +'<path d="M30 30 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2z" fill="#fff" opacity=".85" class="spk"/></svg>'}
+function chestSVG(t,s){t=Math.max(0,Math.min(4,t|0));const u='g'+t+Math.random().toString(36).slice(2,6),MF="Yu Mincho,serif",
+ P=[['#d49a5e','#93602f','#4a2c12'],['#ff6a4c','#c4221a','#560806'],['#eab070','#a8682c','#55300e'],['#fff2a8','#f2b830','#8a5806'],['#8ff4e6','#1c9cb0','#0a2e52']][t],
+ M=[['#b8bec8','#5c6270','#25272f'],['#fff6c2','#f2c440','#9a6810'],['#ffd8a8','#b86e28','#4a2606'],['#fff0b0','#a86c10','#3e2202'],['#fff6c2','#f2c440','#9a6810']][t],gr=(id,c,h)=>'<linearGradient id="'+u+id+'" x1="0" y1="0" x2="'+(h?1:0)+'" y2="'+(h?0:1)+'">'+c.map((x,i)=>'<stop offset="'+(i/(c.length-1))+'" stop-color="'+x+'"/>').join('')+'</linearGradient>',
+ B='url(#'+u+'b)',T='url(#'+u+'m)',TH='url(#'+u+'h)';
+ let deco='',lid='',back='';
+ if(t>=2)back+='<circle cx="60" cy="58" r="'+(40+t*4)+'" fill="url(#'+u+'g)" opacity="'+(t>=3?.75:.4)+'"/>';
+ if(t===0){deco+='<path d="M24 66 H96 M24 80 H96" stroke="#3a220c" stroke-width="1.4"/>'+[30,44,76,90].map(x=>'<circle cx="'+x+'" cy="59" r="1.4" fill="'+T+'"/><circle cx="'+x+'" cy="95" r="1.4" fill="'+T+'"/>').join('');
+  lid+='<path d="M22 44 Q60 34 98 44 M18 36 Q60 24 102 36" stroke="#3a220c" stroke-width="1.3" fill="none"/>'}
+ if(t===1){lid+=[0,1,2,3,4].map(i=>{const a=i/5*Math.PI*2-Math.PI/2;return '<ellipse cx="'+(60+Math.cos(a)*5).toFixed(1)+'" cy="'+(36+Math.sin(a)*5).toFixed(1)+'" rx="3.4" ry="5" transform="rotate('+(i*72)+' '+(60+Math.cos(a)*5).toFixed(1)+' '+(36+Math.sin(a)*5).toFixed(1)+')" fill="#ffd2dc"/>'}).join('')+'<circle cx="60" cy="36" r="2.4" fill="'+T+'"/>'
+  +'<path d="M30 46 q6 -8 14 -6 M90 46 q-6 -8 -14 -6" stroke="'+T+'" stroke-width="1.6" fill="none"/>';
+  deco+='<path d="M30 92 q10 -10 20 -4 M90 92 q-10 -10 -20 -4" stroke="'+T+'" stroke-width="1.6" fill="none"/>'}
+ if(t===2){deco+=[60,74,88].map(y=>'<circle cx="18.5" cy="'+y+'" r="2" fill="'+T+'"/><circle cx="101.5" cy="'+y+'" r="2" fill="'+T+'"/>').join('')
+  +[30,40,80,90].map(x=>'<circle cx="'+x+'" cy="98" r="1.8" fill="#fff3c0"/>').join('');lid+=[30,45,75,90].map(x=>'<circle cx="'+x+'" cy="54" r="1.8" fill="#fff3c0"/>').join('')}
+ if(t===3){lid+='<path d="M40 38 L48 30 L56 38 L48 46Z" fill="#ff3a5a"/><path d="M64 38 L72 30 L80 38 L72 46Z" fill="#3a9aff"/><path d="M44 34 l3 -2 M68 34 l3 -2" stroke="#fff" stroke-width="1.4"/>'
+  +'<circle cx="60" cy="27" r="4" fill="#3ad08a"/><circle cx="58.8" cy="25.8" r="1.2" fill="#fff"/>';deco+='<path d="M24 66 Q60 72 96 66" stroke="#8a5806" stroke-width="1.4" fill="none"/>'}
+ if(t===4){let sc='';for(let r=0;r<3;r++)for(let i=0;i<7-r;i++){const x=30+r*5+i*10,y=46-r*8;sc+='<path d="M'+(x-5)+' '+y+' q5 -7 10 0" stroke="#0a2e52" stroke-width="1.2" fill="none" opacity=".7"/>'}
+  lid+=sc+'<path d="M40 24 Q30 8 20 6 Q30 14 34 28Z M80 24 Q90 8 100 6 Q90 14 86 28Z" fill="'+T+'"/>';
+  deco+=[0,1,2].map(r=>[...Array(8)].map((_,i)=>'<path d="M'+(26+i*9)+' '+(70+r*9)+' q4.5 -6 9 0" stroke="#0a2e52" stroke-width="1.1" fill="none" opacity=".55"/>').join('')).join('')}
+ return '<svg viewBox="0 0 120 110" width="'+s+'" height="'+Math.round(s*.92)+'" class="chsv"><defs>'+gr('b',P)+gr('m',M)+gr('h',['#fff','#fff0','#0000','#0006'],1)
+ +'<radialGradient id="'+u+'g"><stop offset="0" stop-color="'+(t===4?'#8ff4e6':'#ffe9a8')+'"/><stop offset="1" stop-color="'+(t===4?'#8ff4e6':'#ffd27a')+'" stop-opacity="0"/></radialGradient></defs>'
+ +back+'<ellipse cx="60" cy="104" rx="46" ry="5" fill="#000" opacity=".5"/><g filter="url(#pvO)">'
+ +'<rect x="14" y="52" width="92" height="50" rx="6" fill="'+B+'"/>'+deco
+ +'<rect x="14" y="52" width="10" height="50" rx="3" fill="'+T+'"/><rect x="96" y="52" width="10" height="50" rx="3" fill="'+T+'"/><rect x="14" y="93" width="92" height="9" rx="3" fill="'+T+'"/>'
+ +'<rect x="14" y="52" width="92" height="50" rx="6" fill="'+TH+'" opacity=".35"/>'
+ +'<g class="lid"><path d="M14 56 Q14 18 60 18 Q106 18 106 56Z" fill="'+B+'"/>'+lid+'<path d="M24 40 Q32 25 58 23" stroke="#fff" stroke-opacity=".55" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+ +'<path d="M14 56 Q14 24 27 20 L29 56Z M106 56 Q106 24 93 20 L91 56Z" fill="'+T+'"/><rect x="11" y="49" width="98" height="9" rx="3.5" fill="'+T+'"/><path d="M14 51.4 H106" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/></g>'
+ +'<path d="M47 54 h26 v18 q0 9 -13 12 q-13 -3 -13 -12Z" fill="'+T+'"/><path d="M50 57 h20 v14 q0 7 -10 9.4 q-10 -2.4 -10 -9.4Z" fill="'+(t===4?'#0a2e52':t===3?'#7a1010':'#3a2408')+'"/>'
+ +'<text x="60" y="73" text-anchor="middle" font-size="14" font-weight="800" fill="'+(t>=3?'#ffe9a0':'#f2c440')+'" font-family="'+MF+'">'+CHT[t][1]+'</text></g>'
+ +'<path d="M30 30 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2z" fill="#fff" opacity=".9" class="spk"/>'+(t>=3?'<path d="M92 66 l1.6 -4 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6z" fill="#fff" class="spk"/>':'')+'</svg>'}
 /* Кейсы 2.0 (28.11.2026): рулетка при открытии, гарант (эпик за 8, легендарка за 30 сундуков), очередь сундуков C.q до 12,
    слияние 3 одинаковых → 1 сундук выше, «Открыть все», карточка сундука с шансами и содержимым, прогресс карт до уровня. */
 const CHQMAX=12,PITY_E=8,PITY_L=30;
