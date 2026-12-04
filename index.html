@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-226">
+<meta name="pv-build" content="vol-227">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -5695,6 +5695,8 @@ const BUILD=(document.querySelector('meta[name=pv-build]')||{}).content||'';
 async function updCheck(){try{const r=await caches.match('./index.html',{ignoreSearch:true});if(!r)return;const m=/name="pv-build" content="([^"]+)"/.exec(await r.text());if(m&&BUILD&&m[1]!==BUILD)UPD=true}catch(e){}}
 if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='pv-new')UPD=true});setTimeout(updCheck,4000);
  document.addEventListener('visibilitychange',async()=>{if(document.hidden)return updCheck();if(!UPD)await updCheck();if(UPD){const busy=!$('sheet').classList.contains('hide')||$('chfx')||!$('fight').classList.contains('hide')||!$('storm').classList.contains('hide');if(!busy&&!typing())location.reload()}})}
+ /* 04.12.2026: телефон застревал на старой версии — при возврате было открыто окно, и перезапуск пропускался. Теперь новая версия ставится и тогда, когда приложение 45 с не трогали (html.pz) и ничего не открыто */
+ setInterval(()=>{if(!UPD||document.hidden||!document.documentElement.classList.contains('pz'))return;const busy=!$('sheet').classList.contains('hide')||$('chfx')||!$('fight').classList.contains('hide')||!$('storm').classList.contains('hide');if(!busy&&!typing())location.reload()},10000);
 
 /* migrate old saves: old plan done flags carry XP already */
 if(!S.v||S.v<3){S.v=3;save()}
