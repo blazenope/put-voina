@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-225">
+<meta name="pv-build" content="vol-226">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -4233,7 +4233,7 @@ function kgTH(){const t=kgTst();return t?Math.max(3,Math.min(10,Math.round(t.h*.
 function kgLH(H){return Math.min(15,(H||kgPar().H)+5)}
 /* ===== 制 Контроль (02.12.2026): отдельная глава «Дракона» — тренировка против раннего финиша. S.ctl ===== */
 /* курс 12 недель по Pastore 2014 (12 нед. тренировки таза: до финиша 40 → 146 с, контроль у 82%). Фазы: [с недели, имя, упражнения дня, задача с ней, —, Кегель: быстрых (не меньше уровня), поза]. Сжатие в курсе — как вне курса (уровень/тест), курс его не урезает */
-const CPH=[[1,'Всё сразу',['kg','brake','kglift','rev','breath'],['Шкала 1–10: знай цифру, после которой не остановиться','Стоп-старт: 2–3 паузы на 7 из 10','Сжатие на грани вместо паузы','Без остановок: медленнее, выдох 6, таз отпущен'],0,20,'']],
+const CPH=[[1,'Всё сразу',['kg','brake'],['Шкала 1–10: знай цифру, после которой не остановиться','Стоп-старт: 2–3 паузы на 7 из 10','Сжатие на грани вместо паузы','Без остановок: медленнее, выдох 6, таз отпущен'],0,20,'']],
  KGCN=['никак','слабо','средне','хорошо','полностью'],
  CDR={kg:['締','Кегель 3/3','медленные + быстрые + отпустить'],brake:['🛑','Тормоз','3×10 резких сжатий · 1 с сжал, 2 с отпустил'],rev:['🌊','Отпустить таз','10 × вдох 4 вниз · выдох 6'],kglift:['🛗','Ступени','30% → 60% → 100% и вниз × 5'],breath:['🌬','Дыхание 4/6','1–3 мин, без задержек']},
  CTQ=[['ss','Стоп-старт','на 7 из 10 — стоп 20–40 с, дальше',['До секса одной фразой: «иногда буду замедляться — так дольше и тебе лучше».','На 7 из 10 — остановись: замри внутри или выйди.','Медленный выдох на 6, отпусти таз, живот, ягодицы. Не сжимай.','Пауза — не простой: целуй её, шея, грудь, пальцы или куни. Её возбуждение не падает, твоё — падает.','Жди, пока опустится до 4–5 (обычно 20–40 с), и продолжай.','За раз 3–4 паузы. Через пару недель паузы короче, а до 7 доходишь позже.']],
@@ -4304,7 +4304,7 @@ function renderCtl(){if(!$('ctlRes'))return;const C=ctlS(),w=ctlW(),ph=ctlPh(),N
   +(()=>{const A=N.filter(n=>(n.tq||[]).includes('an')),B=N.filter(n=>!(n.tq||[]).includes('an')),av=L=>Math.round(L.reduce((x,n)=>x+n.m,0)/L.length*10)/10;return A.length&&B.length?'<div class="kgln"><span>С анестетиком / без</span><b>'+fmtC(av(A))+' / '+fmtC(av(B))+' мин</b></div>':''})()+'<div class="kgln"><span>Ночей записано</span><b>'+C.n.length+(tqN.length?' · чаще: '+esc(tqN[0][0].toLowerCase()):'')+'</b></div>'
   +'<button class="btn gold" id="ctlAdd" style="width:100%;margin-top:10px">+ Записать ночь</button>';
  // курс и упражнения дня
- const drills=ph?ph[2]:['kg','brake','rev','kglift','breath'],dn=drills.filter(k=>ctlDone(k)).length;
+ const drills=ph?ph[2]:['kg','brake'],dn=drills.filter(k=>ctlDone(k)).length;
  const rows=drills.map(k=>{const D=CDR[k],on=ctlDone(k),kn=k==='kg'?Math.min(3,kgToday()):0;return '<div class="dpl'+(on?' on':'')+'"><span>'+D[0]+'</span><div><b>'+D[1]+(k==='kg'&&!on?' · '+kn+'/3':'')+'</b><small>'+(k==='kg'&&ph?(P=>P.NS+'×'+P.H+' с · '+P.NF+' быстрых')(kgPar()):D[2])+'</small></div>'+(on?'<span class="dpok">✓</span>':'<button class="btn gold" data-cd="'+k+'">Старт</button>')+'</div>'}).join('');
  let co='';
  if(C.fin)co='<p class="kgsub">Пройден '+C.fin.split('-').reverse().join('.')+' · недель в норме '+Object.values(C.aw).filter(n=>n>=5).length+'/'+Object.values(C.aw).filter(n=>n>=0).length+'</p>';
