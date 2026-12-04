@@ -1997,6 +1997,37 @@
     "n": 3
    },
    "note": "Кегель 03.12: 3/3 (сделал, не успел отметить)"
+  },
+  {
+   "id": "bundid-eat-2026-12-03",
+   "date": "2026-12-03",
+   "grants": [
+    {
+     "t": "BundID создан, Online-Ausweis (eAT) с PIN настроен",
+     "xp": 40,
+     "c": "int"
+    }
+   ],
+   "note": "Создал BundID через eAT"
+  },
+  {
+   "id": "familienkasse-upload-2026-12-04",
+   "date": "2026-12-04",
+   "remove": [
+    {
+     "date": "2026-12-03",
+     "t": "Familienkasse: отправить, где я сейчас учусь (BFRZ)"
+    }
+   ],
+   "grants": [
+    {
+     "t": "Familienkasse: отправить, где я сейчас учусь (BFRZ)",
+     "xp": 60,
+     "c": "int",
+     "time": "12:04"
+    }
+   ],
+   "note": "Отправил в Familienkasse справку BFRZ онлайн"
   }
  ]
 }
