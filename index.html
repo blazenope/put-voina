@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-224">
+<meta name="pv-build" content="vol-225">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1628,14 +1628,13 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .kgres b{display:block;font:800 30px var(--disp);color:var(--ink)}.kgres em{font:600 14px var(--body);font-style:normal}.kgres em.up{color:var(--ok)}.kgres em.dn{color:var(--hp)}.kgres small{font-size:12px;color:var(--ink3)}
 /* 03.12: подписи тренировок (Тормоз и др.) не вылезают за кольцо */
 #drR #drT{white-space:normal;overflow-wrap:break-word;font-size:14px!important;line-height:1.25;max-width:100%}
-/* Ближайшие цели (04.12.2026) */
-#glCard{margin:10px 0}.glh{display:flex;gap:4px}.glh button{font:inherit;font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:var(--mut,#98a3c0)}.glh button.on{background:var(--grad);color:#fff;border-color:transparent}
-.glr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 2px;background:none;border:0;border-top:1px solid rgba(255,255,255,.06);color:var(--ink);font:inherit}.glr:first-of-type{border-top:0}
-.gln{flex:0 0 54px;display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:12px;background:rgba(79,184,255,.1)}.gln b{font-family:var(--disp);font-size:22px;line-height:1}.gln em{font-style:normal;font-size:10px;color:var(--mut,#98a3c0);margin-top:2px}
-.glr.hot .gln{background:rgba(255,110,110,.14)}.glr.pin .gln{background:rgba(240,181,65,.14)}
-.glt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.glt b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glt small{font-size:12px;color:var(--mut,#98a3c0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.glk{display:none}.glb{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}.glb u{display:block;height:100%;background:var(--grad);border-radius:2px}
-.gla{color:var(--mut,#98a3c0);font-size:18px}.glno{margin:6px 0}
+/* Ближайшие цели → один кружок (04.12.2026) */
+#glCard{margin:8px 0 10px}.glw{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px 8px 8px;border-radius:16px;background:#121930;border:1px solid rgba(79,184,255,.18);color:var(--ink);font:inherit}
+.glw.hot{border-color:rgba(255,110,110,.35)}.glr0{position:relative;flex:0 0 52px;width:52px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.glr0 svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.glr0 .g0{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5}.glr0 .g1{fill:none;stroke:url(#prG);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.glr0 b{position:relative;font-family:var(--disp);font-size:19px;line-height:1}.glr0 em{position:relative;font-style:normal;font-size:9px;color:var(--mut,#98a3c0);margin-top:1px}
+.glt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.glt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glt small{font-size:11.5px;color:var(--mut,#98a3c0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gla{color:var(--mut,#98a3c0);font-size:18px}
 </style>
 </head>
 <body>
@@ -1659,7 +1658,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
   <div class="banner recov hide" id="recov" role="button"></div>
   <div class="dmods" id="dMods"></div>
   <div class="week"><button class="wk" id="wPrev" aria-label="Прошлая неделя">‹</button><div class="days" id="days"></div><button class="wk" id="wNext" aria-label="Следующая неделя">›</button></div>
-  <section class="pnl gl hide" id="glCard"></section>
+  <div class="hide" id="glCard"></div>
 
   <div class="scene" id="scene">
     <div class="sky" id="sky"></div>
@@ -5407,14 +5406,12 @@ function glItems(){const t=today(),L=[],r=glRate(),dXP=x=>x<=0?0:r>0?Math.ceil(x
   T.filter(x=>x&&x.t&&!x.done&&(x.pin||(+x.xp||0)>=40)&&!/^Видео на канал/.test(x.t)).sort((a,b)=>(b.pin||0)-(a.pin||0)||(+b.xp||0)-(+a.xp||0)).slice(0,2).forEach(x=>{q++;
    L.push({k:x.pin?'★':'日',t:x.t,s:(x.time?x.time+' · ':'')+(+x.xp||25)+' XP',n:i,q:1,pin:x.pin,go:()=>selectDay(d)})})}}
  return L}
-function renderGl(){const el=$('glCard');if(!el)return;if(SEL!==today()){el.innerHTML='';el.classList.add('hide');return}el.classList.remove('hide');
- const H=S.glH||7,A=glItems(),L=A.filter(x=>H>=365?true:x.n!=null&&x.n<=H).sort((a,b)=>(a.n==null?1e9:a.n)-(b.n==null?1e9:b.n)||(a.q||0)-(b.q||0)),t=today();
- const dt=n=>n==null?'':parseD(shift(t,n)).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','');
- el.innerHTML='<div class="ttl"><h2>Ближайшие цели</h2><span class="glh">'+[[7,'7 дн.'],[30,'30 дн.'],[365,'всё']].map(x=>'<button data-h="'+x[0]+'" class="'+(H===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</span></div>'
-  +(L.length?L.slice(0,8).map((x,i)=>'<button class="glr'+(x.hot?' hot':'')+(x.pin?' pin':'')+'" data-i="'+i+'"><span class="gln">'+(x.n==null?'<b>?</b><em>дн.</em>':x.n===0?'<b>0</b><em>сег.</em>':'<b>'+x.n+'</b><em>'+plural(x.n,'день','дня','дней')+'</em>')+'</span><span class="glt"><span class="glk" lang="ja">'+esc(x.k)+'</span><b>'+esc(x.t)+'</b><small>'+(x.n?dt(x.n)+' · ':'')+esc(x.s||'')+'</small>'+(x.p!=null?'<i class="glb"><u style="width:'+Math.round(Math.max(.03,Math.min(1,x.p))*100)+'%"></u></i>':'')+'</span><span class="gla">›</span></button>').join('')
-   :'<p class="mut glno">В эти '+H+' дн. целей нет — открой «30 дн.».</p>');
- el.querySelectorAll('[data-h]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.glH=+b.dataset.h;save();renderGl();SFX.tap()});
- const V=L.slice(0,8);el.querySelectorAll('.glr').forEach(b=>b.onclick=()=>{const x=V[+b.dataset.i];if(x&&x.go){SFX.tap();x.go()}})}
+function renderGl(){const el=$('glCard');if(!el)return;if(SEL!==today()){el.innerHTML='';el.classList.add('hide');return}
+ const x=glItems().filter(x=>x.n!=null).sort((a,b)=>a.n-b.n||(a.q||0)-(b.q||0))[0];if(!x){el.innerHTML='';el.classList.add('hide');return}el.classList.remove('hide');
+ const C=2*Math.PI*25,p=Math.max(.04,Math.min(1,x.p==null?0:x.p)),dt=x.n?parseD(shift(today(),x.n)).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.',''):'сегодня';
+ el.innerHTML='<button class="glw'+(x.hot?' hot':'')+'"><span class="glr0"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" class="g0"/><circle cx="30" cy="30" r="25" class="g1" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+(C*(1-p)).toFixed(1)+'"/></svg><b>'+x.n+'</b><em>'+(x.n?plural(x.n,'день','дня','дней'):'сег.')+'</em></span>'
+  +'<span class="glt"><small>Следующий этап · '+dt+'</small><b>'+esc(x.t)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span><span class="gla">›</span></button>';
+ el.firstChild.onclick=()=>{SFX.tap();x.go&&x.go()}}
 function renderLb(){const el=$('lbCard');if(!el)return;const B=S.lb;if(!B||(B.done&&B.done!==today())||SEL!==today()){el.innerHTML='';el.classList.add('hide');return}el.classList.remove('hide');
  const left=B.date?dDiff(today(),B.date):null,p=B.mx?Math.round(B.hp/B.mx*100):0;
  el.innerHTML='<button class="lbc" id="lbGo"><span class="lbk" lang="ja">'+(B.done?'勝':'鬼')+'</span><span class="lbt"><small>'+(B.done?'Повержен сегодня':'Босс из жизни'+(left!=null?(left>0?' · через '+left+' '+plural(left,'день','дня','дней'):left===0?' · сегодня!':' · '+(-left)+' дн. назад'):''))+'</small><b>'+esc(B.t)+'</b>'
