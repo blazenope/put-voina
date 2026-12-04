@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-224">
+<meta name="pv-build" content="vol-225">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2541,7 +2541,17 @@ function vidAuto(){const d=today();if(S.vidA===d)return;const wd=new Date().getD
  let pl={tasks:[]};try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v)pl=Array.isArray(v)?{tasks:v}:v}catch(e){}pl.tasks=pl.tasks||[];
  if(pl.tasks.some(x=>x&&/видео/i.test(x.t))){S.vidA=d;return}pl.tasks.push({t:VIDT,time:'',xp:40,c:'int',done:false,aw:null,lt:false});
  if(!putPlan(d,pl))return;S.vidA=d;if(SEL===d)loadPlan(d)}
-function ensureDay(){try{vidAuto()}catch(e){}const d=today();if(SEL===d)follow=true;if(S.qDay!==d){follow=true;{const y=shift(d,-1);if((S.shield||0)>0&&S.act&&!S.act[y]&&!(S.rest||{})[y]&&S.act[shift(d,-2)]){S.rest=S.rest||{};S.rest[y]=1;S.shield--;addLog('Щит серии спас серию активности')}}bossRegen();if(S.ds){const old=shift(d,-70);for(const k of Object.keys(S.ds))if(k<old)delete S.ds[k]}S.qDay=d;save()}
+/* 04.12.2026: невыполненные квесты не пропадают — сами переезжают на сегодня (до 7 дней назад), активный список всегда висит */
+let CO_T=0,CO_D='';
+function carryOver(){const d=today();if(CO_D===d&&Date.now()-CO_T<60000)return 0;CO_T=Date.now();CO_D=d;
+ const rd=k=>{try{const v=JSON.parse(localStorage.getItem(planKey(k))||'null');return Array.isArray(v)?{tasks:v}:(v||{})}catch(e){return null}},nk=t=>String(t).trim().toLowerCase().replace(/\s+/g,' ');
+ const tp=rd(d);if(!tp)return 0;tp.tasks=tp.tasks||[];const have=new Set(tp.tasks.filter(x=>x&&x.t).map(x=>nk(x.t))),old=[];let mv=0;
+ for(let i=7;i>=1;i--){const o=shift(d,-i);if(!localStorage.getItem(planKey(o)))continue;const pl=rd(o);if(!pl||!Array.isArray(pl.tasks))continue;const keep=[];let ch=0;
+  for(const x of pl.tasks){if(x&&x.t&&!x.done&&!x.g){if(!have.has(nk(x.t))){tp.tasks.push({t:x.t,time:x.time||'',xp:Number(x.xp)||25,xs:x.xs?1:0,c:x.c||catOf(x.t),done:false,aw:null,lt:false,pin:x.pin?1:0});have.add(nk(x.t));mv++}ch=1;continue}keep.push(x)}
+  if(ch){pl.tasks=keep;old.push([o,pl])}}
+ if(!old.length)return 0;if(!snapKeep('перенос квестов на сегодня'))return 0;if(!putPlan(d,tp))return 0;old.forEach(([o,pl])=>putPlan(o,pl));
+ if(SEL===d)loadPlan(d);return mv}
+function ensureDay(){try{vidAuto()}catch(e){}try{carryOver()}catch(e){}const d=today();if(SEL===d)follow=true;if(S.qDay!==d){follow=true;{const y=shift(d,-1);if((S.shield||0)>0&&S.act&&!S.act[y]&&!(S.rest||{})[y]&&S.act[shift(d,-2)]){S.rest=S.rest||{};S.rest[y]=1;S.shield--;addLog('Щит серии спас серию активности')}}bossRegen();if(S.ds){const old=shift(d,-70);for(const k of Object.keys(S.ds))if(k<old)delete S.ds[k]}S.qDay=d;save()}
  if(follow&&SEL!==d)selectDay(d)}
 function seedPick(key,n,len){let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;const idx=[...Array(len).keys()],out=[];
  while(out.length<n&&idx.length){h=(h*1103515245+12345)>>>0;out.push(idx.splice(h%idx.length,1)[0])}return out}
@@ -5848,7 +5858,7 @@ if(S.prog!==1){let l=1,need=100,acc=0;while(S.xp>=acc+need){acc+=need;l++;need=1
  const pre=KEY+'_plan_';for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(pre))continue;const d=k.slice(pre.length);if(d>today())continue;
   try{const v=JSON.parse(localStorage.getItem(k));((v&&(v.tasks||v))||[]).forEach(x=>{if(!x||!x.done||!x.t)return;const s=skOf(x.t,x.c||catOf(x.t)),e=S.sk[s]=S.sk[s]||{x:0,n:0,last:''};e.x+=(x.aw&&x.aw.xp)||x.xp||25;e.n++;if(d>e.last)e.last=d})}catch(e){}}
  S.prog=1;save()}
-go('day',1);loadPlan(SEL);render();
+go('day',1);try{carryOver()}catch(e){}loadPlan(SEL);render();
 /* remote updates from Claude: each update applied once per id */
 function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:''};try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v)pl=Array.isArray(v)?{tasks:v,note:'',best:''}:v}catch(e){}pl.tasks=pl.tasks||[];pl.rids=pl.rids||[];return pl},
  sv=(d,pl)=>{if(!putPlan(d,pl))throw new Error('Не удалось сохранить квесты remote.json.');if(d===SEL)loadPlan(SEL)},skip=d=>seen&&d<today();
