@@ -3753,7 +3753,7 @@ function dlySheet(){const D=dlyS(),x=dlyNext(),done=D.d===today();
  if($('dlyGo'))$('dlyGo').onclick=()=>{SFX.chest();buzz();dlyClaim()}}
 /* идёт набор текста (скрытый чекбокс вибрации не считается) */
 function typing(){const a=document.activeElement;return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|button|range|file)$/.test(a.type)))}
-function dlyAuto(){const D=dlyS();if(D.d===today()||S.dlyPop===today()||phaseNow()==='night'||typing()||!(S.oath&&S.oath.done)||!$('sheet').classList.contains('hide')||$('chfx')||!$('night').classList.contains('hide'))return;S.dlyPop=today();dlySheet()}
+function dlyAuto(){const D=dlyS();if(S.lite!==0||D.d===today()||S.dlyPop===today()||phaseNow()==='night'||typing()||!(S.oath&&S.oath.done)||!$('sheet').classList.contains('hide')||$('chfx')||!$('night').classList.contains('hide'))return;S.dlyPop=today();dlySheet()}
 function renderDly(){if(!$('dlyBox'))return;const D=dlyS(),done=D.d===today();$('dlyCnt').textContent=done?'забрано':'готово!';
  $('dlyBox').innerHTML=dlyRow()+(done?'':'<button class="btn gold wide" id="dlyB">Забрать награду дня</button>');if($('dlyB'))$('dlyB').onclick=dlySheet}
 /* подношение у храма: каждые 4 ч, невзятые копятся (до OFRMAX = сутки) */
