@@ -2028,6 +2028,19 @@
     }
    ],
    "note": "Отправил в Familienkasse справку BFRZ онлайн"
+  },
+  {
+   "id": "jc-kindergeld-dez-2026-12-08",
+   "date": "2026-12-08",
+   "grants": [
+    {
+     "t": "Jobcenter: сообщил, что Kindergeld за декабрь не пришёл (с выпиской)",
+     "xp": 45,
+     "c": "int",
+     "time": "12:21"
+    }
+   ],
+   "note": "Написал в Jobcenter про невыплаченный Kindergeld"
   }
  ]
 }
