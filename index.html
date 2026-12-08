@@ -1635,6 +1635,11 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .glr0 b{position:relative;font-family:var(--disp);font-size:19px;line-height:1}.glr0 em{position:relative;font-style:normal;font-size:9px;color:var(--mut,#98a3c0);margin-top:1px}
 .glt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.glt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glt small{font-size:11.5px;color:var(--mut,#98a3c0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gla{color:var(--mut,#98a3c0);font-size:18px}
+/* Одна кнопка: на «Сегодня» только кольцо, следующий шаг, квесты и «Тянет» (S.lite!==0) */
+html.lite #s-day>:not(#phd):not(#mission):not(#qPnl):not(#sosRow):not(#danger):not(#recov):not(#liteBtn){display:none!important}
+html.lite #quick,html.lite #carryBtn,html.lite #stormBtn,html.lite #bonBtn{display:none!important}
+html.lite #mission{margin-top:6px}
+#liteBtn{display:block;margin:14px auto 4px;opacity:.7}
 </style>
 </head>
 <body>
@@ -1707,7 +1712,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
   </section>
 
   <section class="pnl hp" id="hpCard"><div class="ttl"><h2>Тело</h2><button class="linkbtn" id="hpAt"></button></div><div class="hpm" id="hpM"></div><button class="btn wide" id="hpSync">⟳ Шаги и сон</button></section>
-
+  <button class="linkbtn" id="liteBtn"></button>
 </main>
 
 <!-- ================= ПУТЬ ================= -->
@@ -5709,7 +5714,9 @@ if(S.prog!==1){let l=1,need=100,acc=0;while(S.xp>=acc+need){acc+=need;l++;need=1
  const pre=KEY+'_plan_';for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(pre))continue;const d=k.slice(pre.length);if(d>today())continue;
   try{const v=JSON.parse(localStorage.getItem(k));((v&&(v.tasks||v))||[]).forEach(x=>{if(!x||!x.done||!x.t)return;const s=skOf(x.t,x.c||catOf(x.t)),e=S.sk[s]=S.sk[s]||{x:0,n:0,last:''};e.x+=(x.aw&&x.aw.xp)||x.xp||25;e.n++;if(d>e.last)e.last=d})}catch(e){}}
  S.prog=1;save()}
-go('day',1);loadPlan(SEL);render();
+function liteApply(){const on=S.lite!==0;document.documentElement.classList.toggle('lite',on);$('liteBtn').textContent=on?'Показать всё ▾':'Только главное ▴'}
+$('liteBtn').onclick=()=>{S.lite=S.lite!==0?0:1;save();liteApply();render();SFX.tap()};
+go('day',1);loadPlan(SEL);render();liteApply();
 /* remote updates from Claude: each update applied once per id */
 function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:''};try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v)pl=Array.isArray(v)?{tasks:v,note:'',best:''}:v}catch(e){}pl.tasks=pl.tasks||[];pl.rids=pl.rids||[];return pl},
  sv=(d,pl)=>{if(!putPlan(d,pl))throw new Error('Не удалось сохранить квесты remote.json.');if(d===SEL)loadPlan(SEL)},skip=d=>seen&&d<today();
