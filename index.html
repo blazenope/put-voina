@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-234">
+<meta name="pv-build" content="vol-235">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2072,7 +2072,7 @@ async function syRead(){const g=await gh(GH+'/'+SY.gist),f=g.files&&g.files[GF];
  if(f.truncated)c=await (await fetch(f.raw_url,{cache:'no-store'})).text();return JSON.parse(c)}
 const syWrite=o=>gh(GH+'/'+SY.gist,{method:'PATCH',body:JSON.stringify({files:{[GF]:{content:JSON.stringify(packO(o))}}})});
 /* merge: counters add up both devices' gains, lists are united, the rest — newer device wins */
-const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|zenG|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|exp\.(shield|focus|steps|res\.\w+)|xpd\.[\d-]+|wo\.(pu|sq)\.tot|wo\.(n|rot)|wo\.h\.[\d-]+\.(pu|sq|n|x|q|qx))$/,MMAX=/^(ts|kgT\.(hb|fb)|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n|dly\.(n|best|tot)|snBest|wo\.(pu|sq)\.best|ctl\.best|exp\.n)$/;
+const MDELTA=/^(xp|gold|goldTotal|kg|mw|enN|wf\.g|wf\.pats|wf\.pts|wins|zenG|quests|perfect|phoenix|urges|storms|st\.\w+|love\.(rej|dates|d\.\w+)|sx\.n\.\w+|rep|ctOk|ctRisk|chOpen|parTot|surfSteps|surfFull|cmWon|cmLost|cmTot|ringN|pet\.pets|camp\.hp|exp\.(shield|focus|steps|res\.\w+)|xpd\.[\d-]+|wo\.(pu|sq)\.tot|wo\.(n|rot)|wo\.h\.[\d-]+\.(pu|sq|n|x|q|qx))$/,MMAX=/^(ts|kgT\.(hb|fb)|best|bestMs|loginStreak|kgFull|forge\.\w+|ci\.at|hab\..+\.(n|b)|sk\.\w+\.(x|n)|lv0|rk0|rkMax|fellAt|comboBest|actBest|art\.\w+\.l|chs\.n|dly\.(n|best|tot)|snBest|wo\.(pu|sq)\.best|ctl\.best|lvR|exp\.n)$/;
 const idOf=x=>x&&typeof x==='object'?(x.id!=null?'i'+x.id:typeof x.t==='string'&&x.d==null?'t'+x.t:'j'+stab(x)):'p'+stab(x);
 function mg(b,m,t,p,mn){if(same(m,t))return m;if(b!==undefined&&same(m,b))return t;if(b!==undefined&&same(t,b))return m;
  if(typeof m==='number'&&typeof t==='number'){if(MDELTA.test(p))return Math.max(0,typeof b==='number'?Math.round((t+m-b)*100)/100:Math.max(m,t));if(MMAX.test(p))return Math.max(m,t);return mn?m:t}
@@ -2189,7 +2189,9 @@ const totalClean=()=>Object.values(S.days).filter(v=>v==='c').length;
 /* hardcore curve: levels up to lv0 (your level at the update) keep the old cost, every next one is steeper */
 const needOld=l=>Math.round(100+(l-1)*40),needNew=l=>Math.round(60*Math.pow(l,1.36)/10)*10;
 /* honest quadratic curve: total XP to reach level L = ~111·(L−1)². ~200 XP/day → L5 in a week, L10 in ~1.5 months, L20 in ~half a year, L30 in ~a year */
-const needOf=l=>Math.round(111*(2*l-1)/10)*10;
+/* 13.12.2026 баланс: до ур. 13 кривая прежняя (уровни и XP не пересчитываются), с ур. 14 цена растёт медленно —
+   1800 + 50 за уровень (было 111·(2L−1): 3000 на ур. 14, 4300 на ур. 20). При ~350 XP/день — уровень раз в 5–7 дней, а не раз в 9–12. */
+const needOf=l=>l<14?Math.round(111*(2*l-1)/10)*10:1800+50*(l-14);
 function lvlInfo(xp){let l=1,need=needOf(1),acc=0;while(xp>=acc+need){acc+=need;l++;need=needOf(l)}return{l,cur:xp-acc,need}}
 /* ===== skills, form, rank trials, perks ===== */
 const SKILLS={
@@ -2467,6 +2469,8 @@ function rewardCalc(xp,cat,why,opt,D){opt=opt||{};D=D||((S.ds||{})[today()]||{})
  const fire=opt.day&&opt.day<today()?0:Math.min(3,D.am||0)*.1;
  return{ax:Math.round(xp*(1+b.xp+am.x)*md.m),ag:Math.round(goldOf(xp)*(1+b.gold+streakB+am.g+fire)*tired),
   ad:Math.round((opt.dmg||dmgOf(xp))*(1+b.dmg+am.d)*(crit?(S.exp&&S.exp.wk===today()?3:2):1)*armor*paper),crit,skk,md}}
+/* награда за уровень: бронзовый сундук, каждый 5-й — золотой; S.lvR — последний награждённый (снятие и повторная отметка квеста не дают второй сундук) */
+function lvReward(a,b){if(S.lvR==null)S.lvR=a;for(let l=Math.max(a,S.lvR)+1;l<=b;l++){chGive(l%5===0?3:2,'уровень '+l);S.lvR=l}}
 function award(xp,cat,why,opt){opt=opt||{};const AD=opt.day&&/^\d{4}-\d\d-\d\d$/.test(opt.day)&&opt.day<today()?opt.day:today();
  const D=ds(AD),{ax,ag,ad,crit,skk,md}=rewardCalc(xp,cat,why,opt,D);
  if(md.m!==1)why=(why?why+' · ':'')+md.L.filter(x=>x[1].startsWith('Ночь')||x[1].startsWith('Истощ')||x[1].startsWith('Высп')).map(x=>x[1].split(':')[0].toLowerCase()+(md.m<1?' ':' ')+x[1].split(':')[1].trim()).join(', ');
@@ -2475,7 +2479,7 @@ function award(xp,cat,why,opt){opt=opt||{};const AD=opt.day&&/^\d{4}-\d\d-\d\d$/
  expGain(cat,xp,AD);
  const before=lvlInfo(S.xp).l;S.xp+=ax;S.xpd=S.xpd||{};S.xpd[AD]=(S.xpd[AD]||0)+ax;S.gold+=ag;S.goldTotal+=ag;S.st[cat]=(S.st[cat]||0)+ax;skAdd(skk,ax);if(opt.manual){const h2=new Date().getHours();if(h2>=4&&h2<7)S.early7=1;if(!opt.noLoot){chSpeed(30);if(Math.random()<(opt.rit?.08:xp>=40?.3:.2)+artE('chest')){const r=Math.random();chGive(r<.7?0:r<.93?1:2,'с квеста')}}}
  const lv=lvlInfo(S.xp).l;SFX.hit();buzz();if(ag>0)setTimeout(()=>coinFly(Math.ceil(ag/8)),80);setTimeout(()=>catReact('joy'),250);
- if(lv>before){SFX.level();const r0=rankOf(before)[1],r1=rankOf(lv)[1];lvlFx(lv,rankOf(lv)[2][0]);addLog('Уровень '+lv+(r0!==r1?' · ранг '+r1:''));setTimeout(()=>lootSheet('Новый уровень!',null,'Уровень '+lv+(r0!==r1?'. Новый ранг: '+r1:'')+'. Ты становишься тем, кем решил стать.'),2700)}
+ if(lv>before){lvReward(before,lv);SFX.level();const r0=rankOf(before)[1],r1=rankOf(lv)[1];lvlFx(lv,rankOf(lv)[2][0]);addLog('Уровень '+lv+(r0!==r1?' · ранг '+r1:''));setTimeout(()=>lootSheet('Новый уровень!',null,'Уровень '+lv+(r0!==r1?'. Новый ранг: '+r1:'')+'. Награда — '+(lv%5?'бронзовый':'золотой')+' сундук.'),2700)}
  else{toast('+'+ax+' XP · +'+ag+' золота'+(why?' · '+why:''))}
  floatTxt((crit?'КРИТ -':'-')+ad,crit?'#ffd67a':'#ff9a8f');hitBoss(ad);const lbd=auto?0:lbHit(opt.t||why,xp);
  return{xp:ax,g:ag,d:ad,c:cat,day:AD,cr:crit,big:xp>=40,sk:skk,am:amF?1:0,au:auto?1:0,lb:lbd}}

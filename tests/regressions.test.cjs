@@ -360,3 +360,19 @@ test('build fingerprint follows the service worker version (otherwise phones do 
   const build = html.match(/name="pv-build" content="vol-(\d+)"/)[1];
   assert.equal(build, ver, 'bump <meta name="pv-build"> together with VER in sw.js');
 });
+
+test('level curve: old costs up to L13 kept, flatter from L14, level reward once per level', () => {
+  const line = html.match(/const needOf=[^\n]+/)[0];
+  const ctx = {};
+  vm.runInNewContext(`${line};${functionSource('lvlInfo')};globalThis.n=needOf;globalThis.li=lvlInfo`, ctx);
+  for (let l = 1; l < 14; l++) assert.equal(ctx.n(l), Math.round(111 * (2 * l - 1) / 10) * 10);
+  assert.equal(ctx.n(14), 1800);
+  assert.equal(ctx.n(20), 2100);
+  let acc = 0; for (let l = 1; l < 14; l++) acc += ctx.n(l);
+  const li = ctx.li(acc + 697);
+  assert.equal(li.l, 14); assert.equal(li.cur, 697);
+  const c = {S: {}, given: [], chGive: (t, src) => c.given.push(t)};
+  vm.runInNewContext(`${functionSource('lvReward')};globalThis.r=lvReward`, c);
+  c.r(14, 15); c.r(14, 15); c.r(15, 16); c.r(19, 20);
+  assert.deepEqual(c.given, [3, 2, 3]);
+});
