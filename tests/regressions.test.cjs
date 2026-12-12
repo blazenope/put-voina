@@ -185,7 +185,7 @@ test('remote data IDs are unique and the app tabs/cache version stay aligned', (
   assert.match(version, /^pv-v\d+$/);
   for (const id of ['s-day', 's-path', 's-drg', 's-hero', 's-shop']) assert.ok(html.includes(`id="${id}"`));
   assert.match(html, /const TABS=\[\['day','Сегодня'\],\['path','Путь'\],\['drg','Дракон'\],\['hero','Герой'\],\['shop','Лавка'\]\]/);
-  assert.match(html, /const SEGS=\{drg:\[\['drg','Дракон'\],\['ctl','Контроль'\],\['hunt','Охота'\],\['sx','Постель'\]\],hero:\[\['me','Герой'\],\['boss','Босс'\]\]\}/);
+  assert.match(html, /const SEGS=\{drg:\[\['drg','Дракон'\],\['hunt','Охота'\],\['sx','Постель'\]\],hero:\[\['me','Герой'\],\['boss','Босс'\]\]\}/);
 });
 
 test('daily reward is saved with its chest before the reveal animation', () => {
@@ -308,6 +308,7 @@ test('control chapter: remote field known, best syncs as max, week closes on 5 d
   vm.createContext(ctx);
   const src = html.slice(html.indexOf('const CPH='), html.indexOf('/* параметры подхода Кегеля'));
   vm.runInContext(src + ';' + functionSource('ctlTick') + ';this.ctlS=ctlS;this.ctlW=ctlW;this.ctlTick=ctlTick;', ctx);
+  ctx.CTLOFF = 0; // глава выключена 12.12.2026, механику недели проверяем как раньше
   ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-06'].forEach(d => ctx.S.ctl.cd[d] = 1);
   assert.equal(ctx.ctlW(), 2);
   ctx.ctlTick();
