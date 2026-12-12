@@ -299,12 +299,12 @@ test('automatic sync never applies a merge or newer cloud copy that is poorer th
 });
 
 test('control chapter: remote field known, best syncs as max, week closes on 5 days', () => {
-  assert.match(html, /'restUndo','ctl','ctlWeek'\]\)/);
+  assert.match(html, /'restUndo','ctl','ctlWeek'(,'\w+')*\]\)/);
   assert.ok(html.includes('|ctl\\.best|'));
   const ctx = { S: { ctl: { st: '2026-11-01', cd: {}, aw: {}, n: [] } }, today: () => '2026-11-10',
     shift: (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); },
     dDiff: (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5),
-    awards: [], award: (x, c, w, o) => { ctx.awards.push([x, o.t]); return 1; }, dpHas: () => false, addLog() {}, save() {}, toast() {}, setTimeout() {}, chGive() {} };
+    awards: [], award: (x, c, w, o) => { ctx.awards.push([x, o.t]); return 1; }, dpHas: () => false, kgDayOk: () => false, addLog() {}, save() {}, toast() {}, setTimeout() {}, chGive() {} };
   vm.createContext(ctx);
   const src = html.slice(html.indexOf('const CPH='), html.indexOf('/* параметры подхода Кегеля'));
   vm.runInContext(src + ';' + functionSource('ctlTick') + ';this.ctlS=ctlS;this.ctlW=ctlW;this.ctlTick=ctlTick;', ctx);
@@ -333,7 +333,7 @@ test('kegel hold: one rule in and out of the Control course, never over 10 s, co
   const cph = html.slice(html.indexOf('const CPH='), html.indexOf(',\n KGCN='));
   const ctx = {S: {}, today: () => '2026-12-03', dDiff: () => 0, shift: d => d, Math};
   vm.runInNewContext(`const KGL=${kgl};${cph.replace('const CPH=', 'var CPH=')};let PH=null,LV=3;
-    function kgLv(){return LV} function ctlPh(){return PH} function ctlW(){return 2}
+    function kgLv(){return LV} function ctlPh(){return PH} function ctlW(){return 2} function kgMt(){return !!S.kgMt} function kgWkN(){return 0}
     ${functionSource('kgTst')}${functionSource('kgTH')}${functionSource('kgLH')}${functionSource('kgPar')}
     globalThis.run=(lv,test,ph)=>{LV=lv;S.kgT=test?{h:test}:null;PH=ph==null?null:CPH[ph];return kgPar()}`, ctx);
   // «Мастер» без теста — 8 с, как было; в курсе так же, не 5
@@ -349,6 +349,10 @@ test('kegel hold: one rule in and out of the Control course, never over 10 s, co
   assert.ok(ctx.run(4, 60).LH <= 15);
   assert.equal(ctx.run(3, 0, 0).NF, 20);
   assert.equal(ctx.run(3, 0).NF, 15);
+  // режим поддержания: 1 подход 10×3–5 с + 10 быстрых, без долгого
+  ctx.S.kgMt = 1;
+  for (const lv of [0, 3, 4]) { const P = ctx.run(lv, 60, 0); assert.ok(P.H >= 3 && P.H <= 5); assert.equal(P.NS, 10); assert.equal(P.NF, 10); assert.equal(P.LH, 0); assert.equal(P.RV, 0); }
+  ctx.S.kgMt = 0;
 });
 
 test('build fingerprint follows the service worker version (otherwise phones do not notice updates)', () => {
