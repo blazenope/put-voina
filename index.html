@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-232">
+<meta name="pv-build" content="vol-233">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2596,7 +2596,7 @@ function renderWeek(){const sel=parseD(SEL),mon=new Date(sel);mon.setDate(sel.ge
 let CATACT=null;
 function catTips(){const t=[],h=new Date().getHours(),wd=new Date().getDay(),d=today();
  try{{const c=cwPick();if(c&&!c.got&&h>=6)t.push(['🐾 «'+c.t+'»',()=>(w=>{const el=[...document.querySelectorAll('#tasks .task:not(.done)')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w));if(!el)return;if(CUR!=='day')go('day');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')})(c.t)])}
-  if(wkSumDue())t.push(['Итог недели готов 🎁',()=>wkSumSheet()]);if(recovOn()){const L=lapses()[0]||{};t.push(['Потянет — тапни меня.',()=>openFight()])}
+  if(0)t.push(['Итог недели готов 🎁',()=>wkSumSheet()]);if(recovOn()){const L=lapses()[0]||{};t.push(['Потянет — тапни меня.',()=>openFight()])}
   if(h>=23||h<5)t.push(['Пора спать 🌙',()=>nightShow('ask')]);
   {const b=bakAgo();if(h>=18&&h<23&&(b==null||b>=7))t.push(['Сохрани копию 💾',()=>backupFile()])}
   const need=cmAct().filter(c=>cmDays(c).includes(d)&&!cmMark(c,d));if(need.length&&h>=17)t.push(['Отметь слово дня ✍️',()=>{go('path');setTimeout(()=>{const x=$('cmSec');if(x)x.scrollIntoView({behavior:'smooth'})},250)}]);
@@ -5377,7 +5377,7 @@ function wkSumSheet(){const t=wkSumDue();if(!t)return;const ds7=[0,1,2,3,4,5,6].
   +'<div class="wkg"><div><b>'+q+'</b><small>квестов</small></div><div><b>'+xp.toLocaleString('ru-RU')+'</b><small>XP</small></div><div><b>'+cl+'</b><small>чистых дней</small></div><div><b>'+vd+'</b><small>видео</small></div><div><b>'+Math.round(st/1000)+'к</b><small>шагов</small></div></div>'
   +'<button class="btn gold" id="wkGo" style="width:100%;margin-top:14px">Забрать'+(g?' · +'+g+' золота':'')+(ch>=0?' · '+CHT[ch][0].toLowerCase():'')+'</button></div>');
  $('wkGo').onclick=()=>{if(S.wkSum===t.id)return;S.wkSum=t.id;if(g){S.gold+=g;S.goldTotal+=g}addLog('Итог недели: '+n+'/5 целей'+(g?' · +'+g+' золота':''));save();closeSheet();SFX.chest();buzz();if(ch>=0)setTimeout(()=>chGive(ch,'итог недели'),400);render()}}
-function wkAuto(){const t=wkSumDue();if(!t||S.wkPop===t.id||phaseNow()==='night'||typing()||!$('sheet').classList.contains('hide')||$('chfx')||!$('night').classList.contains('hide'))return;S.wkPop=t.id;save();wkSumSheet()}
+function wkAuto(){return;const t=wkSumDue();if(!t||S.wkPop===t.id||phaseNow()==='night'||typing()||!$('sheet').classList.contains('hide')||$('chfx')||!$('night').classList.contains('hide'))return;S.wkPop=t.id;save();wkSumSheet()}
 
 /* ===== И4 · Босс из жизни: реальное событие, дела по теме бьют ×2 ===== */
 function lbRx(){try{return S.lb&&S.lb.rx?new RegExp(S.lb.rx,'i'):null}catch(e){return null}}
