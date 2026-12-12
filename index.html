@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-234">
+<meta name="pv-build" content="vol-235">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1635,6 +1635,19 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 .glr0 b{position:relative;font-family:var(--disp);font-size:19px;line-height:1}.glr0 em{position:relative;font-style:normal;font-size:9px;color:var(--mut,#98a3c0);margin-top:1px}
 .glt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.glt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glt small{font-size:11.5px;color:var(--mut,#98a3c0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gla{color:var(--mut,#98a3c0);font-size:18px}
+/* 12.12.2026 «Путь» компактнее */
+.phero{padding:14px 16px}
+.pc1{display:flex;align-items:center;gap:12px}
+.pcn{font:700 46px/1 var(--disp);color:var(--ink);letter-spacing:-.02em;min-width:40px}
+.pcl{display:flex;flex-direction:column;gap:2px}
+.pcl span{font:600 16px var(--body);color:var(--ink)}
+.pcl small{font-size:12px;color:var(--ink3)}
+.pcg{margin:12px 0 0}.pcg .gauge{height:5px}.pcg small{display:block;text-align:right;font-size:11.5px;color:var(--ink3);margin-top:4px}
+.pcs{display:flex;justify-content:space-between;gap:6px;margin:10px 0 0;padding:8px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:12px;color:var(--ink3)}
+.pcs b{font:600 15px var(--disp);color:var(--ink);margin-right:2px}
+.pcr{margin:8px 0 0;font-size:12.5px}.pcr summary{cursor:pointer;color:var(--hp);font-weight:600;list-style:none}.pcr summary::-webkit-details-marker{display:none}.pcr summary::after{content:' ›';color:var(--ink3)}.pcr[open] summary::after{content:' ‹'}
+.pcr p{margin:6px 0 0;color:var(--ink3);line-height:1.5}
+.pcb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pcb .btn{padding:8px 10px;font-size:14px;min-height:0}
 </style>
 </head>
 <body>
@@ -1678,7 +1691,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
     <button class="rt" id="rtQ"><b id="rtQn">0/0</b><em>квесты</em><span class="rbar"><u id="rtQb"></u></span></button>
     <button class="rt" id="kgBar"><b id="kgBarN">0/3</b><em id="kgBarT">кегель</em><span class="rbar"><u id="rtKb"></u></span></button>
     <button class="rt" id="rtD"><b id="rtDn">0/5</b><em>дракон</em><span class="rbar"><u id="rtDb"></u></span></button>
-    <button class="rt hide" id="cmBar"><b id="cmBarN">0/0</b><em>слово</em><span class="rbar"><u id="rtCb"></u></span><small id="cmBarT" hidden></small></button>
+    <button class="rt hide" id="cmBar" style="display:none!important"><b id="cmBarN">0/0</b><em>слово</em><span class="rbar"><u id="rtCb"></u></span><small id="cmBarT" hidden></small></button>
   </div>
 
   <div id="lbCard" class="hide"></div>
@@ -1718,9 +1731,9 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
     <div class="ttl"><h2 id="calTitle">Месяц</h2><span class="cal-h"><button id="calPrev" aria-label="Предыдущий месяц">‹</button><button id="calNext" aria-label="Следующий месяц">›</button></span></div>
     <div class="cal" id="cal"></div>
   </section>
-  <section class="pnl" id="cmSec"><div class="ttl"><h2>Обязательства <span lang="ja">誓</span></h2><span class="c" id="cmCnt"></span></div><div id="cmList"></div></section>
+  <section class="pnl" id="cmSec" hidden style="display:none!important"><!-- 12.12.2026: Обязательства убраны по просьбе --><div class="ttl"><h2>Обязательства <span lang="ja">誓</span></h2><span class="c" id="cmCnt"></span></div><div id="cmList"></div></section>
   <section class="pnl" id="stageBox"></section>
-  <section class="pnl">
+  <section class="pnl" hidden style="display:none!important"><!-- 12.12.2026: «Мои правила» убраны по просьбе -->
     <div class="ttl"><h2>Мои правила</h2><button class="linkbtn" id="ruleEdit">изменить</button></div>
     <div id="ruleView"></div>
   </section>
@@ -1737,7 +1750,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
     <section class="pnl"><div class="ttl"><h2>Форма</h2><span class="c" id="drgXc"></span></div><div id="drgX"></div></section>
     <section class="pnl"><div class="ttl"><h2>📏 Размер</h2></div><div id="szBox"></div></section>
   </div>
-  <div data-seg="ctl">
+  <div data-seg="ctl" hidden style="display:none!important"><!-- 12.12.2026: «Контроль» убран по просьбе; S.ctl жив -->
     <section class="pnl"><div class="ttl"><h2>Контроль <span lang="ja">制</span></h2><span class="c" id="ctlCnt"></span></div><div id="ctlRes"></div></section>
     <section class="pnl"><div class="ttl"><h2>Курс 12 недель</h2><span class="c" id="ctlCourseC"></span></div><div id="ctlCourse"></div></section>
     <section class="pnl"><div class="ttl"><h2>С ней</h2></div><div id="ctlHer"></div></section>
@@ -4255,7 +4268,9 @@ const CPH=[[1,'Всё сразу',['kg','brake'],['Шкала 1–10: знай �
 function ctlS(){S.ctl=S.ctl||{};const C=S.ctl;if(!Array.isArray(C.n))C.n=[];if(!C.cd||typeof C.cd!=='object')C.cd={};if(!C.aw||typeof C.aw!=='object')C.aw={};
  if(S.kgP){if(S.kgP.st&&!C.st){C.st=S.kgP.st;if(S.kgP.b&&!C.b)C.b=Object.assign({d:S.kgP.st},S.kgP.b)}delete S.kgP}return C}
 function ctlW(){const C=S.ctl;if(!C||!C.st||C.fin)return 0;return Math.min(13,Math.floor(dDiff(C.st,today())/7)+1)}
-function ctlPh(){const w=ctlW();if(!w||w>12)return null;let p=CPH[0];CPH.forEach(x=>{if(w>=x[0])p=x});return p}
+/* 12.12.2026 «контроль удали»: курс выключен (CTLOFF) — Кегель без курса, ctlTick не начисляет */
+var CTLOFF=1;
+function ctlPh(){if(CTLOFF)return null;const w=ctlW();if(!w||w>12)return null;let p=CPH[0];CPH.forEach(x=>{if(w>=x[0])p=x});return p}
 function ctlDone(k,d){d=d||today();return k==='kg'?kgDayOk(d):dpHas(k,d)}
 function ctlWDays(w){const C=ctlS(),a=shift(C.st,7*(w-1));let n=0;for(let i=0;i<7;i++)if(C.cd[shift(a,i)])n++;return n}
 /* параметры подхода Кегеля — одно правило и в курсе, и вне его: сжатие = max(уровень, 50% теста), не больше 10 с; отдых = сжатию.
@@ -4265,7 +4280,7 @@ function kgPar(){const L=KGL[kgLv()],p=ctlPh(),H=Math.min(10,Math.max(L[2],kgTH(
  if(p)return {H,R,NS:L[4],NF:Math.max(L[5],p[5]),LH:0,RV:3,pos:p[6],nm:'Контроль · нед. '+ctlW()+'/12'};
  return {H,R,NS:L[4],NF:L[5],LH:kgLH(H),RV:0,pos:'',nm:L[1]}}
 /* день закрыт = все упражнения фазы; неделя 5+ дней → +30 XP; после 12-й недели — финал */
-function ctlTick(){const C=S.ctl;if(!C||!C.st||C.fin)return;ctlS();const d=today(),w=ctlW(),ph=ctlPh();let ch=0;
+function ctlTick(){if(CTLOFF)return;const C=S.ctl;if(!C||!C.st||C.fin)return;ctlS();const d=today(),w=ctlW(),ph=ctlPh();let ch=0;
  if(ph&&!C.cd[d]&&ph[2].every(k=>ctlDone(k,d))){C.cd[d]=1;ch=1;award(15,'str','',{t:'Контроль: день закрыт'});addLog('Контроль: день '+Object.keys(C.cd).length);setTimeout(()=>toast('制 День контроля закрыт · неделя '+ctlWDays(Math.min(12,w))+'/7'),300)}
  for(let k=1;k<Math.min(w,13);k++)if(C.aw[k]==null){const n=ctlWDays(k);C.aw[k]=n;ch=1;if(n>=5)award(30,'str','',{t:'Контроль: неделя '+k+' · '+n+'/7'})}
  if(w>12){C.fin=today();ch=1;const ok=Object.values(C.aw).filter(n=>n>=5).length;award(150,'str','',{t:'Контроль: курс 12 недель'});try{chGive(3,'Контроль 12 недель')}catch(e){}addLog('Контроль 12 недель: '+ok+'/12 недель в норме');setTimeout(()=>toast('制 Курс «Контроль» пройден'),400)}
@@ -5038,7 +5053,9 @@ function cmDays(c){const a=[];let d=c.start;while(a.length<c.len){const wd=parse
 function cmAuto(c,d){if(c.auto==='vid')return vidDone(d);if(c.auto==='kg')return ((S.kgH||{})[d]||0)>=3;if(c.auto==='clean')return S.days[d]==='c';return false}
 function cmMark(c,d){const m=(c.m||{})[d];if(m)return m;if(cmAuto(c,d))return 'y';if(c.auto==='clean'&&S.days[d]==='f')return 'n';return ''}
 function cmEval(c){const days=cmDays(c),t=today();let miss=0,kept=0;days.forEach(d=>{const m=cmMark(c,d);if(m==='y'||m==='m')kept++;else if(m==='n'||(d<shift(t,-1)&&!m))miss++});return {days,miss,kept,res:Math.max(1,Math.floor(c.len/7)),end:days[days.length-1]}}
-function cmCheck(){let ch=false;cmAct().forEach(c=>{const e=cmEval(c);
+/* 12.12.2026 «обязательства удали»: активные снимаются один раз, залог возвращается (S.cmOff) */
+function cmOff(){if(S.cmOff)return;S.cmOff=1;let g=0;cmL().forEach(c=>{if(c.st==='on'){c.st='off';c.fin=today();g+=(+c.stake||0)}});if(g){S.gold+=g;addLog('Обязательства убраны · залог возвращён: +'+g+' золота')}save()}
+function cmCheck(){cmOff();if(S.cmOff)return false;let ch=false;cmAct().forEach(c=>{const e=cmEval(c);
  if(e.miss>e.res){c.st='lost';c.fin=today();S.cmLost=(S.cmLost||0)+1;addLog('Обязательство не удержано: '+c.t);ch=true;setTimeout(()=>cmEndSheet(c,false),700)}
  else if(today()>shift(e.end,1)||(e.kept+e.miss>=e.days.length&&e.days.every(d=>cmMark(c,d)))){c.st='won';c.fin=today();S.cmWon=(S.cmWon||0)+1;const g=c.stake*2;if(g){S.gold+=g;S.goldTotal+=g}award(Math.min(200,c.len*8),'wil','обязательство сдержано',{t:'Обязательство сдержано: '+c.t,dmg:Math.min(200,c.len*8)});try{chGive(c.len>=21?3:2,'сдержанное слово')}catch(x){}addLog('Слово сдержано: '+c.t+(g?' · залог ×2: +'+g+' золота':''));ch=true;setTimeout(()=>cmEndSheet(c,true),700)}});
  if(ch)save();return ch}
@@ -5302,7 +5319,7 @@ const NAVI={day:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2
  drg:'<path d="M12 21.5c3.9 0 6.5-2.7 6.5-6.4 0-4.6-4.3-6.6-4.6-11.6-2.6 1.6-4 4.2-4 6.6-1.1-.7-1.8-1.9-2-3.3-1.7 1.8-2.9 4.4-2.9 7.6 0 4.1 2.8 7.1 7 7.1z"/>',
  hero:'<path d="M12 3l7 2.8v5.4c0 4.6-3 7.9-7 9.8-4-1.9-7-5.2-7-9.8V5.8z"/><path d="M9 12.2l2.1 2.1 4.1-4.3"/>',
  shop:'<path d="M5 8.5h14l-1.2 12H6.2z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/>'};
-const SEGS={drg:[['drg','Дракон'],['ctl','Контроль'],['hunt','Охота'],['sx','Постель']],hero:[['me','Герой'],['boss','Босс']]};
+const SEGS={drg:[['drg','Дракон'],['hunt','Охота'],['sx','Постель']],hero:[['me','Герой'],['boss','Босс']]};
 /* 29.11: вкладки и прокрутка помнятся только пока приложение открыто. Вышел из приложения (дольше 10 с) или открыл заново — «Сегодня» сверху. */
 const UIK=KEY+'_ui';let UIS={seg:{},y:{}};try{localStorage.removeItem(UIK)}catch(e){}
 function uiSave(){}
@@ -5570,11 +5587,12 @@ $('wPrev').onclick=()=>selectDay(shift(SEL,-7));$('wNext').onclick=()=>selectDay
 function renderPath(){const ms=cleanMs(),d=Math.floor(ms/DAY),hh=Math.floor(ms%DAY/36e5),mm=Math.floor(ms%36e5/6e4),m=clean30();
  const M=[1,3,7,14,21,30,45,60,90,120,180,270,365,500,730,1000],g=M.find(x=>x*DAY>ms)||(Math.floor(d/365)+1)*365,pv=M.filter(x=>x*DAY<=ms).pop()||0,p=Math.max(.02,Math.min(1,(ms-pv*DAY)/((g-pv)*DAY))),L=g*DAY-ms;
  const rc=recovOn()?Math.floor((Date.now()-S.fellAt)/36e5):null;
- $('pHero').innerHTML='<div class="pbig"><b>'+d+'</b><span>'+plural(d,'день','дня','дней')+' без срыва</span><small>'+hh+' ч '+pad(mm)+' мин · идёт '+dayNum()+'-й день</small></div>'
-  +'<div class="pgoal"><span>До '+g+' '+plural(g,'дня','дней','дней')+'</span><b>'+Math.floor(L/DAY)+' дн. '+Math.floor(L%DAY/36e5)+' ч</b></div><div class="gauge g-xp"><i style="width:'+Math.round(p*100)+'%"></i></div>'
-  +'<div class="pstats"><div><b>'+bestDays()+'</b><span>рекорд</span></div><div><b>'+m.c+'/30</b><span>за 30 дней</span></div><div><b>'+totalClean()+'</b><span>всего чистых</span></div></div>'
+ $('pHero').innerHTML='<div class="pc1"><b class="pcn">'+d+'</b><div class="pcl"><span>'+plural(d,'день','дня','дней')+' без срыва</span><small>'+hh+' ч '+pad(mm)+' мин · '+dayNum()+'-й день</small></div></div>'
+  +'<div class="pcg"><div class="gauge g-xp"><i style="width:'+Math.round(p*100)+'%"></i></div><small>до '+g+' · '+Math.floor(L/DAY)+' дн. '+Math.floor(L%DAY/36e5)+' ч</small></div>'
+  +'<div class="pcs"><span><b>'+bestDays()+'</b> рекорд</span><span><b>'+m.c+'/30</b> за 30 дн.</span><span><b>'+totalClean()+'</b> всего</span></div>'
   +(rc!=null?'<div class="precov"><b>Протокол возврата · '+rc+' ч из 72</b><span>'+[[24,'сутки'],[48,'двое'],[72,'72 ч']].map(([n,t])=>(rc>=n?'✓ ':'○ ')+t).join(' · ')+'</span></div>':'')
-  +RULE+'<div class="row2"><button class="btn" id="pFall">Был срыв</button><button class="btn" id="pEdit">Изменить начало</button></div>';
+  +'<details class="pcr"><summary>Правило: без порно и без мастурбации</summary><p>'+(RULE.match(/<span>([\s\S]*)<\/span>/)||['',''])[1]+'</p></details>'
+  +'<div class="pcb"><button class="btn" id="pFall">Был срыв</button><button class="btn" id="pEdit">Изменить начало</button></div>';
  $('pFall').onclick=()=>relapseFlow('');$('pEdit').onclick=cleanSheet;
  // календарь
  {const now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+calOff,1),WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
