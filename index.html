@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-231">
+<meta name="pv-build" content="vol-232">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1797,7 +1797,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
         <div class="hits" id="bossTip"></div>
       </div>
     </section>
-    <section class="pnl"><div class="ttl"><h2>Цели недели</h2><span class="c" id="wkCnt"></span></div><div id="wkList"></div></section>
+    <section class="pnl" style="display:none"><div class="ttl"><h2>Цели недели</h2><span class="c" id="wkCnt"></span></div><div id="wkList"></div></section>
   </div>
   <div data-seg="ach" hidden style="display:none!important">
     <section class="pnl"><div class="ttl"><h2>Достижения</h2><span class="c" id="achCnt"></span></div><div class="achs" id="achs"></div></section>
@@ -5400,7 +5400,7 @@ function glItems(){const t=today(),L=[],r=glRate(),dXP=x=>x<=0?0:r>0?Math.ceil(x
  {const B=S.lb;if(B&&!B.done&&B.date&&B.date>=t)L.push({k:'鬼',t:B.t,s:'HP '+B.hp+'/'+B.mx,n:dDiff(t,B.date),p:1-B.hp/Math.max(1,B.mx),hot:1,go:lbSheet})}
  cmAct().forEach(c=>{const D=cmDays(c),e=D[D.length-1],k=D.filter(x=>x<=t&&/[ym]/.test(cmMark(c,x))).length;
   L.push({k:'誓',t:c.t,s:'сдержано '+k+'/'+D.length+(c.stake?' · залог '+c.stake:''),n:Math.max(0,dDiff(t,e)),p:k/D.length,go:()=>{go('path');setTimeout(()=>{const x=$('cmSec');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},200)}})});
- {const W=wk();if(!W.all){const n=dDiff(t,shift(weekStart(),6));L.push({k:'週',t:'Цели недели',s:W.done.length+'/'+WEEKLY.length+' · '+WEEKLY.filter((w,i)=>!W.done.includes(i)).map(w=>w[0].split(':')[0]).join(', '),n,p:W.done.length/WEEKLY.length,go:()=>heroSeg('boss')})}}
+ if(0){const W=wk();if(!W.all){const n=dDiff(t,shift(weekStart(),6));L.push({k:'週',t:'Цели недели',s:W.done.length+'/'+WEEKLY.length+' · '+WEEKLY.filter((w,i)=>!W.done.includes(i)).map(w=>w[0].split(':')[0]).join(', '),n,p:W.done.length/WEEKLY.length,go:()=>heroSeg('boss')})}}
  {const C=S.ctl;if(C&&C.st&&!C.fin){const e=shift(C.st,83);if(e>=t)L.push({k:'制',t:'Курс контроля: 12 недель',s:'неделя '+ctlW()+'/12',n:dDiff(t,e),p:Math.min(1,dDiff(C.st,t)/84),go:()=>{go('drg');setTimeout(()=>{try{drgSeg('ctl')}catch(x){}},60)}})}}
  {let q=0;for(let i=1;i<=30&&q<6;i++){const d=shift(t,i);let v=null;try{v=JSON.parse(localStorage.getItem(planKey(d))||'null')}catch(x){}const T=Array.isArray(v)?v:(v&&v.tasks)||[];
   T.filter(x=>x&&x.t&&!x.done&&(x.pin||(+x.xp||0)>=40)&&!/^Видео на канал/.test(x.t)).sort((a,b)=>(b.pin||0)-(a.pin||0)||(+b.xp||0)-(+a.xp||0)).slice(0,2).forEach(x=>{q++;
