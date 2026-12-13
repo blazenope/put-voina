@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-243">
+<meta name="pv-build" content="vol-244">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2103,6 +2103,7 @@ body{background:
   </section>
   <section class="pnl">
     <div class="ttl"><h2>Телефон ↔ ПК</h2></div>
+    <div id="syncHelp" style="margin:0 0 10px"><p class="mut" style="margin:0 0 8px">Сейчас не подключено. Один раз на iPhone:</p><ol class="mut" style="margin:0 0 10px;padding-left:20px;line-height:1.5"><li>«Создать ключ» → войти в GitHub</li><li>Expiration: <b>No expiration</b> → внизу <b>Generate token</b></li><li>Скопировать ключ <b>ghp_…</b> → вставить сюда → OK</li></ol><a class="btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Put%20Voina" target="_blank" rel="noopener">🔑 Создать ключ на GitHub</a><p class="mut" style="margin:0">Потом здесь появится «📲 Отправить ссылку» — откроешь её на ПК, и всё.</p></div>
     <div class="add" id="syncAdd"><input type="password" id="syncTok" placeholder="Токен GitHub (gist) или код PV1" aria-label="Токен GitHub" autocomplete="off"><button class="btn gold" id="syncGo">OK</button></div>
     <div class="row2 hide" id="syncOn"><button class="btn" id="syncNow">Синхронизировать</button><button class="btn" id="syncOff">Отключить</button></div>
     <button class="btn hide" id="syncCode">📲 Отправить ссылку на второе устройство</button>
@@ -2308,7 +2309,7 @@ const SK=KEY+'_sync',GF='put-voina.json',GH='https://api.github.com/gists';
 let SY={};try{SY=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
 let syT=0,syBusy=false,syDirty=false;
 function sySave(){try{localStorage.setItem(SK,JSON.stringify(SY))}catch(e){}}
-function syUI(t){const on=!!(SY.tok&&SY.gist);$('syncAdd').classList.toggle('hide',on);const hb=$('histSync');if(hb)hb.classList.toggle('hide',!on);$('syncOn').classList.toggle('hide',!on);$('syncCode').classList.toggle('hide',!on);
+function syUI(t){const on=!!(SY.tok&&SY.gist);$('syncAdd').classList.toggle('hide',on);{const sh=$('syncHelp');if(sh)sh.classList.toggle('hide',on);}const hb=$('histSync');if(hb)hb.classList.toggle('hide',!on);$('syncOn').classList.toggle('hide',!on);$('syncCode').classList.toggle('hide',!on);
  $('syncSt').textContent=t!=null?t:(on?'Подключено'+(SY.at?' · '+new Date(SY.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'')}
 const BK=KEY+'_base';
 const stab=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((o,q)=>(o[q]=v[q],o),{}):v);
