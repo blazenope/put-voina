@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-238">
+<meta name="pv-build" content="vol-239">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1805,6 +1805,78 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 2px var(--blue)}
 /* баннеры не просвечивают друг через друга (на компе тост был виден сквозь достижение) */
 .toast,.achb{background:#2c2c2e;-webkit-backdrop-filter:none;backdrop-filter:none}
 body:has(.achb.in) .toast{top:calc(150px + var(--st))}
+/* ================= Liquid Glass 2 (13.12.2026) =================
+   «Ещё больше iOS 27, дорого, цвета колхозно». Стекло видно только над живым фоном → тёмные обои с мягкими пятнами света,
+   карточки и плитки — полупрозрачное стекло с бликом сверху и тёмной кромкой (iOS 27), таб-бар и шапка — прозрачнее с преломлением-бликом.
+   Цвета: монохром + один акцент (systemBlue). Навыки, характеристики, кандзи — без радуги. Золото — только у монет. */
+:root,html[data-phase]{
+ --panel:rgba(255,255,255,.07);--panel2:rgba(255,255,255,.06);--panel3:rgba(255,255,255,.1);
+ --fill3:rgba(255,255,255,.1);--fill4:rgba(255,255,255,.055);
+ --gl:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.045));
+ --glS:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.04),0 0 0 .5px rgba(0,0,0,.55),0 24px 48px -28px rgba(0,0,0,.9);
+ --rim:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.1) 85%,rgba(255,255,255,.22));
+ --gold:#f3c969;--gold2:#f3c969;--ink2:rgba(235,235,245,.62);--ink3:rgba(235,235,245,.36);
+ --grad:linear-gradient(180deg,#3d9bff,#0a6cff)}
+body{background:
+ radial-gradient(70% 40% at 85% 0%,rgba(64,110,255,.32),transparent 70%),
+ radial-gradient(60% 35% at 0% 18%,rgba(32,180,200,.18),transparent 70%),
+ radial-gradient(70% 45% at 100% 70%,rgba(130,70,220,.2),transparent 70%),
+ radial-gradient(60% 40% at 0% 100%,rgba(20,90,160,.22),transparent 70%),
+ #05060b;background-attachment:fixed}
+/* стеклянные карточки: блик-кромка через маску */
+.pnl,.mission,#glCard .glw,.lbc{position:relative;background:var(--gl);box-shadow:var(--glS)}
+.pnl::after,.mission::after,#glCard .glw::after,.nav-in::after,.segm::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;display:block}
+.mission::before{display:none}
+/* плитки внутри карточек — второй слой стекла */
+.pcs div,.scrt>div,.wkg>div,.exs>div,.hubc>div,.prw>div,.szr>div,.kgres div,.kgst span,.btile,.fcr,.snc,.hqb,.hur,.szl,.szq button,.exp-r,.exp-node,.exp-actions button,.exp-result,.woday,.prf,.scrr,.exr,.chsl,.dly,.ak,.arti,.coll i{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 .5px rgba(255,255,255,.05)}
+#s-shop .btile{background:none;box-shadow:none}
+/* таб-бар: настоящее «жидкое» стекло — прозрачнее, сильнее насыщенность, яркий блик */
+.nav-in{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(14px) saturate(2.2) brightness(1.05);backdrop-filter:blur(14px) saturate(2.2) brightness(1.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.28),inset 0 -1px 1px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.7),0 16px 36px -10px rgba(0,0,0,.75)}
+.nav-in button{color:rgba(255,255,255,.86)}
+.nav-in button.on{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px -4px rgba(0,0,0,.5)}
+.nav-in button.on .ic{color:#fff}
+.segm{position:sticky;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(14px) saturate(2.2);backdrop-filter:blur(14px) saturate(2.2);box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 0 0 .5px rgba(0,0,0,.6)}
+.segm button.on{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px -3px rgba(0,0,0,.5)}
+.coins,.ibtn{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 0 0 .5px rgba(0,0,0,.6)}
+.coins{color:var(--gold)}
+.hud{background:linear-gradient(180deg,rgba(5,6,11,.85),rgba(5,6,11,.4) 75%,transparent)}
+/* кнопки: главная — тонированное стекло (синий с бликом), обычная — прозрачное стекло */
+.btn{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 .5px rgba(0,0,0,.5)}
+.btn.gold,.mact button.p,.kghold.act,.drgrow .btn.gold,.dpl .btn.gold,.dpr .btn.gold,.ctb.gold,.fa button{background:linear-gradient(180deg,#3d9bff,#0a6cff);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.2),0 8px 20px -10px rgba(10,108,255,.9)}
+.mact button{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+#s-shop .btile .btn.gold,#s-shop .btile .btn{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.08));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.chp{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.chp.on{background:#fff;color:#000}
+/* без радуги: кандзи, навыки, характеристики */
+.scrh [lang=ja],.phk,.sk-k,.ttl h2 [lang=ja]{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:#fff!important;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 .5px rgba(0,0,0,.5)}
+.ttl h2 [lang=ja]{width:28px;height:28px;border-radius:9px;font-size:14px;display:inline-grid;place-items:center}
+.sk-k{border-radius:12px}
+.skr .gauge i,.statrow .gauge i{background:linear-gradient(90deg,rgba(255,255,255,.55),#fff)!important}
+.statrow b{color:var(--ink)!important}.statrow b i{color:var(--ink3)}
+.sk-s b{color:var(--ink)!important}
+.g-xp>i,.rbar u,.gauge i{background-image:none}
+.g-xp>i{background:linear-gradient(90deg,#3d9bff,#7cc0ff)}
+/* «Сегодня»: выбранный день — белая капсула, как в Календаре */
+.db.sel{background:#fff;color:#000;box-shadow:0 6px 16px -6px rgba(255,255,255,.35)}.db.sel small,.db.sel b{color:#000}.db.sel.today b{color:#000}
+.dly.now{background:#fff}.dly.now small,.dly.now i,.dly.now span,.dly.now b{color:#000}
+/* «Путь»: дни — глянцевые бусины */
+.pcw i{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.pcw i.c{background:radial-gradient(120% 90% at 50% 0%,#5ff08a,#22b04a);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,60,20,.35),0 6px 14px -8px rgba(48,209,88,.8)}
+.pcw i.f{background:radial-gradient(120% 90% at 50% 0%,#ff7b72,#d92f27);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 4px rgba(80,0,0,.35)}
+.pcring circle.fg{filter:drop-shadow(0 0 6px rgba(48,209,88,.45))}
+.cal .d.c{background:rgba(48,209,88,.2);color:#5ff08a;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.cal .d.f{background:rgba(255,69,58,.22);color:#ff7b72;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.task input:checked{background:radial-gradient(120% 90% at 50% 0%,#5ff08a,#22b04a);border-color:transparent}
+.toast,.achb{background:rgba(44,44,48,.98)}
+@media (prefers-reduced-transparency:reduce){.nav-in,.segm{background:#1c1c1e}.pnl::after,.nav-in::after{display:none}}
+/* меньше радуги в «Герое» и «Лавке» */
+#heroRank [lang=ja],#heroRank i,#heroRank span{color:var(--ink3)!important}
+.trial h4 i{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:#fff;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.trq .gauge i,.g-gold>i{background:linear-gradient(90deg,rgba(255,255,255,.55),#fff)}
+.trq.ok .gauge i{background:linear-gradient(90deg,#22b04a,#5ff08a)}
+.trun span{background:rgba(255,255,255,.07);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.chsl .btn.gold,.chsl .btn{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.1));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.pcw i.t{outline:2px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
