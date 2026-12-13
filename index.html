@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-241">
+<meta name="pv-build" content="vol-242">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1188,7 +1188,7 @@ details.hint summary::before{content:"▸ "}details.hint[open] summary::before{c
 .rv.r1{border-color:#4f6a99}.rv.r2{border-color:#7a62a6}.rv.r3{border-color:#b98a35}
 .rv .cg{display:flex;align-items:center;gap:4px;font:500 17px var(--disp);color:var(--gold2)}
 
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.cat *,.sky *{animation:none!important}.nt-br i{animation:ntBrO 10s ease-in-out infinite!important}#night{animation:none}}
+@media (pv-never-reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.cat *,.sky *{animation:none!important}.nt-br i{animation:ntBrO 10s ease-in-out infinite!important}#night{animation:none}}
 @media (min-width:600px){.artg{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:360px){.nt-t{font-size:52px}.scrh{font-size:30px}.pbig b{font-size:72px}}
 /* ---------- мелочи ---------- */
@@ -1439,7 +1439,7 @@ body{background:radial-gradient(110% 50% at 100% 0%,rgba(80,110,255,.16),transpa
 #night{background:#080b16}
 /* аудит 29.11: пауза анимаций (батарея), «Книга» без сдвига вбок, крупнее ☆ и ×, полоска «Отменить» */
 html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.dj *{animation:none!important}}
+@media (pv-never-reduce){.dj *{animation:none!important}}
 .segm.bk{margin:0;overflow-x:auto;scrollbar-width:none}.segm.bk::-webkit-scrollbar{display:none}
 .task .pn,.task .x{position:relative}.task .pn::after,.task .x::after{content:'';position:absolute;inset:-9px -7px}
 #undoBar{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#18203a;color:var(--ink);border:1px solid rgba(79,184,255,.35);font-size:14px}
@@ -1461,7 +1461,7 @@ html.pz .sky *,html.pz .cat *,html.pz .dj *,#petArt.off *,#drg.off *{animation-p
 /* И2 метка просьбы котика · И5 фонари */
 .cwm{font-style:normal;margin-right:4px}
 .amf{display:inline-flex;gap:1px;align-items:center;font-size:13px;margin-left:8px}.amf i{font-style:normal;opacity:.25;filter:grayscale(1)}.amf i.on{opacity:1;filter:none}.amf em{font-style:normal;font-size:11px;color:var(--gold);margin-left:4px}
-@media (prefers-reduced-motion:reduce){.scrr,.wkst i.on{animation:none}}
+@media (pv-never-reduce){.scrr,.wkst i.on{animation:none}}
 #undoBar button{background:none;border:0;color:#4fb8ff;font-weight:700;font-size:14px;padding:6px 4px}
 #swb{position:fixed;left:-14px;top:50%;width:44px;height:44px;border-radius:50%;background:var(--panel2,#18203a);color:var(--ink,#fff);display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;padding-left:10px;box-shadow:0 2px 10px rgba(0,0,0,.4);opacity:0;transform:translate(0,-50%);pointer-events:none;z-index:9999;transition:opacity .15s}
 /* Экспедиция: тактическая карта над обычным боем с боссом */
@@ -1886,7 +1886,7 @@ body{background:
 #chfx .chbox.falling{animation:chFall 1s cubic-bezier(.25,1.15,.5,1) both}
 #chfx .chbox.sh{animation:chHit .45s ease-out}
 /* «Уменьшить движение» (на ПК Александра в Windows выключены анимации): бесконечные анимации с длительностью .01ms крутились тысячи раз в секунду — «чемодан дрыгается». Теперь они просто стоят. */
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-iteration-count:1!important}}
+@media (pv-never-reduce){*,*::before,*::after{animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -2842,7 +2842,7 @@ function taskEl(x,onT,onD,ex){const el=document.createElement('label');el.classN
  const calc=x.done&&x.aw?null:rewardCalc(x.xp,x.c,'',{t:x.t,manual:1}),rw=x.done&&x.aw?x.aw:{xp:calc.ax,g:calc.ag};
  el.innerHTML='<input type="checkbox"'+(x.done?' checked':'')+'>'+(ex?'<button class="pn" aria-label="'+(x.pin?'Убрать из избранного':'В избранное — наверх')+'">'+(x.pin?'★':'☆')+'</button>':'')+'<span class="t">'+(x.time?'<span class="tm">'+esc(x.time)+'</span> ':'')+(S.cw&&S.cw.d===today()&&!S.cw.got&&!x.done&&cwN(S.cw.t)===cwN(x.t)?'<i class="cwm" title="Просьба котика">🐾</i>':'')+esc(x.t)+'</span><span class="chip c-'+x.c+'">'+STATS[x.c][0]+(x.c===weakOf(S.camp.ch)&&!x.done?' ×2':'')+'</span>'
   +(onD?'<button class="x" aria-label="Удалить">×</button>':'')+'<span class="rw">+'+rw.xp+'<em>+'+rw.g+'з</em></span>';
- el.querySelector('input').onchange=e=>{buzz();if(e.target.checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.add('leaving');SFX.check();setTimeout(onT,700)}else onT()};const d=el.querySelector('.x');if(d)d.onclick=e=>{e.preventDefault();onD()};
+ el.querySelector('input').onchange=e=>{buzz();if(e.target.checked&&!false){el.classList.add('leaving');SFX.check();setTimeout(onT,700)}else onT()};const d=el.querySelector('.x');if(d)d.onclick=e=>{e.preventDefault();onD()};
  if(ex)el.querySelector('.pn').onclick=e=>{e.preventDefault();e.stopPropagation();buzz();ex.pin()};return el}
 function renderWeek(){const sel=parseD(SEL),mon=new Date(sel);mon.setDate(sel.getDate()-((sel.getDay()+6)%7));let h='';const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const k=dkey(d),v=S.days[k];
@@ -3838,11 +3838,11 @@ document.addEventListener('pointermove',e=>eyeFollow(e.clientX,e.clientY),{passi
 function hearts(n,ch){const fx=$('catFx'),a=$('petArt').getBoundingClientRect(),s=$('scene').getBoundingClientRect();for(let i=0;i<n;i++){const e=document.createElement('span');e.className='ht';e.textContent=ch||'♥';e.style.left=(a.left-s.left+a.width/2-6+(Math.random()*30-15))+'px';e.style.top=(a.top-s.top+10)+'px';e.style.setProperty('--dx',(Math.random()*40-20)+'px');e.style.animationDelay=(i*.15)+'s';fx.appendChild(e);setTimeout(()=>e.remove(),1700)}}
 function catReact(k){const a=$('petArt');if(!a||$('s-day').classList.contains('hide'))return;if(k==='joy'){a.classList.remove('hop');void a.offsetWidth;a.classList.add('hop');hearts(2,'✦');setTimeout(()=>catAnim('tilt',1600),500)}else if(k==='love'){hearts(3);catAnim('blink',200)}}
 /* coins fly into the purse, petals burst */
-function coinFly(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t=$('hudGold').getBoundingClientRect(),tx=t.left+14,ty=t.top+t.height/2;n=Math.max(2,Math.min(7,n));
+function coinFly(n){if(false)return;const t=$('hudGold').getBoundingClientRect(),tx=t.left+14,ty=t.top+t.height/2;n=Math.max(2,Math.min(7,n));
  for(let i=0;i<n;i++){const c=document.createElement('i');c.className='coinf';const x=LP[0]+(Math.random()*40-20),y=LP[1]+(Math.random()*30-15);c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);
   setTimeout(()=>{c.style.transform='translate('+(tx-x)+'px,'+(ty-y)+'px) scale(.6)';c.style.opacity=0},30+i*55);setTimeout(()=>{c.remove();if(i===n-1){const g=$('hudGold');g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump');SFX.coin()}},820+i*55)}}
-function burst(x,y,n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petb';p.style.left=x+'px';p.style.top=y+'px';const a=Math.random()*Math.PI*2,d=60+Math.random()*120;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d+60)+'px');p.style.setProperty('--r',(Math.random()*540)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),1150)}}
-let LVQ=[];function lvlFx(l,k){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(document.getElementById('lvfx')){LVQ.push([l,k]);return}const d=document.createElement('div');d.id='lvfx';const rk=typeof l!=='number';
+function burst(x,y,n){if(false)return;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petb';p.style.left=x+'px';p.style.top=y+'px';const a=Math.random()*Math.PI*2,d=60+Math.random()*120;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d+60)+'px');p.style.setProperty('--r',(Math.random()*540)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),1150)}}
+let LVQ=[];function lvlFx(l,k){if(false)return;if(document.getElementById('lvfx')){LVQ.push([l,k]);return}const d=document.createElement('div');d.id='lvfx';const rk=typeof l!=='number';
  d.innerHTML='<svg viewBox="0 0 300 300"><g class="ink"><path d="M150 18 C230 22 286 84 280 156 C274 236 206 286 140 280 C66 274 14 214 20 140 C26 70 86 16 150 18Z" fill="#b8281e" opacity=".9"/><circle cx="262" cy="70" r="9" fill="#b8281e"/><circle cx="40" cy="250" r="6" fill="#b8281e"/><circle cx="276" cy="232" r="4" fill="#b8281e"/></g><text x="150" y="210" text-anchor="middle" lang="ja">'+k+'</text></svg><b>'+(rk?'Новый ранг':'Уровень '+l)+'</b><span>'+(rk?esc(l):'Ты становишься тем, кем решил стать')+'</span>';
  document.body.appendChild(d);burst(innerWidth/2,innerHeight*.45,34);let shut=0;const close=()=>{if(shut)return;shut=1;d.classList.add('out');setTimeout(()=>{d.remove();const n=LVQ.shift();if(n)setTimeout(()=>lvlFx(n[0],n[1]),150)},400)};d.onclick=close;setTimeout(close,2600)}
 /* gold counter ticks */
@@ -3940,7 +3940,7 @@ function chRoll(d,items,t,done){const W=ODDS[t],all=ITEMS().map(IDEF),win=items.
  if(win.r<3)L[WI+1]=fake(win.r+1);
  const box=document.createElement('div');box.className='roll';box.innerHTML='<div class="rtrack">'+L.map(x=>'<div class="rc r'+x.r+'" style="--rc:'+ARC[x.r]+'">'+x.h+'<span>'+esc(x.n)+'</span></div>').join('')+'</div><i class="rmark"></i>';
  d.querySelector('.cstage').before(box);const tr=box.querySelector('.rtrack'),cw=96,off=WI*cw+cw/2-box.clientWidth/2+(Math.random()*.6-.3)*cw;
- const fast=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=fast?300:2000;let last=-1,raf;
+ const fast=false,dur=fast?300:2000;let last=-1,raf;
  requestAnimationFrame(()=>{tr.style.transition='transform '+dur+'ms cubic-bezier(.08,.72,.1,1)';tr.style.transform='translateX('+(-off)+'px)'});
  const tick=()=>{const x=-new DOMMatrix(getComputedStyle(tr).transform).m41,i=Math.floor((x+box.clientWidth/2)/cw);if(i!==last){last=i;SFX.tap();if(navigator.vibrate)try{navigator.vibrate(6)}catch(e){}}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
  setTimeout(()=>{cancelAnimationFrame(raf);const c=tr.children[WI];c.classList.add('win');if(win.r>=2){d.classList.remove('fl2','fl3');void d.offsetWidth;d.classList.add('fl'+win.r);gong(win.r===3?73:98,0,.18)}SFX.chest();buzz();
@@ -5628,7 +5628,7 @@ function renderHUD(){const li=lvlInfo(S.xp),rk=RANKS[rankIdx()];$('hudFace').inn
 /* ================= СЕГОДНЯ ================= */
 /* ===== И1 · Свиток от Claude: дела из чата приходят церемонией ===== */
 let RSC=null;
-function scrollSheet(L,msgs,chs){const X=L.reduce((a,x)=>a+x.x,0),G=L.reduce((a,x)=>a+x.g,0),Dm=L.reduce((a,x)=>a+x.d,0),LB=L.reduce((a,x)=>a+(x.lb||0),0),b=bossOf(S.camp.ch),fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scrollSheet(L,msgs,chs){const X=L.reduce((a,x)=>a+x.x,0),G=L.reduce((a,x)=>a+x.g,0),Dm=L.reduce((a,x)=>a+x.d,0),LB=L.reduce((a,x)=>a+(x.lb||0),0),b=bossOf(S.camp.ch),fast=false;
  const rest=msgs.join('. ').split(/\.\s+(?=[А-ЯЁA-Z0-9+])/).map(x=>x.trim().replace(/\.$/,'')).filter(x=>x&&!/^\+\d+ XP и \+\d+ золота за/.test(x));
  sheet('<div class="scrl"><div class="scrh"><span lang="ja">巻</span><div><h3>Свиток от Claude</h3><small>'+L.length+' '+plural(L.length,'дело','дела','дел')+' из чата</small></div></div>'
   +'<div class="scrl-l">'+L.map((x,i)=>'<div class="scrr" style="animation-delay:'+(fast?0:.15+i*.22)+'s"><span>'+esc(x.t)+'</span><b>+'+x.x+'</b><em>+'+x.g+' з</em></div>').join('')+'</div>'
