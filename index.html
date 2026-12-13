@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-244">
+<meta name="pv-build" content="vol-245">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -2806,7 +2806,18 @@ function vidAuto(){const d=today();if(S.vidA===d)return;const wd=new Date().getD
  let pl={tasks:[]};try{const v=JSON.parse(localStorage.getItem(planKey(d))||'null');if(v)pl=Array.isArray(v)?{tasks:v}:v}catch(e){}pl.tasks=pl.tasks||[];
  if(pl.tasks.some(x=>x&&/видео/i.test(x.t))){S.vidA=d;return}pl.tasks.push({t:VIDT,time:'',xp:40,c:'int',done:false,aw:null,lt:false});
  if(!putPlan(d,pl))return;S.vidA=d;if(SEL===d)loadPlan(d)}
+/* невыполненные квесты не пропадают: каждый день переезжают в сегодня (до 90 дней назад) */
+function carryOld(){const d=today();if(S.carryD===d)return;let moved=0;
+ const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(v)?{tasks:v}:(v&&typeof v==='object'?v:null)}catch(e){return null}};
+ const cur=read(planKey(d))||{tasks:[]};cur.tasks=cur.tasks||[];
+ for(let i=90;i>=1;i--){const o=shift(d,-i),pl=read(planKey(o));if(!pl||!Array.isArray(pl.tasks))continue;
+  const keep=[];let ch=false;
+  for(const x of pl.tasks){if(x&&x.t&&!x.done&&!cur.tasks.some(q=>q&&q.t===x.t)){cur.tasks.push({t:x.t,time:x.time||'',xp:x.xp||25,xs:x.xs?1:0,c:x.c||catOf(x.t),done:false,aw:null,lt:false,pin:x.pin?1:0,g:x.g?1:0});moved++;ch=true}else if(x&&x.t&&!x.done){ch=true}else keep.push(x)}
+  if(ch){pl.tasks=keep;putPlan(o,pl)}}
+ if(moved){putPlan(d,cur);if(SEL===d)loadPlan(d);addLog('Не сделанные квесты перенесены на сегодня: '+moved)}
+ S.carryD=d;save()}
 function ensureDay(){try{vidAuto()}catch(e){}const d=today();if(SEL===d)follow=true;if(S.qDay!==d){follow=true;{const y=shift(d,-1);if((S.shield||0)>0&&S.act&&!S.act[y]&&!(S.rest||{})[y]&&S.act[shift(d,-2)]){S.rest=S.rest||{};S.rest[y]=1;S.shield--;addLog('Щит серии спас серию активности')}}bossRegen();if(S.ds){const old=shift(d,-70);for(const k of Object.keys(S.ds))if(k<old)delete S.ds[k]}S.qDay=d;save()}
+ try{carryOld()}catch(e){}
  if(follow&&SEL!==d)selectDay(d)}
 function seedPick(key,n,len){let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;const idx=[...Array(len).keys()],out=[];
  while(out.length<n&&idx.length){h=(h*1103515245+12345)>>>0;out.push(idx.splice(h%idx.length,1)[0])}return out}
