@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-246">
+<meta name="pv-build" content="vol-247">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -5731,7 +5731,7 @@ function lbSheet(){const B=S.lb;if(!B)return;sheet('<h3>'+esc(B.t)+'</h3>'+(B.wh
  if($('lbWin'))$('lbWin').onclick=()=>{closeSheet();const m=lbWin('приложение');save();render();if(m)lootSheet('Подвиг!',null,m)}}
 
 /* невыполненное со вчера, которого ещё нет в плане */
-function yLeft(){if(SEL!==today())return [];const y=shift(SEL,-1);try{const v=JSON.parse(localStorage.getItem(planKey(y))||'null');return ((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&!x.done&&!P.tasks.some(p=>p.t===x.t))}catch(e){return []}}
+let CARDC=0;function yLeft(){if(SEL!==today())return [];const y=shift(SEL,-1);try{const v=JSON.parse(localStorage.getItem(planKey(y))||'null');return ((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&!x.done&&!P.tasks.some(p=>p.t===x.t))}catch(e){return []}}
 function carryAll(){yLeft().forEach(x=>P.tasks.push({t:x.t,time:x.time||'',xp:x.xp||25,xs:x.xs?1:0,c:x.c||catOf(x.t),done:false,aw:null,lt:false,pin:x.pin?1:0}));savePlan();SFX.tap();render()}
 function renderDay(){
  const isT=SEL===today(),diff=Math.round((parseD(SEL)-parseD(today()))/DAY),sd=parseD(SEL);
@@ -5752,13 +5752,13 @@ function renderDay(){
  // предложения квестов (нужны и «Следующему шагу»)
  renderSug(diff);try{renderLb()}catch(e){console.error(e)}try{renderGl()}catch(e){console.error(e)}
  // следующий шаг
- {let t='',why='',act=null,B=[];const T=allTasks(),undone=T.filter(x=>!x.done),h=new Date().getHours(),ph=phaseNow(),nt=ntGet(),est=isT?sleepEst():null;
+ {CARDC=0;let t='',why='',act=null,B=[];const T=allTasks(),undone=T.filter(x=>!x.done),h=new Date().getHours(),ph=phaseNow(),nt=ntGet(),est=isT?sleepEst():null;
   const find=w=>()=>{const el=[...document.querySelectorAll('#tasks .task')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w.t))||$('tasks');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
   if(!isT){t='Ты смотришь другой день';act=()=>selectDay(today());B=[['К сегодня',act,'p']]}
   else if(ph==='night'){t=nt.bed?'Ты уже лёг в '+hm(nt.bed)+'. Телефон — подальше от кровати':'Ночь. Самый сильный ход сейчас — лечь спать';why='сон 7–9 ч = +10% к опыту завтра';act=()=>nightShow(nt.bed?'after':'ask');B=nt.bed?[['Не спится',()=>nightShow('nosleep')],['Тянет',openFight,'r']]:[['Ложусь спать',nightBed,'p'],['Тянет',openFight,'r']]}
   else if(recovOn()&&Date.now()-S.fellAt<DAY&&h>=17){t='Сегодня главное — один раз, не два. Выйди из комнаты, телефон подальше';why='первые сутки после срыва';act=openFight;B=[['Бой с тягой',openFight,'r']]}
   else if(est&&!(S.mood[today()]||{}).s){t='Доброе утро. Сон ≈ '+est.txt;why='отбой '+hm(est.bed)+' → подъём '+hm(est.wake);act=moodSheet;B=[['Верно ✓',()=>sleepOk(est),'p'],['Поправить',moodSheet]]}
-  else if(yLeft().length&&h<14&&S.cDis!==today()){const L=yLeft();t='Вчера осталось '+L.length+' '+plural(L.length,'квест','квеста','квестов')+': '+L.slice(0,2).map(x=>x.t).join(', ')+(L.length>2?'…':'');why='перенести на сегодня?';act=carryAll;B=[['Перенести',carryAll,'p'],['Не надо',()=>{S.cDis=today();save();render()}]]}
+  else if(yLeft().length&&h<14&&S.cDis!==today()){const L=yLeft();CARDC=1;t='Вчера осталось '+L.length+' '+plural(L.length,'квест','квеста','квестов')+': '+L.slice(0,2).map(x=>x.t.length>28?x.t.slice(0,27)+'…':x.t).join(', ')+(L.length>2?'…':'');why='перенести на сегодня?';act=carryAll;B=[['Перенести',carryAll,'p'],['Не надо',()=>{S.cDis=today();save();render()}]]}
   else if(!P.tasks.length){t='Запиши 1–3 квеста на сегодня';act=()=>$('newTask').focus();B=SUGL[0]?[['+ '+SUGL[0][0],()=>sugAdd(SUGL[0]),'p'],['Своё',act]]:[['Добавить квест',act,'p']]}
   else if(undone.length){const w=nextPick(undone);t=w.t;why=w.why;act=find(w);B=[['✓ Сделано',()=>{SFX.check();togglePlan(w.i)},'p'],['В списке',act]]}
   else if(h<18&&SUGL[0]){const q=SUGL[0];t='План закрыт. Ещё одно: '+q[0];why='+'+q[1]+' XP · или отдыхай до вечера';act=()=>sugAdd(q);B=[['Взять',act,'p'],['Другое',()=>{SUGR++;SFX.tap();render()}]]}
@@ -5772,7 +5772,7 @@ function renderDay(){
  try{renderEveCard(isT);rhythmTick()}catch(e){console.error(e)}
  // перенос незаконченного со вчера
  {const y=shift(SEL,-1);let yt=[];try{const v=JSON.parse(localStorage.getItem(planKey(y))||'null');yt=((v&&(v.tasks||v))||[]).filter(x=>x&&x.t&&!x.done&&!P.tasks.some(p=>p.t===x.t))}catch(e){}
-  $('carryBtn').classList.toggle('hide',!(isT&&yt.length));$('carryBtn').textContent='Перенести со вчера: '+yt.length;
+  $('carryBtn').classList.toggle('hide',!(isT&&yt.length)||CARDC);$('carryBtn').textContent='Перенести со вчера: '+yt.length;
   $('carryBtn').onclick=carryAll}
  // состояние: только пока не отмечено
  {const m=S.mood[today()]||{};$('moodBox').classList.add('hide');
@@ -6099,7 +6099,7 @@ let RMT=0;async function pullRemote(){if(Date.now()-RMT<60000)return;RMT=Date.no
   const it=RSC.slice(k0);if(it.length&&Math.random()<(it.some(x=>x.x>=40)?.3:.2))chs++}
  if(fx){S.rfx1=1;save()}
  const SC=RSC;RSC=null;
- if(out.length){render();if(SC.length)sheetQ(()=>scrollSheet(SC,out,chs));else lootSheet('Награда от Claude',null,out.join('. '))}
+ if(out.length){S.carryD='';try{carryOld()}catch(e){console.error(e)}render();if(SC.length)sheetQ(()=>scrollSheet(SC,out,chs));else lootSheet('Награда от Claude',null,out.join('. '))}
  if(errs.length)toast('Обновление remote.json не применено: '+errs[0])}catch(e){RSC=null;if(out.length)render();console.error('remote.json was not applied:',e);if(!(e instanceof TypeError))toast('Обновление remote.json не применено: '+e.message)}}
 (async()=>{await syPull();await pullRemote()})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullRemote()});
