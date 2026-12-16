@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" href="icon-192.png?v=4">
-<meta name="pv-build" content="vol-247">
+<meta name="pv-build" content="vol-248">
 <title>Путь Воина</title>
 <style>
 /* ===================== Путь 6.0 — «Неоновый Эдо» (28.11.2026) =====================
@@ -1887,6 +1887,22 @@ body{background:
 #chfx .chbox.sh{animation:chHit .45s ease-out}
 /* «Уменьшить движение» (на ПК Александра в Windows выключены анимации): бесконечные анимации с длительностью .01ms крутились тысячи раз в секунду — «чемодан дрыгается». Теперь они просто стоят. */
 @media (pv-never-reduce){*,*::before,*::after{animation-iteration-count:1!important}}
+
+/* Возврат · свиток дня · немецкий (17.12.2026) */
+#dqCard{margin:10px 0}.dqc{flex-wrap:wrap}.dqc .lbk{color:var(--blue,#0a84ff)}.dqok{opacity:.7}.dqcb{color:var(--gold)!important}
+.dqb{display:flex;gap:8px;width:100%;margin-top:4px}.dqb .btn{flex:1}.dqb span{font-size:13px;color:var(--mut)}
+.awl{display:flex;flex-direction:column;gap:10px;margin:12px 0 16px}.awl>div{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06)}
+.awl i{font-style:normal;font-size:28px;flex:0 0 auto}.awl p{margin:0;font-size:13.5px;line-height:1.4;color:var(--mut)}.awl p b{display:block;font-size:15px;color:var(--ink)}
+.deM{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.deC{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.deC button{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--ink);border:0;font-size:13px}.deC button[aria-pressed=true]{background:var(--blue,#0a84ff);color:#fff}
+.deP{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}.deP i{display:block;height:100%;background:var(--blue,#0a84ff);transition:width .3s}
+.deQ{text-align:center;margin:18px 0 16px}.deQ small{color:var(--mut);font-size:12px}.deQ b{display:block;font-size:26px;line-height:1.25;margin-top:6px;overflow-wrap:anywhere}
+.deO{display:grid;gap:8px}.deO button{padding:14px;border-radius:14px;background:rgba(255,255,255,.07);color:var(--ink);border:0;font-size:15px;text-align:left}
+.deO button.ok{background:rgba(48,209,88,.32)}.deO button.bad{background:rgba(255,69,58,.32)}
+.deX{margin-top:12px;font-size:14px;line-height:1.45}.deX p{margin:4px 0}
+.de3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.de3 button{padding:20px 0;font-size:19px;font-weight:700;border-radius:16px;border:0;color:#fff}
+.de3 [data-x=der]{background:#0a84ff}.de3 [data-x=die]{background:#ff375f}.de3 [data-x=das]{background:#30a14e}
+#deF.good{color:var(--green,#30d158)}#deF.miss{color:var(--red,#ff453a)}
 </style>
 </head>
 <body>
@@ -1934,6 +1950,7 @@ body{background:
   </div>
 
   <div id="lbCard" class="hide"></div>
+  <div id="dqCard" class="hide"></div>
   <section class="pnl" id="qPnl">
     <div class="ttl"><h2>Квесты</h2><span class="c" id="tCount"></span></div>
     <div id="tasks"></div>
@@ -1942,7 +1959,7 @@ body{background:
     <button class="linkbtn hide" id="carryBtn"></button>
   </section>
 
-  <div class="sosrow" id="sosRow"><button class="btn" id="sosBtn">Тянет</button><button class="btn" id="stormBtn">Шторм эмоций</button><button class="btn" id="bonBtn">Бонсай</button></div>
+  <div class="sosrow" id="sosRow"><button class="btn" id="sosBtn">Тянет</button><button class="btn" id="stormBtn">Шторм эмоций</button><button class="btn" id="bonBtn">Бонсай</button><button class="btn" id="deBtn">Немецкий</button></div>
 
   <div id="ciCard"></div>
   <section class="pnl eve hide" id="eveCard"></section>
@@ -2972,7 +2989,7 @@ function togglePlan(i){const p=P.tasks[i];if(!p)return;
  if(p.done){S.quests++;feed(15);p.aw=award(p.xp,p.c,'',{t:p.t,manual:1,noLoot:p.lt});p.lt=true}else{S.quests=Math.max(0,S.quests-1);feed(-15);unaward(p.aw);p.aw=null}
  if(!putPlan(SEL,P)||!save()){S=oldS;P=oldP;try{if(oldRaw==null)localStorage.removeItem(planKey(SEL));else localStorage.setItem(planKey(SEL),oldRaw)}catch(e){}
   toast('Отметка не сохранена; прежний прогресс восстановлен или доступен через ↶.');render();return}
- if(p.done&&SEL===today())cwDone(p.t);
+ if(p.done&&SEL===today()){cwDone(p.t);try{cbDone(p.t,p.xp,p.c);dqDone(p.t)}catch(e){console.error(e)}}
  checkPerfect();render()}
 /* баланс XP для квестов без явной цены (28.11.2026): мелочь 10, быстрое 15, обычное 20–30, важное 40, подвиг 80 */
 function xpGuess(t){t=String(t||'');let q=null;try{q=QSUG.find(x=>x[0]===t)}catch(e){}if(q)return q[1];const L=t.toLowerCase();
@@ -5672,6 +5689,266 @@ function cwDone(t){const c=S.cw;if(!c||c.d!==today()||c.got||cwN(c.t)!==cwN(t))r
  else{cheer(40);feed(20);g=20;S.gold+=g;S.goldTotal+=g;S.pet.nip=Date.now()+36e5;txt='Котик нашёл кошачью мяту и монетку: настроение вверх, +'+g+' золота.'}
  addLog('Просьба котика выполнена: '+c.t);save();setTimeout(()=>{catReact('joy');lootSheet('Котик принёс находку',null,'Ты сделал «'+c.t+'». '+txt)},900)}
 
+
+/* ===== Возврат (17.12.2026): «Пока тебя не было» (котик и дракон копят добычу), ×2 за первое дело после 2+ дней, свиток дня, немецкий ===== */
+const SEENK=KEY+'_seen';
+function seenGet(){try{return +localStorage.getItem(SEENK)||0}catch(e){return 0}}
+function seenSet(){try{localStorage.setItem(SEENK,String(Date.now()))}catch(e){}}
+const AWC=['Котик спал на твоей подушке и охранял её от врагов.','Котик гонял моль. Моль победила, но монеты остались.','Котик открыл бизнес: продавал соседям мурчание.','Котик сидел у двери и ждал. Как собака, только с достоинством.','Котик нашёл заначку под диваном. Делится.','Котик смотрел в стену 6 часов. Стена сдалась и отдала золото.'];
+const AWD=['Дракон слетал на охоту и притащил добычу.','Дракон ограбил караван Jobcenter. Бумаги сжёг, карту оставил.','Дракон спал на золоте. Часть прилипла.','Дракон гонял голубей на Мариенплац. Голуби откупились.'];
+function awayCheck(){const last=seenGet(),now=Date.now();seenSet();if(!last||BROKEN)return;
+ const h=(now-last)/36e5,d=today();if(h<10||S.awD===d)return;
+ const gap=Math.max(0,dDiff(dkey(new Date(last)),d));S.awD=d;
+ const hh=Math.min(72,h),g=Math.round(30+hh*3);S.gold+=g;S.goldTotal+=g;
+ let card='';if(hh>=20){try{const c=dlyCard('any',0,1);card=IDEF(c[0]).n}catch(e){}}
+ const back=gap>=2;if(back)S.cb={d,got:0};if(gap>=3)try{chGive(2,'возвращение')}catch(e){}
+ S.awN=(S.awN||0)+1;addLog('Вернулся: '+Math.round(h)+' ч, +'+g+' з');save();
+ S.awQ={h,g,card,gap};awTry()}
+function awTry(){if(!S.awQ||!$('night').classList.contains('hide')||!$('sheet').classList.contains('hide')||$('chfx'))return;const o=S.awQ;S.awQ=null;save();awaySheet(o)}
+function awaySheet(o){const ht=o.h<48?Math.round(o.h)+' '+plural(Math.round(o.h),'час','часа','часов'):Math.floor(o.h/24)+' '+plural(Math.floor(o.h/24),'день','дня','дней');
+ sheet('<h3>'+(o.gap>=2?'С возвращением':'Пока тебя не было')+'</h3><p class="mut">Тебя не было '+ht+'.</p><div class="awl">'
+  +'<div><i>🐈</i><p><b>+'+o.g+' золота</b>'+esc(AWC[Math.floor(Math.random()*AWC.length)])+'</p></div>'
+  +(o.card?'<div><i>🐉</i><p><b>Карта: '+esc(o.card)+'</b>'+esc(AWD[Math.floor(Math.random()*AWD.length)])+'</p></div>':'')
+  +(o.gap>=2?'<div><i>⚡</i><p><b>Первое дело сегодня ×2</b>XP и золото вдвойне. Без нотаций, просто сделай одно.</p></div>':'')
+  +(o.gap>=3?'<div><i>📦</i><p><b>Бронзовый сундук</b>За то, что вернулся.</p></div>':'')
+  +'</div><button class="btn gold" id="awOk" style="width:100%">Забрать</button>');
+ try{SFX.coin()}catch(e){}$('awOk').onclick=()=>{closeSheet();render()}}
+function cbDone(t,xp,c){const b=S.cb;if(!b||b.d!==today()||b.got)return;b.got=1;const a=award(xp||20,c||'wil','',{t:'Возвращение ×2: '+t});save();setTimeout(()=>toast('⚡ Возвращение ×2: +'+a.xp+' XP, +'+a.g+' з'),700)}
+
+/* свиток дня: вызов из пула или из remote.json "dayq":{"t","xp","c","g","msg"} */
+const DQ=[['20 глубоких приседаний до обеда',15,'str'],['50 отжиманий за день (можно частями)',25,'str'],['Прогулка 30 минут без наушников',20,'str'],['Свет: 15 минут на улице до 12:00',15,'str'],['Прохладный душ в конце, 30 секунд',15,'wil'],
+ ['Немецкий: 2 раунда «Слова» в игре',20,'int'],['Скажи 5 фраз по-немецки вслух живому человеку',30,'cha'],['Запиши голосовое на немецком на 1 минуту',25,'int'],['Серия или видео на немецком с немецкими субтитрами',20,'int'],['Выпиши 10 новых слов из жизни (письма, магазин)',20,'int'],
+ ['Найди 3 вакансии EQ/Ausbildung и сохрани',30,'int'],['Разбери одно письмо или бумагу до конца',25,'int'],['Напиши одной фирме по Ausbildung/EQ',40,'int'],['Обнови одну строчку в Lebenslauf',20,'int'],
+ ['Позвони маме',20,'cha'],['Напиши старому другу просто так',15,'cha'],['Заговори с одним незнакомцем (кассир, сосед — неважно)',25,'cha'],['Сходи в новое место в Мюнхене',30,'cha'],
+ ['Выкинь 10 ненужных вещей',20,'wil'],['Помой посуду сразу после еды — весь день',15,'wil'],['Приготовь еду сам, без доставки',20,'wil'],['Сделай дело, которое откладываешь неделю',40,'wil'],['Лечь до 00:00',20,'wil'],['Разбери один ящик или полку',15,'wil'],['Постирай и разложи всё по местам',15,'wil'],
+ ['Сними одну идею для видео заранее (на завтра)',20,'int'],['Придумай 5 названий для следующих видео',15,'int'],['Выпей 2 литра воды',10,'wil'],['День без сладкого',20,'wil'],['Поешь нормально 3 раза',15,'wil']];
+const DQM=['Не ной — делай. Потом можно ныть с золотом.','Это тебе не Bürgergeld — тут платят сразу.','Сделаешь — котик будет уважать. Наверное.','Тяжело? Мне тоже, я просто текст.','Мама гордилась бы. Ну или хотя бы не ругала.','Легенды не ждут понедельника.','Вызов принят — значит, ты уже не салага.','Сделал — молодец. Не сделал — завтра новый, без драмы.','Ебырь-самурай начинается с мелочей.','Дракон смотрит. Не подведи дракона.','Минимум усилий, максимум понтов.','Ты сильнее, чем твоя кровать.'];
+function dqMake(d,rr){const R=(S.dqR||{})[d];if(R&&R.t&&!rr)return{d,t:String(R.t).slice(0,140),xp:Math.max(5,Math.min(80,+R.xp||30)),c:STATS[R.c]?R.c:catOf(R.t),g:Math.max(10,Math.min(150,+R.g||60)),msg:String(R.msg||'').slice(0,160),r:1,rr:0};
+ const e=DQ[seedPick(d+'dq'+(rr||0),1,DQ.length)[0]];return{d,t:e[0],xp:e[1],c:e[2],g:40+e[1],msg:DQM[seedPick(d+'dqm'+(rr||0),1,DQM.length)[0]],rr:rr||0}}
+function dqGet(){const d=today(),q=S.dq,R=(S.dqR||{})[d];if(q&&q.d===d&&!(R&&R.t&&!q.r&&!q.acc&&!q.done))return q;S.dq=dqMake(d,0);return S.dq}
+function dqDone(t){const q=S.dq;if(!q||q.d!==today()||q.done||cwN(q.t)!==cwN(t))return;q.done=1;S.dqN=(S.dqN||0)+1;S.gold+=q.g;S.goldTotal+=q.g;let cn='';try{const c=dlyCard('any',0,1);cn=IDEF(c[0]).n}catch(e){}
+ addLog('Вызов дня: '+q.t);save();setTimeout(()=>{try{catReact('joy')}catch(e){}lootSheet('Вызов дня выполнен',null,'«'+q.t+'» — сделано. +'+q.g+' золота'+(cn?' и карта: '+cn:'')+'. Вызовов всего: '+S.dqN+'.')},900)}
+function dqAcc(){const q=dqGet();if(SEL!==today())selectDay(today());if(!P.tasks.some(x=>cwN(x.t)===cwN(q.t)))P.tasks.unshift({t:q.t,time:'',xp:q.xp,c:q.c,done:false,aw:null,lt:false,pin:1});q.acc=1;try{SFX.check()}catch(e){}savePlan();save();render()}
+function renderDq(){const el=$('dqCard');if(!el)return;if(SEL!==today()){el.classList.add('hide');el.innerHTML='';return}
+ const q=dqGet(),cb=S.cb&&S.cb.d===today()&&!S.cb.got,inP=P.tasks.find(x=>cwN(x.t)===cwN(q.t));if(inP&&inP.done&&!q.done)dqDone(q.t);
+ if(q.done&&!cb){el.classList.remove('hide');el.innerHTML='<div class="lbc dqc dqok"><span class="lbk" lang="ja">巻</span><span class="lbt"><small>Вызов дня · выполнен ✓</small><b>'+esc(q.t)+'</b><em>Завтра — новый.</em></span></div>';return}
+ el.classList.remove('hide');
+ el.innerHTML='<div class="lbc dqc"><span class="lbk" lang="ja">巻</span><span class="lbt"><small>Вызов дня'+(q.r?' · от Claude':'')+' · +'+q.xp+' XP · +'+q.g+' з и карта</small><b>'+esc(q.t)+'</b>'+(q.msg?'<em>'+esc(q.msg)+'</em>':'')+(cb?'<em class="dqcb">⚡ С возвращением: первое дело сегодня ×2</em>':'')+'</span>'
+  +'<div class="dqb">'+(q.done?'<span>Вызов выполнен ✓</span>':inP||q.acc?'<span>В квестах ★ — отметь, когда сделаешь</span>':'<button class="btn gold" id="dqOk">Принять</button>'+(q.r||q.rr?'':'<button class="btn" id="dqRr">Другой</button>'))+'</div></div>';
+ if($('dqOk'))$('dqOk').onclick=dqAcc;if($('dqRr'))$('dqRr').onclick=()=>{S.dq=dqMake(today(),1);try{SFX.tap()}catch(e){}save();render()}}
+
+/* немецкий: «Слова» с повторением по интервалам и «der · die · das» на 60 с; до 40 XP в день */
+const DEWD = [
+  ['Digga', 'братан, чувак', 'Digga, was geht?', 's'],
+  ['Alter!', 'блин! ну ты даёшь!', 'Alter, wie krass ist das denn!', 's'],
+  ['krass', 'жесть, офигенно', 'Das Konzert war krass gut.', 's'],
+  ['geil', 'классно, круто', 'Die Party war richtig geil.', 's'],
+  ['chillen', 'отдыхать, расслабляться', 'Wir chillen heute einfach zu Hause.', 's'],
+  ['Bock haben auf', 'хотеть, быть в настроении', 'Hast du Bock auf Kino?', 's'],
+  ['kein Bock', 'неохота', 'Ich hab heute echt keinen Bock.', 's'],
+  ['Was geht?', 'как оно? что как?', 'Hey, was geht bei dir?', 's'],
+  ['Läuft bei dir', 'у тебя всё прёт', 'Neuer Job, neue Wohnung – läuft bei dir!', 's'],
+  ['Gönn dir!', 'порадуй себя!', 'Du hast Feierabend? Gönn dir!', 's'],
+  ['Ich feier das', 'мне это очень нравится', 'Ich feier deinen neuen Style.', 's'],
+  ['Ehrenmann', 'красавчик, настоящий мужик', 'Du hast mir beim Umzug geholfen – Ehrenmann!', 's'],
+  ['cringe', 'кринж, стыдно', 'Das Video war so cringe.', 's'],
+  ['lost', 'не в теме, потерянный', 'Ich bin in Mathe komplett lost.', 's'],
+  ['sus', 'подозрительный', 'Der Typ ist voll sus.', 's'],
+  ['wild', 'дико, неожиданно', 'Wild, dass du das geschafft hast.', 's'],
+  ['safe', 'точно, стопудово', 'Kommst du morgen? – Safe.', 's'],
+  ['Bin dabei', 'я в деле', 'Fußball am Samstag? Bin dabei!', 's'],
+  ['abhängen', 'тусоваться, зависать', 'Wir hängen am Abend an der Isar ab.', 's'],
+  ['zocken', 'играть (в видеоигры)', 'Gestern haben wir bis zwei Uhr gezockt.', 's'],
+  ['pennen', 'спать, дрыхнуть', 'Ich geh jetzt pennen.', 's'],
+  ['die Kohle', 'бабки, деньги', 'Ich hab gerade keine Kohle.', 's'],
+  ['der Kumpel', 'приятель, кореш', 'Mein Kumpel hilft mir beim Umzug.', 's'],
+  ['die Kippe', 'сигарета (разг.)', 'Hast du mal eine Kippe?', 's'],
+  ['Hau rein!', 'давай, удачи! (на прощание)', 'Ich muss los. Hau rein!', 's'],
+  ['Hau ab!', 'отвали! (грубо)', 'Hau ab, ich hab keinen Bock auf Stress.', 's'],
+  ['Mist!', 'блин! чёрт!', 'Mist, ich hab den Bus verpasst.', 's'],
+  ['ätzend', 'отстойно, бесит', 'Die Warterei beim Amt ist ätzend.', 's'],
+  ['mega', 'очень, супер', 'Das war mega lecker.', 's'],
+  ['voll', 'совсем, очень', 'Ich bin voll müde.', 's'],
+  ['Kein Plan', 'без понятия', 'Wann kommt die S-Bahn? – Kein Plan.', 's'],
+  ['Ich check’s nicht', 'не врубаюсь', 'Sorry, ich check’s nicht.', 's'],
+  ['Hä?', 'чё? а?', 'Hä? Was hast du gesagt?', 's'],
+  ['labern', 'трепаться, болтать', 'Er labert die ganze Zeit.', 's'],
+  ['Quatsch!', 'ерунда! чушь!', 'Quatsch, das stimmt nicht.', 's'],
+  ['Jein', 'и да, и нет', 'Hast du Zeit? – Jein.', 's'],
+  ['Na?', 'ну что? как ты? (привет)', 'Na, alles gut bei dir?', 's'],
+  ['Passt schon', 'нормально, сойдёт', 'Du bist zu spät? Passt schon.', 's'],
+  ['Kein Ding', 'без проблем', 'Danke! – Kein Ding.', 's'],
+  ['Echt jetzt?', 'да ладно? серьёзно?', 'Echt jetzt? Schon wieder Regen?', 's'],
+  ['Yalla', 'давай, погнали', 'Yalla, wir müssen los!', 's'],
+  ['Wallah', 'клянусь', 'Wallah, ich war’s nicht.', 's'],
+  ['Bruder', 'брат, бро', 'Danke dir, Bruder!', 's'],
+  ['anbaggern', 'клеить, подкатывать', 'Er hat sie in der Bar angebaggert.', 's'],
+  ['einen Korb bekommen', 'получить отказ', 'Ich hab einen Korb bekommen – egal.', 's'],
+  ['ghosten', 'пропасть, перестать отвечать', 'Sie hat mich nach dem Date geghostet.', 's'],
+  ['der Kater', 'похмелье', 'Nach der Party hatte ich einen Kater.', 's'],
+  ['blau sein', 'быть пьяным', 'Er war gestern total blau.', 's'],
+  ['Servus!', 'привет / пока (бав.)', 'Servus, wie geht’s?', 's'],
+  ['Grüß Gott', 'здравствуйте (бав.)', 'Grüß Gott, ich habe einen Termin.', 's'],
+  ['Pfiat di!', 'пока! (бав.)', 'Pfiat di, bis morgen!', 's'],
+  ['Oida', 'чувак, блин (бав.)', 'Oida, is des teuer!', 's'],
+  ['die Gaudi', 'веселье, прикол (бав.)', 'Das Oktoberfest war eine Riesengaudi.', 's'],
+  ['grantig', 'ворчливый, злой (бав.)', 'Der Busfahrer ist heute grantig.', 's'],
+  ['gell?', 'да? не так ли? (юг)', 'Du kommst auch, gell?', 's'],
+  ['die Semmel', 'булочка (бав.)', 'Zwei Semmeln, bitte.', 's'],
+  ['die Aura', 'крутость, харизма (сленг)', 'Der Typ hat krasse Aura.', 's'],
+  ['Ich bin raus', 'я пас, ухожу', 'Zu teuer, ich bin raus.', 's'],
+  ['Schwein haben', 'повезло', 'Der Zug war verspätet – Schwein gehabt!', 's'],
+  ['Pech gehabt', 'не повезло', 'Alles ausverkauft? Pech gehabt.', 's'],
+  ['die Bullen', 'менты (разг., грубо)', 'Pass auf, da vorne sind Bullen.', 's'],
+
+  ['eigentlich', 'вообще-то, на самом деле', 'Eigentlich wollte ich früher schlafen.', 'r'],
+  ['übrigens', 'кстати', 'Übrigens, ich habe morgen frei.', 'r'],
+  ['allerdings', 'однако, правда', 'Das Zimmer ist schön, allerdings teuer.', 'r'],
+  ['trotzdem', 'всё равно, тем не менее', 'Ich war müde und bin trotzdem gegangen.', 'r'],
+  ['ehrlich gesagt', 'честно говоря', 'Ehrlich gesagt habe ich das vergessen.', 'r'],
+  ['sowieso', 'всё равно, и так', 'Ich muss sowieso in die Stadt.', 'r'],
+  ['ziemlich', 'довольно', 'Der Test war ziemlich schwer.', 'r'],
+  ['irgendwie', 'как-то, почему-то', 'Irgendwie bin ich heute nervös.', 'r'],
+  ['genau', 'точно, именно', 'Genau, so meine ich das.', 'r'],
+  ['Stimmt', 'верно', 'Stimmt, das hast du gesagt.', 'r'],
+  ['Keine Ahnung', 'понятия не имею', 'Keine Ahnung, wo mein Schlüssel ist.', 'r'],
+  ['Das kommt drauf an', 'смотря как, зависит', 'Kommst du mit? – Das kommt drauf an.', 'r'],
+  ['Wie wär’s mit …?', 'как насчёт …?', 'Wie wär’s mit Pizza heute?', 'r'],
+  ['Abgemacht!', 'договорились!', 'Um acht am Marienplatz? – Abgemacht!', 'r'],
+  ['Das macht nichts', 'ничего страшного', 'Du bist spät? Das macht nichts.', 'r'],
+  ['Ich bin mir nicht sicher', 'я не уверен', 'Ich bin mir nicht sicher, ob das stimmt.', 'r'],
+  ['Was meinst du damit?', 'что ты имеешь в виду?', 'Was meinst du damit genau?', 'r'],
+  ['Darf ich kurz stören?', 'можно вас на минутку?', 'Entschuldigung, darf ich kurz stören?', 'r'],
+  ['Wie bitte?', 'простите, что? (переспросить)', 'Wie bitte? Können Sie das wiederholen?', 'r'],
+  ['Halb so wild', 'не так страшно', 'Der Fehler ist halb so wild.', 'r'],
+  ['Das ist mir Wurst', 'мне всё равно', 'Pizza oder Döner? Das ist mir Wurst.', 'r'],
+  ['Ich verstehe nur Bahnhof', 'ничего не понимаю', 'Beim Amtsdeutsch verstehe ich nur Bahnhof.', 'r'],
+  ['auf dem Schlauch stehen', 'тупить, не догонять', 'Sorry, ich stehe gerade auf dem Schlauch.', 'r'],
+  ['die Nase voll haben', 'быть сытым по горло', 'Ich habe die Nase voll vom Warten.', 'r'],
+  ['auf den Keks gehen', 'доставать, бесить', 'Der Lärm geht mir auf den Keks.', 'r'],
+  ['den Nagel auf den Kopf treffen', 'попасть в точку', 'Damit hast du den Nagel auf den Kopf getroffen.', 'r'],
+  ['ins Fettnäpfchen treten', 'ляпнуть, сесть в лужу', 'Beim Date bin ich ins Fettnäpfchen getreten.', 'r'],
+  ['die Daumen drücken', 'держать кулачки', 'Ich drücke dir die Daumen!', 'r'],
+  ['Alles in Butter', 'всё в порядке', 'Keine Sorge, alles in Butter.', 'r'],
+  ['unter vier Augen', 'с глазу на глаз', 'Können wir unter vier Augen reden?', 'r'],
+  ['der Feierabend', 'конец рабочего дня', 'Endlich Feierabend!', 'r'],
+  ['sich auskennen', 'разбираться, ориентироваться', 'Kennst du dich in München aus?', 'r'],
+  ['sich kümmern um', 'заниматься, заботиться о', 'Ich kümmere mich um die Unterlagen.', 'r'],
+  ['Bescheid sagen', 'сообщить, дать знать', 'Sag mir Bescheid, wenn du fertig bist.', 'r'],
+  ['erledigen', 'сделать, уладить', 'Ich habe heute viel erledigt.', 'r'],
+  ['verschieben', 'перенести (на потом)', 'Können wir das Treffen verschieben?', 'r'],
+  ['absagen', 'отменить', 'Ich muss leider absagen.', 'r'],
+  ['zusagen', 'подтвердить, согласиться', 'Ich habe für Samstag zugesagt.', 'r'],
+  ['vorhaben', 'планировать', 'Was hast du am Wochenende vor?', 'r'],
+  ['sich verabreden', 'договориться о встрече', 'Wir haben uns fürs Kino verabredet.', 'r'],
+  ['Lust haben auf', 'хотеть чего-то', 'Hast du Lust auf einen Spaziergang?', 'r'],
+  ['gut drauf sein', 'быть в хорошем настроении', 'Du bist heute gut drauf!', 'r'],
+  ['Es tut mir leid', 'мне жаль, извините', 'Es tut mir leid, dass ich zu spät bin.', 'r'],
+  ['meiner Meinung nach', 'по-моему', 'Meiner Meinung nach ist das zu teuer.', 'r'],
+  ['Ich hätte gern …', 'я бы хотел …', 'Ich hätte gern einen Kaffee.', 'r'],
+  ['Na klar!', 'конечно!', 'Hilfst du mir? – Na klar!', 'r'],
+  ['auf jeden Fall', 'обязательно, в любом случае', 'Ich komme auf jeden Fall.', 'r'],
+  ['Mach’s gut!', 'всего хорошего!', 'Mach’s gut, bis bald!', 'r'],
+
+  ['der Termin', 'приём, встреча по записи', 'Ich habe morgen einen Termin beim Jobcenter.', 'a'],
+  ['einen Antrag stellen', 'подать заявление', 'Ich möchte einen Antrag auf Weiterbildung stellen.', 'a'],
+  ['der Bescheid', 'решение (официальное письмо)', 'Ich habe den Bescheid per Post bekommen.', 'a'],
+  ['Widerspruch einlegen', 'подать возражение', 'Ich lege gegen den Bescheid Widerspruch ein.', 'a'],
+  ['die Frist', 'срок', 'Die Frist endet in zwei Wochen.', 'a'],
+  ['die Unterlagen', 'документы', 'Bitte bringen Sie alle Unterlagen mit.', 'a'],
+  ['der Nachweis', 'подтверждение, справка', 'Ich brauche einen Nachweis über meine Bewerbungen.', 'a'],
+  ['einreichen', 'подать (документы)', 'Ich habe die Unterlagen online eingereicht.', 'a'],
+  ['ausfüllen', 'заполнить', 'Füllen Sie bitte das Formular aus.', 'a'],
+  ['unterschreiben', 'подписать', 'Hier bitte unterschreiben.', 'a'],
+  ['zuständig', 'ответственный (кто занимается)', 'Wer ist für meinen Antrag zuständig?', 'a'],
+  ['der Sachbearbeiter', 'сотрудник, ведущий дело', 'Mein Sachbearbeiter ist diese Woche im Urlaub.', 'a'],
+  ['beantragen', 'подавать заявку на', 'Ich habe einen Deutschkurs beantragt.', 'a'],
+  ['genehmigen', 'одобрить', 'Der Kurs wurde genehmigt.', 'a'],
+  ['ablehnen', 'отклонить, отказать', 'Mein Antrag wurde abgelehnt.', 'a'],
+  ['die Anmeldung', 'регистрация по месту жительства', 'Für die Anmeldung brauche ich den Mietvertrag.', 'a'],
+  ['die Krankmeldung', 'больничный', 'Ich schicke die Krankmeldung ans Jobcenter.', 'a'],
+  ['die Überweisung', 'направление к врачу / перевод денег', 'Der Hausarzt gibt mir eine Überweisung.', 'a'],
+  ['die Bewerbung', 'заявка на работу', 'Ich habe heute zwei Bewerbungen geschickt.', 'a'],
+  ['der Lebenslauf', 'резюме', 'Mein Lebenslauf ist auf Deutsch.', 'a'],
+  ['das Anschreiben', 'сопроводительное письмо', 'Das Anschreiben sollte kurz sein.', 'a'],
+  ['das Vorstellungsgespräch', 'собеседование', 'Morgen habe ich ein Vorstellungsgespräch.', 'a'],
+  ['die Ausbildung', 'профобучение', 'Ich suche eine Ausbildung als Elektroniker.', 'a'],
+  ['das Praktikum', 'практика, стажировка', 'Das Praktikum dauert vier Wochen.', 'a'],
+  ['die Probezeit', 'испытательный срок', 'Die Probezeit dauert sechs Monate.', 'a'],
+  ['der Arbeitsvertrag', 'трудовой договор', 'Ich habe den Arbeitsvertrag unterschrieben.', 'a'],
+  ['die Kündigung', 'увольнение, расторжение', 'Die Kündigungsfrist ist ein Monat.', 'a'],
+  ['das Gehalt', 'зарплата', 'Wie hoch ist das Gehalt?', 'a'],
+  ['brutto / netto', 'до / после налогов', 'Brutto 2500, netto etwa 1800 Euro.', 'a'],
+  ['die Schicht', 'смена', 'Ich arbeite diese Woche in der Frühschicht.', 'a'],
+  ['die Überstunden', 'сверхурочные', 'Ich habe diese Woche Überstunden gemacht.', 'a'],
+  ['der Vorgesetzte', 'начальник', 'Mein Vorgesetzter ist ziemlich nett.', 'a'],
+  ['die Berufserfahrung', 'опыт работы', 'Ich habe zwei Jahre Berufserfahrung.', 'a'],
+  ['Vollzeit / Teilzeit', 'полный / неполный день', 'Ich suche eine Stelle in Vollzeit.', 'a'],
+  ['die Miete', 'аренда, квартплата', 'Die Miete ist am Monatsanfang fällig.', 'a'],
+  ['die Kaution', 'залог за жильё', 'Die Kaution beträgt drei Monatsmieten.', 'a'],
+  ['die Nebenkosten', 'коммунальные расходы', 'Sind die Nebenkosten schon dabei?', 'a'],
+  ['die WG', 'квартира с соседями', 'Ich ziehe in eine WG in Schwabing.', 'a'],
+  ['der Vermieter', 'арендодатель', 'Der Vermieter will eine Schufa-Auskunft.', 'a'],
+  ['die Krankenkasse', 'медицинская страховая касса', 'Die Krankenkasse hat mir eine neue Karte geschickt.', 'a'],
+  ['das Rezept', 'рецепт (от врача)', 'Mit dem Rezept gehe ich zur Apotheke.', 'a'],
+  ['der Zuschuss', 'доплата, дотация', 'Es gibt einen Zuschuss für die Fahrkarte.', 'a'],
+  ['erstatten', 'возместить (расходы)', 'Die Fahrtkosten werden erstattet.', 'a'],
+];
+
+const deN = s => s.trim().split(/\s+/);
+const DEN = {
+  der: deN(`Termin Antrag Bescheid Vertrag Lebenslauf Job Chef Kollege Arzt Bahnhof Zug Bus Schlüssel Tisch Stuhl Kühlschrank Hund Freund
+    Monat Tag Abend Urlaub Lohn Beruf Kurs Fehler Erfolg Brief Supermarkt Kaffee Tee Saft Apfel Löffel Teller Computer Drucker Ausweis
+    Pass Führerschein Wohnort Vermieter Nachbar Weg Platz Kopf Fuß Rücken Hals Magen Schlaf Traum Spaß Ärger Stress Sport Regen Schnee
+    Winter Sommer Herbst Feierabend Zuschuss Nachweis Kumpel Kater`),
+  die: deN(`Bewerbung Ausbildung Wohnung Miete Kaution Frist Unterschrift Krankenkasse Versicherung Arbeit Stelle Firma Schicht Pause Rechnung
+    Adresse Straße Stadt U-Bahn Haltestelle Tür Küche Lampe Uhr Zeit Woche Nacht Stunde Minute Sprache Prüfung Erfahrung Meinung Frage
+    Antwort Entscheidung Nachricht Freundin Familie Mutter Schwester Hand Nase Gesundheit Apotheke Praxis Tablette Flasche Milch Butter
+    Wurst Brezel Semmel Polizei Bank Post Kasse Kreditkarte Gebühr Anmeldung Kündigung Überweisung Zukunft Probezeit WG Kippe Kohle`),
+  das: deN(`Gehalt Formular Dokument Zeugnis Praktikum Vorstellungsgespräch Amt Büro Zimmer Bett Bad Fenster Haus Auto Fahrrad Ticket Handy
+    Geld Konto Essen Brot Wasser Bier Glas Messer Problem Ziel Jahr Wochenende Wetter Leben Gespräch Wort Buch Video Spiel Training
+    Fitnessstudio Gefühl Herz Auge Ohr Knie Rezept Krankenhaus Medikament Kino Konzert Date Mädchen Kind Geschenk Angebot Ergebnis
+    Recht Licht Kissen Handtuch Schloss Anschreiben`),
+};
+
+
+const DECAP=40,DEGAP=[0,1,2,4,7,15],DECAT=[['all','Все'],['s','Улица'],['r','Разговор'],['a','Бюро']];
+const deShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function deS(){S.de=S.de||{};const D=S.de;D.box=D.box||{};D.xd=D.xd||{};D.best=D.best||0;D.n=D.n||0;return D}
+const deLearned=()=>{const B=deS().box;return DEWD.filter(w=>(B[w[0]]||[0])[0]>=3).length};
+function deSay(t){try{const u=new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)/g,''));u.lang='de-DE';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function deAward(x,what){const D=deS(),d=today(),got=D.xd[d]||0,v=Math.max(0,Math.min(x,DECAP-got));D.n++;Object.keys(D.xd).sort().slice(0,-30).forEach(k=>delete D.xd[k]);if(v>0){D.xd[d]=got+v;award(v,'int','',{t:'Немецкий: '+what})}save();return v}
+function deOpen(){const D=deS();sheet('<h3>Немецкий</h3><p class="mut">Сегодня '+(D.xd[today()]||0)+' / '+DECAP+' XP · выучено '+deLearned()+' из '+DEWD.length+' слов</p><div class="deM"><button class="btn gold" data-dm="w">Слова · 10 карточек</button><button class="btn" data-dm="a">der · die · das · 60 секунд'+(D.best?' · рекорд '+D.best:'')+'</button></div>');
+ $('sheetIn').querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>b.dataset.dm==='w'?deWords():deArt())}
+function deEnd(title,line,x,what,again){const v=deAward(x,what);try{(v>=8?SFX.win:SFX.coin)()}catch(e){}
+ sheet('<h3>'+title+'</h3><p class="mut">'+line+'</p><p style="font-size:17px;margin:14px 0"><b>+'+v+' XP</b>'+(v<x?' <span class="mut">(лимит дня '+DECAP+')</span>':'')+'</p><div class="row2"><button class="btn" id="deC">Закрыть</button><button class="btn gold" id="deA">Ещё раз</button></div>');
+ $('deC').onclick=()=>{closeSheet();render()};$('deA').onclick=again}
+function deWords(){const D=deS();let cat=D.cat||'all',round=[],i=0,ok=0,combo=0;
+ const pool=()=>DEWD.filter(w=>cat==='all'||w[3]===cat),box=w=>D.box[w[0]]||[0,''];
+ const due=w=>{const b=box(w);return!b[1]||dDiff(b[1],today())>=DEGAP[Math.min(b[0],5)]};
+ const start=()=>{const p=pool();round=deShuf(p.filter(due)).sort((a,b)=>box(a)[0]-box(b)[0]).slice(0,10);if(round.length<10)round=round.concat(deShuf(p.filter(w=>!round.includes(w))).slice(0,10-round.length));i=0;ok=0;combo=0;card()};
+ const card=()=>{if(i>=round.length)return deEnd(ok+' из '+round.length,'Выучено: '+deLearned()+' из '+DEWD.length,ok+(ok===round.length?3:0),'слова',deWords);
+  const w=round[i],isDe=Math.random()<.5,opts=deShuf([w,...deShuf(pool().filter(x=>x!==w)).slice(0,3)]);let locked=false;
+  sheet('<div class="deC">'+DECAT.map(c=>'<button data-c="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+c[1]+'</button>').join('')+'</div><div class="deP"><i style="width:'+(i/round.length*100)+'%"></i></div>'
+   +'<div class="deQ"><small>'+(i+1)+' / '+round.length+(combo>1?' · серия '+combo:'')+'</small><b>'+esc(isDe?w[0]:w[1])+'</b></div><div class="deO">'+opts.map((x,j)=>'<button data-o="'+j+'">'+esc(isDe?x[1]:x[0])+'</button>').join('')+'</div><div class="deX" id="deX"></div>');
+  if(isDe)deSay(w[0]);const si=$('sheetIn');
+  si.onclick=e=>{const c=e.target.closest('[data-c]');if(c){cat=D.cat=c.dataset.c;start();return}
+   if(e.target.closest('[data-nx]')){i++;card();return}
+   const b=e.target.closest('[data-o]');if(!b||locked)return;locked=true;const right=opts[+b.dataset.o]===w;
+   si.querySelectorAll('[data-o]').forEach((n,j)=>{if(opts[j]===w)n.classList.add('ok')});
+   if(right){ok++;combo++;try{SFX.check()}catch(x){}D.box[w[0]]=[Math.min(box(w)[0]+1,5),today()]}else{combo=0;b.classList.add('bad');try{SFX.err()}catch(x){}buzz();D.box[w[0]]=[0,today()]}
+   $('deX').innerHTML='<p><b>'+esc(w[0])+'</b> — '+esc(w[1])+'</p><p class="mut">'+esc(w[2])+'</p>'+(right?'':'<button class="btn" data-nx style="width:100%;margin-top:8px">Дальше</button>');
+   if(!isDe)deSay(w[0]);if(right)setTimeout(()=>{if($('deX')&&round[i]===w){i++;card()}},1300)}};
+ start()}
+function deArt(){const D=deS(),all=deShuf(['der','die','das'].flatMap(a=>DEN[a].map(w=>[a,w])));let k=0,score=0,combo=0,left=60;
+ sheet('<div class="deQ"><small id="deH">60 с · 0</small><b id="deW"></b><p class="mut" id="deF">&nbsp;</p></div><div class="de3">'+['der','die','das'].map(a=>'<button data-x="'+a+'">'+a+'</button>').join('')+'</div>');
+ const word=()=>{$('deW').textContent=all[k%all.length][1]},hud=()=>{$('deH').textContent=left+' с · '+score+(combo>=5?' · ×'+(combo>=10?3:2):'')};word();
+ const iv=setInterval(()=>{if(!$('deW')){clearInterval(iv);return}left--;hud();if(left<=0){clearInterval(iv);const nb=score>D.best;if(nb)D.best=score;deEnd(score+' очков',nb?'Новый рекорд!':'Рекорд: '+D.best,Math.min(12,Math.floor(score/4)),'der die das',deArt)}},1000);
+ $('sheetIn').onclick=e=>{const b=e.target.closest('[data-x]');if(!b||left<=0)return;const[a,w]=all[k%all.length],f=$('deF');
+  if(b.dataset.x===a){combo++;score+=combo>=10?3:combo>=5?2:1;try{SFX.tap()}catch(x){}f.className='good'}else{combo=0;try{SFX.err()}catch(x){}buzz();f.className='miss'}
+  f.textContent=a+' '+w;k++;word();hud()}}
+$('deBtn').onclick=deOpen;
+
 /* ===== И3 · Итог недели: звёзды за цели и сундук ===== */
 function wkSumTarget(){const ws=weekStart(),wd=parseD(today()).getDay(),h=new Date().getHours();
  if(wd===0&&h>=18){const W=wk();return {id:ws,done:W.done.length}}
@@ -5750,7 +6027,7 @@ function renderDay(){
  {const st=stageIdx(),sv=petSVG();if(sv!==PETC){PETC=sv;$('petArt').innerHTML='<div class="bob">'+sv+'</div>'}renderScene();$('petArt').classList.toggle('dim',S.pet.fuel<15);
   $('petName').textContent=S.pet.name||'Котик';$('petStage').textContent=STAGES[st][1]+' · '+(st+1)+'/5';$('petSay').textContent=petLine();$('pFuel').style.width=S.pet.fuel+'%';$('pMood').style.width=S.pet.mood+'%'}
  // предложения квестов (нужны и «Следующему шагу»)
- renderSug(diff);try{renderLb()}catch(e){console.error(e)}try{renderGl()}catch(e){console.error(e)}
+ renderSug(diff);try{renderLb()}catch(e){console.error(e)}try{renderDq()}catch(e){console.error(e)}try{renderGl()}catch(e){console.error(e)}
  // следующий шаг
  {CARDC=0;let t='',why='',act=null,B=[];const T=allTasks(),undone=T.filter(x=>!x.done),h=new Date().getHours(),ph=phaseNow(),nt=ntGet(),est=isT?sleepEst():null;
   const find=w=>()=>{const el=[...document.querySelectorAll('#tasks .task')].find(e=>((e.querySelector('.t')||{}).textContent||'').includes(w.t))||$('tasks');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')};
@@ -6036,12 +6313,12 @@ function planPart(o,seen){let msg='';const ld=d=>{let pl={tasks:[],note:'',best:
  return msg}
 /* поля remote.json, которые понимает этот код. Обновление с незнакомым полем не отмечается применённым:
    оно дождётся новой версии страницы (раньше старая страница из кэша «съедала» новые поля — kegel, kgFull, wetUndo). */
-const RK=new Set(['id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt','sxWho','bc0','sxFix','huFix','wo','restUndo','ctl','ctlWeek','kgMode']);
+const RK=new Set(['dayq','id','date','note','grants','tasks','remove','days','cleanSince','relapse','chain','focus','oath','oathEdit','love','loveSet','sx','body','bodyClear','wetUndo','kegel','kgFull','steps','flags','bedT','screen','lifeBoss','lifeBossDone','hunt','sxWho','bc0','sxFix','huFix','wo','restUndo','ctl','ctlWeek','kgMode']);
 /* Кегель из чата: идемпотентно (по уже записанным подходам и максимуму kgFull) — можно безопасно повторить */
 function rKg(o,msgs){if(+o.kgFull>0){kgMig();const l0=kgLv();S.kgFull=Math.max(S.kgFull||0,+o.kgFull);const l1=kgLv();if(l1>l0)msgs.push('Новый уровень Кегеля: '+KGL[l1][1])}if(o.kegel&&+o.kegel.n>0){kgMig();const kd=o.kegel.date||o.date||today(),was=S.kgH[kd]||0,nn=Math.min(6,Math.round(+o.kegel.n));if(nn>was){S.kgH[kd]=nn;S.kg=(S.kg||0)+(nn-was);for(let i=was+1;i<=nn;i++){if(i<=3)award(8,'str','',{t:'Кегель: подход '+i+'/3'});else award(4,'str','',{t:'Кегель: бонусный подход '+i})}
  if(was<3&&nn>=3){const y=shift(kd,-1);S.kgStr=S.kgLast===y?(S.kgStr||0)+1:1;S.kgLast=kd;S.kgD=kd;S.kgFull++;award(12+Math.min(S.kgStr,10),'str','',{t:'Кегель: день закрыт 3/3 (серия '+S.kgStr+')'});addLog('Кегель 3/3 · серия '+S.kgStr+' дн.')}
  msgs.push('Кегель: '+nn+' подхода засчитано')}}}
-function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id)){planPart(o,true);wetRemote(o);return null}const msgs=[]; if(o.kgMode==='mt'||o.kgMode==='full'){S.kgMt=o.kgMode==='mt'?1:0;msgs.push(S.kgMt?'Кегель: поддержание — 1 подход, 3 раза в неделю':'Кегель: полная программа')} if(o.lifeBoss&&o.lifeBoss.t){const b=o.lifeBoss,mx=Math.max(50,Math.min(3000,Math.round(+b.hp||300)));S.lb={id:String(b.id||o.id),t:String(b.t).slice(0,80),why:String(b.why||'').slice(0,160),rx:String(b.rx||'').slice(0,300),date:/^\d{4}-\d\d-\d\d$/.test(b.date||'')?b.date:'',mx,hp:mx,at:today()};addLog('Босс из жизни: '+S.lb.t);msgs.push('Новый босс из жизни: '+S.lb.t+' · дела по теме бьют ×2')} if(o.lifeBossDone&&S.lb&&!S.lb.done&&(o.lifeBossDone===true||String(o.lifeBossDone)===S.lb.id)){const m=lbWin('чат');if(m)msgs.push(m)} 
+function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id)){planPart(o,true);wetRemote(o);return null}const msgs=[]; if(o.dayq&&o.dayq.t){S.dqR=S.dqR||{};const dd=o.date||today();S.dqR[dd]=o.dayq;Object.keys(S.dqR).sort().slice(0,-14).forEach(k=>delete S.dqR[k])} if(o.kgMode==='mt'||o.kgMode==='full'){S.kgMt=o.kgMode==='mt'?1:0;msgs.push(S.kgMt?'Кегель: поддержание — 1 подход, 3 раза в неделю':'Кегель: полная программа')} if(o.lifeBoss&&o.lifeBoss.t){const b=o.lifeBoss,mx=Math.max(50,Math.min(3000,Math.round(+b.hp||300)));S.lb={id:String(b.id||o.id),t:String(b.t).slice(0,80),why:String(b.why||'').slice(0,160),rx:String(b.rx||'').slice(0,300),date:/^\d{4}-\d\d-\d\d$/.test(b.date||'')?b.date:'',mx,hp:mx,at:today()};addLog('Босс из жизни: '+S.lb.t);msgs.push('Новый босс из жизни: '+S.lb.t+' · дела по теме бьют ×2')} if(o.lifeBossDone&&S.lb&&!S.lb.done&&(o.lifeBossDone===true||String(o.lifeBossDone)===S.lb.id)){const m=lbWin('чат');if(m)msgs.push(m)} 
  if(o.cleanSince){const t=new Date(o.cleanSince).getTime();if(t&&t<=Date.now())S.cleanSince=t}
  if(o.chain&&typeof o.chain==='object'){const c=o.chain,t=c.at?new Date(c.at).getTime():S.fellAt;if(t){const L=lapses().find(x=>Math.abs(x.at-t)<6*36e5),dd=c.dd!=null?+c.dd:L?L.dd:(t===S.fellAt&&S.bestMs?Math.floor(S.bestMs/DAY):0);const r=lapseRec(L?L.at:t,{dd,first:c.first||'',halt:Array.isArray(c.halt)?c.halt:[],trig:c.trig||(L&&L.trig)||'',lesson:c.lesson||(L&&L.lesson)||''});if(r.lesson&&r.first&&r.first!=='Другое')S.ifthen[r.first]=r.lesson;msgs.push('Цепочка срыва разобрана: '+(r.first||'звено')+' → правило в бою')}}
  if(o.relapse){const r=o.relapse,t=r.at?new Date(r.at).getTime():Date.now();if(t&&t<=Date.now()&&t>S.cleanSince){try{autoClean(dkey(new Date(t)))}catch(e){}const ms=t-S.cleanSince,dd=Math.floor(ms/DAY);S.bestMs=Math.max(S.bestMs||0,ms);S.best=Math.max(S.best||0,dd);S.cleanSince=t;S.fellAt=t;S.days[dkey(new Date(t))]='f';S.fell=true;healBoss(.1);if(r.lesson&&r.trig)S.ifthen[r.trig]=r.lesson;if(r.lesson&&r.first&&r.first!=='Другое')S.ifthen[r.first]=r.lesson;lapseRec(t,{dd,trig:r.trig||'',first:r.first||'',halt:Array.isArray(r.halt)?r.halt:[],lesson:r.lesson||'',src:'claude'},1);S.xp+=5;addLog('Срыв после '+dd+' '+plural(dd,'дня','дней','дней')+' · отмечен через Claude'+(r.lesson?' · урок: '+r.lesson:''));msgs.push('Срыв отмечен, отсчёт заново. Урок записан. +5 XP за честность')}}
@@ -6049,7 +6326,7 @@ function applyRemoteUnsafe(o){S.applied=S.applied||[];if(S.applied.includes(o.id
  if(n)award(20*n,'wil',n+' '+plural(n,'чистый день','чистых дня','чистых дней'),{dmg:40*n});
  if(Array.isArray(o.grants)&&o.grants.length){const d=o.date||today(),key=planKey(d);let pl={tasks:[],note:'',best:''};try{const v=JSON.parse(localStorage.getItem(key)||'null');if(v)pl=Array.isArray(v)?{tasks:v,note:'',best:''}:v}catch(e){}
   let sum=0,gold0=S.gold;for(const g of o.grants){if(!g||!g.t)continue;const xp=Math.max(5,Math.min(200,Number(g.xp)||25)),c=STATS[g.c]?g.c:catOf(g.t);
-   const nt=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' '),ex=(pl.tasks||[]).find(x=>nt(x.t)===nt(g.t));if(ex&&ex.done)continue;const aw=award(xp,c,'',{t:g.t,day:d});sum+=aw.xp;if(RSC)RSC.push({t:String(g.t),x:aw.xp,g:aw.g,d:aw.d,lb:aw.lb||0});if(d===today())cwDone(g.t);
+   const nt=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' '),ex=(pl.tasks||[]).find(x=>nt(x.t)===nt(g.t));if(ex&&ex.done)continue;const aw=award(xp,c,'',{t:g.t,day:d});sum+=aw.xp;if(RSC)RSC.push({t:String(g.t),x:aw.xp,g:aw.g,d:aw.d,lb:aw.lb||0});if(d===today()){cwDone(g.t);try{cbDone(g.t,xp,c);dqDone(g.t)}catch(e){}}
    if(ex){ex.done=true;ex.aw=aw;ex.lt=true}else pl.tasks.push({t:String(g.t).slice(0,140),time:g.time||'',xp,c,done:true,aw,lt:true,g:1});S.quests++;feed(10)}
   if(!putPlan(d,pl))throw new Error('Не удалось сохранить выполненные квесты remote.json.');if(d===SEL)loadPlan(SEL);
   if(sum)msgs.push('+'+sum+' XP и +'+(S.gold-gold0)+' золота за '+o.grants.length+' '+plural(o.grants.length,'дело','дела','дел'))}
@@ -6105,7 +6382,7 @@ let RMT=0;async function pullRemote(){if(Date.now()-RMT<60000)return;RMT=Date.no
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullRemote()});
 if(BROKEN)setTimeout(()=>lootSheet('Сохранение не прочиталось',null,'Старая запись отложена, ничего не стёрто. Если включена синхронизация — прогресс вернётся из облака сам. Иначе: Настройки → «Найти старые данные на телефоне» или «Из файла».'),600);
 else if(!S.oath.done)setTimeout(()=>oathSheet(true),400);else setTimeout(evePrompt,2500);
-setTimeout(dlyAuto,1600);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dlyAuto,2200)});setInterval(()=>{if(!document.hidden){dlyAuto();setTimeout(wkAuto,4000)}},6e4);
+setTimeout(awayCheck,1000);setTimeout(dlyAuto,1600);document.addEventListener('visibilitychange',()=>{if(document.hidden)seenSet();else setTimeout(()=>{awayCheck();awTry()},700)});setInterval(()=>{if(!document.hidden){seenSet();try{awTry()}catch(e){}}},1e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(dlyAuto,2200)});setInterval(()=>{if(!document.hidden){dlyAuto();setTimeout(wkAuto,4000)}},6e4);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(evePrompt,1500)});
 setInterval(()=>{if(document.hidden||typing())return;
  if(CUR==='day'||S.qDay!==today()||(follow&&SEL!==today()))render();else try{renderHUD();navBadge()}catch(e){}},30000);
