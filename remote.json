@@ -2424,6 +2424,18 @@
      "c": "int"
     }
    ]
+  },
+  {
+   "id": "chat-2026-12-17-aa-weiss-status",
+   "date": "2026-12-17",
+   "grants": [
+    {
+     "t": "Написал в Agentur für Arbeit про статус ausbildungsuchend",
+     "xp": 25,
+     "c": "int"
+    }
+   ],
+   "note": "Запрос Херру Вайсу о статусе ищущего Ausbildung"
   }
  ]
 }
