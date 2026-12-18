@@ -2493,11 +2493,9 @@
    "date": "2026-12-17",
    "grants": [
     {"t": "Сходил в школу (курс BFRZ)", "xp": 25, "c": "int"},
-    {"t": "Письмо в BAMF: Berufssprachkurs B2 (Eingang bestätigt)", "xp": 40, "c": "int"},
-    {"t": "Письмо в школу: Verspätung 17.12", "xp": 10, "c": "int"},
-    {"t": "Написал в Agentur für Arbeit: статус ausbildungsuchend", "xp": 40, "c": "int"}
+    {"t": "Письмо в школу: Verspätung 17.12", "xp": 10, "c": "int"}
    ],
-   "note": "17.12: школа, BAMF B2, Agentur für Arbeit — ausbildungsuchend"
+   "note": "17.12: школа, письмо об опоздании"
   },
   {
    "id": "wait-aa-2026-12-22",
@@ -2513,6 +2511,12 @@
    "date": "2026-12-18",
    "grants": [{"t": "Посидел с соседками, пообщались", "xp": 25, "c": "cha"}],
    "note": "18.12: вечер с соседками"
+  },
+  {
+   "id": "aa-termin-2026-12-16",
+   "date": "2026-12-16",
+   "grants": [{"t": "Термин в Agentur für Arbeit (Berufsberatung)", "xp": 60, "c": "int", "time": "10:00"}],
+   "note": "16.12: термин в Agentur für Arbeit"
   }
  ]
 }
