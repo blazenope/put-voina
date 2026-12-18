@@ -2487,6 +2487,26 @@
    "date": "2026-12-18",
    "grants": [{"t": "Большая стирка: вещи, постельное бельё, одеяло", "xp": 35, "c": "wil"}],
    "note": "18.12: большая стирка — вещи, постель, одеяло"
+  },
+  {
+   "id": "done-2026-12-17b",
+   "date": "2026-12-17",
+   "grants": [
+    {"t": "Сходил в школу (курс BFRZ)", "xp": 25, "c": "int"},
+    {"t": "Письмо в BAMF: Berufssprachkurs B2 (Eingang bestätigt)", "xp": 40, "c": "int"},
+    {"t": "Письмо в школу: Verspätung 17.12", "xp": 10, "c": "int"},
+    {"t": "Написал в Agentur für Arbeit: статус ausbildungsuchend", "xp": 40, "c": "int"}
+   ],
+   "note": "17.12: школа, BAMF B2, Agentur für Arbeit — ausbildungsuchend"
+  },
+  {
+   "id": "wait-aa-2026-12-22",
+   "date": "2026-12-22",
+   "tasks": [
+    {"t": "Проверить ответ Agentur für Arbeit (ausbildungsuchend); нет ответа — позвонить", "xp": 20, "c": "int", "time": "10:00", "pin": 1},
+    {"t": "Проверить ответ BAMF по Berufssprachkurs B2", "xp": 15, "c": "int", "time": "10:15"}
+   ],
+   "note": "Ждём ответ: Agentur für Arbeit и BAMF"
   }
  ]
 }
