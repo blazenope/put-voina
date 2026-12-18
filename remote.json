@@ -2517,6 +2517,13 @@
    "date": "2026-12-16",
    "grants": [{"t": "Термин в Agentur für Arbeit (Berufsberatung)", "xp": 60, "c": "int", "time": "10:00"}],
    "note": "16.12: термин в Agentur für Arbeit"
+  },
+  {
+   "id": "fs-move-2026-12-21",
+   "date": "2026-12-21",
+   "remove": [{"date": "2026-12-17", "t": "Перевести права (Führerschein umschreiben)"}],
+   "tasks": [{"t": "Перевести права (Führerschein umschreiben)", "xp": 40, "c": "int", "time": "11:00", "pin": 1}],
+   "note": "Права — на понедельник, ★"
   }
  ]
 }
