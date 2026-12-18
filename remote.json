@@ -2524,6 +2524,19 @@
    "remove": [{"date": "2026-12-17", "t": "Перевести права (Führerschein umschreiben)"}],
    "tasks": [{"t": "Перевести права (Führerschein umschreiben)", "xp": 40, "c": "int", "time": "11:00", "pin": 1}],
    "note": "Права — на понедельник, ★"
+  },
+  {
+   "id": "mon-2026-12-21-order",
+   "date": "2026-12-21",
+   "remove": [{"date": "2026-12-22", "t": "Проверить ответ Agentur für Arbeit (ausbildungsuchend); нет ответа — позвонить"}],
+   "tasks": [{"t": "Статус ausbildungsuchend: проверить ответ Agentur, нет — позвонить", "xp": 30, "c": "int", "time": "11:30", "pin": 1}],
+   "focus": {"t": "Перевести права (Führerschein umschreiben)", "why": "Первое дело недели, дальше — статус ausbildungsuchend"},
+   "note": "Пн: сначала права, потом статус ausbildungsuchend"
+  },
+  {
+   "id": "done-2026-12-17-buy",
+   "date": "2026-12-17",
+   "grants": [{"t": "Купить жижку", "xp": 10, "c": "wil"}, {"t": "Забрать шш", "xp": 15, "c": "wil"}]
   }
  ]
 }
